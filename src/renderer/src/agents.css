@@ -673,6 +673,26 @@ button.agent-editor-identity-meta:hover { background: var(--hover); }
 .agent-create-repository, .agent-repository-fields { display: grid; justify-items: stretch; gap: 10px; }
 .agent-create-repository { padding: 16px; border-radius: 14px; background: var(--surface-subtle); }
 .agent-create-repository > .reui-button { justify-self: start; }
+.agent-repository-list { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.agent-repository-list li { display: flex; align-items: center; gap: 6px; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); padding: 2px 6px; }
+.agent-repository-list .agent-repository-row { flex: 1; min-width: 0; justify-content: start; text-align: start; }
+.agent-repository-row > span { display: grid; min-width: 0; gap: 2px; }
+.agent-repository-row :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-repository-row small { color: var(--muted); font-weight: 400; }
+.modal.agent-repository-dialog { width: min(562px, calc(100vw - 40px)); max-height: calc(100dvh - 36px); border-radius: 16px; }
+.modal.agent-repository-dialog::backdrop { background: transparent; backdrop-filter: none; }
+.modal.agent-repository-dialog > .modal-heading { margin-bottom: 13px; border: 0; padding-top: 16px; padding-bottom: 0; }
+.agent-repository-form > .agent-fields { gap: 20px; }
+.agent-repository-form .agent-field { gap: 7px; font-weight: 500; }
+.agent-repository-form .agent-field p { margin: 0; font-size: 13px; }
+.agent-repository-form .reui-input { min-height: 32px; padding-block: 4px; }
+.agent-repository-branch, .agent-repository-branch > span { display: flex; align-items: center; gap: 9px; }
+.agent-repository-branch { flex-wrap: wrap; font-size: 13px; }
+.agent-repository-branch svg { display: block; color: var(--muted); }
+.agent-repository-share { display: flex; align-items: start; gap: 10px; padding: 11px 12px; border-radius: 11px; background: var(--surface-subtle); font-size: 13px; }
+.agent-repository-share [role='checkbox'] { flex: none; margin-top: 2px; }
+.agent-repository-share small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+.modal.agent-repository-dialog .agent-dialog-actions { margin-top: 16px; padding: 0; border: 0; }
 .modal.agent-create-dialog .agent-dialog-actions { flex: none; gap: 12px; margin: 0; padding-top: 36px; border: 0; }
 .agent-create-dialog .agent-dialog-actions .reui-button { min-width: 74px; min-height: 40px; border-radius: 10px; }
 @media (max-height: 660px) {

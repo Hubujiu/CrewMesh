@@ -40,6 +40,12 @@ export function gitEnvironment(): NodeJS.ProcessEnv {
 export function githubCloneUrl(repository: string): string {
   return `https://github.com/${repository}${repository.endsWith('.git') ? '' : '.git'}`
 }
+
+export function githubRepositoryFromUrl(url: string): string | undefined {
+  const repository = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/?$/.exec(url)?.[1]
+  if (!repository) return
+  try { validateGitSource({ kind: 'github', repository }); return repository } catch { return }
+}
 /** Authentication is scoped to the canonical repository URL and the Git child. */
 export function githubCloneEnvironment(repository: string, token: string): NodeJS.ProcessEnv {
   const source = validateGitSource({ kind: 'github', repository })

@@ -51,6 +51,9 @@ import { AgentAccessDialog, DuplicateAgentDialog } from './ResourceAccess'
 import './agents.css'
 import { AgentAvatarPicker, AgentIcon } from './AgentIdentity'
 import { AgentIdentityEditor } from './AgentIdentityEditor'
+import { AgentRepositoryEditor } from './AgentRepositoryEditor'
+import { maxAgentRepositories, parseAgentRepository, repositorySourceLabel } from '../../shared/agent-repositories'
+import type { AgentRepository } from '../../shared/agent-repositories'
 
 export function AgentSection({ icon, title, summary, children }: { icon: ReactNode; title: string; summary: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -63,7 +66,9 @@ export function AgentSection({ icon, title, summary, children }: { icon: ReactNo
 export type ProfileFields = Pick<AgentInput, 'name' | 'description' | 'avatar' | 'roleTitle'>
 
 export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setError, allowSpaceDefault = true, compact = false }: { api: AssistantApi; snapshot: Snapshot; spaceId: string; work: AgentWork; runtime: RuntimeOptions; change: (work: AgentWork, runtime: RuntimeOptions) => void; setError: (message: string) => void; allowSpaceDefault?: boolean; compact?: boolean }) {
-  const [repositoryOpen, setRepositoryOpen] = useState(false)
+  const [repositoryDraft, setRepositoryDraft] = useState<AgentRepository[]>(() => work.mode === 'repository' ? work.repositories ?? [] : [])
+  const legacyRepository = work.mode === 'repository' ? work.repository : undefined
+  const space = snapshot.workspace.spaces.find(item => item.id === spaceId)
   const [githubAccountOpen, setGithubAccountOpen] = useState(false)
   const [githubItems, setGithubItems] = useState<{ fullName: string; private: boolean }[]>([])
   const [githubPage, setGithubPage] = useState(0)
@@ -89,8 +94,8 @@ export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setE
     finally { if (githubKeyRef.current === requestKey) setGithubPending(false) }
   }
   const repositories = repositoriesForSpace(snapshot.account.current?.id, snapshot.workspace.organizationId, spaceId)
-  const currentLocalPath = work.mode === 'repository' && work.repository.kind === 'local' ? work.repository.path : ''
-  const currentGithubRepository = work.mode === 'repository' && work.repository.kind === 'github' ? work.repository.repository : ''
+  const currentLocalPath = legacyRepository?.kind === 'local' ? legacyRepository.path : ''
+  const currentGithubRepository = legacyRepository?.kind === 'github' ? legacyRepository.repository : ''
   const loadedGithub = githubPage > 0 && githubItemsKey === githubKey
   const githubQuery = githubSearch.trim().toLowerCase()
   const visibleGithubItems = githubItems.filter(item => item.fullName.toLowerCase().includes(githubQuery))
@@ -109,19 +114,28 @@ export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setE
     } catch (error) { setError(formatError(error)) }
   }
   return <div className="agent-work-editor">
-    <label className="agent-field">工作方式<Select aria-label="工作方式" value={work.mode} onChange={event => {
-      const mode = event.target.value
-      setRepositoryOpen(false)
+    {compact ? <div className="agent-field">工作方式<SelectField aria-label="工作方式" value={work.mode} onValueChange={mode => {
       setError('')
-      change(mode === 'manual' ? { mode: 'manual' } : mode === 'repository' ? { mode: 'repository', repository: { kind: 'url', url: '' } } : mode === 'space' ? { mode: 'space' } : { mode: 'none' }, runtime)
-    }}>{allowSpaceDefault && <option value="space">使用空间默认仓库</option>}<option value="none">不需要代码库</option><option value="manual">手动指定代码目录</option><option value="repository">{compact ? 'Agent 自动拉取 Git 代码仓库' : 'Agent 自行克隆 Git 仓库'}</option></Select></label>
+      change(mode === 'repository' ? { mode, repositories: repositoryDraft } : mode === 'manual' ? { mode } : { mode: 'none' }, runtime)
+    }} options={[
+      { value: 'repository', label: 'Agent 自动拉取 Git 代码仓库', description: '每个会话使用独立的 Git 工作区，多任务并行互不干扰。' },
+      { value: 'manual', label: '手动指定代码所在目录', description: '直接使用已有目录，适合超大仓库等场景。' },
+      { value: 'none', label: '不需要代码库', description: '适合临时生成代码或无需 Git 代码库的场景。' },
+    ]} /></div> : <label className="agent-field">工作方式<Select aria-label="工作方式" value={work.mode} onChange={event => {
+      const mode = event.target.value
+      setError('')
+      change(mode === 'manual' ? { mode } : mode === 'repository' ? { mode, repository: { kind: 'url', url: '' } } : mode === 'space' ? { mode } : { mode: 'none' }, runtime)
+    }}>{allowSpaceDefault && <option value="space">使用空间默认仓库</option>}<option value="none">不需要代码库</option><option value="manual">手动指定代码目录</option><option value="repository">Agent 自行克隆 Git 仓库</option></Select></label>}
     {work.mode === 'space' && <p className="team-muted">{snapshot.spaceGitRepositories?.[spaceId] ?? '此设备暂无空间默认仓库，将使用临时目录。'}</p>}
     {work.mode === 'manual' && <div><p>{runtime.workspaceOverride || '尚未选择目录'}</p><Button type="button" className="secondary-button" onClick={() => void choose(false)}>选择工作目录</Button></div>}
-    {work.mode === 'repository' && <div className={compact ? 'agent-create-repository' : 'agent-repository-fields'}>
-      {compact && !repositoryOpen ? <Button type="button" variant="outline" size="sm" onClick={() => setRepositoryOpen(true)}>
-        <Plus size={13} aria-hidden="true" />添加 Git 仓库
-      </Button> : <><label className="agent-field">仓库来源<Select aria-label="仓库来源" value={work.repository.kind} onChange={event => { setError(''); setGithubError(''); change({ mode: 'repository', repository: event.target.value === 'local' ? { kind: 'local', path: '' } : event.target.value === 'github' ? { kind: 'github', repository: '' } : { kind: 'url', url: '' } }, runtime) }}><option value="url">HTTPS 地址</option><option value="local">本机仓库</option><option value="github">GitHub 仓库</option></Select></label>
-      {work.repository.kind === 'url' ? <label className="agent-field">仓库 URL<Input placeholder="https://example.com/owner/repository.git" value={work.repository.url} onChange={event => { setError(''); change({ mode: 'repository', repository: { kind: 'url', url: event.target.value } }, runtime) }} /></label> : work.repository.kind === 'local' ? <div>{repositories.length > 0 && <label className="agent-field">已登记的仓库<Select value={repositories.some(item => item.path === currentLocalPath) ? currentLocalPath : ''} onChange={event => void selectRegistered(event.target.value)}><option value="">选择已登记仓库</option>{repositories.map(item => <option key={item.id} value={item.path}>{item.label} · {item.path}</option>)}</Select></label>}<p>{work.repository.path || '尚未选择仓库'}</p><Button type="button" className="secondary-button" onClick={() => void choose(true)}>附加 Git 仓库</Button></div> : <div className="agent-github-work">
+    {work.mode === 'repository' && work.repositories && <AgentRepositoryEditor api={api} space={space} repositories={work.repositories}
+      canShare={!!snapshot.workspace.supportsSpaceGitRepositories && !!space?.role && space.role !== 'guest' && !space.archived}
+      change={next => { setRepositoryDraft(next); setError(''); change({ mode: 'repository', repositories: next }, runtime) }} />}
+    {legacyRepository && <div className="agent-repository-fields">
+      {legacyRepository.kind === 'url' && !legacyRepository.url && !!space?.gitRepositories?.length &&
+        <Button type="button" variant="outline" size="sm" onClick={() => change({ mode: 'repository', repositories: repositoryDraft }, runtime)}>从空间添加 Git 仓库</Button>}
+      <label className="agent-field">仓库来源<Select aria-label="仓库来源" value={legacyRepository.kind} onChange={event => { setError(''); setGithubError(''); change({ mode: 'repository', repository: event.target.value === 'local' ? { kind: 'local', path: '' } : event.target.value === 'github' ? { kind: 'github', repository: '' } : { kind: 'url', url: '' } }, runtime) }}><option value="url">HTTPS 地址</option><option value="local">本机仓库</option><option value="github">GitHub 仓库</option></Select></label>
+      {legacyRepository.kind === 'url' ? <label className="agent-field">仓库 URL<Input placeholder="https://example.com/owner/repository.git" value={legacyRepository.url} onChange={event => { setError(''); change({ mode: 'repository', repository: { kind: 'url', url: event.target.value } }, runtime) }} /></label> : legacyRepository.kind === 'local' ? <div>{repositories.length > 0 && <label className="agent-field">已登记的仓库<Select value={repositories.some(item => item.path === currentLocalPath) ? currentLocalPath : ''} onChange={event => void selectRegistered(event.target.value)}><option value="">选择已登记仓库</option>{repositories.map(item => <option key={item.id} value={item.path}>{item.label} · {item.path}</option>)}</Select></label>}<p>{legacyRepository.path || '尚未选择仓库'}</p><Button type="button" className="secondary-button" onClick={() => void choose(true)}>附加 Git 仓库</Button></div> : <div className="agent-github-work">
         {currentGithubRepository && <p>已选仓库：{currentGithubRepository}</p>}
         {(!snapshot.githubConnection || snapshot.githubConnection.source === 'none') && <div>
           <p>连接个人 GitHub 账号后可读取有权限的仓库。</p>
@@ -149,7 +163,7 @@ export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setE
         </>}
         {githubError && <p className="team-error" role="alert">{githubError}</p>}
         {githubAccountOpen && <Modal title="关联 GitHub 账号" onClose={() => setGithubAccountOpen(false)} className="ecosystem-dialog"><GitHubAccount api={api} snapshot={snapshot} /></Modal>}
-      </div>}</>}
+      </div>}
     </div>}
   </div>
 }
@@ -157,13 +171,22 @@ export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setE
 export function validWork(work: AgentWork, runtime: RuntimeOptions): string {
   if (work.mode === 'manual' && !runtime.workspaceOverride?.trim()) return '请选择工作目录。'
   if (work.mode === 'repository') {
+    if (work.repositories) {
+      if (!work.repositories.length) return '请附加 Git 仓库，或选择其他工作方式。'
+      if (work.repositories.length > maxAgentRepositories) return '已超过 Agent 的仓库数量上限。'
+      return ''
+    }
     if (work.repository.kind === 'local' ? !work.repository.path.trim() : work.repository.kind === 'github' ? !work.repository.repository.trim() : !work.repository.url.trim()) return '请附加 Git 仓库，或选择其他工作方式。'
     if (work.repository.kind === 'url') { try { if (new URL(work.repository.url.trim()).protocol !== 'https:') throw new Error() } catch { return '请输入有效的 HTTPS 仓库地址。' } }
   }
   return ''
 }
 
-export function cleanWork(work: AgentWork): AgentWork { return work.mode === 'repository' && work.repository.kind === 'url' ? { mode: 'repository', repository: { kind: 'url', url: work.repository.url.trim() } } : work }
+export function cleanWork(work: AgentWork): AgentWork {
+  if (work.mode !== 'repository') return work
+  if (work.repositories) return { mode: 'repository', repositories: work.repositories.map(parseAgentRepository) }
+  return work.repository.kind === 'url' ? { mode: 'repository', repository: { kind: 'url', url: work.repository.url.trim() } } : work
+}
 
 export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created, grok, fixedSpace = false }: {
   api: AssistantApi; snapshot: Snapshot; selectedSpace: string | null; close: () => void; created: (agent: AgentProfile, spaceId: string) => void
@@ -183,7 +206,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
   const [instructions, setInstructions] = useState(template?.instructions ?? '')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
-  const [work, setWork] = useState<AgentWork>({ mode: grok ? 'none' : 'space' })
+  const [work, setWork] = useState<AgentWork>(grok ? { mode: 'none' } : { mode: 'repository', repositories: [] })
   const [runtime, setRuntime] = useState(defaultRuntimeOptions)
   const [templateRequestId] = useState(() => template ? crypto.randomUUID() : '')
   const [failure, setFailure] = useState<Extract<TemplateAgentResult, { status: 'failed' }>>()
@@ -232,7 +255,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     {!!spaceId && !targetAvailable && <option value={spaceId} disabled>所选空间当前不可写</option>}
   </Select></label>
   const workField = <WorkEditor api={api} snapshot={snapshot} spaceId={spaceId} work={work} runtime={runtime}
-    change={(next, options) => { setWork(next); setRuntime(options) }} setError={setError} compact={!grok} />
+    change={(next, options) => { setWork(next); setRuntime(options) }} setError={setError} compact />
   const instructionField = <div className="agent-field">
     <span>Agent 指令</span>
     <Button type="button" variant="outline" size="sm" className="agent-instruction-toggle"
@@ -1060,7 +1083,9 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
               <Button type="button" className="secondary-button" onClick={() => void perform(async () => { await changeInheritance('work', !inheritedWork) })}>{inheritedWork ? '自定义 Git 设置' : '恢复继承'}</Button></div>}
             {inheritedWork ? agent.workInheritance === 'parent' && <div aria-label="继承的 Git 设置">
               <p>工作方式：{form.work?.mode === 'repository' ? 'Agent 自行克隆 Git 仓库' : form.work?.mode === 'manual' ? '手动指定代码目录' : '无需仓库'}</p>
-              {form.work?.mode === 'repository' && <p>仓库：{form.work.repository.kind === 'url' ? form.work.repository.url : form.work.repository.kind === 'github' ? form.work.repository.repository : form.work.repository.path}</p>}
+              {form.work?.mode === 'repository' && (form.work.repositories
+                ? form.work.repositories.map(repository => <p key={repository.url}>仓库：{repository.url}</p>)
+                : <p>仓库：{repositorySourceLabel(form.work.repository)}</p>)}
               {form.work?.mode === 'manual' && <p>工作目录：{agent.inheritedWorkDirectory || '未指定'}</p>}
               {(['name', 'email', 'coauthor'] as const).map((key, index) => form.gitAuthor?.[key] && <p key={key}>{['提交者名称', '提交者邮箱', 'Co-authored-by 签名'][index]}：{form.gitAuthor[key]}</p>)}
               {!form.gitAuthor?.name && !form.gitAuthor?.email && !form.gitAuthor?.coauthor && <p>作者设置跟随空间或全局设置。</p>}

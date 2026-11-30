@@ -37,6 +37,7 @@ export type AgentEntry = typeof agentEntries[number]
 export type AgentEntryControls = Partial<Record<AgentEntry, boolean>>
 
 export interface Space {
+  gitRepositories?: import('./agent-repositories.js').AgentRepository[]
   createdAt?: number
   creatorName?: string
   taskCount?: number
@@ -208,6 +209,7 @@ export interface ExternalAccountDirectoryEntry {
 export interface AgentInstructionVersion { id: string; instructions: string; savedAt?: number; author?: string; inherited?: true }
 
 export interface WorkspaceView {
+  supportsSpaceGitRepositories?: true
   managedCrew?: import('./crew-integrations.js').ManagedCrewView
   supportsGitAuthorPolicies?: true
   gitAuthorPolicies?: import('./git-author.js').GitAuthorPolicies
@@ -415,6 +417,7 @@ export type AccountCommand =
   | AccountDeletionRequest
 
 export type WorkspaceCommand =
+  | { type: 'git.shareRepository'; spaceId: string; repository: import('./agent-repositories.js').AgentRepository }
   | import('./crew-execution.js').CrewRunCommand
   | import('./crew-integrations.js').CrewIntegrationCommand
   | { type: 'git.authorPolicy'; spaceId?: string; policy: import('./git-author.js').GitAuthorPolicy; ifPolicy?: import('./git-author.js').GitAuthorPolicy }

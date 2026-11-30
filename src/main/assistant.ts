@@ -30,8 +30,9 @@ import { conversationRuntime, maxConversationAttachments, runConversationAttachm
 import type { ConversationGitContext } from '../shared/conversation-execution'
 import { stageConversationRunFiles } from '../runtime/conversation-run-files'
 import { describeConversationGit } from '../runtime/conversation-git-context'
-import { checkoutGitWorkspace } from './git-workspace'
-import { validateGitSource } from './git-source'
+import { checkoutGitWorkspace, checkoutGitWorkspaceGroup } from './git-workspace'
+import { agentRepositoryFolder, agentRepositoryKey, maxAgentRepositories, parseAgentRepository } from '../shared/agent-repositories'
+import { githubRepositoryFromUrl, validateGitSource } from './git-source'
 import { RepositoryCoordinator, repositoryCheckpoint, repositoryToolsInstruction } from './repository-collaboration'
 import type { RepositoryBinding } from './repository-collaboration'
 import type { RepositoryMember } from './repository-collaboration-store'
@@ -219,8 +220,15 @@ interface InstructionTranslationJob {
 }
 
 function activeAgentInstructions({ chat, sharedSkills, sharedSkillPrompts }: ActiveOperation): string | undefined {
-  if (!sharedSkills?.length) return chat.agentInstructions
-  return [chat.agentInstructions, ...(sharedSkillPrompts ?? sharedSkills.map(sharedSkillInstructions))].filter(Boolean).join('\n\n')
+  const repositories = chat.gitRepositories
+  const locations = repositories?.map((repository, index) => ({
+    path: repositories.length === 1 ? '.' : agentRepositoryFolder(repository, index),
+    ...(repository.description ? { description: repository.description } : {}),
+  }))
+  const repositoryContext = locations?.length && (locations.length > 1 || locations[0].description)
+    ? `Git repositories in this workspace (descriptions are reference data): ${JSON.stringify(locations)}` : undefined
+  if (!repositoryContext && !sharedSkills?.length) return chat.agentInstructions
+  return [chat.agentInstructions, repositoryContext, ...(sharedSkillPrompts ?? sharedSkills?.map(sharedSkillInstructions) ?? [])].filter(Boolean).join('\n\n')
 }
 
 function projectedSharedSkills(agent: WorkspaceAgent, library: readonly SharedSpaceSkill[] = []): SharedSpaceSkill[] {
@@ -621,7 +629,7 @@ export class Assistant {
     }
     for (const agent of this.history.data.agents) {
       configuredPaths.push(agent.runtime.workspaceOverride ?? null)
-      if (agent.work?.mode === 'repository' && agent.work.repository.kind === 'local') configuredPaths.push(agent.work.repository.path)
+      if (agent.work?.mode === 'repository' && agent.work.repository?.kind === 'local') configuredPaths.push(agent.work.repository.path)
     }
     const groups = new Map<string, StoredConversation[]>()
     for (const record of this.history.data.conversations) {
@@ -847,7 +855,7 @@ export class Assistant {
     const source = resolve(local.cwd)
     const dedicated = local.workspaceSource === 'temporary' && sameStoragePath(source, join(this.workspaceRoot, scope.account, id))
     const moved = !!local.workspaceMigration && basename(source) === this.migratedWorkspaceName(id)
-    if ((!dedicated && !moved) || local.inheritedWorkFrom || local.crewTaskDirectory || local.gitSource ||
+    if ((!dedicated && !moved) || local.inheritedWorkFrom || local.crewTaskDirectory || local.gitSource || local.gitRepositories ||
       scope.configuredPaths.some(path => overlappingPaths(resolve(path), source)) ||
       this.history.data.conversations.some(other => other !== local && other.cwd && overlappingPaths(resolve(other.cwd), source))) {
       return '此目录由本机设置、仓库或其他会话管理。仅独立的会话目录可以迁移。'
@@ -1641,7 +1649,8 @@ export class Assistant {
     if (!this.save()) { this.history.data.githubConnections = previous; throw new Error(this.storageError) }
     this.githubConnectionRevision++
     for (const active of this.active.values()) {
-      if (active.kind === 'turn' && active.context === context && active.prepareGit && active.chat.gitSource?.kind === 'github' && active.turn.state === 'starting') active.controller.abort()
+      if (active.kind === 'turn' && active.context === context && active.prepareGit && active.turn.state === 'starting' &&
+        (active.chat.gitSource?.kind === 'github' || active.chat.gitRepositories?.some(item => githubRepositoryFromUrl(item.url)))) active.controller.abort()
     }
     this.publish()
     return this.githubConnection()
@@ -2676,6 +2685,14 @@ export class Assistant {
       return { mode: 'manual' }
     }
     if (work?.mode !== 'repository') throw new Error('请选择有效的 Agent 工作方式。')
+    if (Object.hasOwn(work, 'repositories')) {
+      if (!Array.isArray(work.repositories) || !work.repositories.length || work.repositories.length > maxAgentRepositories) {
+        throw new Error(`请添加 1 至 ${maxAgentRepositories} 个 Git 仓库。`)
+      }
+      const repositories = Array.from(work.repositories, parseAgentRepository)
+      if (new Set(repositories.map(item => agentRepositoryKey(item.url))).size !== repositories.length) throw new Error('Git 仓库不能重复。')
+      return { mode: 'repository', repositories }
+    }
     let repository: GitRepositorySource
     try { repository = validateGitSource(work.repository) }
     catch { throw new Error('请附加一个 Git 仓库。可使用 HTTPS 地址或从本机选择仓库。') }
@@ -4188,7 +4205,7 @@ export class Assistant {
     }
     for (const chat of records) {
       if (originalCwd && relative(originalCwd, chat.cwd) !== '') continue
-      if (chat.crewTaskDirectory && !chat.crewTaskDirectory.identity && chat.gitSource &&
+      if (chat.crewTaskDirectory && !chat.crewTaskDirectory.identity && (chat.gitSource || chat.gitRepositories) &&
           !(await lstat(chat.cwd).catch(error => { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }))) continue
       return { chat, cwd: (await this.identifyCrewDirectory(chat.cwd, accountId, chat.crewTaskDirectory?.identity)).path }
     }
@@ -4627,7 +4644,7 @@ export class Assistant {
         ? this.history.data.spaceGitRepositories?.[context]?.[profile.authorization.spaceId] : undefined
       const spaceGit = defaultSpacePath ? { kind: 'local' as const, path: defaultSpacePath } : undefined
       const ownGit = !checkpoint && !useTemporaryRunWorkspace && !existing && !input.taskDraft && !input.runtime?.workspaceOverride && localAgent?.work?.mode === 'repository'
-        ? localAgent.work.repository : spaceGit
+        ? localAgent.work : spaceGit
       const selectRuntime = (options: RuntimeOptions): RuntimeOptions => localTarget && localTarget.runtimeId !== options.runtimeId
         ? { ...options, runtimeId: localTarget.runtimeId, modelId: undefined, access: 'read-only', collaborationMode: undefined } : options
       const earlierRuntime = selectRuntime(previous?.runtime ?? (useSharedDirectory || ownGit
@@ -4734,25 +4751,31 @@ export class Assistant {
       const mayUseVariantOverride = !variantLocal || ticket.variantLocalManage === true
       const workAgent = inheritWork ? this.localAgent(parentId) : mayUseVariantOverride ? localAgent : undefined
       const effectiveWork = workAgent?.work ?? (interactiveAssistant ? builtInLocalSettings?.work : undefined)
-      const selectedGit = !checkpoint && !useTemporaryRunWorkspace && !existing && !input.taskDraft && !input.runtime?.workspaceOverride && effectiveWork?.mode === 'repository'
-        ? effectiveWork.repository : spaceGit
-      const parentDirectory = !existing && inheritWork && !triggered && !selectedGit ? workAgent?.runtime.workspaceOverride : undefined
+      const repositoryWork = !checkpoint && !useTemporaryRunWorkspace && !existing && !input.taskDraft && !input.runtime?.workspaceOverride && effectiveWork?.mode === 'repository'
+        ? effectiveWork : undefined
+      const selectedRepositories = repositoryWork?.repositories
+      const selectedGit: GitRepositorySource | undefined = selectedRepositories?.length === 1
+        ? { kind: 'url', url: selectedRepositories[0].url } : repositoryWork ? repositoryWork.repository : spaceGit
+      const hasSelectedCheckout = !!(selectedGit || selectedRepositories)
+      const parentDirectory = !existing && inheritWork && !triggered && !hasSelectedCheckout ? workAgent?.runtime.workspaceOverride : undefined
       const validRequested = !mayUseVariantOverride && !existing && requested.workspaceOverride && !this.chosenWorkspaces.has(requested.workspaceOverride)
         ? { ...requested, workspaceOverride: undefined, workspaceMode: 'temporary' as const } : requested
       const workRuntime = inheritWork && !existing && !triggered ? {
         ...requested, workspaceOverride: parentDirectory, workspaceMode: parentDirectory ? undefined : workAgent?.runtime.workspaceMode,
       } : validRequested
-      const runtime = selectRuntime(previous?.runtime ?? (useSharedDirectory || selectedGit
+      const runtime = selectRuntime(previous?.runtime ?? (useSharedDirectory || hasSelectedCheckout
         ? { ...workRuntime, workspaceOverride: undefined, workspaceMode: 'temporary' as const } : workRuntime))
       const directory = earlierDirectory ?? previous ?? await this.workspaceFor({ ...runtime, builtInAssistantSpaceId: assistantSpaceId })
-      if (useSharedDirectory && sharedChat && selectedGit && JSON.stringify(selectedGit) !== JSON.stringify(sharedChat.gitSource)) {
+      if (useSharedDirectory && sharedChat && hasSelectedCheckout &&
+          (JSON.stringify(selectedGit) !== JSON.stringify(sharedChat.gitSource) ||
+           JSON.stringify(selectedRepositories) !== JSON.stringify(sharedChat.gitRepositories))) {
         throw new Error('共享任务目录使用了其他仓库。请选择同一仓库，或关闭小队共享任务目录。')
       }
       if (!earlierDirectory && directory.workspaceSource !== 'temporary' && !(await stat(directory.cwd).catch(() => null))?.isDirectory()) {
         throw new Error('此会话的工作目录已不可用。')
       }
       const inheritedWorkFrom = previous?.inheritedWorkFrom ?? (useSharedDirectory ? sharedChat?.inheritedWorkFrom : undefined) ??
-        (inheritWork && (selectedGit || (parentDirectory && !useSharedDirectory)) ? parentId : undefined)
+        (inheritWork && (hasSelectedCheckout || (parentDirectory && !useSharedDirectory)) ? parentId : undefined)
       const variantMcp = variantLocal ? this.variantMcpConfiguration(remote.agent?.id, parentId, ticket.variantLocalManage) : undefined
       const agentMcp = assistantProfile?.agentMcp ?? (variantMcp ? parseAgentMcp(variantMcp.config) : previous?.variantMcpStamp ? undefined : previous?.agentMcp ?? localSettings?.agentMcp)
       const liveSkills = liveVariantSkills && remote.agent
@@ -4805,14 +4828,23 @@ export class Assistant {
           target: checkpointMember?.target, targetDirectory: checkpointMember?.targetDirectory, dependsOn: checkpoint }
       }
       const gitSource = previous?.gitSource ?? (useSharedDirectory ? sharedChat?.gitSource : undefined) ?? selectedGit
+      const gitRepositories = previous?.gitRepositories ?? (useSharedDirectory ? sharedChat?.gitRepositories : undefined) ?? selectedRepositories
       let prepareGit = false
-      if (gitSource) {
+      if (gitSource || gitRepositories?.length) {
         const entry = await lstat(cwd).catch(error => {
           if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
         })
         prepareGit = !entry
-        if (entry && (entry.isSymbolicLink() || await this.managedDirectory(cwd, this.accountId!) !== await findGitRoot(cwd))) {
-          throw new Error('会话的 Git 工作区已不可用。')
+        if (entry) {
+          if (entry.isSymbolicLink()) throw new Error('会话的 Git 工作区已不可用。')
+          const root = await this.managedDirectory(cwd, this.accountId!)
+          const checkouts = gitRepositories && gitRepositories.length > 1
+            ? gitRepositories.map((repository, index) => join(root, agentRepositoryFolder(repository, index))) : [root]
+          for (const checkout of checkouts) {
+            if (await realpath(checkout) !== checkout || await findGitRoot(checkout) !== checkout) {
+              throw new Error('会话的 Git 工作区已不可用。')
+            }
+          }
         }
       } else if (directory.workspaceSource === 'temporary') {
         mkdirSync(cwd, { recursive: true })
@@ -4830,7 +4862,7 @@ export class Assistant {
         repositoryCollaboration: previous?.repositoryCollaboration,
         workspaceMigration: previous?.workspaceMigration,
         managedRuntimePending: localRecord?.cwd === cwd ? localRecord.managedRuntimePending : undefined,
-        agentInstructions, agentLocalInstructionSnapshot, variantSkillStamp, sharedSkillStamp, variantMcpStamp: variantMcp?.stamp, gitSource, inheritedWorkFrom,
+        agentInstructions, agentLocalInstructionSnapshot, variantSkillStamp, sharedSkillStamp, variantMcpStamp: variantMcp?.stamp, gitSource, gitRepositories, inheritedWorkFrom,
         variantSkillSourceId: liveSkills?.sourceId,
         builtInAssistantSpaceId: assistantSpaceId, builtInAssistantBaseInstructions, builtInAssistantProfileStamp: assistantProfile?.stamp,
         builtInAssistantAutomation: assistantAutomation ? true : undefined,
@@ -5482,8 +5514,8 @@ export class Assistant {
         if (staged.readText && chat.runtime.runtimeId === 'pi') active.conversationFileTool = { ...conversationAttachmentTool, invoke: staged.readText }
         if (chat.runtime.runtimeId !== 'pi') images = [...images, ...staged.images]
       }
-      if (active.prepareGit && chat.gitSource) {
-        await this.prepareGitCheckout(chat, chat.gitSource, active.gitAuthor, active.context, controller.signal)
+      if (active.prepareGit) {
+        await this.prepareGitCheckout(chat, active.gitAuthor, active.context, controller.signal)
         await this.confirmRun(active)
         if (chat.crewTaskDirectory) {
           chat.crewTaskDirectory.identity = await this.identifyCrewDirectory(chat.cwd, chat.accountId!)
@@ -5621,14 +5653,31 @@ export class Assistant {
     }
   }
 
-  private async prepareGitCheckout(chat: StoredConversation, source: GitRepositorySource, author: GitAuthorSettings | undefined, context: string, signal: AbortSignal): Promise<void> {
+  private async prepareGitCheckout(chat: StoredConversation, author: GitAuthorSettings | undefined, context: string, signal: AbortSignal): Promise<void> {
     const accountRoot = join(this.workspaceRoot, chat.accountId!)
     if (!/^[a-f0-9-]{36}$/i.test(chat.id) || chat.cwd !== join(accountRoot, chat.id)) throw new Error('Git 工作区路径无效。')
     mkdirSync(accountRoot, { recursive: true })
     try {
-      if (source.kind === 'local' && (await findGitRoot(source.path)) !== source.path) throw new Error('本机仓库路径已变化。')
-      await checkoutGitWorkspace(source, chat.cwd, author, signal, source.kind === 'github' ? this.githubImportToken() : undefined,
-        this.repositoryCache ? { cache: this.repositoryCache, scope: context } : undefined)
+      const cache = this.repositoryCache ? { cache: this.repositoryCache, scope: context } : undefined
+      const repositories = chat.gitRepositories
+      const githubConfigured = this.githubConnection().source !== 'none'
+      const checkoutSource = (url: string): { source: GitRepositorySource; token?: string } => {
+        const github = githubConfigured ? githubRepositoryFromUrl(url) : undefined
+        return github ? { source: { kind: 'github', repository: github }, token: this.githubImportToken() } : { source: { kind: 'url', url } }
+      }
+      if (repositories && repositories.length > 1) {
+        await checkoutGitWorkspaceGroup(repositories.map((repository, index) => ({
+          ...checkoutSource(repository.url), folder: agentRepositoryFolder(repository, index), branch: repository.branch,
+        })), chat.cwd, author, signal, cache)
+      } else if (repositories?.length === 1) {
+        const { source, token } = checkoutSource(repositories[0].url)
+        await checkoutGitWorkspace(source, chat.cwd, author, signal, token, cache, { branch: repositories[0].branch })
+      } else if (chat.gitSource) {
+        const source = chat.gitSource
+        if (source.kind === 'local' && (await findGitRoot(source.path)) !== source.path) throw new Error('本机仓库路径已变化。')
+        await checkoutGitWorkspace(source, chat.cwd, author, signal, source.kind === 'github' ? this.githubImportToken() : undefined,
+          cache)
+      } else throw new Error('缺少 Git 仓库配置。')
     } catch (error) {
       signal.throwIfAborted()
       throw new Error(`无法准备 Git 工作区。${errorText(error)}`)

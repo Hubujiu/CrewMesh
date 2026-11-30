@@ -44,6 +44,7 @@ export interface StoredConversation extends Omit<Conversation, 'canCompact' | 's
   variantMcpStamp?: string
   inheritedWorkFrom?: string
   gitSource?: GitRepositorySource
+  gitRepositories?: import('../shared/agent-repositories').AgentRepository[]
   crewTaskDirectory?: CrewTaskDirectoryScope
   agentMcp?: McpServer[]
 }

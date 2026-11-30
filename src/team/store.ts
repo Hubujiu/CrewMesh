@@ -43,6 +43,7 @@ import { buglyIdentifier, buglyTaskInput, BuglyWebhookError, BuglyWritebackError
 import type { BuglyBinding, BuglyProvider, BuglyTicket, BuglyWriteback } from './bugly.js'
 import { GitLabIntegration } from './gitlab-integration.js'
 import { repositoryWebhookKinds } from '../shared/gitlab.js'
+import { agentRepositoryKey, parseAgentRepository } from '../shared/agent-repositories.js'
 import type { GitLabCommand, RepositoryWebhookKind } from '../shared/gitlab.js'
 import type { GitLabApi } from './gitlab-api.js'
 import type { GitLabEvent } from './gitlab-webhook.js'
@@ -1936,6 +1937,7 @@ export class TeamStore {
       supportsOrganizationDeletion: true,
       supportsOrganizationBrand: true,
       supportsGitAuthorPolicies: true,
+      supportsSpaceGitRepositories: true,
       supportsAgentEntryControls: true,
       supportsAgentMentions: true,
       supportsAutomationWebhooks: true,
@@ -2321,6 +2323,7 @@ export class TeamStore {
         taskCount: role && !space.archived ? taskCounts.get(space.id) ?? 0 : undefined,
         memberCount: role && !space.archived ? space.members.filter(member => visibleMemberIds.has(member.accountId)).length : undefined,
         role, canEdit: managed || role === 'admin', canManageMembers: !space.archived && role === 'admin', canJoin: !role && canJoin(space, current.role),
+        gitRepositories: !space.archived && role && role !== 'guest' && current.role !== 'guest' ? space.gitRepositories : undefined,
         members: role ? space.members.map(member => ({ id: member.accountId, name: usersById.get(member.accountId)?.name ?? '已离开成员', role: member.role })) : undefined,
       }
     })
@@ -6663,6 +6666,17 @@ export class TeamStore {
         check(role === 'owner' || (!isAdministrator(previousRole) && !isAdministrator(next ?? undefined)))
         check(command.ifRole === undefined || command.ifRole === previousRole, '成员角色已更改，请刷新后重试。')
         return this.changeTeamMember(state, team, command.accountId, next)
+      }
+      case 'git.shareRepository': {
+        const space = state.spaces.find(item => item.id === command.spaceId && item.organizationId === team.id)
+        const membership = space && spaceRole(space, actor)
+        check(role !== 'guest' && space && !space.archived && membership && membership !== 'guest', '当前空间不能共享 Git 仓库。')
+        const repository = parseAgentRepository(command.repository)
+        const repositories = space.gitRepositories ?? []
+        if (repositories.some(item => agentRepositoryKey(item.url) === agentRepositoryKey(repository.url))) return {}
+        check(repositories.length < 200, '此空间的 Git 仓库列表已满。')
+        space.gitRepositories = [...repositories, repository]
+        return {}
       }
       case 'git.authorPolicy': {
         const update = (previous: GitAuthorPolicy | undefined, space: boolean) => {

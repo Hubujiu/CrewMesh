@@ -6,8 +6,9 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
-import { checkoutGitWorkspace } from '../src/main/git-workspace.ts'
-import { githubCloneEnvironment, validateGitSource } from '../src/main/git-source.ts'
+import { checkoutGitWorkspace, checkoutGitWorkspaceGroup } from '../src/main/git-workspace.ts'
+import { githubCloneEnvironment, githubRepositoryFromUrl, validateGitSource } from '../src/main/git-source.ts'
+import { agentRepositoryFolder, agentRepositoryKey, parseAgentRepository } from '../src/shared/agent-repositories.ts'
 import { agentCoauthor, parseGitAuthorPolicy, resolveGitAuthor } from '../src/shared/git-author.ts'
 
 const git = (...args) => execFileSync('git', args, { windowsHide: true, encoding: 'utf8' })
@@ -36,6 +37,10 @@ test('GitHub authentication is scoped to the canonical URL and disables redirect
   assert.throws(() => githubCloneEnvironment('Owner/repo', 'bad\ntoken'))
   assert.throws(() => githubCloneEnvironment('Owner/repo', 'x'.repeat(513)))
   assert.throws(() => validateGitSource({ kind: 'github', repository: `owner/${'x'.repeat(196)}` }))
+  assert.equal(githubRepositoryFromUrl('https://github.com/Owner/repo.git'), 'Owner/repo.git')
+  for (const url of ['https://github.com.example.test/Owner/repo', 'https://github.com@evil.test/Owner/repo', 'https://github.com/Owner/repo/issues', 'https://github.com/Owner/..']) {
+    assert.equal(githubRepositoryFromUrl(url), undefined)
+  }
 })
 
 test('real Git authenticates only the scoped TLS repository and does not follow redirects', async t => {
@@ -130,6 +135,41 @@ test('an aborted checkout leaves no destination', async () => {
     await assert.rejects(checkoutGitWorkspace({ kind: 'local', path: root }, destination, undefined, controller.signal))
     assert.deepEqual(await readdir(root), [])
   } finally { await rm(root, { recursive: true, force: true }) }
+})
+
+test('checks out multiple repositories on their chosen branches and leaves no partial workspace', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'crewmesh-git-group-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const names = ['first', 'second']
+  const items = names.map((folder, index) => {
+    const path = join(root, `${folder}-source`)
+    const branch = index === 0 ? 'feature/base' : 'main'
+    git('init', '--quiet', '--initial-branch=main', path)
+    git('-C', path, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '--allow-empty', '--quiet', '-m', 'Fixture')
+    git('-C', path, 'branch', 'feature/base')
+    git('-C', path, 'tag', 'tag-only')
+    return { source: { kind: 'local', path }, folder, branch }
+  })
+  const destination = join(root, 'checkout')
+  await assert.rejects(checkoutGitWorkspaceGroup([items[0], { ...items[1], branch: 'tag-only' }], destination))
+  assert.deepEqual((await readdir(root)).sort(), names.map(name => `${name}-source`))
+  await checkoutGitWorkspaceGroup(items, destination)
+  for (const { folder, branch } of items) {
+    const checkout = join(destination, folder)
+    assert.equal(git('-C', checkout, 'branch', '--show-current').trim(), branch)
+    assert.equal(git('-C', checkout, 'config', '--local', 'core.hooksPath').trim(), join(checkout, '.git', 'hooks'))
+  }
+})
+
+test('normalizes Agent repository URLs, branches and safe checkout names', () => {
+  const config = parseAgentRepository({ url: ' https://github.com/Org/Test.git ', branch: ' release/next ', description: ' Main project ' })
+  assert.deepEqual(config, { url: 'https://github.com/Org/Test.git', branch: 'release/next', description: 'Main project' })
+  assert.equal(agentRepositoryKey(config.url), agentRepositoryKey('https://github.com/org/test/'))
+  assert.equal(agentRepositoryFolder(config, 0), '1-Test')
+  for (const branch of ['HEAD', '../other', 'bad..ref', '-test', 'refs/@{abc', 'a/.hidden', 'a.lock/b', 'a\\b']) {
+    assert.throws(() => parseAgentRepository({ url: config.url, branch }), /基线分支/)
+  }
+  assert.throws(() => parseAgentRepository({ url: 'https://name:secret@example.com/repo' }), /凭证/)
 })
 
 test('explicit author sources and inherited rules take effect on real commits', async t => {

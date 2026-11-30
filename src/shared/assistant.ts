@@ -80,7 +80,9 @@ export type WorkspaceSource = 'runtime' | 'temporary' | 'manual'
 
 export type GitRepositorySource = { kind: 'url'; url: string } | { kind: 'local'; path: string } | { kind: 'github'; repository: string }
 export interface GitHubConnection { source: 'saved' | 'environment' | 'none'; login?: string; revision?: number }
-export type AgentWork = { mode: 'none' } | { mode: 'space' } | { mode: 'manual' } | { mode: 'repository'; repository: GitRepositorySource }
+export type AgentWork = { mode: 'none' } | { mode: 'space' } | { mode: 'manual' }
+  | { mode: 'repository'; repository: GitRepositorySource; repositories?: never }
+  | { mode: 'repository'; repositories: import('./agent-repositories.js').AgentRepository[]; repository?: never }
 export type VariantLocalField = 'mcp' | 'work' | 'skills'
 export type LocalInheritance = 'parent' | 'unavailable' | 'local'
 export interface GitAuthorSettings { name: string; email: string; coauthor: string }

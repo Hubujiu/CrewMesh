@@ -624,6 +624,25 @@ async function organizationFixture(t) {
   return { store, file, owner, admin, member, guest, other, org, spaceId, command, view, invite, newAgent, start, finish }
 }
 
+test('shared Agent repositories are scoped to space members and repeated saves are idempotent', async t => {
+  const { owner, member, guest, other, command, view, invite, spaceId } = await organizationFixture(t)
+  invite(member, 'member', [spaceId])
+  invite(guest, 'guest', [spaceId])
+  invite(other, 'member')
+  const repository = { url: 'https://github.com/Org/Repo.git', branch: 'release/next', description: 'Application' }
+  const share = (user, input = repository) => command(user, { type: 'git.shareRepository', spaceId, repository: input })
+  const repos = user => view(user).spaces.find(space => space.id === spaceId)?.gitRepositories
+  share(member)
+  share(owner, { url: 'https://github.com/org/repo' })
+  assert.deepEqual(repos(owner), [repository])
+  assert.deepEqual(repos(member), [repository])
+  assert.equal(repos(guest), undefined)
+  assert.equal(repos(other), undefined)
+  assert.throws(() => share(guest))
+  assert.throws(() => share(other))
+  assert.throws(() => share(owner, { ...repository, url: 'https://user:secret@example.test/repo' }), /凭证/)
+})
+
 test('tasks and related conversations enforce space access and atomic writes', async t => {
   const { store, file, owner, admin, member, guest, command, view, invite, newAgent, start, finish, org, spaceId } = await organizationFixture(t)
   invite(admin, 'admin')

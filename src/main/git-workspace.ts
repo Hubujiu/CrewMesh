@@ -25,7 +25,7 @@ async function assertAbsent(path: string): Promise<void> {
 }
 
 /** Create an isolated managed clone. The destination must be a new absolute path. */
-export async function checkoutGitWorkspace(sourceInput: GitRepositorySource, destination: string, author?: GitAuthorSettings, signal?: AbortSignal, githubToken?: string, repositoryCache?: { cache: GitRepositoryCache; scope: string }): Promise<void> {
+export async function checkoutGitWorkspace(sourceInput: GitRepositorySource, destination: string, author?: GitAuthorSettings, signal?: AbortSignal, githubToken?: string, repositoryCache?: { cache: GitRepositoryCache; scope: string }, options: { branch?: string; finalDestination?: string } = {}): Promise<void> {
   signal?.throwIfAborted()
   const source = validateGitSource(sourceInput)
   const githubEnv = source.kind === 'github' ? githubCloneEnvironment(source.repository, githubToken ?? '') : undefined
@@ -49,13 +49,15 @@ export async function checkoutGitWorkspace(sourceInput: GitRepositorySource, des
     const cloneUrl = source.kind === 'github' ? githubCloneUrl(source.repository) : source.kind === 'url' ? source.url : source.path
     const cloneFrom = async (cachePath?: string) => {
       try {
-        await git(['-c', `core.hooksPath=${hooks}`, 'clone', '--no-recurse-submodules', '--no-local', '--template=', '--', cachePath ?? cloneUrl, clone], signal, cachePath || source.kind === 'local' ? 'file' : 'https', cachePath ? undefined : githubEnv)
+        const branchArgs = options.branch ? [`--branch=${options.branch}`] : []
+        await git(['-c', `core.hooksPath=${hooks}`, 'clone', '--no-recurse-submodules', '--no-local', '--template=', ...branchArgs, '--', cachePath ?? cloneUrl, clone], signal, cachePath || source.kind === 'local' ? 'file' : 'https', cachePath ? undefined : githubEnv)
+        if (options.branch) await git(['-C', clone, 'show-ref', '--verify', `refs/remotes/origin/${options.branch}`], signal)
         if (cachePath) await git(['-C', clone, 'remote', 'set-url', 'origin', cloneUrl], signal)
       } catch (error) {
         if (source.kind === 'github') throw new Error('GitHub 仓库克隆失败，请检查仓库和凭据。')
         throw error
       }
-      await git(['-C', clone, 'config', '--local', '--', 'core.hooksPath', join(destination, '.git', 'hooks')], signal)
+      await git(['-C', clone, 'config', '--local', '--', 'core.hooksPath', join(options.finalDestination ?? destination, '.git', 'hooks')], signal)
       if (process.platform === 'win32') await git(['-C', clone, 'config', '--local', '--', 'core.longpaths', 'true'], signal)
       if (author?.name) await git(['-C', clone, 'config', '--local', '--', 'user.name', author.name], signal)
       if (author?.email) await git(['-C', clone, 'config', '--local', '--', 'user.email', author.email], signal)
@@ -73,13 +75,41 @@ export async function checkoutGitWorkspace(sourceInput: GitRepositorySource, des
     if (repositoryCache && source.kind !== 'local') await repositoryCache.cache.withRepository(source, githubToken, repositoryCache.scope, signal, cloneFrom)
     else await cloneFrom()
   } finally {
-    // Only remove the directory we created, while it is still a real child of the verified parent.
-    try {
-      const info = await lstat(temporary)
-      if (info.isDirectory() && !info.isSymbolicLink() && dirname(await realpath(temporary)).toLowerCase() === realParent.toLowerCase()) {
-        await rm(temporary, { recursive: true, force: true })
-      }
-    } catch { /* leave uncertain paths untouched */ }
+    await removeCheckoutStaging(temporary, realParent)
+  }
+}
+
+async function removeCheckoutStaging(temporary: string, realParent: string) {
+  // Only remove the directory we created, while it is still a real child of the verified parent.
+  try {
+    const info = await lstat(temporary)
+    if (info.isDirectory() && !info.isSymbolicLink() && dirname(await realpath(temporary)).toLowerCase() === realParent.toLowerCase()) {
+      await rm(temporary, { recursive: true, force: true })
+    }
+  } catch { /* leave uncertain paths untouched */ }
+}
+
+export async function checkoutGitWorkspaceGroup(items: { source: GitRepositorySource; folder: string; branch?: string; token?: string }[], destination: string,
+  author?: GitAuthorSettings, signal?: AbortSignal, repositoryCache?: { cache: GitRepositoryCache; scope: string }): Promise<void> {
+  signal?.throwIfAborted()
+  if (!isAbsolute(destination) || resolve(destination) !== destination || !basename(destination) || !items.length ||
+    new Set(items.map(item => item.folder.toLowerCase())).size !== items.length || items.some(item => !/^[a-z0-9_-]{1,64}$/i.test(item.folder))) {
+    throw new Error('Invalid managed checkout group')
+  }
+  const parent = dirname(destination)
+  const realParent = await realpath(parent)
+  if (resolve(realParent).toLowerCase() !== resolve(parent).toLowerCase()) throw new Error('Managed checkout parent must not be a symlink')
+  await assertAbsent(destination)
+  const staging = await mkdtemp(join(parent, '.og-group-'))
+  try {
+    for (const { source, folder, branch, token } of items) {
+      await checkoutGitWorkspace(source, join(staging, folder), author, signal, token, repositoryCache, { branch, finalDestination: join(destination, folder) })
+    }
+    await assertAbsent(destination)
+    signal?.throwIfAborted()
+    await rename(staging, destination)
+  } finally {
+    await removeCheckoutStaging(staging, realParent)
   }
 }
 

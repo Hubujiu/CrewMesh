@@ -82,6 +82,7 @@ export interface GitHubTaskConfiguration
 }
 
 export interface SpaceRecord {
+  gitRepositories?: import('../shared/agent-repositories.js').AgentRepository[]
   createdAt?: number
   icon?: OrganizationIcon
   previousKeys?: string[]
