@@ -57,9 +57,10 @@ function SelectLabel({ children }: { children: ReactNode }) {
   </span>
 }
 
-function SelectTriggerValue({ children, leading }: { children: ReactNode; leading?: ReactNode }) {
+function SelectTriggerValue({ children, leading, trailing }: { children: ReactNode; leading?: ReactNode; trailing?: ReactNode }) {
   return <>
     <span className="reui-select-trigger-value">{leading}<SelectLabel>{children}</SelectLabel></span>
+    {trailing}
     <Primitive.Icon asChild><ChevronDown className="reui-select-arrow" size={14} /></Primitive.Icon>
   </>
 }
@@ -163,6 +164,7 @@ export function SelectField({
   onValueChange,
   options,
   placeholder,
+  trailing,
   disabled,
   className,
   'aria-label': ariaLabel,
@@ -171,6 +173,7 @@ export function SelectField({
   onValueChange: (value: string) => void
   options: readonly SelectFieldOption[]
   placeholder?: string
+  trailing?: ReactNode
   disabled?: boolean
   className?: string
   'aria-label'?: string
@@ -187,7 +190,7 @@ export function SelectField({
         className={['reui-select-trigger', className].filter(Boolean).join(' ')}
         aria-label={ariaLabel}
       >
-        <SelectTriggerValue leading={selected?.leading}>{selected?.label ?? placeholder ?? ''}</SelectTriggerValue>
+        <SelectTriggerValue leading={selected?.leading} trailing={trailing}>{selected?.label ?? placeholder ?? ''}</SelectTriggerValue>
       </Primitive.Trigger>
       <SelectPopup trigger={trigger}>
         {options.map(option => <SelectOption key={option.value} {...option} text={option.label} rich={hasRichOption} />)}

@@ -637,12 +637,49 @@ button.agent-editor-identity-meta:hover { background: var(--hover); }
 .agent-time-control input { padding: 4px 5px 4px 8px; border: 0; background: transparent; box-shadow: none; }
 .agent-time-control > span { flex: none; color: var(--muted); font-weight: 400; }
 
-.modal.agent-create-dialog[open] { display: flex; flex-direction: column; padding: 20px; overflow: hidden; }
+.modal.agent-create-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(642px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.modal.agent-create-dialog::backdrop { background: rgb(0 0 0 / 28%); backdrop-filter: none; }
 .agent-create-dialog > form { display: flex; flex-direction: column; min-height: 0; }
-.agent-create-body { min-height: 0; overflow-y: auto; padding-right: 3px; }
-.agent-create-dialog .agent-dialog-actions, .agent-create-dialog .agent-form-error { flex-shrink: 0; }
+.agent-create-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.agent-create-body > .agent-fields { gap: 24px; }
+.agent-create-dialog .agent-field { gap: 7px; font-size: 14px; font-weight: 500; line-height: 18px; }
+.agent-create-name { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.agent-create-name > input { flex: 1; width: 0; min-width: 0; }
+.agent-create-target { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.agent-create-dialog .agent-field :is(.reui-input:not(textarea), .reui-select-trigger, .agent-instruction-toggle) {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.agent-create-dialog .agent-field .reui-input:not(textarea) { padding-block: 0; }
+.agent-create-dialog .reui-select-trigger > .runtime-signal-online { color: var(--success); }
+.agent-create-avatar { display: flex; justify-content: center; padding-block: 4px 2px; }
+.agent-create-avatar .reui-button { padding: 0; border-radius: 50%; }
+.agent-create-avatar .agent-icon { width: 64px; height: 64px; border-radius: 50%; }
+.agent-create-avatar .agent-icon[data-avatar='bot'] { --avatar-background: #00c64f; --avatar-ink: #fff; }
+.agent-create-profile { display: grid; gap: 12px; width: min(320px, calc(100vw - 48px)); padding: 14px; }
+.agent-fields .agent-instruction-toggle { justify-content: space-between; gap: 9px; font-weight: 400; color: var(--muted); }
+.agent-instruction-toggle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-create-dialog .agent-work-editor { gap: 8px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.agent-create-repository, .agent-repository-fields { display: grid; justify-items: stretch; gap: 10px; }
+.agent-create-repository { padding: 16px; border-radius: 14px; background: var(--surface-subtle); }
+.agent-create-repository > .reui-button { justify-self: start; }
+.modal.agent-create-dialog .agent-dialog-actions { flex: none; gap: 12px; margin: 0; padding-top: 36px; border: 0; }
+.agent-create-dialog .agent-dialog-actions .reui-button { min-width: 74px; min-height: 40px; border-radius: 10px; }
+@media (max-height: 660px) {
+  .modal.agent-create-dialog .agent-dialog-actions { padding-top: 16px; }
+}
 .agent-template-create-status p { margin: 4px 0; overflow-wrap: anywhere; }
-.agent-create-dialog .modal-heading, .runtime-skill-dialog .modal-heading { padding-bottom: 15px; }
+.runtime-skill-dialog .modal-heading { padding-bottom: 15px; }
 .agent-dialog-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 16px; }
 .agent-dialog-actions > span { flex: 1; color: var(--muted); font-size: 12px; }
 .agent-dialog-actions .secondary-button { min-height: 34px; padding-inline: 12px; }
@@ -817,7 +854,6 @@ button.agent-editor-identity-meta:hover { background: var(--hover); }
 
 .agent-role-title { color: var(--muted); font-weight: 400; }
 
-.agent-profile-heading-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 11px; }
 
 
 .agent-task-group { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }

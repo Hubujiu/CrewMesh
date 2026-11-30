@@ -105,19 +105,12 @@
 .agent-template-name-fields > div { display: flex; align-items: center; gap: 5px; }
 .agent-template-name-fields :is(input, .reui-input) { flex: 1; min-width: 0; }
 .agent-template-target-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.agent-template-create-form :is(.reui-select-trigger, .reui-input, .agent-template-instruction-toggle) {
+.agent-template-create-form :is(.reui-select-trigger, .reui-input, .agent-instruction-toggle) {
   min-height: 32px;
   border-radius: 10px;
   font-size: 13px;
 }
 .agent-template-create-form .agent-work-editor { padding: 0 0 8px; border: 0; background: transparent; box-shadow: none; }
-.agent-template-create-form .agent-template-instruction-toggle {
-  display: flex;
-  justify-content: space-between;
-  gap: 9px;
-  font-weight: 400;
-}
-.agent-template-instruction-toggle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .agent-template-create-form h3 { color: var(--ink); font-size: 13px; }
 .agent-template-skills[data-selectable] { background: var(--surface-subtle); }
 .agent-template-skills[data-selectable] li { display: flex; align-items: start; gap: 12px; padding: 10px 14px; }

@@ -331,8 +331,12 @@ dialog.modal:has(> .modal-heading):not(.machine-agent-detail) {
 }
 
 .modal.agent-create-dialog > .modal-heading {
-  margin: 0 -20px 14px;
-  padding: 18px 20px 14px;
+  flex: none;
+  margin: 0 0 22px;
+  padding: 19px 0 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
 }
 
 .modal.assistant-profile-panel > .modal-heading {

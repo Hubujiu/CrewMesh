@@ -36,7 +36,7 @@ export function PlatformIcon({ platform, size = 16 }: { platform?: string; size?
   return <Monitor size={size} className="runtime-machine-os" aria-hidden="true" />
 }
 
-function WifiSignal({ online }: { online: boolean }) {
+export function WifiSignal({ online }: { online: boolean }) {
   if (online) {
     return (
       <svg className="runtime-signal-online" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
