@@ -818,10 +818,6 @@ button.agent-editor-identity-meta:hover { background: var(--hover); }
 
 .agent-profile-heading-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 11px; }
 
-.agent-purpose { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; width: fit-content; max-width: 100%; border-radius: 10px; background: var(--inset); }
-.agent-purpose button { display: inline-flex; align-items: center; gap: 6px; }
-.agent-purpose button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0002; }
-.agent-create-body .agent-purpose-note { margin: -3px 0 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
 .agent-task-group { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .agent-task-group > button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 11px; color: var(--ink); background: var(--sidebar); border: 0; text-align: left; cursor: pointer; }

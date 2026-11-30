@@ -98,18 +98,6 @@
 .agent-template-panel[data-creating] .agent-template-footer { padding-block: 11px; }
 .agent-template-panel[data-creating] .agent-template-footer .reui-button { min-height: 28px; }
 .agent-template-create-form > .agent-fields { gap: 22px; }
-.agent-template-create-form .agent-purpose {
-  --seg-item-radius: 999px;
-  justify-self: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-}
-.agent-template-create-form .agent-purpose button { min-height: 32px; padding-inline: 14px; border-radius: 999px; }
-.agent-template-create-form .agent-purpose .reui-segmented-indicator { background: var(--ink); }
-.agent-template-create-form .agent-purpose button[aria-pressed='true'] { background: transparent; color: var(--surface); }
-.agent-template-create-form .agent-purpose:not([data-ready]) button[aria-pressed='true'] { background: var(--ink); }
-.agent-template-create-form .agent-purpose-note { color: var(--muted); font-size: 12px; }
 .agent-template-create-form .agent-field, .agent-template-name-fields > legend { font-size: 13px; font-weight: 500; }
 .agent-template-create-form .agent-field { gap: 7px; line-height: 20px; }
 .agent-template-name-fields { min-width: 0; margin: 0; padding: 0; border: 0; }

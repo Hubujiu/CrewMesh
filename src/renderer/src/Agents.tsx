@@ -23,7 +23,7 @@ import { Textarea } from './ui-kit/Textarea'
 import { Switch } from './ui-kit/Switch'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Archive, BookOpen, Bot, ClipboardList, ChevronDown, ChevronRight, CodeXml, Copy, Ellipsis, FileText, GitFork, FolderGit2, LockKeyhole, Maximize2, MessageCircle, Minimize2, Monitor, Plug, Plus, Shield, Sparkles, Star, UserRound, X, Zap } from './ui-kit/icons'
+import { Archive, BookOpen, Bot, ClipboardList, ChevronDown, ChevronRight, Copy, Ellipsis, FileText, GitFork, FolderGit2, LockKeyhole, Maximize2, MessageCircle, Minimize2, Monitor, Plug, Plus, Shield, Star, UserRound, X, Zap } from './ui-kit/icons'
 import { agentNameLimit, defaultRuntimeOptions, maxAgentSkills, maxAgentRoleTitleLength } from '../../shared/assistant'
 import type { AgentProfile, AgentSkill, AgentWork, RuntimeId, RuntimeOptions } from '../../shared/assistant'
 import type { GrokTemplatePreview } from '../../shared/grok-market'
@@ -191,9 +191,6 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [work, setWork] = useState<AgentWork>({ mode: grok ? 'none' : 'space' })
-  const [purpose, setPurpose] = useState<'development' | 'daily'>('development')
-  const [workCustomized, setWorkCustomized] = useState(false)
-  const [workPreserved, setWorkPreserved] = useState(false)
   const [runtime, setRuntime] = useState(defaultRuntimeOptions)
   const [templateRequestId] = useState(() => template ? crypto.randomUUID() : '')
   const [failure, setFailure] = useState<Extract<TemplateAgentResult, { status: 'failed' }>>()
@@ -204,16 +201,6 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
   const lockDraft = failure?.next === 'retry' || failure?.next === 'check-agents'
   const closeWhenIdle = () => { if (!pending) close() }
   useEffect(() => { if (failure) failureNotice.current?.scrollIntoView({ block: 'nearest' }) }, [failure])
-
-  function choosePurpose(next: 'development' | 'daily') {
-    if (next === purpose) return
-    setPurpose(next)
-    setWorkPreserved(workCustomized)
-    if (!workCustomized) {
-      setWork({ mode: next === 'development' ? 'space' : 'none' })
-      setError('')
-    }
-  }
 
   async function create(event: FormEvent) {
     event.preventDefault()
@@ -247,14 +234,6 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
 
   const instructionField = <label className="agent-field">Agent 指令<Textarea rows={4} maxLength={24_000} value={instructions}
     onChange={event => setInstructions(event.target.value)} /></label>
-  const purposeField = <SegmentedToggle className="agent-purpose" ariaLabel="Agent 用途" value={purpose} iconVisibility={grok ? 'always' : 'active'}
-    onValueChange={next => { if (next !== 'design') choosePurpose(next) }}
-    options={[
-      { value: 'development', label: '代码开发', icon: <CodeXml size={15} /> },
-      { value: 'daily', label: grok ? '日常办公' : '日常事务', icon: <ClipboardList size={15} /> },
-      { value: 'design', label: grok ? '设计创意' : '设计与创意', icon: <Sparkles size={15} />, disabled: true, title: '暂未提供设计与创意预设' },
-    ]}
-  />
   const patchProfile = (fields: Partial<ProfileFields>) => setProfile(previous => ({ ...previous, ...fields }))
   const spaceField = <label className="agent-field">所属空间<Select value={spaceId} disabled={fixedSpace} onChange={event => setSpaceId(event.target.value)}>
     {!spaces.length && <option value="">没有可创建 Agent 的空间</option>}
@@ -262,7 +241,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     {!!spaceId && !targetAvailable && <option value={spaceId} disabled>所选空间当前不可写</option>}
   </Select></label>
   const workField = <WorkEditor api={api} snapshot={snapshot} spaceId={spaceId} work={work} runtime={runtime}
-    change={(next, options) => { setWorkCustomized(true); setWorkPreserved(false); setWork(next); setRuntime(options) }} setError={setError} />
+    change={(next, options) => { setWork(next); setRuntime(options) }} setError={setError} />
   const creationStatus = <>
     {error && <p className="agent-form-error" role="alert">{error}</p>}
     {failure && <div ref={failureNotice} className="agent-form-error agent-template-create-status" role="alert">
@@ -294,8 +273,6 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
         }}>使用该模板创建 Agent</Button>}>
       {creating ? <form id={formId} onSubmit={create} className="agent-template-create-form">
         <fieldset className="agent-fields" disabled={pending || lockDraft}>
-          {purposeField}
-          {workPreserved && <p className="agent-purpose-note">已保留你选择的工作方式。</p>}
           <fieldset className="agent-template-name-fields">
             <legend>名称</legend>
             <div>
@@ -353,8 +330,6 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     <form id={formId} onSubmit={create}>
       <div className="agent-create-body">
         <fieldset className="agent-fields" disabled={pending || lockDraft}>
-          {purposeField}
-          {workPreserved && <p className="agent-purpose-note">已保留你选择的工作方式；可在下方修改。</p>}
           <AgentProfileFields supportsRoleTitle={snapshot.workspace.supportsAgentRoleTitle === true} initialFocus values={profile} change={patchProfile} />
           {spaceField}
           <label className="agent-field">可见性<Select value={visibility} onChange={event => setVisibility(event.target.value as Visibility)}>
