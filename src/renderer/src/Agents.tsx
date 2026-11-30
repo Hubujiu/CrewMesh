@@ -272,7 +272,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
       {failure.next === 'check-agents' && <p>团队服务尚未确认创建结果。请先到 Agent 列表查看，再决定是否新建。</p>}
     </div>}
   </>
-  const submit = <Button type="submit" form={formId} variant={grok ? 'mono' : undefined} className={grok ? undefined : 'agent-primary'}
+  const submit = <Button key="submit-agent" type="submit" form={formId} variant={grok ? 'mono' : undefined} className={grok ? undefined : 'agent-primary'}
     disabled={pending || !profile.name.trim() || !targetAvailable || failure?.next === 'check-agents'}>
     {pending ? '正在创建…' : failure?.next === 'retry' ? '重试保存' : grok ? '创建 Agent' : '创建'}
   </Button>
@@ -286,7 +286,12 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     })
     return <AgentTemplateDialog title={creating ? '使用该模板创建 Agent' : grok.listing.name} preview={grok}
       onClose={closeWhenIdle} onBack={creating ? back : undefined} pending={pending}
-      footer={creating ? submit : <Button type="button" variant="mono" disabled={!spaces.length} onClick={() => setCreating(true)}>使用该模板创建 Agent</Button>}>
+      footer={creating ? submit : <Button key="open-template-form" type="button" variant="mono" disabled={!spaces.length}
+        onClick={event => {
+          // The click that opens the form must never activate the new submit button.
+          event.preventDefault()
+          setCreating(true)
+        }}>使用该模板创建 Agent</Button>}>
       {creating ? <form id={formId} onSubmit={create} className="agent-template-create-form">
         <fieldset className="agent-fields" disabled={pending || lockDraft}>
           {purposeField}
