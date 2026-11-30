@@ -18,16 +18,16 @@ const categories: Record<string, readonly [SolarIcon, string]> = {
   Operations: [Workflow, 'teal'], 'Customer Success': [UsersRound, 'blue'], Personal: [Compass, 'violet'],
 }
 
-export function categoryVisual(category: string) {
+function categoryVisual(category: string) {
   return categories[category] ?? [Boxes, 'slate'] as const
 }
 
-export function MarketIdentity({ category, entry, small }: { category: string; entry?: SkillHubEntry; small?: boolean }) {
+export function MarketIdentity({ category, entry }: { category: string; entry?: SkillHubEntry }) {
   const [loaded, setLoaded] = useState<string>()
   const [Icon, tone] = categoryVisual(category)
   const url = entry?.iconUrl
-  return <span className="market-identity" data-tone={tone} data-small={small || undefined} aria-hidden="true">
-    {(!url || loaded !== url) && <Icon size={small ? 14 : 21} />}
+  return <span className="market-identity" data-tone={tone} aria-hidden="true">
+    {(!url || loaded !== url) && <Icon size={21} />}
     {url && <img src={url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
       data-loaded={loaded === url || undefined} onLoad={() => setLoaded(url)} onError={() => setLoaded(undefined)} />}
   </span>

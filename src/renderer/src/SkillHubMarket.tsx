@@ -2,12 +2,12 @@ import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AssistantApi } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronRight, Download, RefreshCw, Search, Star } from './ui-kit/icons'
+import { ArrowLeft, ArrowRight, Download, RefreshCw, Search, Star } from './ui-kit/icons'
 import type { SkillHubCategory, SkillHubEntry, SkillHubPage, SkillHubQuery, SkillHubSort } from '../../shared/ecosystem'
 import { Button } from './ui-kit/Button'
 import { Input } from './ui-kit/Input'
 import { Select } from './ui-kit/Select'
-import { MarketIdentity, categoryVisual } from './MarketIdentity'
+import { MarketIdentity } from './MarketIdentity'
 import './skillhub-market.css'
 
 const sorts: { value: SkillHubSort; label: string }[] = [
@@ -44,9 +44,6 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
   const page = current?.page
   const pages = page ? Math.max(1, Math.ceil(page.total / Math.max(1, page.pageSize))) : 1
   const categoryName = (id: string) => categories?.find(item => item.id === id)?.name
-  const showRecommendations = !query.search && !query.category && query.page === 1 && query.sort === 'score'
-  const recommendations = page && showRecommendations
-    ? [...new Set(page.entries.map(entry => entry.category).filter(Boolean))].slice(0, 4).map(id => ({ id, entries: page.entries.filter(entry => entry.category === id).slice(0, 3) })) : []
   function update(patch: Partial<SkillHubQuery>) { setQuery(previous => ({ ...previous, ...patch, page: patch.page ?? 1 })) }
   return <section className="skillhub-market" aria-label="SkillHub 技能目录">
     <form className="skillhub-market-controls" onSubmit={event => { event.preventDefault(); update({ search: search.trim() }) }}>
@@ -59,24 +56,6 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
         {sorts.map(sort => <option key={sort.value} value={sort.value}>{sort.label}</option>)}
       </Select></label>
     </form>
-    {showRecommendations && <section className="skillhub-recommendations" aria-label="按分类探索 SkillHub">
-      <div className="skillhub-recommendation-grid">
-        {!current && [0, 1, 2, 3].map(index => <div className="skillhub-recommendation skillhub-placeholder" key={index}>
-          <LoadingSkeleton label="正在读取推荐…" />
-        </div>)}
-        {recommendations.map(group => {
-          const name = categoryName(group.id) ?? group.id
-          return <section key={group.id} className="skillhub-recommendation" data-tone={categoryVisual(group.id)[1]}>
-            <Button type="button" variant="ghost" className="skillhub-group-heading" aria-label={`查看分类：${name}`} onClick={() => update({ category: group.id })}>
-              <strong>{name}</strong><ChevronRight size={14} />
-            </Button>
-            {group.entries.map(entry => <Button type="button" variant="ghost" className="skillhub-group-item" key={entryKey(entry)} onClick={() => onOpen(entry, name)}>
-              <MarketIdentity entry={entry} category={group.id} small /><span>{entry.name}</span>
-            </Button>)}
-          </section>
-        })}
-      </div>
-    </section>}
     <div className="skillhub-feedback">
       <p className="skillhub-note" role={current?.error ? 'alert' : 'status'}>
         {current?.error ? `无法读取 SkillHub 目录：${current.error}` : !current ? '正在读取 SkillHub 目录…'

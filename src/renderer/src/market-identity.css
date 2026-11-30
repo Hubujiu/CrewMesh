@@ -18,7 +18,6 @@
   background: color-mix(in srgb, var(--identity-color) 13%, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--identity-color) 16%, transparent);
 }
-.market-identity[data-small] { width: 23px; height: 23px; border-radius: 6px; }
 .market-identity img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .market-identity img[data-loaded] { opacity: 1; }
 :root[data-theme]:not([data-theme='light']) .market-identity { color: color-mix(in srgb, var(--identity-color) 35%, var(--ink)); }
