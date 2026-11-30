@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './ui-kit/Button'
-import { ChevronLeft, ChevronRight } from './ui-kit/icons'
 import {
   scrollHorizontalContainer,
   setHorizontalArrowHover,
@@ -29,7 +28,7 @@ export function HorizontalScrollControls() {
       {state.canScrollLeft && (
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           mode="icon"
           data-scroll-x-arrow="true"
           data-compact={state.compact ? 'true' : undefined}
@@ -41,14 +40,12 @@ export function HorizontalScrollControls() {
           onPointerEnter={() => setHorizontalArrowHover(true)}
           onPointerLeave={() => setHorizontalArrowHover(false)}
           onClick={() => scrollHorizontalContainer(state.element, -1)}
-        >
-          <ChevronLeft size={state.compact ? 14 : 16} aria-hidden="true" />
-        </Button>
+        />
       )}
       {state.canScrollRight && (
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           mode="icon"
           data-scroll-x-arrow="true"
           data-compact={state.compact ? 'true' : undefined}
@@ -60,9 +57,7 @@ export function HorizontalScrollControls() {
           onPointerEnter={() => setHorizontalArrowHover(true)}
           onPointerLeave={() => setHorizontalArrowHover(false)}
           onClick={() => scrollHorizontalContainer(state.element, 1)}
-        >
-          <ChevronRight size={state.compact ? 14 : 16} aria-hidden="true" />
-        </Button>
+        />
       )}
     </>,
     target,
