@@ -1,0 +1,154 @@
+.azure-page {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 22px clamp(18px, 3vw, 40px) 50px;
+}
+.azure-back {
+  margin-inline-start: -8px;
+  color: var(--muted);
+}
+.azure-content {
+  width: min(100%, 804px);
+  margin: 42px auto 0;
+}
+.azure-heading {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.azure-heading h1 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.azure-heading p,
+.azure-card p,
+.azure-dialog p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 13px;
+}
+.azure-icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: #0876c9;
+  background: var(--surface);
+}
+.azure-section {
+  margin-top: 35px;
+}
+.azure-section > h2 {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 610;
+}
+.azure-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.azure-card + .azure-card {
+  margin-top: 12px;
+}
+.azure-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+.azure-card h3 + p {
+  margin-top: 4px;
+}
+.azure-card-title {
+  padding: 14px 16px;
+}
+.azure-card-title + .azure-row,
+.azure-divider {
+  border-top: 1px solid var(--line);
+}
+.azure-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.azure-row > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.azure-row > [role="switch"],
+.azure-row > .reui-button {
+  flex: none;
+}
+.azure-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.azure-feedback {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.azure-feedback p {
+  margin: 0;
+}
+.azure-notice {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #dfc86b;
+  border-radius: 12px;
+  background: #fff8dd;
+  color: #665315;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.azure-dialog.modal {
+  width: min(560px, calc(100vw - 34px));
+}
+.azure-form {
+  display: grid;
+  gap: 13px;
+}
+.azure-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.azure-form label > input {
+  width: 100%;
+}
+.azure-form .azure-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.azure-card .team-error,
+.azure-dialog .team-error {
+  color: var(--error);
+}
+@media (max-width: 850px) {
+  .azure-rule {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.azure-card .azure-tip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-hover, #f1f8f4);
+}

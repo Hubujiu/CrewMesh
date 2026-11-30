@@ -1,0 +1,2 @@
+.organization-status-sync-list label > span { display: grid; gap: 2px; min-width: 0; }
+.organization-status-sync-list small { color: var(--muted); font-size: 12px; }

@@ -1,0 +1,32 @@
+.git-settings { width: min(100%, 980px); min-width: 0; margin: 0 auto; padding: 24px; display: grid; gap: 15px; }
+.git-settings h1 { font-size: 22px; margin: 0; }
+.git-settings h2 { font-size: 15px; margin: 0; }
+.git-settings > label, .git-settings-card label, .git-repo-draft label { display: grid; gap: 5px; }
+.git-settings-card { border: 1px solid var(--line); border-radius: var(--radius-panel, 14px); background: var(--card); box-shadow: var(--shadow-card); padding: 16px; display: grid; gap: 12px; }
+.git-settings-card > button { justify-self: start; }
+.git-author-settings > div:first-child p { margin: 5px 0 0; }
+.git-author-policy-form { display: grid; gap: 8px; }
+.git-author-field { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px 20px; padding-block: 12px; border-block-end: 1px solid var(--line); }
+.git-author-field > div { display: grid; gap: 5px; min-width: 0; }
+.git-author-field > div:first-child { flex: 1 1 200px; }
+.git-author-field small { color: var(--muted); overflow-wrap: anywhere; }
+.git-author-controls { flex: 0 1 238px; max-width: 100%; }
+.git-author-controls .reui-select-trigger { min-width: 0; }
+.git-local-author-value { padding-inline: 2px; }
+.git-author-policy-form > p { margin: 0; }
+.git-settings-heading, .git-repo-row, .git-space-row { display: flex; gap: 10px; align-items: center; }
+.git-settings-heading { justify-content: space-between; }
+.git-repo-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.git-repo-row > div { flex: 1; min-width: 0; }
+.git-repo-row small { display: block; overflow-wrap: anywhere; color: var(--muted); }
+.git-repo-draft { display: grid; gap: 10px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.git-repo-draft p { overflow-wrap: anywhere; }
+.git-space-row { width: 100%; justify-content: space-between; padding: 10px; background: transparent; border: 1px solid var(--line); border-radius: 7px; color: inherit; cursor: pointer; }
+.git-space-row small { color: var(--muted); }
+.git-default-repository { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.git-default-repository span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .git-repo-row { flex-wrap: wrap; }
+  .git-repo-row > div { flex-basis: calc(100% - 30px); }
+  .git-default-repository { align-items: flex-start; flex-direction: column; }
+}

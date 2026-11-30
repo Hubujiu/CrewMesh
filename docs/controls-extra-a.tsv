@@ -1,0 +1,525 @@
+screenshot_id	visible_control	status	evidence	notes
+01	组织名称	implemented	src/renderer/src/WorkspaceSettings.tsx	组织设置基本信息，支持名称校验和保存。
+01	组织描述	implemented	src/renderer/src/WorkspaceSettings.tsx	组织设置基本信息，支持保存简介。
+01	组织设置	implemented	src/renderer/src/WorkspaceSettings.tsx	组织资料、外观与地址、默认语言、任务默认设置和危险操作均有可用入口。
+01	组织图标	implemented	src/renderer/src/OrganizationMark.tsx; src/renderer/src/OrganizationBrandSettings.tsx; test/organization-brand.test.mjs	所有者和管理员可持久化图标与颜色，标题栏和切换菜单使用对应组织的外观。
+01	组织地址	implemented	src/shared/task-deep-link.ts; src/renderer/src/OrganizationBrandSettings.tsx; test/organization-deep-link.test.mjs	支持编辑或清除短名称，复制已保存的 CrewMesh 深链，按组织、服务与成员身份校验。改名后旧短链接失效，固定 ID 链接保留兼容。
+01	组织默认语言	implemented	src/renderer/src/OrgDefaultLanguage.tsx; src/team/store.ts; test/organization-language.test.mjs	管理员可持久化简体中文或英语，用于新生成的任务配置和新邀请邮件。
+01	组织任务默认优先级	implemented	WorkspaceSettings.tsx; store.ts; product.test.mjs	持久化组织默认值和四／五级。四级保留历史最低，不改变全局设置来导入。
+01	离开组织	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	隔离原生客户端已验证成员可退出，组织和其他成员保留。最后一名所有者不可退出。
+01	删除组织	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/organization-delete.ts; src/team/store.ts; test/organization-delete.test.mjs	仅当前组织所有者可按准确名称确认。清理组织资源并撤销作用域凭据，切到仍可访问的组织或创建与加入入口，已删除的本机默认组织不会在重启时重建。
+10	创建自动化	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 从空状态创建站内任务评论规则并服务回读。
+10	空状态	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 验证有创建权限时在正文显示创建入口。
+13	空间设置	implemented	src/renderer/src/WorkspaceNavigation.tsx; src/renderer/src/WorkspaceSettings.tsx	空间侧栏更多菜单提供更多设置，键盘和 740px 原生验收。
+13	空间任务配置	implemented	src/renderer/src/WorkspaceNavigation.tsx; src/renderer/src/Tasks.tsx	0.2.186 Windows 验证空间更多菜单跳转到当前空间的任务标签、任务类型与状态以及更多设置。output/playwright/space-shortcuts-0.2.186/01-shortcut-menu.png
+14	搜索标签	implemented	src/renderer/src/TaskLabelSettings.tsx; src/renderer/src/OrganizationTaskDefaults.tsx	空间标签按名称或描述搜索，隔离原生验证作用域与无匹配状态。
+14	创建标签	implemented	src/renderer/src/TaskLabelSettings.tsx; src/team/project.ts	空间标签可从标题和空状态创建；隔离原生验收。
+14	创建标签分组	implemented	src/renderer/src/TaskLabelSettings.tsx; src/team/project.ts	空间标签支持创建单选或多选分组。
+14	组织与空间标签范围切换	implemented	src/renderer/src/TaskLabelSettings.tsx; src/renderer/src/App.tsx	0.2.187 Windows 验证组织只读、不可访问空间排除、历史导航与第二空间独立保存。output/playwright/label-scope-0.2.187/02-options.png
+81	搜索标签	implemented	src/renderer/src/TaskLabelSettings.tsx; src/renderer/src/OrganizationTaskDefaults.tsx	组织范围及可访问空间可切换；隔离原生验证搜索和作用域。
+81	创建标签	implemented	src/renderer/src/TaskLabelSettings.tsx; src/team/store.ts	0.2.187 Windows 核对标题和空态入口，打开表单、输入和取消后无写入。output/playwright/global-label-empty-0.2.187/
+81	创建标签分组	implemented	src/renderer/src/TaskLabelSettings.tsx; src/team/store.ts	组织标签支持创建分组和空间共享。
+20	选择会话	implemented	src/renderer/src/App.tsx	
+20	发送消息	implemented	src/renderer/src/App.tsx	
+20	查看回复	implemented	src/renderer/src/App.tsx	
+20	选择 Agent	implemented	src/renderer/src/App.tsx	
+20	附件	implemented	src/renderer/src/App.tsx	
+20	停止运行	implemented	src/renderer/src/App.tsx; src/main/assistant.ts	Windows 用本地 Codex 协议替身停止进行中的轮次，实际状态落盘。
+20	进入聊天页	implemented	src/renderer/src/App.tsx	从成员 Agent 的对话按钮直接进入聊天页。
+20	切换同一 Agent 的历史	implemented	src/renderer/src/App.tsx	Windows 实测历史菜单按 Agent 匹配，选中后仍在聊天页。
+20	用同一 Agent 新建	implemented	src/renderer/src/App.tsx	Windows 实测另开时保留当前 Agent，未发送的同一草稿可继续填写。
+20	收藏 Agent	implemented	src/renderer/src/App.tsx; src/renderer/src/favorites.ts	Windows 实测收藏在聊天与 Agent 设置间同步。
+20	会话设置	implemented	src/renderer/src/App.tsx	菜单可到 Agent 配置或运行时设置，Windows 实测从 Agent 配置回到原对话并保留草稿。
+21	选择会话	implemented	src/renderer/src/App.tsx	
+21	发送消息	implemented	src/renderer/src/App.tsx	
+21	查看回复	implemented	src/renderer/src/App.tsx	
+21	选择 Agent	implemented	src/renderer/src/App.tsx	
+21	附件	implemented	src/renderer/src/App.tsx	
+21	停止运行	implemented	src/renderer/src/App.tsx; src/main/assistant.ts	聊天共用停止入口。图 20 用本地协议替身验证停止。
+21	历史会话和新建小助手会话	implemented	src/renderer/src/App.tsx	Windows 实测点击历史、标题下拉、新建及返回同一历史。
+21	复制回复	implemented	src/renderer/src/App.tsx	Windows 实测复制正文与成功反馈。
+21	引用回复	implemented	src/renderer/src/App.tsx	Windows 实测按 Markdown 引用加入草稿，保留已有文字。
+21	转发回复	implemented	src/renderer/src/ResourceForwardDialog.tsx; src/renderer/src/Inbox.tsx	参考图 771 的转发交互。Windows 双账号实测权限筛选、发送、收件箱打开和回复定位。
+21	从回复创建分支	implemented	src/renderer/src/App.tsx; src/team/store.ts	右侧图标无文字标签，按分支会话实现。Windows 实测私有分支、来源定位和本地 Codex 协议替身续聊。
+22	成员目录 Agent 搜索	implemented	src/renderer/src/Agents.tsx	0.2.206 Windows 实测按创建人搜索，名称和简介共用搜索字段。
+22	创建 Agent	implemented	src/renderer/src/Agents.tsx; src/renderer/src/App.tsx	0.2.206 Windows 实测表格和成员栏打开表单，提交并读取实际创建结果。
+22	名称与可见性	implemented	src/renderer/src/Agents.tsx	使用 ReUI 表格，行首显示名称、头像、空间和公开或私有状态。Windows 实测权限隔离。
+22	创建人	implemented	src/renderer/src/Agents.tsx	使用可访问成员姓名，Windows 实测不同账号创建的 Agent。
+22	组合筛选	implemented	src/renderer/src/Agents.tsx	0.2.206 Windows 实测空间、可见性、收藏、归档及清空筛选。
+22	成员侧栏分组与资源计数	implemented	src/renderer/src/WorkspaceNavigation.tsx	Agent、小队分组可折叠，显示账号可见的全部和我的资源数。成员与机器使用同一账号的数量。
+22	成员栏添加资源	implemented	src/renderer/src/App.tsx	0.2.206 Windows 实测创建 Agent，并打开创建小队和邀请成员表单。
+22	Agent 详情往返	implemented	src/renderer/src/Agents.tsx; src/renderer/src/App.tsx	0.2.206 Windows 实测 960 像素时打开详情并回到列表，表格及详情无水平裁切。
+23	Agent 名称	implemented	src/renderer/src/Agents.tsx	
+23	空间	implemented	src/renderer/src/Agents.tsx	
+23	可见性	implemented	src/renderer/src/Agents.tsx	
+23	指令	implemented	src/renderer/src/Agents.tsx	
+23	创建	implemented	src/renderer/src/Agents.tsx	
+23	取消	implemented	src/renderer/src/Agents.tsx	
+23	Agent Git 仓库工作方式	partial	AgentSettings.tsx; GitSettings.tsx	支持选择本机 Git 工作目录；远程托管接入待适配。
+24	规则名称	implemented	src/renderer/src/Operations.tsx	
+24	指令	implemented	src/renderer/src/Operations.tsx	
+24	Agent	implemented	src/renderer/src/Operations.tsx	
+24	每日时间	implemented	src/renderer/src/Operations.tsx	
+24	时区	implemented	src/renderer/src/Operations.tsx	
+24	保存	implemented	src/renderer/src/Operations.tsx	
+24	取消	implemented	src/renderer/src/Operations.tsx	
+24	添加多个触发器	implemented	Operations.tsx; operations.ts; automation-triggers.test.mjs	最多 8 个本地触发条件，满足任一即生效；旧单触发器兼容。
+24	通知接收人	implemented	Operations.tsx; Inbox.tsx; src/team/store.ts	可指定空间成员，运行结束时按状态发送收件箱通知。
+49	空 Agent 列表	implemented	src/renderer/src/Agents.tsx	
+49	创建 Agent	implemented	src/renderer/src/Agents.tsx	
+49	空间 Agent 空态提示	implemented	src/renderer/src/Agents.tsx	0.2.188 Windows 实测首用引导、筛选无结果、归档提示及两种资源分类。从空态创建后在所选空间显示 Agent。output/playwright/space-agents-empty-0.2.188/
+77	空间列表	implemented	src/renderer/src/WorkspaceSettings.tsx	
+77	搜索空间	implemented	src/renderer/src/WorkspaceSettings.tsx	
+77	创建空间	implemented	src/renderer/src/WorkspaceSettings.tsx	
+77	打开空间	implemented	src/renderer/src/WorkspaceSettings.tsx	
+77	任务数与成员数	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-list-metadata.test.mjs	0.2.180 Windows 逐列核对授权空间的可见成员和活跃任务数。未加入和已停用的空间缺少计数时显示横线。
+77	创建时间与创建者	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-list-metadata.test.mjs	0.2.180 保存真实创建时间，按访问权限提供创建者。缺少记录的旧数据显示横线。
+77	空间行操作菜单	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.180 Windows 实测从目录进入详情、打开编辑、归档和恢复及焦点恢复。
+77	行排序拖动柄	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-order.test.mjs	0.2.181 Windows 实测行首指针拖动、键盘排序、首页和设置侧栏同步及重启恢复。顺序按账号和组织保存。
+78	成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	
+78	邀请成员	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.218 Windows 实测英文批量邮箱结果、生成访客链接、复制以及第二账号接受链接后加入指定空间。真实邮件投递待联调。
+78	成员角色	implemented	src/renderer/src/WorkspaceSettings.tsx	
+79	外部账号搜索	implemented	src/renderer/src/ExternalAccountDirectory.tsx	可按账号、显示名、成员姓名及可见的成员邮箱搜索
+79	平台筛选	implemented	src/renderer/src/ExternalAccountDirectory.tsx	支持 GitHub、Slack
+79	来源筛选	implemented	src/renderer/src/ExternalAccountDirectory.tsx; src/team/store.ts	支持个人授权和已验证的 GitHub Issue 同步
+79	绑定状态筛选	implemented	src/renderer/src/ExternalAccountDirectory.tsx	可按已关联或未关联筛选，与平台、来源和搜索叠加
+79	外部账号表及无记录状态	implemented	src/renderer/src/ExternalAccountDirectory.tsx; src/team/store.ts	显示账号、来源、关联方式和内部成员，区分空目录与筛选无结果
+79	真实 GitHub 和 Slack 授权及目录同步联调	credential	test/github-personal-sync.test.mjs; test/slack-identity-store.test.mjs	本地使用模拟 OAuth 和签名 Issue 事件验证。真实 GitHub App、Slack 工作区凭据及公网回调待联调。
+82	按状态分组查看	implemented	src/renderer/src/ProjectPlanning.tsx; src/renderer/src/OrganizationStatusUsageDialog.tsx	0.2.187 Windows 核对七个状态组及组内添加按钮。类型用量可以进入可见空间和工作流。
+82	添加状态	implemented	src/renderer/src/OrganizationTaskDefaults.tsx	0.2.187 Windows 验证自定义状态、无效颜色和保存回读。新建后可以选择绑定任务类型。output/playwright/global-statuses-0.2.187/
+82	状态菜单	implemented	src/renderer/src/ProjectPlanning.tsx; test/organization-status-sync.test.mjs	0.2.187 Windows 核对编辑、绑定、同步、默认、排序和移除，实测编辑描述保留其他字段。解绑全部类型后仍可同步定义并重新绑定。
+82	组织状态组内顺序应用于已关联的空间状态	implemented	src/team/store.ts; test/organization-status-order.test.mjs	组织重排同步已关联项，保留各空间独立状态的槽位；不改变任务的状态。
+83	查看任务关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	0.2.221 Windows 实测英文三列、四个内置锁、链出与链入及任务详情标签。0.2.187 验证删除组织定义后保留空间副本。
+83	创建关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	0.2.221 Windows 从英文表单创建、同步和编辑，保存值可从团队服务重载回读。
+84	查看自定义字段	implemented	src/renderer/src/OrganizationTaskFields.tsx	组织字段库按可见空间展示绑定数量、使用位置和字段详情。
+84	添加自定义字段	implemented	src/renderer/src/OrganizationTaskFields.tsx; src/renderer/src/TaskFieldSettingsDialog.tsx	标题和空态都能打开创建表单。
+84	绑定任务类型	implemented	src/renderer/src/OrganizationFieldAttachDialog.tsx; src/team/store.ts	可按空间标识搜索后批量选择任务类型。0.2.223 实测从字段详情跳转到所用类型的自定义字段标签，并返回原字段。
+85	全局 Git 作者	implemented	src/renderer/src/GitSettings.tsx; src/main/git-workspace.ts	0.2.217 实测组织默认规则在独立配置中可读。托管克隆支持机器 Git 名称、使用者名加 Agent 名、自定义名称、空间继承与 Agent 覆盖。
+85	Git 提交邮箱	implemented	src/renderer/src/GitSettings.tsx; src/main/git-workspace.ts	0.2.217 真实提交验证机器 Git 邮箱、空间自定义邮箱和 Agent 继承。
+85	Co-authored-by	implemented	src/renderer/src/GitSettings.tsx; src/main/git-workspace.ts	0.2.217 真实提交验证开启后由托管克隆钩子追加联署，以及空间单独关闭后的提交。
+85	空间仓库设置	implemented	src/renderer/src/GitSettings.tsx; src/main/git-validation.ts	本机目录按空间登记，校验后可从该空间的 Agent 配置中绑定。
+86	个人头像	implemented	src/renderer/src/profile-image.ts; src/renderer/src/AccountAvatar.tsx; test/profile-avatar.test.mjs	0.2.175 Windows 实测 PNG 保存、替换和清除，JPEG 和 WebP 预览，伪造图片拒绝。顶栏、成员列表和私信按权限显示头像。
+86	个人资料名称	implemented	src/renderer/src/WorkspaceSettings.tsx; output/playwright/profile-0.2.175/01b-profile-text-saved.png	从个人资料保存姓名后更新当前账号。
+86	登录邮箱	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.175 Windows 核对已登记团队账号的登录邮箱。
+86	绑定尚未登记的登录邮箱	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/login-email-binding.test.mjs	0.2.177 Windows 实测团队账号发送验证码、重开继续、错误验证码后重试、设置密码、退出后以新凭据登录同一账号及重启恢复。
+86	真实验证码邮件到达	external	docs/integration-verification.md	回环团队服务配合发件替身验证绑定全流程。实收邮件需配置团队服务发件域和授权测试收件箱。
+86	个人简介	implemented	src/renderer/src/WorkspaceSettings.tsx; output/playwright/profile-member-history-0.2.175/02a-normal-member-profile.png	0.2.175 Windows 实测保存简介及从组织成员行菜单查看，按当前组织权限返回。
+86	注销账号	implemented	src/team/store.ts; test/account-deletion.test.mjs; output/playwright/profile-0.2.175/06-delete-confirmation.png	0.2.175 Windows 实测唯一所有者拦截、错误密码、成员注销退出与对端只读私信。服务测试覆盖会话撤销、资源归属及原子提交。
+87	主题	implemented	AppearanceSettings.tsx; Preferences.tsx; src/shared/appearance.ts	五种模式覆盖跟随系统、浅色、深色、深海蓝和经典深色；桌面验证切换、系统变更与重启恢复。
+87	语言	partial	Preferences.tsx; src/renderer/src/ui-language.tsx; src/shared/project.ts; test/ui-language.test.mjs	0.2.178 至 0.2.181 实测账号语言和核心流程，0.2.218 实测英文 Git 设置和成员邀请，0.2.221 实测英文任务关联。0.2.222 实测旧空间任务状态语言。0.2.223 实测英文字段库和任务字段编辑。其他高级设置和服务错误仍有翻译缺口。
+87	任务会话偏好	implemented	Preferences.tsx; TaskAgentActions.tsx; App.tsx	两个开关独立持久化。Windows 验证 Agent 和小队指派执行、快捷指令及关闭自动打开后保留任务对话。
+87	强调色	implemented	AppearanceSettings.tsx; workbench-theme.css	十三种实际强调色，桌面验证翠绿在深海蓝主题下应用与重启恢复。
+87	密度	implemented	AppearanceSettings.tsx; workbench-theme.css	舒适与紧凑调整导航、列表、看板卡片和表格，桌面测得设置导航行高从 28px 变为 26px。
+88	新手设置进度	implemented	GettingStartedPage.tsx, src/shared/onboarding.ts	依据可见工作区的真实状态计算进度。0.2.156 便携版实测分拣台设置跳转、启用及返回后显示已完成。
+88	新手任务分类	implemented	GettingStartedPage.tsx, src/shared/onboarding.ts	0.2.156 补齐六组共 36 项。折叠组里的新增步骤按参考数量和现有产品流程配置。
+88	积分统计	implemented	GettingStartedPage.tsx, src/shared/onboarding.ts, test/preferences.test.mjs	0.2.156 便携版验证 560 分上限及启用分拣台增加 15 分。服务测试覆盖十项新增步骤及隐藏资源范围。
+88	组织积分排名	implemented	GettingStartedPage.tsx, src/team/store.ts, test/onboarding-rank.test.mjs	按当前账号可访问的组织和各组织可见的数据计分。0.2.156 便携版验证第 1 名、并列、第 2 名、组织切换和账号隔离。HTTP 测试验证未授权的组织与私人空间。
+88	设置向导菜单	implemented	GettingStartedPage.tsx, ui-kit/DropdownMenu.tsx	参考图展示更多操作入口。0.2.156 使用 ReUI 菜单实现全部展开、全部收起、刷新积分与排名，便携版实测。
+89	发送快捷键	implemented	ShortcutSettingsPage.tsx; App.tsx; TaskDetails.tsx; test/preferences.test.mjs	桌面验证两种发送方式、会话与评论、应用重启持久化。
+89	应用快捷键	implemented	ShortcutSettingsPage.tsx; App.tsx; TaskMoveDialog.tsx; src/team/project.ts; test/team.test.mjs	桌面验证录制、冲突、重置、命令菜单、当前视图查找与移动任务。
+90	桌面通知	external	NotificationSettingsPage.tsx; src/main/notifications.ts; test/notifications.test.mjs	桌面测试替身验证系统通知、后台自动投递与点击打开收件箱，真实 Windows 通知注册与勿扰状态待验证。
+90	移动端通知	missing		依赖外部服务；逐渠道配置未证实
+90	飞书通知	missing		依赖外部服务；逐渠道配置未证实
+90	钉钉通知	missing		依赖外部服务；逐渠道配置未证实
+90	Slack 通知	credential	NotificationSettingsPage.tsx; src/main/slack-notifications.ts; test/notifications.test.mjs	测试替身验证频道配置、手动测试与自动摘要。真实 Slack Webhook 待验证。
+90	Lark 通知	missing		依赖外部服务；逐渠道配置未证实
+90	邮件通知	credential	EmailNotificationPanel.tsx; src/team/email-notifications.ts; src/team/store.ts; test/email-notifications.test.mjs	0.2.160 Windows 验证登记邮箱、验证码、按事件订阅、测试邮件、应用退出后自动摘要及重启持久化。发件替身验证幂等重试和权限隔离。真实 Resend 发件域与收件箱待联调。
+90	浏览器通知	missing		网页客户端和浏览器推送尚未接入
+90	收件箱渠道	implemented	NotificationSettingsPage.tsx; Inbox.tsx	按事件类型管理通知与侧栏计数，桌面验证开关、持久化及可逆的隐藏。
+91	创建个人访问令牌	implemented	PersonalTokens.tsx; store.ts; server.ts; test/personal-token.test.mjs	设置独立入口，桌面验证空状态、创建、一次性显示和复制。测试验证到期与权限。
+91	令牌列表	implemented	PersonalTokens.tsx; store.ts; server.ts; test/personal-token.test.mjs	桌面验证列表恢复、取消撤销和确认撤销，并核对 740×570 布局。
+92	个人账号绑定页与代表连接	implemented	src/renderer/src/PersonalAccountBindings.tsx; src/renderer/src/GitHubIdentity.tsx; src/renderer/src/SlackIdentityConnection.tsx; src/renderer/src/LinearConnection.tsx	从你的设置进入，GitHub 和 Slack 使用个人授权，Linear 使用个人导入密钥。
+92	真实提供商授权和撤销联调	credential	test/github-personal-sync.test.mjs; test/slack-identity-store.test.mjs; test/linear-connection.test.mjs	支持设备授权或回调、保存、权限撤回。本地已覆盖替身，真实环境凭据待联调。
+92	第三方账号登录	credential	SlackIdentityConnection.tsx; WorkspaceSettings.tsx; src/main/slack-signin.ts; test/slack-signin-http.test.mjs	以 Slack 为代表。0.2.159 Windows 包实测密码确认、同机浏览器回环、取消、重启、关闭权限后退出及密码登录。真实 Slack App、公网回调和系统浏览器待联调。
+92	微信绑定	missing		第三方登录场景已有 Slack 代表适配。微信扫码和原生账号绑定待适配。
+92	飞书绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	钉钉绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	TAPD 绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	Jira Cloud 个人账号绑定	credential	PersonalAccountBindings.tsx; JiraCloudConnection.tsx; src/main/jira-import.ts; test/jira-connection.test.mjs	从第三方账号绑定页管理 Jira Cloud 并直达导入。0.2.158 Windows 包实测验证、解除和以现有凭据补验旧数据。账号 ID 供本机导入匹配。真实站点、令牌和项目权限待联调。
+92	禅道绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	云效绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	Teambition 绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+92	PingCode 绑定	missing		对应功能或提供方尚未实现，不能仅通过联调完成。
+93	系统代理	implemented	NetworkProxyDialog.tsx; src/main/desktop-network.ts; test/desktop-network.test.mjs	按系统配置，桌面验证默认选择。
+93	直接连接	implemented	NetworkProxyDialog.tsx; src/main/desktop-network.ts; test/desktop-network.test.mjs	提供直连模式；桌面验证手动代理下本机团队服务保持直连。
+93	手动代理	implemented	NetworkProxyDialog.tsx; src/main/desktop-network.ts; test/desktop-network.test.mjs	支持 HTTP、HTTPS 和 SOCKS5；实际桌面通过 HTTP CONNECT 到达 GitHub 公共 API，Notion 检测经代理发起连接。
+93	保存代理设置	implemented	NetworkProxyDialog.tsx; src/main/desktop-network.ts; test/desktop-network.test.mjs	验证登录前入口、保存并重启恢复、拒绝内嵌凭据，候选测试不改变生效配置。
+93	测试连接	implemented	NetworkProxyDialog.tsx; src/main/desktop-network.ts	桌面使用单独会话连接 GitHub 公共 API，显示结果和路由。
+94	应用版本	implemented	AboutPage.tsx; src/main/update-check.ts; test/update-check.test.mjs	显示当前桌面版本，按发布版本比较并呈现结果。
+94	关于页面	implemented	AboutPage.tsx; src/main/update-check.ts; test/update-check.test.mjs	Windows 桌面使用 HTTP 本机清单验证未配置、发现新版、已是最新版和无效清单。
+94	生产更新源部署	external	src/main/update-check.ts; scripts/update-manifest.mjs	应用与清单生成器已实现，缺已发布 HTTPS 清单和真实发布页面验证。
+95	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx	
+95	空间成员	implemented	src/renderer/src/WorkspaceSettings.tsx	
+95	空间设置	implemented	src/renderer/src/WorkspaceSettings.tsx	
+95	空间标识符	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-identifier.test.mjs	0.2.176 Windows 实测二次确认、返回修改、新旧编号搜索和原链接跳转。服务回归覆盖归档、回收站、并发更改、旧数据编号冲突及重启。
+95	空间图标	implemented	src/renderer/src/SpaceMark.tsx; output/playwright/space-identifier-0.2.176/02-saved-settings.png	0.2.176 Windows 实测编辑图标后设置与首页侧栏同步，保留私有标识并在重启后恢复。
+95	任务状态	implemented	src/renderer/src/TaskTypeSettings.tsx; output/playwright/space-identifier-0.2.176/02a-type-statuses.png	0.2.176 Windows 核对从空间常规页进入任务类型与状态及类型详情的状态页签。
+95	任务标签	implemented	src/renderer/src/WorkspaceSettings.tsx; output/playwright/space-identifier-0.2.176/02b-task-labels.png	0.2.176 Windows 核对常规页跳往当前空间的任务标签。
+95	自定义字段	implemented	src/renderer/src/TaskTypeSettings.tsx; output/playwright/space-identifier-0.2.176/02a-type-fields.png	0.2.176 Windows 核对当前空间的类型详情可进入自定义字段。设置侧栏另提供组织默认字段库。
+105	创建文档	implemented	src/renderer/src/Documents.tsx	
+105	编辑标题	implemented	src/renderer/src/Documents.tsx	
+105	编辑内容	implemented	src/renderer/src/Documents.tsx	
+105	保存内容	implemented	src/renderer/src/Documents.tsx	
+105	在正文输入 / 插入内容	implemented	src/renderer/src/VisualMarkdownEditor.tsx; src/renderer/src/MarkdownBlockMenu.tsx	0.2.180 Windows 实测可视化编辑里的键盘标题、任务列表、Esc 和外点保留文字，团队服务回读 Markdown。
+106	创建文档	implemented	src/renderer/src/Documents.tsx	
+106	编辑标题	implemented	src/renderer/src/Documents.tsx	
+106	编辑内容	implemented	src/renderer/src/Documents.tsx	
+106	保存内容	implemented	src/renderer/src/Documents.tsx	
+114	任务看板	implemented	src/renderer/src/Tasks.tsx	0.2.189 Windows 验证空间隔离、类型标识、任务列和 980 像素宽度。output/playwright/space-task-board-0.2.189/01-populated-board.png
+114	查看任务	implemented	src/renderer/src/Tasks.tsx	0.2.189 Windows 从卡片菜单打开原任务详情。
+114	状态分组	implemented	src/renderer/src/TaskBoard.tsx	0.2.189 Windows 验证待分拣和待开始列、打开折叠空列以及状态修改后卡片重新分组。
+114	在状态列新建任务	implemented	src/renderer/src/TaskBoard.tsx	0.2.189 Windows 从进行中列新建，预填状态并回读同空间任务。output/playwright/space-task-board-0.2.189/06b-create-in-column.png
+114	任务卡片	implemented	src/renderer/src/TaskBoard.tsx	0.2.189 Windows 核对任务编号、类型、专项和启用的创建日期。
+114	处理人快捷筛选	implemented	src/renderer/src/TaskFilters.tsx	使用共享 ReUI 下拉切换所有人或具体处理人，联动高级筛选。output/playwright/space-task-board-0.2.189/02-assignee-scope.png
+114	卡片更多操作	implemented	src/renderer/src/TaskMoreMenu.tsx	0.2.189 Windows 验证菜单打开、复制准确链接、收藏、更改状态和优先级并回读。访客看不到写入项。output/playwright/space-task-board-0.2.189/04-card-menu.png
+127	全局搜索	implemented	App.tsx; GlobalSearchDialog.tsx	顶部按钮或 Ctrl+K 打开，使用 ReUI 命令面板及搜索空间选择。
+127	搜索结果	implemented	global-search.ts; GlobalSearchDialog.tsx; test/global-search.test.mjs	空查询可读人员、命令、空间、Agent 和最近对话。支持指定搜索类型。
+127	打开结果	implemented	App.tsx; global-search-actions.ts; test/global-search-actions.test.mjs	实际命令复用任务、专项与空间表单；迭代命令跳转到对应记录或归档筛选。
+128	全局搜索	implemented	App.tsx; GlobalSearchDialog.tsx; src/renderer/src/ui-kit/Command.tsx	键盘、空间范围与类型筛选，保留深链接和文档正文搜索。
+128	搜索结果	implemented	global-search.ts; GlobalSearchDialog.tsx; test/global-search.test.mjs	分组搜索已授权的快照，显示任务状态、编号及关键词命中。
+128	打开结果	implemented	App.tsx; workspace-navigation.ts; test/global-search-actions.test.mjs	结果定位具体任务、专项、视图、空间、Agent、对话、人员和文档。
+155	我的任务	implemented	src/renderer/src/Tasks.tsx	全部范围显示我创建或直接分配给我的任务。
+155	全部空间	implemented	src/renderer/src/Tasks.tsx	空间选择器仅列出当前可访问空间。
+155	分配给我	implemented	src/renderer/src/Tasks.tsx	按当前登录成员直接指派筛选。
+155	我创建的	implemented	src/renderer/src/Tasks.tsx	按当前登录成员的身份 ID 筛选。
+155	任务卡片	implemented	src/renderer/src/TaskBoard.tsx	状态看板中的卡片可打开任务详情。
+156	我的任务	implemented	src/renderer/src/Tasks.tsx	切换个人范围时保留所选空间。
+156	全部空间	implemented	src/renderer/src/Tasks.tsx	空间选择器仅列出当前可访问空间。
+156	分配给我	implemented	src/renderer/src/Tasks.tsx	按当前登录成员直接指派筛选。
+156	我创建的	implemented	src/renderer/src/Tasks.tsx	按当前登录成员的身份 ID 筛选。
+156	任务卡片	implemented	src/renderer/src/TaskBoard.tsx	状态看板中的卡片可打开任务详情。
+157	我的任务	implemented	src/renderer/src/Tasks.tsx	切换个人范围时保留所选空间。
+157	全部空间	implemented	src/renderer/src/Tasks.tsx	空间选择器仅列出当前可访问空间。
+157	分配给我	implemented	src/renderer/src/Tasks.tsx	按当前登录成员直接指派筛选。
+157	我创建的	implemented	src/renderer/src/Tasks.tsx	按当前登录成员的身份 ID 筛选。
+157	任务卡片	implemented	src/renderer/src/TaskBoard.tsx	状态看板中的卡片可打开任务详情。
+158	任务统计卡	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+158	完成趋势	implemented	Tasks.tsx; project.ts; test/product.test.mjs	实际完成时间按本地日期绘制；范围、空间和任务筛选实时生效，缺少时间的旧任务不计入曲线。
+158	状态分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+158	完成率	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+158	优先级分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+158	负责人统计	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+159	任务统计卡	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+159	完成趋势	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+159	状态分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	状态、完成情况、到期风险和优先级分项可用键盘打开匹配任务明细。
+159	完成率	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+159	优先级分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+159	负责人统计	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	任务统计卡	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	完成趋势	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	状态分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	完成率	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	优先级分布	implemented	Tasks.tsx; project.ts; test/product.test.mjs	范围及空间可筛选；完成趋势根据记录的完成时间，历史未知值不计入。
+160	负责人统计	implemented	Tasks.tsx; project.ts; test/product.test.mjs	按可见人员、Agent、小队分别统计；同一任务中的隐藏指派仅计一次匿名项，明细支持打开任务。
+161	工作优先布局	implemented	App.tsx; Preferences.tsx; DesktopLayout.tsx	可看预览，切换导航顺序并按账户持久化，保留当前页面。
+161	对话优先布局	implemented	App.tsx; Preferences.tsx; DesktopLayout.tsx	可看预览，切换导航顺序并按账户持久化，保留当前页面。
+162	工作区导航	implemented	App.tsx; Preferences.tsx	对话优先布局的聊天和工作入口仍独立可选。
+162	切换对话	implemented	App.tsx; Preferences.tsx	对话优先布局的聊天和工作入口仍独立可选。
+163	会话列表	implemented	App.tsx	最近会话目录展示真实摘要及状态，切换目录保持当前会话。
+163	选择会话	implemented	App.tsx	最近会话模式可以选会话并从现有编辑器发送。
+163	发送消息	implemented	App.tsx	最近会话模式可以选会话并从现有编辑器发送。
+162,163,165	会话摘要、更新时间、运行状态	implemented	App.tsx	从该会话最后一轮及更新时间生成，进行中的本机或远程运行使用真实状态。
+164	私信会话列表	implemented	DirectMessages.tsx; src/team/store.ts	按成员查看真实私信，可置顶、隐藏和恢复可见性。
+164	选择私信对象与会话	implemented	DirectMessages.tsx; WorkspaceSettings.tsx	从对话侧栏或真人同事进入，同一组织的两人共用一条线程。
+164	发送私信	implemented	DirectMessages.tsx; direct-messages.test.mjs	支持纯文本、分页与已读确认，按当前成员权限访问。
+164	多人聊天与频道	implemented	Channels.tsx; DirectMessages.tsx; src/team/store.ts; channels.test.mjs	「对话 → 频道」可创建私密多人频道、编辑和移除成员、分页及标记已读。创建者可归档与恢复，其他成员可退出。Slack 平台连接见单独的集成核查项。
+165	会话列表	implemented	App.tsx	按 Agent 折叠分组，选择后继续同一会话。
+165	选择会话	implemented	App.tsx	按 Agent 折叠分组，选择后继续同一会话。
+165	发送消息	implemented	App.tsx	按 Agent 折叠分组，选择后继续同一会话。
+166	助手设置	implemented	BuiltInAssistantPanel.tsx; App.tsx	从会话顶部打开小助手侧栏，可调整宽度、选择空间及打开对应会话和任务。
+166	指令	implemented	BuiltInAssistantPanel.tsx; assistant.ts; inbox-local-read.test.mjs	按本机账号及组织保存，用于新建的小助手会话。
+166	工具、知识库与 MCP	implemented	BuiltInAssistantPanel.tsx; ConversationPickers.tsx; src/main/assistant.ts	0.2.153 便携版实测按空间持久绑定知识文档，向本机 Codex 协议替身发送最新摘录、文档内部链接和版本，并拒绝已移出空间的绑定。支持单次会话文档、按空间绑定已配置的目录 MCP 连接器。真实模型引用及带凭据的连接器验证列入联调。
+166	机器、Runtime 与工作目录	implemented	BuiltInAssistantPanel.tsx; RuntimeControls.tsx; src/main/assistant.ts	0.2.151 便携版实测本机 CLI 检测、默认目录和按账号与空间配置小助手目录。通过本机协议进程验证原会话保持旧目录、新会话继承、自定义覆盖、临时目录和恢复跟随本机。
+166	技能	implemented	BuiltInAssistantPanel.tsx; Market.tsx; assistant.ts	在所选空间绑定真实技能库条目，技能配置及文件改动会在续聊重建运行线程。
+166	运行历史、关联任务	implemented	BuiltInAssistantPanel.tsx	按空间查看当前账号的内置助手会话及可访问关联任务。
+166	新建任务及对话	implemented	BuiltInAssistantPanel.tsx; App.tsx; builtin-assistant-space.test.mjs	选择可写空间后新建任务或私有小助手对话，首轮和续聊均校验权限。
+166	小助手专属触发器与自动化	implemented	BuiltInAssistantPanel.tsx; Operations.tsx; src/main/assistant.ts; src/team/operations.ts; builtin-assistant-automation.test.mjs	0.2.154 Windows 包实测本机只读运行、手动执行、任务状态与评论、签名 Webhook 去重及暂停、失败规则隔离、私有历史和创建者通知。本机桌面端跨过真实定时分钟并执行一次，另用固定时钟验证去重和日期边界。
+166	外部应用与 Git 设置入口	implemented	BuiltInAssistantPanel.tsx; App.tsx	空间外部应用集成与 Git 设置有直达入口。小助手触发器与消息可直达组织 Slack 集成详情。
+166	小助手个人 IM 私信	credential	SlackAssistantConnection.tsx; BuiltInAssistantPanel.tsx; src/team/slack-assistant.ts; test/slack-assistant-dms.test.mjs	以 Slack 为代表。0.2.157 Windows 包实测绑定后等待本机执行、所选空间的只读运行、原线程续聊与回复、私有历史和解绑。真实公网回调、Slack 授权与 Codex 待联调。
+167	添加本地附件	implemented	App.tsx; src/main/index.ts	本地文件选择器能在一次操作选择图片和 UTF-8 文本，并在加入前验证格式及草稿长度。
+167	从文档库添加附件	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+167	搜索文档	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+167	展开文档树	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+167	选择文档	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+168	从文档库添加附件	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+168	搜索文档	implemented	ConversationPickers.tsx	可按标题、库名和父目录路径搜索。
+168	展开文档树	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+168	选择文档	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+169	从文档库添加附件	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+169	搜索文档	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+169	展开文档树	implemented	ConversationPickers.tsx	可展开个人库、可见空间和真实目录，并用键盘操作。
+169	多选数量、读取状态和失败重试	implemented	ConversationPickers.tsx	最多 20 个文档，逐项读取勾选时版本。读取失败保留选择，失去访问的条目可单独移除。
+169	选择文档	implemented	ConversationPickers.tsx; App.tsx	文档库展开、搜索、多选并将所选正文加入消息草稿。
+226	自动化暂停状态	implemented	src/renderer/src/Operations.tsx	ReUI 列表开关按规则权限更新，成功后显示确认。
+226	打开规则	implemented	src/renderer/src/Operations.tsx	名称与行操作均可打开详情，行菜单还可编辑或打开删除确认。
+226	恢复规则	implemented	src/renderer/src/Operations.tsx	在列表或详情恢复，保存相同设置不会撤销已有执行。
+227	查看评论	implemented	src/renderer/src/TaskDetails.tsx	
+227	发布评论	implemented	src/renderer/src/TaskDetails.tsx	
+227	查看活动	implemented	src/renderer/src/TaskDetails.tsx	
+227	为评论或回复添加附件	implemented	src/renderer/src/TaskComments.tsx	新评论、线程回复和附评解决有独立附件草稿，提交后有权成员可下载
+228	回复评论话题	implemented	src/renderer/src/TaskComments.tsx	在对应话题内展开回复编辑器
+228	发送回复	implemented	src/renderer/src/TaskComments.tsx	回复与新评论各自编辑
+228	显示回复条数	implemented	src/renderer/src/TaskComments.tsx	线程内显示回复计数
+227,228,229	为评论添加表情回应	implemented	src/renderer/src/TaskComments.tsx	选择、撤回与计数持久化，已解决话题详情也可查看
+229	评论操作菜单	implemented	src/renderer/src/TaskComments.tsx	评论右上角菜单根据权限显示操作
+229	编辑评论	implemented	src/renderer/src/TaskComments.tsx	作者可编辑，版本冲突会拒绝
+229	附带评论并解决话题	implemented	test/task-comment-triage.test.mjs	新增回复与解决在同一事务保存
+229	复制评论	implemented	src/renderer/src/TaskComments.tsx	复制评论原文
+229	复制为 Prompt	implemented	src/renderer/src/TaskComments.tsx	包含任务标识的提示文本
+229	分享评论	implemented	src/renderer/src/ResourceForwardDialog.tsx	复制定位链接或转发至有权限的成员收件箱
+229	从评论创建任务	implemented	src/renderer/src/TaskDetails.tsx	预填标题和正文，可返回原评论
+229	从评论创建子任务	implemented	src/renderer/src/TaskDetails.tsx	预填评论内容和父任务，可返回原评论
+229	删除评论	implemented	test/task-comment-triage.test.mjs	作者或空间管理员可删除，回复保留
+230	解决话题	implemented	src/renderer/src/TaskDetails.tsx	
+230	查看已解决话题	implemented	src/renderer/src/TaskComments.tsx	动态和评论中显示紧凑摘要及回复数
+230	重新打开话题	implemented	src/renderer/src/TaskDetails.tsx	
+231	解决话题	implemented	src/renderer/src/TaskDetails.tsx	
+231	查看已解决话题	implemented	src/renderer/src/TaskComments.tsx	话题详情保存任务上下文，关闭返回摘要，深链可定位回复
+231	重新打开话题	implemented	src/renderer/src/TaskDetails.tsx	
+232	标记重复任务	implemented	src/renderer/src/TaskDetails.tsx	提交后保留当前详情并显示处理结果
+232	跳转重复目标	implemented	src/renderer/src/TaskDetails.tsx	从状态属性打开已有访问权限的目标任务
+232	查看重复处理反馈	implemented	src/renderer/src/TaskDetails.tsx	显示已标记为重复
+232	查看分拣活动	implemented	src/renderer/src/TaskDetails.tsx	详情显示分拣活动
+233	标记重复任务	implemented	test/task-comment-triage.test.mjs	首选任务类型允许的重复状态，兼容旧取消状态
+233	查看分拣活动	implemented	test/task-comment-triage.test.mjs	两条独立记录保存分拣决定与前后状态
+234	接受分拣	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	同一次保存分拣决定、任务属性和选填评论
+234	显示和修改自定义字段	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	显示任务类型绑定字段，提交增量改动
+234	选择接收后的状态	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	只显示该任务类型允许的未结束工作状态
+234	选择处理人	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	按成员、Agent 和小队搜索
+234	选择优先级	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	沿用组织优先级选项
+234	选择专项	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	从当前任务空间可选的专项中搜索
+234	选择迭代	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	从任务空间的迭代中搜索
+234	选择标签	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	多选空间现有标签
+234	添加分拣评论	implemented	test/task-comment-triage.test.mjs	选填，原子保存为任务评论
+234	订阅更新	implemented	src/renderer/src/TaskTriageAcceptDialog.tsx	默认开启，可在接受前关闭，与分拣操作同一事务保存
+235	接受分拣	implemented	src/renderer/src/TaskDetails.tsx	选中任务继续显示，待分拣数量更新
+235	显示自定义字段	implemented	test/task-comment-triage.test.mjs	保存后任务类型字段值可见
+235	查看接受后的状态	implemented	src/renderer/src/TaskDetails.tsx	显示所选目标状态
+235	查看接受分拣动态	implemented	src/renderer/src/TaskDetails.tsx	活动记录显示分拣决定、状态变化和可选评论
+235	关注或取消关注	implemented	src/renderer/src/TaskDetails.tsx	任务详情管理本人关注，其他成员的更新送入收件箱
+236	拒绝分拣	implemented	src/renderer/src/TaskDetails.tsx	
+236	显示拒绝状态	implemented	src/renderer/src/TaskDetails.tsx	
+236	关注或取消关注	implemented	src/renderer/src/TaskDetails.tsx	拒绝完成后的可访问任务仍可管理关注
+237	按状态分组的任务列表	implemented	src/renderer/src/Tasks.tsx	
+237	打开任务	implemented	src/renderer/src/Tasks.tsx	
+237	折叠任务列表分组	implemented	src/renderer/src/TaskBoard.tsx	分组标题可展开或折叠，组选择支持半选状态并按真实任务计数。
+237	从列表分组创建任务	implemented	src/renderer/src/TaskBoard.tsx	组内创建使用分组与子分组对应的任务预设，并检查当前空间可写权限。
+237	同组任务按父子层级显示	implemented	src/renderer/src/TaskBoard.tsx	同组父子可收起，可见跨组父任务通过独立上下文行打开，批量操作只包含真实任务行。
+238	创建关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	
+238	关联类型名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+238	正向名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+238	反向名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+238	保存	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	创建关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	关联类型名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	正向名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	反向名称	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	保存	implemented	src/renderer/src/TaskRelationSettings.tsx	
+239	查看内置关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	阻塞、克隆、重复和相关类型固定
+239	编辑自定义关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	编辑保留稳定标识
+239	删除自定义关联类型	implemented	src/renderer/src/TaskRelationSettings.tsx	有任务引用时保留类型
+240	创建标签组	implemented	src/renderer/src/TaskLabelSettings.tsx	
+240	组名称	implemented	src/renderer/src/TaskLabelSettings.tsx	
+240	说明	implemented	src/renderer/src/TaskLabelSettings.tsx	
+240	单选/多选	implemented	src/renderer/src/TaskLabelSettings.tsx	
+240	按名称或描述筛选	implemented	src/renderer/src/TaskLabelSettings.tsx	自动显示匹配的子标签
+240	切换标签范围	implemented	src/renderer/src/OrganizationTaskDefaults.tsx	在组织默认和可访问的空间之间切换
+240	保存标签分组	implemented	src/renderer/src/TaskLabelSettings.tsx	保存名称、描述、颜色和选择模式
+241	创建标签	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	标签名称	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	颜色	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	说明	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	分组	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	保存	implemented	src/renderer/src/TaskLabelSettings.tsx	
+241	查看任务用量	implemented	src/renderer/src/TaskLabelSettings.tsx	仅统计有权访问的任务
+241	查看上次应用	implemented	src/renderer/src/TaskLabelSettings.tsx	使用实际添加标签时间
+241	查看创建时间	implemented	src/renderer/src/TaskLabelSettings.tsx	新建标签记录时间，旧记录未知时留空
+242	创建标签	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	标签名称	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	颜色	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	说明	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	分组	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	保存	implemented	src/renderer/src/TaskLabelSettings.tsx	
+242	展开或收起标签分组	implemented	src/renderer/src/TaskLabelSettings.tsx	可从分组行展开查看子标签
+242	查看标签创建反馈	implemented	src/renderer/src/TaskLabelSettings.tsx	创建和保存后以状态提示确认
+243	选择标签	implemented	src/renderer/src/TaskLabelPicker.tsx	按名称、描述或分组搜索，进入分组后保留查询。
+243	应用标签	implemented	src/renderer/src/TaskLabelPicker.tsx	单选组支持替换或清除，多选组独立开关。
+243	查看已选标签	implemented	src/renderer/src/TaskLabelPicker.tsx	进入分组可查看已选状态。
+243	已有空间使用组织新建标签	implemented	src/team/store.ts	组织可将标签及分组同步到已有空间，任务在原标签选择器内使用同一标识。
+244	选择标签	implemented	src/renderer/src/TaskDetails.tsx	从详情标题下的标签区域打开选择器。
+244	应用标签	implemented	src/renderer/src/TaskDetails.tsx	标签提交后刷新详情。
+244	查看已选标签	implemented	src/renderer/src/TaskDetails.tsx	已选标签显示名称和颜色。
+244	查看并收起子任务进度	implemented	src/renderer/src/TaskDetails.tsx	按完成状态组统计子任务，可收起列表。
+244	子任务行选择与更多菜单	implemented	src/renderer/src/TaskSubtasks.tsx	可勾选并批量更改共同状态，行菜单可更改状态和解除关系。
+245	选择关联类型	implemented	src/renderer/src/TaskRelationPicker.tsx	选择器列出父子和内置、自定义关联的方向。
+245	选择关联任务	implemented	src/renderer/src/TaskRelationPicker.tsx	支持标题、编号及同组织任务链接搜索。
+245	显示正向关联	implemented	src/renderer/src/TaskRelationPicker.tsx	链出使用当前任务所属空间的描述。
+245	显示反向关联	implemented	src/renderer/src/TaskRelationPicker.tsx	链入从可编辑的源任务空间选择描述。
+245	已有空间使用组织新建关联类型	implemented	src/team/store.ts	组织类型同步到已有空间后直接在关联选择器中显示两种方向。
+246	选择关联类型	implemented	src/renderer/src/TaskRelationPicker.tsx	关联任务小节内可添加关联。
+246	选择关联任务	implemented	src/renderer/src/TaskRelationPicker.tsx	候选显示任务状态及无法关联的原因。
+246	显示正向关联	implemented	src/renderer/src/TaskDetails.tsx	显示正向描述与目标状态，可打开目标任务。
+246	显示反向关联	implemented	src/renderer/src/TaskDetails.tsx	可在对方任务详情查看反向描述。
+246	关联行处理人	implemented	src/renderer/src/TaskDetails.tsx	关系行可查看处理人，兼容未指派或已离开的成员。
+247	选择关联类型	implemented	src/renderer/src/TaskRelationPicker.tsx	方向和关系分别由选项确定。
+247	选择关联任务	implemented	src/renderer/src/TaskRelationPicker.tsx	可由目标侧选择关系的源任务。
+247	显示正向关联	implemented	src/renderer/src/TaskDetails.tsx	点击可打开源任务查看正向关系。
+247	显示反向关联	implemented	src/renderer/src/TaskDetails.tsx	显示反向描述与源任务状态，源任务可编辑时可解除关联。
+312	从文档创建任务	implemented	Documents.tsx; store.ts; test/product.test.mjs	从团队文档原子创建任务和建立关联。
+312	自动关联来源文档	implemented	Documents.tsx; store.ts; test/product.test.mjs	从团队文档原子创建任务和建立关联。
+312	完整任务属性	implemented	TaskDetails.tsx; Documents.tsx; test/product.test.mjs	完整的新建表单使用 ReUI 控件，Windows 回读处理人、优先级、迭代、专项和标签。
+312	任务附件	implemented	TaskDetails.tsx; src/team/store.ts; test/product.test.mjs	Windows 验证附件保存，服务测试覆盖草稿归属和重试。
+312	用 Agent 创建	implemented	App.tsx; src/shared/task-draft.ts; src/team/store.ts; test/product.test.mjs	Windows 实测正文传入、起草、审核及来源关联，服务测试覆盖自动创建。真实模型输出待联调。
+312	再创建一个	implemented	Documents.tsx; TaskDetails.tsx	Windows 实测首次保存后留在当前表单，新任务继续关联同一来源。
+313	从文档创建任务	implemented	Documents.tsx; store.ts; test/product.test.mjs	从团队文档原子创建任务和建立关联。
+313	自动关联来源文档	implemented	Documents.tsx; store.ts; test/product.test.mjs	从团队文档原子创建任务和建立关联。
+313	文档库内打开任务详情	implemented	Documents.tsx; App.tsx; workspace-navigation.ts	Windows 实测创建后打开详情并保留文档目录。
+313	来源文档与返回	implemented	TaskDetails.tsx; Documents.tsx	Windows 实测点击来源或关闭可回到正文，焦点恢复到文档。
+313	创建动态	implemented	TaskDetails.tsx	Windows 实测详情默认选择动态，并显示创建记录。
+324	快速回复菜单	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+324	创建快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+324	保存快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+324	管理快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+324	插入快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+325	快速回复菜单	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+325	创建快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+325	保存快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+325	管理快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+325	插入快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+326	快速回复菜单	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+326	创建快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+326	保存快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+326	管理快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+326	插入快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+327	快速回复菜单	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+327	创建快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+327	保存快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+327	管理快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+327	插入快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	快速回复菜单	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	创建快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	保存快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	管理快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	插入快捷回复	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+328	发送任务评论	implemented	QuickReplies.tsx	本机按账号创建、编辑、删除、排序和插入。
+329	编辑文档	implemented	src/renderer/src/Documents.tsx	
+329	保存文档	implemented	src/renderer/src/Documents.tsx	
+330	文档历史	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+330	选择版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+330	恢复版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+330	查看恢复结果	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+331	文档历史	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+331	选择版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+331	恢复版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+331	查看恢复结果	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+332	文档历史	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+332	选择版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+332	恢复版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+332	查看恢复结果	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+333	文档历史	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+333	选择版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+333	恢复版本	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+333	查看恢复结果	implemented	src/renderer/src/Documents.tsx	右侧历史面板支持选择和预览旧版本。恢复后选中新版本，关闭后回到更新后的正文。
+338	拒绝分拣	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+338	输入拒绝原因	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+338	显示拒绝结果	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+339	拒绝分拣	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+339	输入拒绝原因	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+339	显示拒绝结果	implemented	src/renderer/src/TaskDetails.tsx	拒绝结果及订阅原子保存，非空原因形成可回复的任务评论。
+348	标签筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+348	保存视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+348	重新打开视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+348	编辑已保存筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+349	标签筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+349	保存视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+349	重新打开视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+349	编辑已保存筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+350	标签筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+350	保存视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+350	重新打开视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+350	编辑已保存筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+351	标签筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+351	保存视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+351	重新打开视图	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+351	编辑已保存筛选	implemented	TaskFilters.tsx; Tasks.tsx; src/team/project.ts	已验证筛选保存、重开和编辑标签条件；保留仅我可见与空间共享选项。
+352	视图可见性	implemented	Tasks.tsx; src/team/project.ts; test/team.test.mjs	仅我可见与空间共享均可保存，只有创建者可切换已有视图的可见性。
+352	私有	implemented	Tasks.tsx; src/team/project.ts; test/team.test.mjs	仅我可见与空间共享均可保存，只有创建者可切换已有视图的可见性。
+352	共享	implemented	Tasks.tsx; src/team/project.ts; test/team.test.mjs	仅我可见与空间共享均可保存，只有创建者可切换已有视图的可见性。
+353	布尔字段	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	可搜索空间或任务类型，多选后批量绑定。
+353	绑定任务类型	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	可搜索空间或任务类型，多选后批量绑定。
+353	保存字段	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	可搜索空间或任务类型，多选后批量绑定。
+354	布尔字段	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	字段库显示字段类型和已绑定的可见任务类型。
+354	绑定任务类型	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	字段库显示字段类型和已绑定的可见任务类型。
+354	保存字段	implemented	OrganizationFieldAttachDialog.tsx; src/team/store.ts; test/organization-field-attach.test.mjs	字段库显示字段类型和已绑定的可见任务类型。
+355	显示布尔字段	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	列出尚未填写且已启用的任务字段，选择后打开编辑。
+355	选择是	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	列出尚未填写且已启用的任务字段，选择后打开编辑。
+355	选择否	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	列出尚未填写且已启用的任务字段，选择后打开编辑。
+355	重开后查看	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	列出尚未填写且已启用的任务字段，选择后打开编辑。
+356	显示布尔字段	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	ReUI 单选菜单提供是、否、未设置。
+356	选择是	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	ReUI 单选菜单提供是、否、未设置。
+356	选择否	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	ReUI 单选菜单提供是、否、未设置。
+356	重开后查看	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	ReUI 单选菜单提供是、否、未设置。
+357	显示布尔字段	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	选择值后按任务版本直接保存，属性区显示当前值。
+357	选择是	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	选择值后按任务版本直接保存，属性区显示当前值。
+357	选择否	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	选择值后按任务版本直接保存，属性区显示当前值。
+357	重开后查看	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	选择值后按任务版本直接保存，属性区显示当前值。
+358	显示布尔字段	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	重开后展示此前保存的布尔值。
+358	选择是	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	重开后展示此前保存的布尔值。
+358	选择否	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	重开后展示此前保存的布尔值。
+358	重开后查看	implemented	TaskDetails.tsx; TaskInlineField.tsx; test/boolean-field-source.test.mjs	重开后展示此前保存的布尔值。
+359	任务状态触发	implemented	test/remote-automation.test.mjs	分拣标记重复遵守当前任务类型可用状态。使用备用取消状态时，精确匹配重复状态的规则不会入队。
+359	目标状态选择	implemented	src/renderer/src/Operations.tsx	显示空间的状态名称，保存状态 ID。
+359	分拣标记重复	implemented	test/remote-automation.test.mjs	本机团队服务验证标记和关联来源任务，并验证准确触发。
+360	查看运行记录	implemented	src/renderer/src/Operations.tsx	
+360	暂停自动化	implemented	src/renderer/src/Operations.tsx	
+360	恢复自动化	implemented	src/renderer/src/Operations.tsx	
+360	立即运行	implemented	src/renderer/src/Operations.tsx	
+361	查看运行记录	implemented	src/renderer/src/Operations.tsx	
+361	暂停自动化	implemented	src/renderer/src/Operations.tsx	
+361	恢复自动化	implemented	src/renderer/src/Operations.tsx	
+361	立即运行	implemented	src/renderer/src/Operations.tsx	
+363	查看运行记录	implemented	src/renderer/src/Operations.tsx	
+363	暂停自动化	implemented	src/renderer/src/Operations.tsx	
+363	恢复自动化	implemented	src/renderer/src/Operations.tsx	
+363	立即运行	implemented	src/renderer/src/Operations.tsx	
+364	查看运行记录	implemented	src/renderer/src/Operations.tsx	
+364	暂停自动化	implemented	src/renderer/src/Operations.tsx	
+364	恢复自动化	implemented	src/renderer/src/Operations.tsx	
+364	立即运行	implemented	src/renderer/src/Operations.tsx	
+360	待调度与运行记录	implemented	src/renderer/src/Operations.tsx; test/remote-automation.test.mjs	待调度数量来自实际事件，运行记录显示已开始的运行。
+361	全局暂停保留触发器开关	implemented	src/renderer/src/Operations.tsx; test/automation-triggers.test.mjs	规则暂停与触发器设置独立显示。
+363	待调度与运行记录	implemented	src/renderer/src/Operations.tsx; test/remote-automation.test.mjs	离线事件保留并可在恢复连线后领取。
+364	全局暂停保留触发器开关	implemented	src/renderer/src/Operations.tsx; test/automation-triggers.test.mjs	可独立暂停触发器，保留仍匹配其他启用条件的排队事件。
+362	编辑触发规则	implemented	src/renderer/src/Operations.tsx	
+362	选择目标状态	implemented	src/renderer/src/Operations.tsx	
+362	保存规则	implemented	src/renderer/src/Operations.tsx	
+365	五种专项状态	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-inline-status.test.mjs	待整理、计划中、进行中、已完成与已取消，使用版本校验。
+365	专项优先级与负责人	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-metadata.test.mjs; test/epic-properties.test.mjs	概览属性直改，保留其他属性及任务。
+365	概览与任务切换	implemented	src/renderer/src/ProjectPlanning.tsx	概览展示进度与分布，任务页显示关联任务。
+366	完成专项后查看概览	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-inline-status.test.mjs	专项状态和任务实际进度分别展示。
+366	专项标签	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-properties.test.mjs	使用主空间的标签及单选分组规则。
+366	新建或关联已有任务	implemented	src/renderer/src/ProjectPlanning.tsx	概览操作使用已关联且可写的空间范围。
+366	分布与进度	implemented	src/renderer/src/ProjectPlanning.tsx	按处理人、任务标签或迭代查看可见任务的完成计数。
+366	收藏专项	implemented	src/renderer/src/ProjectPlanning.tsx; src/renderer/src/favorites.ts	当前客户端按账号和组织保存专项收藏。
+367	更多操作	implemented	src/renderer/src/ProjectPlanning.tsx	从概览或表格行打开 ReUI 菜单。
+367	复制链接	implemented	src/shared/task-deep-link.ts; test/epic-deep-link.test.mjs	可从搜索框和系统打开，按专项可见空间定位。
+367	确认删除专项	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-delete.test.mjs	检查版本与受影响任务权限，确认后保留任务。
+368	专项表格	implemented	src/renderer/src/ProjectPlanning.tsx	列出名称、状态、优先级、进度、负责人和创建日期。
+368	新建专项	implemented	src/renderer/src/ProjectPlanning.tsx; test/epic-metadata.test.mjs	当前空间创建，记录实际创建时间。
+368	打开专项	implemented	src/renderer/src/ProjectPlanning.tsx	从表格名称或操作菜单进入专项详情。
+369	跨空间添加专项	implemented	ProjectPlanning.tsx; src/team/project.ts; test/team.test.mjs	概览搜索并添加可写空间，在目标空间关联任务。
+375	创建任务状态	implemented	src/renderer/src/ProjectPlanning.tsx	组织管理员可在目标分组新增状态。
+375	状态名称与翻译	implemented	src/renderer/src/ProjectPlanning.tsx	中文与英文可自定义显示名称。
+375	描述	implemented	src/renderer/src/ProjectPlanning.tsx	描述保存在组织状态定义。
+375	状态颜色	implemented	src/renderer/src/ProjectPlanning.tsx	支持预览及校验六位十六进制颜色。
+375	状态分组	implemented	src/renderer/src/ProjectPlanning.tsx	使用空间工作流认可的状态组。
+375	取消与保存	implemented	src/renderer/src/OrganizationTaskDefaults.tsx	保存组织定义后打开类型绑定。
+376	创建后绑定任务类型	implemented	src/renderer/src/OrganizationStatusAttachDialog.tsx	按可管理空间列出任务类型。
+376	搜索空间或任务类型	implemented	src/renderer/src/OrganizationStatusAttachDialog.tsx	可按名称筛选空间或任务类型。
+376	暂不添加	implemented	src/renderer/src/OrganizationStatusAttachDialog.tsx	保留已创建状态，可从行菜单重新打开。
+377	空间分组与多选任务类型	implemented	src/renderer/src/OrganizationStatusAttachDialog.tsx	可按空间勾选或仅选择单个类型。
+377	提交选择	implemented	test/organization-status-attach.test.mjs	跨空间检查权限与修订后整批提交。
+378	状态与任务类型使用数量	implemented	src/renderer/src/ProjectPlanning.tsx; src/renderer/src/OrganizationStatusUsageDialog.tsx	统计当前可见任务及启用类型。可打开按空间分组的类型详情并跳转工作流。
+378	确认绑定结果	implemented	src/renderer/src/OrganizationTaskDefaults.tsx	提交后显示实际新增绑定数量。
+353	搜索空间或任务类型	implemented	OrganizationFieldAttachDialog.tsx	可搜索空间名称和类型名称，支持按组选择。
+353	暂不添加到任务类型	implemented	OrganizationFieldAttachDialog.tsx	关闭后保留已创建字段，之后仍可从字段菜单绑定。

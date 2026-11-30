@@ -1,0 +1,12 @@
+.reui-time-field { display: inline-flex; align-items: center; min-width: 0; width: 100%; gap: 3px; }
+.reui-time-field > input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+.reui-time-field > button { flex: none; padding: 5px; }
+.reui-time-popup { width: 180px; max-width: calc(100vw - 16px); padding: 8px; }
+.reui-time-columns { display: flex; gap: 8px; }
+.reui-time-column { flex: 1; min-width: 0; text-align: center; font-size: 12px; color: var(--muted); }
+.reui-time-column [role='listbox'] { height: 160px; overflow-y: auto; overscroll-behavior: contain; outline: none; margin-top: 5px; }
+.reui-time-column [role='listbox']:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 5px; }
+.reui-time-column [role='option'] { display: grid; place-items: center; height: 32px; cursor: pointer; border-radius: 5px; color: var(--text); font-variant-numeric: tabular-nums; }
+.reui-time-column [role='option']:hover { background: var(--inset); }
+.reui-time-column [role='option'][aria-selected='true'] { background: var(--accent); color: var(--accent-foreground, white); }
+.reui-time-footer { display: flex; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); margin-top: 7px; padding-top: 7px; }

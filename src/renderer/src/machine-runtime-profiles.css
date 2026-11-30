@@ -1,0 +1,29 @@
+.machine-runtime-profiles { display: grid; gap: 10px; }
+.machine-runtime-profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; }
+.machine-runtime-profile + .machine-runtime-profile { border-top: 1px solid var(--line); }
+.machine-runtime-profile-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--muted); background: var(--inset); }
+.machine-runtime-profile-copy { display: grid; gap: 4px; min-width: 0; }
+.machine-runtime-profile-copy > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.machine-runtime-profile-copy strong, .machine-runtime-profile-copy small { overflow-wrap: anywhere; }
+.machine-runtime-profile-copy small, .machine-runtime-profile-copy code { color: var(--muted); }
+.machine-runtime-profile-copy code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.machine-runtime-directory-trigger.reui-button { width: 100%; justify-content: space-between; }
+.machine-runtime-directory { width: min(370px, calc(100vw - 24px)); padding: 0; overflow: hidden; }
+.machine-runtime-directory-list { display: grid; gap: 1px; max-height: min(390px, 52vh); padding: 5px; overflow: auto; }
+.machine-runtime-directory-row { display: flex; align-items: center; gap: 9px; padding: 6px 8px; min-height: 32px; }
+.machine-runtime-directory-row > span:first-of-type { flex: 1; }
+.machine-runtime-directory-row small { display: block; color: var(--muted); }
+.machine-runtime-directory-row.reui-button { justify-content: flex-start; text-align: start; }
+.machine-runtime-directory-footer { padding: 5px; border-top: 1px solid var(--line); }
+.machine-runtime-directory-footer .reui-button { width: 100%; }
+.modal.machine-runtime-dialog { width: min(560px, calc(100vw - 32px)); }
+.machine-runtime-form { display: grid; gap: 13px; }
+.machine-runtime-form p { margin: 0; }
+.machine-runtime-icon-field { display: flex; align-items: center; gap: 10px; }
+.machine-runtime-field { display: grid; gap: 6px; min-width: 0; }
+.machine-runtime-field > label { font-weight: 500; }
+.machine-runtime-field > small { color: var(--muted); }
+.machine-runtime-field .reui-select-trigger, .machine-runtime-field .reui-textarea { width: 100%; }
+.machine-runtime-command { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.machine-runtime-command > .reui-input { width: 100%; min-width: 0; }
+.machine-runtime-form .team-actions { margin-top: 3px; }

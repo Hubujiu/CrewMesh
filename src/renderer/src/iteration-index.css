@@ -1,0 +1,32 @@
+.iteration-index { width: 100%; min-width: 0; }
+.iteration-index-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.iteration-index-search { display: flex; align-items: center; min-width: 140px; gap: 6px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); }
+.iteration-index-search input { height: 30px; padding: 4px 2px; border: 0; background: transparent; }
+.iteration-index-search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.iteration-index-search input:focus-visible { outline: 0; }
+.iteration-index-table { min-width: 612px; border-collapse: collapse; font-size: 13px; }
+.iteration-index-table [data-slot='table-head'] { height: 38px; background: var(--inset); }
+.iteration-index-table [data-slot='table-cell'] { padding: 10px 16px; }
+.iteration-index-name { max-width: 260px; display: flex; justify-content: start; gap: 7px; min-width: 0; text-align: start; }
+.iteration-index-name svg { flex: none; color: var(--accent-ink); }
+.iteration-index-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iteration-index-dates, .iteration-index-progress { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.iteration-index-progress { min-width: 100px; display: flex; align-items: center; gap: 8px; }
+.iteration-index-progress [data-slot='progress'] { flex: 1; }
+.iteration-index-actions { width: 42px; }
+.iteration-index-title { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.iteration-index-title > span { flex: none; font-size: 11px; font-variant-numeric: tabular-nums; }
+.iteration-index-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: clamp(210px, 68vh, 620px);
+  gap: 12px;
+  padding: 16px;
+}
+.iteration-index-empty p { margin: 0; font-weight: 600; }
+.iteration-list-filter { display: grid; gap: 8px; width: min(230px, calc(100vw - 24px)); padding: 10px; }
+.iteration-list-filter fieldset { display: grid; gap: 4px; min-width: 0; margin: 0; border: 0; padding: 0; }
+.iteration-list-filter legend { padding: 0 0 4px; color: var(--muted); font-size: 12px; }
+.iteration-list-filter label { min-height: 26px; padding: 2px 3px; cursor: pointer; }
+.iteration-list-filter .reui-button { justify-self: start; }

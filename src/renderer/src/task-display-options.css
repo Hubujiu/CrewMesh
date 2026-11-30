@@ -1,0 +1,34 @@
+.task-display-tools { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.task-display-anchor.secondary-button { min-height: 32px; gap: 5px; }
+.task-display-panel {
+  width: min(326px, calc(100vw - 24px)); max-width: none; max-height: min(650px, var(--radix-popover-content-available-height), calc(100dvh - 24px)); overflow: hidden;
+  padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 28px #172c4526; font-size: 13px;
+}
+.task-display-panel { display: flex; flex-direction: column; }
+.task-display-panel > header, .task-display-panel > footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; flex: none; }
+.task-display-panel > header { border-bottom: 1px solid var(--line); }
+.task-display-panel > header .icon-button { width: 28px; height: 28px; }
+.task-display-panel > footer { border-top: 1px solid var(--line); }
+.task-display-fields { overflow: auto; min-height: 0; }
+.task-display-fields > section { display: grid; gap: 7px; padding: 10px 12px; }
+.task-display-fields > section:empty { display: none; }
+.task-display-fields > section + section { border-top: 1px solid var(--line); }
+.task-display-fields section label { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 28px; }
+.task-display-fields section [data-slot='select-trigger'] { max-width: 62%; }
+.task-display-fields section label span { flex: none; }
+.task-display-fields section input { accent-color: var(--accent); }
+.task-display-sort { display: flex; gap: 6px; align-items: center; }
+.task-display-sort label { flex: 1; }
+.task-display-layouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 10px 12px 3px; }
+.task-display-layouts button, .task-display-properties button {
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 29px;
+  padding: 3px 7px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--surface);
+}
+.task-display-properties { display: flex; flex-wrap: wrap; gap: 5px; }
+.task-display-properties button { min-height: 25px; font-size: 12px; }
+.task-display-layouts button:hover, .task-display-properties button:hover { background: var(--hover); }
+.task-display-layouts button[aria-pressed='true'], .task-display-properties button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); }
+@media (max-width: 440px) {
+  .task-display-anchor > span { display: none; }
+}

@@ -1,0 +1,3 @@
+.team-row.jira-cloud-connection { flex-wrap: wrap; }
+.jira-cloud-connection > div.jira-cloud-account { flex: 1 1 130px; }
+.jira-cloud-connection > div.team-inline { max-width: 100%; flex-wrap: wrap; }

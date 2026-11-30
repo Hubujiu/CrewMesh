@@ -1,0 +1,131 @@
+.modal.network-proxy-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 38px);
+  overflow: hidden;
+}
+
+.network-proxy-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.network-proxy-body {
+  display: grid;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 2px 12px;
+}
+
+.network-proxy-body > p {
+  line-height: 1.55;
+}
+
+.network-proxy-body [role='radiogroup'] {
+  display: grid;
+  gap: 8px;
+}
+
+.network-proxy-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.network-proxy-choice:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.network-proxy-choice:has([aria-checked='true']) {
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+  background: var(--accent-soft);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.network-proxy-choice [role='radio'] {
+  margin-top: 2px;
+}
+
+.network-proxy-choice span {
+  display: grid;
+  gap: 3px;
+}
+
+.network-proxy-choice strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.network-proxy-choice small,
+.network-proxy-address small,
+.network-proxy-notice small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.network-proxy-address {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink);
+}
+
+.network-proxy-address small {
+  font-weight: 400;
+}
+
+.network-proxy-footer {
+  flex: none;
+  margin-top: 4px;
+  border-top: 1px solid var(--divider-subtle);
+  padding-top: 14px;
+}
+
+.network-proxy-footer > :first-child {
+  margin-inline-end: auto;
+}
+
+.network-proxy-notice {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--success, #059669) 28%, var(--line));
+  border-radius: 10px;
+  background: var(--success-soft, color-mix(in srgb, #10b981 9%, var(--surface)));
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.network-proxy-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.network-proxy-notice { block-size: 4.5em; overflow: auto; }
+.network-proxy-notice p { margin: 0; overflow-wrap: anywhere; }
+
+.network-proxy-notice.team-error {
+  border-color: color-mix(in srgb, var(--error) 28%, var(--line));
+  background: var(--error-surface, color-mix(in srgb, var(--error) 8%, var(--surface)));
+}
+
+.network-proxy-notice small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,5 @@
+.reui-date-field { display: inline-flex; align-items: center; max-width: 100%; min-width: 0; gap: 3px; }
+.reui-date-field > input { min-width: 0; width: 100%; }
+.reui-date-field > input::-webkit-calendar-picker-indicator { display: none; }
+.reui-date-field > button { flex: none; padding: 5px; }
+.reui-date-popup { padding: 0; width: min(270px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 32px #0003; }

@@ -1,0 +1,544 @@
+/* Unified sticky elevation & horizontal/vertical edge-fade system across CrewMesh */
+:root {
+  --sticky-surface: color-mix(in srgb, var(--card, var(--surface)) 92%, transparent);
+  --sticky-modal-surface: color-mix(in srgb, var(--surface) 94%, transparent);
+  --sticky-hairline: var(--line);
+  --sticky-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.16), 0 2px 5px -2px rgba(15, 23, 42, 0.06);
+  --sticky-shadow-x: 8px 0 16px -10px rgba(15, 23, 42, 0.16), 2px 0 5px -2px rgba(15, 23, 42, 0.06);
+  --scroll-fade-size: 32px;
+  --scroll-fade-size-y: 20px;
+  --scroll-fade-surface: rgba(15, 23, 42, 0.09);
+}
+
+:root[data-theme]:not([data-theme='light']) {
+  --sticky-surface: color-mix(in srgb, var(--card, var(--surface)) 92%, transparent);
+  --sticky-modal-surface: color-mix(in srgb, var(--surface) 94%, transparent);
+  --sticky-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.52), 0 2px 6px -2px rgba(0, 0, 0, 0.32);
+  --sticky-shadow-x: 10px 0 20px -8px rgba(0, 0, 0, 0.52), 2px 0 6px -2px rgba(0, 0, 0, 0.32);
+  --scroll-fade-surface: rgba(0, 0, 0, 0.34);
+}
+
+/* ==========================================================================
+   1. HORIZONTAL OVERFLOW -> EDGE FADE MASKS (no hard clipping, hints scroll)
+   ========================================================================== */
+
+[data-scroll-fade-x='right'] {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - var(--scroll-fade-size)), transparent 100%);
+}
+
+[data-scroll-fade-x='left'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 var(--scroll-fade-size), #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 var(--scroll-fade-size), #000 100%);
+}
+
+[data-scroll-fade-x='both'] {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--scroll-fade-size),
+    #000 calc(100% - var(--scroll-fade-size)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--scroll-fade-size),
+    #000 calc(100% - var(--scroll-fade-size)),
+    transparent 100%
+  );
+}
+
+/* Bordered horizontal containers (code blocks, framed tables): inner edge fade preserves crisp outer border */
+[data-scroll-fade-x-bordered='right'] {
+  box-shadow: inset -24px 0 18px -16px var(--scroll-fade-surface);
+}
+[data-scroll-fade-x-bordered='left'] {
+  box-shadow: inset 24px 0 18px -16px var(--scroll-fade-surface);
+}
+[data-scroll-fade-x-bordered='both'] {
+  box-shadow:
+    inset 24px 0 18px -16px var(--scroll-fade-surface),
+    inset -24px 0 18px -16px var(--scroll-fade-surface);
+}
+
+/* Containers with frozen sticky left columns (.task-table-wrap, .task-timeline-scroll) */
+.task-table-wrap[data-scroll-edge-right='true'],
+.task-timeline-scroll[data-scroll-edge-right='true'] {
+  box-shadow: inset -24px 0 18px -16px var(--scroll-fade-surface);
+}
+
+.task-table-wrap[data-sticky-scrolled-x='true'] .task-table .task-table-identity,
+.task-timeline-scroll[data-sticky-scrolled-x='true'] :is(.task-timeline-corner, .task-timeline-group, .task-timeline-task) {
+  box-shadow: 1px 0 0 var(--sticky-hairline), var(--sticky-shadow-x);
+}
+
+/* Vertical edge fades for compact menu/listbox popovers without a fixed top bar */
+[data-scroll-fade-y='bottom'],
+[data-scroll-fade-bottom='true'] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--scroll-fade-size-y)), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--scroll-fade-size-y)), transparent 100%);
+}
+[data-scroll-fade-y='top'] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 var(--scroll-fade-size-y), #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 var(--scroll-fade-size-y), #000 100%);
+}
+[data-scroll-fade-y='both'] {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--scroll-fade-size-y),
+    #000 calc(100% - var(--scroll-fade-size-y)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--scroll-fade-size-y),
+    #000 calc(100% - var(--scroll-fade-size-y)),
+    transparent 100%
+  );
+}
+
+/* Horizontal-scroll-ready tab bars & filter strips: stay single-line and fade cleanly when width is tight */
+:is(
+  .reui-segmented-toggle[data-layout='inline'],
+  .project-tabs,
+  .agent-detail-tabs,
+  .team-tabs:not(.organization-member-tabs)
+) {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+
+:is(
+  .reui-segmented-toggle[data-layout='inline'],
+  .project-tabs,
+  .agent-detail-tabs,
+  .team-tabs:not(.organization-member-tabs)
+)::-webkit-scrollbar {
+  display: none;
+}
+
+:is(
+  .reui-segmented-toggle[data-layout='inline'],
+  .project-tabs,
+  .agent-detail-tabs,
+  .team-tabs:not(.organization-member-tabs)
+) > :is(button, a) {
+  flex: none;
+  white-space: nowrap;
+}
+
+.project-bulk {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.project-bulk::-webkit-scrollbar {
+  display: none;
+}
+.project-bulk > * {
+  flex-shrink: 0;
+}
+
+/* Hover-revealed clickable left/right arrows positioned over horizontally faded edges */
+.scroll-x-arrow.reui-button {
+  position: fixed;
+  z-index: 10020;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--line));
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.08);
+  transform: translateY(-50%);
+  animation: scroll-x-arrow-in 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+.scroll-x-arrow.reui-button[data-compact='true'] {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+.scroll-x-arrow.reui-button:hover {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line-strong, var(--line)));
+  color: var(--accent);
+  box-shadow: 0 6px 18px -2px rgba(15, 23, 42, 0.2), 0 2px 5px rgba(15, 23, 42, 0.1);
+}
+.scroll-x-arrow.reui-button:active {
+  transform: translateY(-50%) scale(0.94);
+}
+:root[data-theme]:not([data-theme='light']) .scroll-x-arrow.reui-button {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+@keyframes scroll-x-arrow-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* ==========================================================================
+   2. VERTICAL OVERFLOW -> STICKY ELEVATION (pinned top bar + hairline + shadow)
+   ========================================================================== */
+
+/* Shared transition for all fixed & sticky top bars */
+:is(
+  .workspace-header,
+  .sidebar-header,
+  .product-chat-directory-modes,
+  .dm-header,
+  .destination-space-header,
+  .project-header,
+  .project-navigation,
+  .project-toolbar,
+  .project-detail-toolbar,
+  .agent-editor-header,
+  .agent-detail-tabs,
+  .modal > .modal-heading,
+  .global-search-controls,
+  .reui-command-input,
+  .model-list-header,
+  .task-filter-heading,
+  .task-display-panel > header,
+  .task-create-modes,
+  .team-page > .team-page-heading,
+  .ecosystem-page > .ecosystem-toolbar,
+  .agent-library > .agent-library-header,
+  .agent-library > .agent-member-header,
+  .product-document-sidebar > .product-document-head,
+  .product-document-main article > .team-page-heading,
+  .project-column > header,
+  .task-list-group > h2,
+  .task-timeline-calendar,
+  .task-timeline-corner,
+  [data-slot='table-wrapper'] thead,
+  .task-table thead
+) {
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+/* 2a. Fixed flex/grid top bars elevate with hairline + soft shadow when the list beneath scrolls */
+:is(
+  .workspace-header,
+  .sidebar-header,
+  .dm-header,
+  .destination-space-header,
+  .project-header,
+  .project-navigation,
+  .project-toolbar,
+  .project-detail-toolbar,
+  .agent-editor-header,
+  .agent-detail-tabs,
+  .global-search-controls,
+  .reui-command-input,
+  .model-list-header,
+  .task-filter-heading,
+  .task-display-panel > header,
+  .task-create-modes
+) {
+  position: relative;
+  z-index: 4;
+}
+
+:is(
+  .workspace-header,
+  .sidebar-header,
+  .dm-header,
+  .destination-space-header,
+  .project-header,
+  .project-navigation,
+  .project-toolbar,
+  .project-detail-toolbar,
+  .agent-editor-header,
+  .agent-detail-tabs,
+  .global-search-controls,
+  .reui-command-input,
+  .model-list-header,
+  .task-filter-heading,
+  .task-display-panel > header,
+  .task-create-modes
+)[data-sticky-elevated='true'] {
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+/* Sidebar header stays full-bleed so elevating on scroll causes zero layout shift */
+.sidebar > .sidebar-header {
+  margin-inline: calc(var(--sidebar-inline-padding, 12px) * -1);
+  padding-inline: calc(var(--sidebar-inline-padding, 12px) + 6px) var(--sidebar-inline-padding, 12px);
+  padding-bottom: 6px;
+  margin-bottom: 0;
+}
+
+.sidebar > .sidebar-header[data-sticky-elevated='true'] {
+  background: color-mix(in srgb, var(--sidebar) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.product-chat-directory-modes[data-sticky-elevated='true'] {
+  position: relative;
+  z-index: 4;
+  box-shadow: var(--sticky-shadow);
+}
+
+.multiple-assignee-popover > [data-slot='input'][data-sticky-elevated='true'] {
+  position: relative;
+  z-index: 4;
+  box-shadow: var(--sticky-shadow);
+}
+
+/* 2b. Modal dialogs: .modal-heading pins to top on scrolling modals and elevates on both self-scroll & child-scroll */
+dialog.modal:has(> .modal-heading):not(.machine-agent-detail) {
+  padding-top: 0;
+}
+
+.modal > .modal-heading {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  width: auto;
+  margin: 0 -20px 14px;
+  padding: 16px 20px 13px;
+  background: var(--sticky-modal-surface);
+  backdrop-filter: blur(10px);
+}
+
+.modal.agent-create-dialog > .modal-heading {
+  margin: 0 -20px 14px;
+  padding: 18px 20px 14px;
+}
+
+.modal.assistant-profile-panel > .modal-heading {
+  margin: 0 -16px 12px;
+  padding: 15px 16px 12px;
+}
+
+.modal.machine-run-detail > .modal-heading {
+  margin: 0 -18px 14px;
+  padding: 16px 18px 13px;
+}
+
+.modal.machine-agent-detail > .modal-heading {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.modal > .modal-heading:is([data-sticky-elevated='true'], [data-sticky-stuck='true']),
+.modal[data-scrolled-top='true'] > .modal-heading {
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+/* 2c. Single-container scrolling pages: sticky page headers & toolbars (zero top padding on scroll container instead of negative sticky margin-top so headers never overlap content below) */
+.team-page:has(> .team-page-heading:first-child),
+.product-document-main:has(> article > .team-page-heading:first-child),
+.agent-library:has(> .agent-library-header:first-child, > .agent-member-header:first-child),
+.product-document-sidebar:has(> .product-document-head:first-child) {
+  padding-top: 0;
+}
+
+.team-page > .team-page-heading {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  padding-block: 14px 12px;
+  margin-block: 0 12px;
+  margin-inline: auto;
+  background: var(--sticky-surface);
+  backdrop-filter: blur(10px);
+}
+
+.team-page > .team-page-heading:first-child {
+  padding-block-start: 24px;
+}
+
+.team-page.product-inbox-page > .team-page-heading:first-child {
+  padding-block: 18px 10px;
+}
+
+.product-document-main article > .team-page-heading {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  padding-block: clamp(14px, 2.5vw, 24px) 12px;
+  margin-block: 0 12px;
+  margin-inline: 0;
+  padding-inline: 0;
+  background: var(--sticky-surface);
+  backdrop-filter: blur(10px);
+}
+
+.ecosystem-page > .ecosystem-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  padding-block: 10px;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  background: var(--sticky-surface);
+  backdrop-filter: blur(10px);
+}
+
+.agent-library > .agent-library-header,
+.agent-library > .agent-member-header {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  padding-block: clamp(18px, 2.8cqw, 30px) 12px;
+  margin-block-start: 0;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  background: var(--sticky-surface);
+  backdrop-filter: blur(10px);
+}
+
+.product-document-sidebar > .product-document-head {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  margin: 0 -12px 12px;
+  padding: 16px 12px 10px;
+  background: color-mix(in srgb, var(--surface-subtle) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+:is(
+  .team-page > .team-page-heading,
+  .product-document-main article > .team-page-heading,
+  .ecosystem-page > .ecosystem-toolbar,
+  .agent-library > .agent-library-header,
+  .agent-library > .agent-member-header,
+  .product-document-sidebar > .product-document-head
+)[data-sticky-stuck='true'] {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+/* 2d. Board columns, task list groups, timeline header, and all table headers */
+.project-column > header {
+  margin-inline: -9px;
+  padding-inline: 11px;
+  background: color-mix(in srgb, var(--sidebar) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.project-column > header[data-sticky-stuck='true'],
+.project-column[data-scrolled-top='true'] > header {
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+.task-list-group > h2 {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.task-list-group > h2[data-sticky-stuck='true'] {
+  border-color: var(--sticky-hairline);
+  background: var(--sticky-surface);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sticky-shadow);
+}
+
+.task-timeline-scroll[data-scrolled-top='true'] :is(.task-timeline-calendar, .task-timeline-corner) {
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+/* All tables: sticky thead th with elevated hairline + soft shadow when scrolling vertically */
+:where([data-slot='table-wrapper'] thead th, .task-table thead th, .product-table thead th) {
+  background: var(--sidebar);
+}
+
+[data-slot='table-wrapper'] thead th,
+.task-table thead th,
+.product-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.task-table thead .task-table-identity {
+  z-index: 3;
+}
+
+.task-table thead .task-table-key-column {
+  z-index: 4;
+}
+
+[data-slot='table-wrapper'][data-scrolled-top='true'] thead,
+.task-table-wrap[data-scrolled-top='true'] .task-table thead,
+.product-table-wrap[data-scrolled-top='true'] .product-table thead {
+  position: relative;
+  z-index: 3;
+}
+
+[data-slot='table-wrapper'][data-scrolled-top='true'] thead th,
+.task-table-wrap[data-scrolled-top='true'] .task-table thead th,
+.product-table-wrap[data-scrolled-top='true'] .product-table thead th {
+  box-shadow: inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow);
+}
+
+.task-table-wrap[data-scrolled-top='true'][data-sticky-scrolled-x='true'] .task-table thead .task-table-identity {
+  box-shadow: 1px 0 0 var(--sticky-hairline), inset 0 -1px 0 var(--sticky-hairline), var(--sticky-shadow), var(--sticky-shadow-x);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-x-arrow.reui-button {
+    animation: none;
+    transition: none;
+  }
+  :is(
+    .workspace-header,
+    .sidebar-header,
+    .product-chat-directory-modes,
+    .dm-header,
+    .destination-space-header,
+    .project-header,
+    .project-navigation,
+    .project-toolbar,
+    .project-detail-toolbar,
+    .agent-editor-header,
+    .agent-detail-tabs,
+    .modal > .modal-heading,
+    .global-search-controls,
+    .reui-command-input,
+    .model-list-header,
+    .task-filter-heading,
+    .task-display-panel > header,
+    .task-create-modes,
+    .team-page > .team-page-heading,
+    .ecosystem-page > .ecosystem-toolbar,
+    .agent-library > .agent-library-header,
+    .agent-library > .agent-member-header,
+    .product-document-sidebar > .product-document-head,
+    .product-document-main article > .team-page-heading,
+    .project-column > header,
+    .task-list-group > h2,
+    .task-timeline-calendar,
+    .task-timeline-corner,
+    [data-slot='table-wrapper'] thead,
+    .task-table thead
+  ) {
+    transition: none;
+  }
+}

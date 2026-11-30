@@ -1,0 +1,32 @@
+.codex-settings-actions, .codex-model { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.codex-settings-card { min-width: 0; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-panel, 14px); background: var(--card); box-shadow: var(--shadow-card); }
+.codex-settings-card > * + * { border-top: 1px solid var(--line); }
+.codex-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; font-size: 13px; }
+.codex-settings-row > div:first-child { min-width: 0; }
+.codex-path { overflow-wrap: anywhere; }
+.codex-settings-section { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 14px 0; font-size: 13px; }
+.codex-settings-section .machine-note { margin: 0; }
+.codex-setting-inputs { display: flex; width: 100%; gap: 8px; align-items: center; }
+.codex-setting-inputs > input, .codex-setting-inputs > [data-slot="select-trigger"] { min-width: 0; flex: 1; }
+.codex-settings-save { padding: 14px 0; }
+@media (max-width: 600px) { .codex-settings-row, .codex-setting-inputs { flex-wrap: wrap; } .codex-setting-inputs > input, .codex-setting-inputs > [data-slot="select-trigger"] { flex-basis: 100%; } }
+
+.codex-paste { width: 100%; }
+.codex-paste-editor { display: grid; gap: 8px; margin-top: 8px; justify-items: start; }
+.codex-paste-editor label { display: grid; gap: 6px; width: 100%; }
+.codex-paste-editor textarea { width: 100%; resize: vertical; }
+.codex-paste-editor p { margin: 0; }
+
+.copilot-install { display: grid; justify-items: start; gap: 10px; margin-block: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-panel, 14px); background: var(--card); box-shadow: var(--shadow-card); font-size: 13px; }
+.copilot-install :is(h4, p) { margin: 0; }
+.copilot-install h4 { font-size: 14px; }
+.copilot-install-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
+.copilot-install-tabs button[aria-pressed='true'] { background: var(--surface); box-shadow: 0 1px 2px #252b341f; }
+.copilot-install .machine-copy { width: 100%; }
+.copilot-install-options { width: 100%; border-block: 1px solid var(--line); padding-block: 4px; }
+.copilot-install-toggle { width: 100%; justify-content: space-between; }
+.copilot-install-toggle[data-state='open'] svg { transform: rotate(180deg); }
+.copilot-install-options-content { padding: 6px 0 0; }
+.copilot-install-options-content .machine-copy { margin: 8px 0 0; }
+
+.modal.copilot-runtime-dialog[open] { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; }

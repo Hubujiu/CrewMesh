@@ -1,0 +1,12 @@
+node_modules/
+out/
+release/
+team-data/
+.playwright-cli/
+output/
+*.log
+.env
+.env.*
+!.env.example
+/tls/
+/backup/

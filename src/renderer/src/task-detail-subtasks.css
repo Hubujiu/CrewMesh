@@ -1,0 +1,8 @@
+.task-subtask-status, .task-parent-status { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; }
+.task-parent-status { color: var(--muted); font-size: 11px; }
+.project-subtask-row .task-type-icon-mark { flex: none; }
+.task-parent-card { display: grid; gap: 5px; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.task-parent-card h3 { margin: 0; font-size: 12px; font-weight: 640; }
+.task-parent-card .task-parent-card-link { height: auto; min-height: 36px; background: transparent; }
+.task-parent-card-identity { flex: 1; display: grid; min-width: 0; text-align: start; }
+.task-parent-card-identity small, .task-parent-card-identity strong { overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,44 @@
+.machine-info-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0 16px;
+}
+
+.machine-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 50px;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.machine-info-row + .machine-info-row { border-top: 1px solid var(--line); }
+.machine-info-label { display: grid; gap: 3px; }
+.machine-info-label strong { font-weight: 500; color: var(--text); }
+.machine-info-label small, .machine-visibility-menu small, .machine-space-options small { color: var(--muted); font-size: 12px; }
+.machine-info-value { color: var(--text); font-size: 13px; }
+.machine-info-inline { display: flex; gap: 8px; align-items: center; }
+.machine-visibility-menu { min-width: min(220px, calc(100vw - 16px)); }
+
+.machine-space-options {
+  display: grid;
+  gap: 2px;
+  overflow: auto;
+  max-height: 45vh;
+}
+
+.machine-space-options label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.machine-space-options label:hover { background: var(--hover); }
+.machine-visibility-menu small, .machine-space-options small { display: block; margin-top: 2px; }

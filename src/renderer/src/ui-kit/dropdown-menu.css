@@ -1,0 +1,52 @@
+.reui-dropdown-menu {
+  z-index: 10000;
+  min-width: 158px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: var(--radix-dropdown-menu-content-available-height, 75vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--line-strong, var(--line)) 82%, transparent);
+  border-radius: var(--radius-panel, 13px);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover, 0 16px 40px -8px rgba(15, 23, 42, 0.14));
+}
+.reui-dropdown-menu[data-match-trigger-width='true'] {
+  width: min(var(--radix-dropdown-menu-trigger-width), calc(100vw - 16px));
+  min-width: min(var(--radix-dropdown-menu-trigger-width), calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+}
+.reui-dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.reui-dropdown-menu-item:not([data-disabled])[data-highlighted],
+.reui-dropdown-menu-item[data-state='open'] {
+  background: var(--hover);
+}
+.reui-dropdown-menu-item[data-disabled] { opacity: .48; }
+.reui-dropdown-menu-item svg { flex: none; color: var(--muted); }
+.reui-dropdown-menu-item:not([data-disabled])[data-highlighted] svg { color: var(--ink); }
+.reui-dropdown-menu-label {
+  padding: 6px 9px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.reui-dropdown-menu-indicator { margin-inline-start: auto; color: var(--accent); flex: none; }
+.reui-dropdown-menu-radio-dot { width: 15px; height: 15px; flex: none; border: 1px solid var(--line-strong); border-radius: 50%; }
+[data-state='checked'] > .reui-dropdown-menu-radio-dot { border: 5px solid var(--ink); }
+.reui-dropdown-menu-separator { height: 1px; margin: 5px 4px; background: var(--divider-subtle, var(--line)); }

@@ -1,0 +1,4 @@
+.estimate-settings-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px; margin-top: 16px; }
+.estimate-settings-card p { margin: 4px 0 0; }
+.estimate-settings-card [data-slot="select-trigger"] { width: min(260px, 100%); flex: 0 1 260px; }
+@media (max-width: 700px) { .estimate-settings-card { align-items: stretch; flex-direction: column; gap: 12px; } .estimate-settings-card [data-slot="select-trigger"] { width: 100%; flex: initial; } }

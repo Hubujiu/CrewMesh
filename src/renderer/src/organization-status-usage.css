@@ -1,0 +1,5 @@
+.organization-status-usage { display: grid; gap: 14px; }
+.organization-status-usage p, .organization-status-usage h3 { margin: 0; }
+.organization-status-usage h3 { font-size: 14px; margin-bottom: 8px; }
+.organization-status-usage-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.organization-status-usage-types > span { display: inline-flex; align-items: center; gap: 6px; }

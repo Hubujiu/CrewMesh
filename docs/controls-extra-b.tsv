@@ -1,0 +1,113 @@
+image_id	visible_control_or_state	status	evidence_or_gap
+379	组织状态行操作	implemented	ProjectPlanning.tsx。状态行可编辑、管理绑定、同步定义和移除状态。
+379	移除状态	implemented	organization-status-delete.test.mjs。删除前检查绑定、任务、视图、默认设置与自动化引用。
+380	编辑组织状态	implemented	ProjectPlanning.tsx。使用版本保护名称、翻译、描述、颜色和分组修改。
+380	列表默认折叠	implemented	organization-status-collapse.test.mjs。可设置并同步到绑定空间。
+381	任务状态选择	implemented	TaskDetails.tsx。任务按当前类型列出可用状态。
+382	应用组织状态	implemented	organization-status-attach.test.mjs。将任务状态写入并拒绝未绑定类型使用。
+383	列表按状态分组	implemented	Tasks.tsx。列表按保存状态分组，默认折叠后可手动展开。
+384	重开任务查看状态	implemented	TaskDetails.tsx。显示任务实际保存的状态。
+385	创建数字字段	implemented	0.2.79 Windows 原生验证从组织字段库创建数字字段。
+386	创建后打开绑定	implemented	0.2.79 Windows 原生验证创建后打开跨空间类型选择。
+387	选择任务类型	implemented	0.2.79 Windows 原生验证只绑定选中的任务类型。
+388	查看绑定结果	implemented	0.2.79 Windows 原生验证保存和任务类型使用数量。
+389	任务未填数字字段	implemented	0.2.79 Windows 原生验证未填写数字字段可从更多属性打开。
+390	更多属性中的数字字段	implemented	TaskDetails.tsx。从更多属性直接打开数字字段输入。
+391	编辑数字	implemented	TaskInlineField.tsx。数字控件支持整数、小数和零，可确认保存或清除。
+392	显示保存的数字	implemented	0.2.79 Windows 原生验证 42、0 和 3.25 的保存与回显。
+393	重开任务确认数值	implemented	0.2.79 Windows 原生验证重开任务后保留数值，清除后值消失。
+394	创建多选字段	implemented	选择多选并填写字段名称。
+395	多选字段选项	implemented	可以为选项设定颜色、顺序和默认值，Windows 版已验证颜色和默认值落盘。
+396	多选字段创建结果	implemented	创建后进入可选的绑定步骤。
+397	多选字段绑定	implemented	Windows 版已验证选中的空间和任务类型实际绑定。
+398	更多属性中的多选	implemented	未填写的多选可以从更多属性打开。
+399	多选弹层	implemented	ReUI 复选框显示选项颜色及勾选状态。
+400	勾选首个选项	implemented	勾选后自动保存，选项弹层保留。
+401	勾选第二个选项	implemented	可以继续勾选第二个选项，两项均保留。
+402	重开任务核对多选	implemented	Windows 版已验证重开显示持久化选项，取消全部可以清除。
+403	创建日期字段	implemented	可以设置日期类型和选填的默认日期。
+404	日期字段绑定	implemented	Windows 版已验证日期绑定至选中的任务类型。
+405	更多属性中的日期	implemented	选择日期字段后直接显示日历。
+406	日期日历	implemented	使用 ReUI 日历，740 px 窄屏实测位于视口内。
+407	选择日期	implemented	选择自然日后立即保存，没有附加确认步骤。
+408	重开任务核对日期	implemented	Windows 版已验证重开显示实际自然日，也可通过日历清除。
+409	创建多行文本字段	implemented	以多行文本类型创建富文本字段。
+410	多行文本字段绑定	implemented	Windows 版已验证任务类型的实际绑定。
+411	更多属性中的富文本	implemented	可添加尚未填写的富文本字段。
+412	打开正文富文本编辑器	implemented	选中字段即展开正文编辑器，焦点进入编辑区。
+413	输入并保存富文本	implemented	可视化编辑内容，保存为 Markdown。
+414	重开任务核对富文本	implemented	任务重开时渲染持久化的正文富文本。
+415	选择文字和格式	implemented	Windows 版实测选择正文文字并通过工具栏应用粗体。
+416	已保存的粗体	implemented	保存后的预览显示粗体。
+417	重开任务核对粗体	implemented	Windows 版实测重打开任务时粗体格式仍保留。
+418	创建文本字段	implemented	选择文本类型、输入字段名称，可设置默认值和描述。
+419	绑定文本字段	implemented	Windows 版实测选择空间和任务类型并完成绑定。
+420	更多属性中的文本	implemented	未填写的文本字段可以从更多属性显示。
+421	属性行文本输入	implemented	打开后焦点进入 ReUI 文本框，可以直接输入。
+422	显示已保存文本	implemented	Enter 或保存按钮提交，Escape 取消。展开与收起详情保留草稿。
+423	重开任务核对文本	implemented	Windows 版实测文本保存、重开回显和清除。
+424	创建链接字段	implemented	选择链接类型，可设置网页地址作为默认值。
+425	绑定链接字段	implemented	Windows 版实测链接字段绑定到选中的任务类型。
+426	更多属性中的链接	implemented	未填写的链接字段可以从更多属性显示。
+427	属性行链接输入	implemented	直接输入无凭据的 HTTP 或 HTTPS 地址，非法值显示提示。
+428	显示已保存链接	implemented	地址保存后显示在属性行，并可通过专用按钮打开。
+429	重开任务核对链接	implemented	Windows 版实测链接保存、重开回显和清除。
+430	创建人员字段	implemented	选择成员类型，可设置可选择的对象范围。
+431	人员字段范围	implemented	支持仅成员、仅 Agent、仅小队或全部。使用者只能选择有权访问的对象。
+432	绑定人员字段	implemented	Windows 版实测人员字段绑定及范围保存。
+433	更多属性中的人员	implemented	选择空字段后直接打开 ReUI 分组搜索，无需二次打开。
+434	搜索成员、Agent 和小队	implemented	按范围分组，私有对象带标记。键盘筛选和选择可用。
+435	选择并保存人员	implemented	选择或清除立即保存。实测有权访问的未绑定 Agent 可用，任务处理人独立。
+436	重开任务核对人员	implemented	Windows 版实测选值、并发重新载入、重开和清除。
+452	bulk priority selected	implemented	0.2.84 本机验收。选中两种类型的任务后，在列表底部出现选区操作栏。
+453	bulk priority picker	implemented	0.2.84 本机验收。搜索并选择优先级，项目存储即时写入。
+454	bulk priority applied	implemented	0.2.84 本机验收。只统计实际变动的任务，重复设值保持原活动和版本。
+455	bulk priority task detail	implemented	0.2.84 本机验收。核对第一条任务详情及已保存的优先级。
+456	bulk priority second detail	implemented	0.2.84 本机验收。核对第二条任务详情及已保存的优先级。
+457	bulk due date picker	implemented	0.2.84 本机验收。日历禁选早于选区最晚开始日的日期，并提供直接输入。
+458	bulk due date applied	implemented	0.2.84 本机验收。核对写入两条任务的共同截止日期，亦可清空。
+459	bulk due date first detail	implemented	0.2.84 本机验收。核对第一条任务详情及已保存的截止日期。
+460	bulk due date second detail	implemented	0.2.84 本机验收。核对第二条任务详情及已保存的截止日期。
+461	bulk epic picker	implemented	0.2.249 Windows 实测从两条选中任务搜索可用专项，应用、批量移除并恢复关联。
+462	bulk epic applied	implemented	0.2.249 Windows 实测所选两行显示专项及精确更新数量，无关行不变。离开任务页后回执消失。
+463	bulk epic task detail	implemented	0.2.249 Windows 实测从原任务行打开详情，专项属性显示所选目标。
+464	bulk epic list progress	implemented	0.2.249 Windows 实测两项加入后，含一项原有协作任务的专项进度显示 0/3。
+465	bulk epic task list	implemented	0.2.249 Windows 实测看板和列表、折叠空列、从状态列打开预填创建表单、打开跨空间任务。服务回读验证非成员无法获取私有空间任务。
+466	bulk status picker	implemented	0.2.250 Windows 实测两种任务类型的状态交集，混合状态无勾选，相同状态标出当前值。管理员可进入状态管理。
+467	bulk status applied	implemented	0.2.250 Windows 实测关闭状态管理后恢复选区和操作焦点。应用后两条任务移入目标分组并返回准确计数。
+468	bulk status first detail	implemented	0.2.250 Windows 实测第一条任务详情显示进行中，动态显示从待开始到进行中。
+469	bulk status second detail	implemented	0.2.250 Windows 实测第二条任务详情显示进行中，动态显示从待规划到进行中。
+470	bulk assignee selected	implemented	0.2.250 Windows 实测勾选两项后从列表底部打开批量操作。
+471	bulk assignee menu	implemented	0.2.250 Windows 实测能搜索本人、普通成员、Agent、小队和取消指派，实测保存本人、Agent、小队及取消指派。
+472	bulk assignee applied	implemented	0.2.250 Windows 实测仅更新两条选中任务，计数准确。再次应用当前处理人时无新增动态。
+473	bulk assignee first detail	implemented	0.2.250 Windows 实测打开第一条任务，处理人正确，动态显示新增指派。
+474	bulk assignee second detail	implemented	0.2.250 Windows 实测打开第二条任务，动态显示替换前后处理人。团队服务重载后回读核对。
+475	blocked relation picker	implemented	0.2.251 Windows 键盘实测按编号搜索、选择被阻塞于并保存。重复关系和无源任务编辑权限的候选项不可选择，私有任务不可见。
+476	blocked relation source	implemented	0.2.251 Windows 实测被阻塞关系卡与保存回执。移除后显示新回执并将键盘焦点移回添加入口。
+477	blocked relation target	implemented	0.2.251 Windows 实测双方按阻塞方向显示并可跨空间往返。只读目标可移除来自可编辑源的关系，按 1040×720 验证最后一条移除后的回执与焦点。
+478	blocked task status picker	implemented	0.2.251 Windows 实测被阻塞时状态菜单仍可用，仅显示任务类型允许的状态，可从进行中选为已完成。
+479	blocked task marked complete	implemented	0.2.251 Windows 实测关联卡同步显示已完成，另一端任务状态保持。重载团队服务后确认关系和完成时间持久化。
+480	epic progress after task complete	implemented	0.2.249 Windows 实测从专项任务完成一项后，专项列表进度从 0/3 同步至 1/3。
+481	epic task board after completion	implemented	0.2.249 Windows 实测已完成任务进入完成列，进行中的任务保留所在列。
+482	epic overview after completion	implemented	0.2.249 Windows 实测概览进度同步显示 1/3。团队服务重载后任务归属和完成状态保留。
+483	epic distribution labels	implemented	0.2.249 Windows 实测标签分布打开对应的任务，可从筛选结果恢复完整任务范围。
+484	epic distribution iterations	implemented	0.2.249 Windows 实测跨空间同名迭代显示所属空间，分别显示 1/1 和 0/1，打开不同的任务范围。
+485	epic distribution iteration click	implemented	0.2.85 本机验收。点击迭代名进入带该筛选的任务页，可清除筛选。
+486	member field change picker	implemented	0.2.252 Windows 1040×720 实测从更多属性进入仅成员字段，全范围字段含成员、Agent 和小队，按空间与访问权限收敛。
+487	member field crew selected	implemented	0.2.252 Windows 实测按名称搜索保存小队、关闭任务后重开回显，清空字段后控件与键盘焦点留在详情。
+488	member field agent attempt	implemented	0.2.252 Windows 实测选择未绑定机器的可见 Agent。团队服务保存 Agent 标识，原任务处理人不受影响。
+489	member field agent reopened	implemented	0.2.252 Windows 退出并重启后重开任务，Agent 和成员名称及已选标记正确，服务重载后标识保留。
+490	richtext italic selection	implemented	0.2.85 本机验收。核对非空选区和格式命令。
+491	richtext italic toolbar	implemented	0.2.85 本机验收。对选中的文字应用斜体。
+492	richtext block style menu	implemented	0.2.85 本机验收。可选正文或一至六级标题。
+493	richtext italic saved	implemented	0.2.85 本机验收。验证持久化 Markdown 及预览斜体与标题。
+494	richtext italic reopened	implemented	0.2.85 本机验收。关闭详情和重启后重开，验证格式与链接保存。
+495	richtext link popover	implemented	0.2.85 本机验收。可视化地址及源码文字和地址使用 ReUI，输入、应用、取消均可用键盘并恢复焦点与选区。
+496	richtext link entered	implemented	0.2.86 本机验收。地址输入采用 ReUI，接收 HTTP 或 HTTPS 网址。
+497	richtext link applied	implemented	0.2.86 本机验收。按 Enter 应用链接并回到保留的文字选区。
+498	richtext link display	implemented	0.2.86 本机验收。保存后，预览显示链接文字与实际地址。
+499	richtext link click	implemented	0.2.86 本机验收。隔离桌面拦截系统调用，核对传递的网址。
+500	richtext list menu	implemented	0.2.86 本机验收。菜单聚合无序、有序和待办列表。键盘可选，Escape 返回触发器。
+501	richtext bullet applied	implemented	0.2.86 本机验收。作用于选中文本，回到编辑器。
+502	richtext bullet saved	implemented	0.2.86 本机验收。核对预览列表和实际保存的 Markdown。
+503	richtext bullet reopened	implemented	0.2.86 本机验收。关闭和重开任务后验证列表仍可渲染。

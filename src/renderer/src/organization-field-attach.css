@@ -1,0 +1,10 @@
+.organization-field-attach-dialog[open] { display:flex; flex-direction:column; max-height:min(650px, calc(100dvh - 36px)); overflow:hidden; }
+.organization-field-attach-dialog .modal-heading { flex:none; }
+.organization-field-attach { display:flex; flex-direction:column; gap:12px; min-width:0; min-height:0; }
+.organization-field-attach > p { color:var(--muted); margin:0; }
+.organization-field-attach > :not(.organization-field-attach-list) { flex:none; }
+.organization-field-attach-list { min-height:0; overflow:auto; display:grid; align-content:start; gap:10px; padding-inline-end:4px; }
+.organization-field-attach-list fieldset { border:0; margin:0; padding:0; display:grid; gap:6px; }
+.organization-field-attach-list legend,.organization-field-attach-list label { display:flex; align-items:center; gap:8px; }
+.organization-field-attach-list fieldset > label { padding-inline-start:18px; min-width:0; }
+.organization-field-attach-list label span { overflow-wrap:anywhere; }

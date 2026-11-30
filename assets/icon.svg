@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Refined deep cobalt-sapphire squircle surface -->
+    <linearGradient id="cm-bg" x1="64" y1="28" x2="452" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="48%" stop-color="#2050D5" />
+      <stop offset="100%" stop-color="#0F1B44" />
+    </linearGradient>
+
+    <!-- Top-left atmospheric light -->
+    <radialGradient id="cm-sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(148 96) rotate(40) scale(340 265)">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.34" />
+      <stop offset="52%" stop-color="#60A5FA" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Bottom-right indigo-violet depth -->
+    <radialGradient id="cm-glow-br" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(416 430) rotate(-135) scale(250 220)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Luminous aura around the center orchestrator hub -->
+    <radialGradient id="cm-hub-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(268 256) scale(142)">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.38" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glassy beveled inner border -->
+    <linearGradient id="cm-rim" x1="256" y1="20" x2="256" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.16" />
+    </linearGradient>
+
+    <!-- Smooth C-arc gradient -->
+    <linearGradient id="cm-arc" x1="144" y1="132" x2="368" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F0F7FF" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+
+    <!-- Inner mesh strut gradient -->
+    <linearGradient id="cm-strut" x1="144" y1="256" x2="360" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#E0F2FE" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0.68" />
+    </linearGradient>
+
+    <!-- Cyan-tinted outer connector nodes -->
+    <linearGradient id="cm-tip" x1="336" y1="144" x2="380" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CFFAFE" />
+      <stop offset="100%" stop-color="#67E8F9" />
+    </linearGradient>
+
+    <!-- Core orchestrator spark gradient -->
+    <linearGradient id="cm-core" x1="246" y1="226" x2="298" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#A5F3FC" />
+    </linearGradient>
+
+    <!-- Crisp subtle drop shadow -->
+    <filter id="cm-shadow" x="76" y="72" width="376" height="384" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#091335" flood-opacity="0.34" />
+    </filter>
+
+    <clipPath id="cm-clip">
+      <rect x="20" y="20" width="472" height="472" rx="110" />
+    </clipPath>
+  </defs>
+
+  <!-- Squircle container -->
+  <g clip-path="url(#cm-clip)">
+    <rect x="20" y="20" width="472" height="472" rx="110" fill="url(#cm-bg)" />
+    <rect x="20" y="20" width="472" height="472" rx="110" fill="url(#cm-sheen)" />
+    <rect x="20" y="20" width="472" height="472" rx="110" fill="url(#cm-glow-br)" />
+
+    <!-- Subtle architectural grid & orbital rings -->
+    <g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1.5">
+      <path d="M138 20V492M256 20V492M374 20V492" />
+      <path d="M20 138H492M20 256H492M20 374H492" />
+      <circle cx="268" cy="256" r="174" stroke-opacity="0.08" />
+    </g>
+
+    <!-- Ambient center glow -->
+    <circle cx="268" cy="256" r="142" fill="url(#cm-hub-aura)" />
+  </g>
+
+  <!-- Glass inner border -->
+  <rect x="21.5" y="21.5" width="469" height="469" rx="108.5" stroke="url(#cm-rim)" stroke-width="3" />
+
+  <!-- Core CrewMesh Symbol: Optically balanced Orbital C-Mesh + Center Orchestrator Core -->
+  <g filter="url(#cm-shadow)">
+    <!-- Inner radial mesh links (center = 268, 256, R = 124) -->
+    <!-- Nodes at angles: -48° (351,164), -116° (214,144), 180° (144,256), +116° (214,368), +48° (351,348) -->
+    <g stroke="url(#cm-strut)" stroke-width="11" stroke-linecap="round">
+      <line x1="144" y1="256" x2="268" y2="256" />
+      <line x1="214" y1="144" x2="268" y2="256" />
+      <line x1="214" y1="368" x2="268" y2="256" />
+      <line x1="268" y1="256" x2="351" y2="164" stroke-opacity="0.7" />
+      <line x1="268" y1="256" x2="351" y2="348" stroke-opacity="0.7" />
+    </g>
+
+    <!-- Primary continuous circular C-arc -->
+    <path
+      d="M 351 164 A 124 124 0 1 0 351 348"
+      stroke="url(#cm-arc)"
+      stroke-width="28"
+      stroke-linecap="round"
+    />
+
+    <!-- Crew anchor nodes along the left spine (refined concentric hubs) -->
+    <circle cx="144" cy="256" r="22" fill="#FFFFFF" />
+    <circle cx="144" cy="256" r="7.5" fill="#2563EB" fill-opacity="0.45" />
+    <circle cx="214" cy="144" r="19" fill="#FFFFFF" />
+    <circle cx="214" cy="144" r="6" fill="#2563EB" fill-opacity="0.38" />
+    <circle cx="214" cy="368" r="19" fill="#FFFFFF" />
+    <circle cx="214" cy="368" r="6" fill="#2563EB" fill-opacity="0.38" />
+
+    <!-- Open outward connector nodes (top-right & bottom-right) -->
+    <circle cx="351" cy="164" r="24" fill="url(#cm-tip)" />
+    <circle cx="351" cy="164" r="10.5" fill="#1D4ED8" fill-opacity="0.54" />
+    <circle cx="351" cy="348" r="24" fill="url(#cm-tip)" />
+    <circle cx="351" cy="348" r="10.5" fill="#1D4ED8" fill-opacity="0.54" />
+
+    <!-- Center Orchestrator Hub: crisp sapphire ring + glowing 4-point agent core -->
+    <circle cx="268" cy="256" r="41" fill="#15328E" stroke="#E0F2FE" stroke-width="6.5" />
+    <path
+      d="M268 229 C270.8 245 278.8 253 295 256 C278.8 259 270.8 267 268 283 C265.2 267 257.2 259 241 256 C257.2 253 265.2 245 268 229 Z"
+      fill="url(#cm-core)"
+    />
+  </g>
+</svg>

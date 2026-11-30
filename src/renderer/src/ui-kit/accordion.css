@@ -1,0 +1,8 @@
+.reui-accordion { display: grid; gap: 10px; }
+.reui-accordion-item { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel, 12px); background: var(--card, var(--surface)); overflow: hidden; }
+.reui-accordion-heading { margin: 0; font-size: inherit; }
+.reui-accordion-trigger { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 47px; padding: 10px 14px; border: 0; border-radius: calc(var(--radius-panel, 14px) - 1px); text-align: start; font: inherit; color: var(--ink); background: none; cursor: pointer; transition: background-color 130ms ease; }
+.reui-accordion-trigger:hover { background: var(--hover); }
+.reui-accordion-trigger:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.reui-accordion-caret { flex: none; color: var(--muted); }
+.reui-accordion-trigger[data-state='open'] .reui-accordion-caret { transform: rotate(180deg); }

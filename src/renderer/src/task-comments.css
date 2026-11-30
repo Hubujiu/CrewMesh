@@ -1,0 +1,52 @@
+.task-comments { display: grid; gap: 10px; min-width: 0; }
+.task-comment { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+.task-comment:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.task-comment-target { border-color: var(--accent); }
+.task-comment-header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; font-size: 12px; }
+.task-comment-header time, .task-comment-header small { color: var(--muted); font-size: 11px; }
+.task-comment-header .icon-button { margin-inline-start: auto; }
+.task-comment-body { font-size: 13px; overflow-wrap: anywhere; }
+.task-comment-body p { margin: 8px 0; }
+.task-comment-reply { margin: 8px 0 0 12px; background: var(--inset); }
+.task-comment-tombstone { color: var(--muted); font-style: italic; font-size: 12px; }
+.task-comment-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.task-comment-danger { color: var(--error); }
+.task-comment-composer { min-width: 0; }
+.modal.task-comment-dialog[open] { display: flex; flex-direction: column; max-height: min(720px, calc(100dvh - 32px)); overflow: hidden; }
+.task-comment-dialog > .modal-heading { flex: none; }
+.task-comment-dialog > form { overflow: auto; min-height: 0; padding: 2px 3px 3px; }
+
+.task-comment-reply-count { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.task-comment-inline-reply { margin: 8px 0 0 12px; padding: 9px; border-radius: 7px; background: var(--inset); }
+
+.task-topic-summary { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 10px; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.task-topic-summary > svg:first-child { color: var(--accent); flex: none; }
+.task-topic-summary > svg:last-child { color: var(--muted); flex: none; }
+.task-topic-summary > span { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.task-topic-summary small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal.task-topic-dialog[open] { display: flex; flex-direction: column; position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(700px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+.task-topic-dialog > .modal-heading { flex: none; }
+.task-topic-body { min-height: 0; overflow: auto; padding: 2px; }
+
+.task-comment-reactions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.task-comment-reaction { min-height: 26px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; gap: 4px; }
+.task-comment-reaction[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.task-comment-reaction-add { min-width: 28px; min-height: 26px; padding: 3px; color: var(--muted); }
+.task-comment-reaction-picker { display: flex; flex-wrap: wrap; gap: 2px; padding: 5px; width: min(260px, calc(100vw - 24px)); }
+.task-comment-reaction-picker button { min-width: 34px; min-height: 34px; padding: 4px; font-size: 18px; }
+.task-comment-reaction-picker button[aria-pressed="true"] { background: var(--inset); }
+
+/* Compact attachment chips adapted from ReUI Attachment. */
+.task-comment-attachments { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; margin: 6px 0; font-size: 12px; }
+.task-comment-file { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; padding: 4px 7px; border: 1px solid var(--line); border-radius: 7px; }
+[data-slot="attachment-media"] { display: flex; flex: none; align-items: center; justify-content: center; }
+[data-slot="attachment-content"] { min-width: 0; flex: 1; }
+[data-slot="attachment-title"], [data-slot="attachment-description"] { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-slot="attachment-description"] { color: var(--muted); font-size: 11px; }
+[data-slot="attachment-actions"] { flex: none; }
+.task-comment-file [data-slot="attachment-action"] { min-width: 22px; min-height: 22px; padding: 2px; }
+.task-comment-attach { gap: 5px; }
+
+.task-comment-mention-picker { display: grid; gap: 4px; max-width: 300px; font-size: 12px; }
+.task-comment-mention-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.task-comment-mention-preview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; }

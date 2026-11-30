@@ -1,0 +1,6 @@
+.reui-dropdown-menu.desktop-account-menu { width: min(232px, calc(100vw - 16px)); }
+.desktop-account-menu.desktop-organization-options { width: min(280px, calc(100vw - 16px)); }
+.desktop-account-menu [data-slot='dropdown-menu-label'] strong { display: block; color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
+.desktop-account-menu small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.desktop-account-menu [data-slot='dropdown-menu-item'] > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-account-menu [aria-current='true']:not([data-highlighted]) { color: var(--accent-ink); }

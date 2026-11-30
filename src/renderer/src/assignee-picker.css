@@ -1,0 +1,8 @@
+.assignee-picker-trigger { width: 100%; min-width: 0; }
+.assignee-picker-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.multiple-assignee-popover { width: min(320px, calc(100vw - 32px)); padding: 12px; display: grid; gap: 8px; }
+.multiple-assignee-list { max-height: 260px; overflow: auto; }
+.multiple-assignee-list fieldset { border: 0; padding: 4px 0; margin: 0; }
+.multiple-assignee-list legend { color: var(--muted); font-size: 12px; }
+.multiple-assignee-list label { display: flex; gap: 8px; align-items: center; padding: 6px 2px; }
+.multiple-assignee-list label small { display: block; color: var(--muted); overflow-wrap: anywhere; }

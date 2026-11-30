@@ -1,0 +1,423 @@
+screenshot_id	visible_control	status	evidence	notes
+504	富文本编号列表显示与重新打开	implemented	src/renderer/src/VisualMarkdownEditor.tsx	0.2.86 本机验收。将当前段落转换为编号列表。
+505	富文本编号列表显示与重新打开	implemented	src/renderer/src/VisualMarkdownEditor.tsx	0.2.86 本机验收。重启后核对实际编号列表。
+506	选择文本工具栏：样式、粗体、斜体、删除线、下划线、链接、列表	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选区可进入创建确认并核对初始标题。
+506	选中文字转子任务	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选区可进入创建确认并核对初始标题。
+507	显示子任务与父任务	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。在同一提交创建子任务、关联父任务并替换原选区。
+507	将选区原位替换为任务引用	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。在同一提交创建子任务、关联父任务并替换原选区。
+507	收起富文本字段	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。在同一提交创建子任务、关联父任务并替换原选区。
+508	显示上级任务及进度	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。详情显示父级和状态，并提供返回父任务的工具栏入口。
+508	从富文本打开子任务详情	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。详情显示父级和状态，并提供返回父任务的工具栏入口。
+508	查看与编辑子任务状态	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。详情显示父级和状态，并提供返回父任务的工具栏入口。
+509	通过父任务链接返回	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。宽屏和 740 像素均可键盘返回，长标题截断。
+509	回到父任务后保留文字与引用	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。宽屏和 740 像素均可键盘返回，长标题截断。
+509	显示子任务列表	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。宽屏和 740 像素均可键盘返回，长标题截断。
+509	复制可见任务编号	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。宽屏和 740 像素均可键盘返回，长标题截断。
+510	打开带状态的富文本任务引用	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。引用指向同一子任务，显示当前状态。
+510	打开子任务详情	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。引用指向同一子任务，显示当前状态。
+510	显示子任务与父任务	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。引用指向同一子任务，显示当前状态。
+511	显示父任务进度	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择真实完成状态并返回父任务。
+511	将子任务更新为已完成	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择真实完成状态并返回父任务。
+511	回到父任务	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择真实完成状态并返回父任务。
+512	显示子任务与完成进度	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。完成后显示 1/1，引用同步完成状态，应用重启后仍保留。
+512	富文本引用状态随任务更新	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。完成后显示 1/1，引用同步完成状态，应用重启后仍保留。
+512	打开已完成子任务	implemented	src/renderer/src/TaskRichTextField.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。完成后显示 1/1，引用同步完成状态，应用重启后仍保留。
+513	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。选择组织默认、复制现有空间或产品研发后进入空间信息。
+513	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。选择组织默认、复制现有空间或产品研发后进入空间信息。
+513	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。选择组织默认、复制现有空间或产品研发后进入空间信息。
+513	保存	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。选择组织默认、复制现有空间或产品研发后进入空间信息。
+514	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。名称、标识符、简介、ReUI 权限卡片和返回保留草稿。
+514	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。名称、标识符、简介、ReUI 权限卡片和返回保留草稿。
+514	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。名称、标识符、简介、ReUI 权限卡片和返回保留草稿。
+514	保存	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。名称、标识符、简介、ReUI 权限卡片和返回保留草稿。
+515	新空间任务空状态	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。留在原设置页，侧边栏显示新空间，可从反馈打开空间设置。
+515	创建任务	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	0.2.86 本机验收。留在原设置页，侧边栏显示新空间，可从反馈打开空间设置。
+516	选择并展示多个专项关联空间	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。可从有权限的空间选择目标。
+517	选择并展示多个专项关联空间	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。核对原空间及新增空间和保存的关系。
+518	选择并展示多个专项关联空间	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。从带空间名称和标识符的按钮直达目标专项列表。
+519	空间专项列表	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。目标列表显示与源空间共享的同一专项。
+519	新建专项	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。目标列表显示与源空间共享的同一专项。
+519	专项任务进度	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。目标列表显示与源空间共享的同一专项。
+520	新建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。表单默认当前空间与该专项。
+520	选择目标空间	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。表单默认当前空间与该专项。
+520	选择专项	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。表单默认当前空间与该专项。
+520	创建并打开任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。表单默认当前空间与该专项。
+521	新建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择已关联且可写的空间，保留标题和描述。
+521	选择目标空间	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择已关联且可写的空间，保留标题和描述。
+521	选择专项	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择已关联且可写的空间，保留标题和描述。
+521	创建并打开任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。选择已关联且可写的空间，保留标题和描述。
+522	新建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。重新加载目标空间类型和状态，并保留有效的专项预设。
+522	选择目标空间	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。重新加载目标空间类型和状态，并保留有效的专项预设。
+522	选择专项	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。重新加载目标空间类型和状态，并保留有效的专项预设。
+522	创建并打开任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。重新加载目标空间类型和状态，并保留有效的专项预设。
+523	新建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。空间特有修改需确认后重新设置，取消时保存草稿。
+523	选择目标空间	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。空间特有修改需确认后重新设置，取消时保存草稿。
+523	选择专项	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。空间特有修改需确认后重新设置，取消时保存草稿。
+523	创建并打开任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。空间特有修改需确认后重新设置，取消时保存草稿。
+524	新建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。验证任务真实写入目标空间，具有专项归属，且能回到目标专项列表。
+524	选择目标空间	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。验证任务真实写入目标空间，具有专项归属，且能回到目标专项列表。
+524	选择专项	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。验证任务真实写入目标空间，具有专项归属，且能回到目标专项列表。
+524	创建并打开任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskDetails.tsx	0.2.86 本机验收。验证任务真实写入目标空间，具有专项归属，且能回到目标专项列表。
+525	专项进度	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。概览统计已关联目标空间任务和实际完成数量。
+525	按处理人/标签/迭代统计	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.86 本机验收。概览统计已关联目标空间任务和实际完成数量。
+526	专项任务看板	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.87 本机验收。有权限的多个空间任务进入同一看板，按状态分组并可打开任务。
+526	按状态分组	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.87 本机验收。有权限的多个空间任务进入同一看板，按状态分组并可打开任务。
+526	打开任务	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.87 本机验收。有权限的多个空间任务进入同一看板，按状态分组并可打开任务。
+527	搜索并选择关联任务	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。选择器显示有权访问的空间任务。
+527	创建关系	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。选择器显示有权访问的空间任务。
+527	显示关联另一端	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。选择器显示有权访问的空间任务。
+528	搜索并选择关联任务	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。按实际任务编号选择目标，无权限任务不会出现在搜索结果。
+528	创建关系	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。按实际任务编号选择目标，无权限任务不会出现在搜索结果。
+528	显示关联另一端	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。按实际任务编号选择目标，无权限任务不会出现在搜索结果。
+529	搜索并选择关联任务	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。核对真实关系保存和另一空间目标卡片。
+529	创建关系	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。核对真实关系保存和另一空间目标卡片。
+529	显示关联另一端	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。核对真实关系保存和另一空间目标卡片。
+530	搜索并选择关联任务	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。双方都有真实关系投影；后退或前进恢复原任务和专项页签。
+530	创建关系	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。双方都有真实关系投影；后退或前进恢复原任务和专项页签。
+530	显示关联另一端	implemented	src/renderer/src/TaskDetails.tsx; src/team/project.ts	0.2.87 本机验收。双方都有真实关系投影；后退或前进恢复原任务和专项页签。
+531	空间任务看板/列表	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第二空间任务。
+531	按状态分组	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第二空间任务。
+531	打开任务	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第二空间任务。
+532	空间任务看板/列表	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第一空间任务。
+532	按状态分组	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第一空间任务。
+532	打开任务	implemented	src/renderer/src/Tasks.tsx	0.2.87 本机验收。只显示第一空间任务。
+597	分身继承技能	implemented	src/team/store.ts; src/main/assistant.ts	Windows 使用 Codex 替身验证会话发送时读取授权原 Agent 的本机技能正文。
+597	展示已继承技能	implemented	src/renderer/src/Agents.tsx	分身的技能区展示当前继承列表和来源。
+598	分身继承技能	implemented	src/main/assistant.ts	原 Agent 更换绑定后，同一产品会话的下一轮使用新技能上下文。
+598	展示已继承技能	implemented	src/renderer/src/Agents.tsx	Windows 验证列表跟随原 Agent 变更，继承列表只读。
+599	继承 Codex MCP 连接列表	implemented	src/renderer/src/AgentSettings.tsx; src/renderer/src/Agents.tsx	0.2.89 核查。实际隔离 Codex 配置的 MCP 名称与原 Agent 连接同时显示；真实服务请求待联调。
+599	添加连接器	implemented	src/renderer/src/Agents.tsx; src/renderer/src/Integrations.tsx	0.2.89 核查。从 Agent 打开当前空间连接器目录，未保存时可继续编辑。GitHub 为当前代表性连接器。
+600	添加 Git 仓库	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	0.2.89 核查。隔离本机仓库验证原 Agent 与分身的工作目录选择及托管副本。
+600	提交作者设置	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	0.2.89 核查。三个真实 Git 提交验证继承、覆盖和恢复后的作者与共同作者。
+601	选择 Runtime	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/preferred-machine.test.mjs	0.2.200 实测分身跟随原 Agent 的本机和配对 Codex 机器，Runtime 位置显示继承，菜单可自定义与恢复跟随。
+601	默认模型	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/team.test.mjs	显示原 Agent 的有效默认模型，可独立覆盖并恢复。
+601	默认权限模式	implemented	src/renderer/src/AgentSettings.tsx; src/renderer/src/RuntimeControls.tsx	0.2.89 核查。可在 Codex 配置中选择默认权限，协议替身核对启动参数。
+602	选择 Runtime	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/preferred-machine.test.mjs	0.2.200 实测原 Agent 改绑后显示当前目标和离线状态，普通文字会话由继承的在线 Codex 机器处理。默认模型单独设置。
+602	默认模型	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/team.test.mjs	原 Agent 模型变更后分身跟随，普通资料保存保留继承，可明确覆盖或恢复。
+602	默认权限模式	implemented	src/renderer/src/AgentSettings.tsx; src/renderer/src/RuntimeControls.tsx	0.2.89 核查。可在 Codex 配置中选择默认权限，协议替身核对启动参数。
+601,602	协作模式默认	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/ecosystem.test.mjs	分身可保存默认协作模式并用于新对话。
+602	添加环境变量	implemented	src/renderer/src/AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	同空间双管理权限下继承本机加密变量，按账户隔离，界面只展示变量名。可独立覆盖和恢复。
+602	添加自定义参数	implemented	src/renderer/src/AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	受支持的 Codex 参数按字段组继承，可覆盖和恢复。其他通用启动参数由图 59 跟踪。
+602	指定工作时间	implemented	src/renderer/src/AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	分身可跟随原 Agent 的本机时段或独立设置。并发上限与排队超时仍由分身设置。
+603	跟随 Runtime	implemented	src/renderer/src/RuntimeControls.tsx; src/main/codex.ts; test/codex-launch-transport.test.mjs	用临时线程读取原生沙箱和审批策略，包括粒度设置。无约束的默认配置需改为显式完全访问。
+603	请求批准	implemented	src/renderer/src/CodexApproval.tsx; src/main/assistant.ts; test/ecosystem.test.mjs; test/codex-launch-transport.test.mjs	在当前对话处理命令、文件修改、网络目的地和结构化权限请求。结构化请求逐项选择，按本轮或原生进程会话授权，保留 Codex 的文件限制。
+603	Workspace access	implemented	src/renderer/src/RuntimeControls.tsx; src/main/codex.ts; test/codex-launch-transport.test.mjs	工作区访问使用 Codex 工作区沙箱，按线程读回校验。
+603	替我批准	implemented	src/renderer/src/RuntimeControls.tsx; src/main/codex.ts; test/codex-launch-transport.test.mjs	本机 Codex 0.169.1 接受原生 auto_review。模型审查实际决策待联调。
+603	完全访问	implemented	src/renderer/src/App.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	手动发起每轮前确认该请求。计划、定时执行、任务草稿与委派子阶段沿用只读约束。
+604	跟随 Runtime	implemented	src/renderer/src/RuntimeControls.tsx; src/main/assistant.ts; test/codex-launch-transport.test.mjs	省略原生协作模式参数。从显式模式切回时，以产品历史新开本机 Codex 线程，应用 Runtime 当前默认值。
+604	默认协作模式	implemented	src/renderer/src/AgentSettings.tsx; src/main/codex.ts; test/ecosystem.test.mjs	可显式选择原生默认模式，并在同一会话的下一轮从计划切回执行。
+604	计划模式	implemented	src/renderer/src/CodexQuestion.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	原生计划模式、提问应答和计划正文保存已通过协议替身验证。真实模型推理待联调。
+605	选择默认模型	implemented	src/renderer/src/AgentSettings.tsx; src/team/store.ts; test/team.test.mjs	从本机 Codex 模型目录选择或使用 Runtime 默认值。继承状态可直接打开选择器，选择后作为分身覆盖随资料保存。
+605	搜索模型	implemented	src/renderer/src/AgentSettings.tsx; src/renderer/src/ui-kit/Combobox.tsx	可按名称或模型 ID 筛选，并刷新 Codex CLI 的模型目录。
+606	Codex	external	RuntimeControls.tsx	本机 Codex 已接入，实际安装、登录与执行结果待联调。
+606	按 Agent 选择执行机器	implemented	src/renderer/src/AgentSettings.tsx; test/preferred-machine.test.mjs	在 Agent 和分身的 Runtime 菜单选择本机或自有配对机器。离线设备可预先绑定，上线后接收该 Agent 的普通文字对话。
+606	GitHub Copilot	implemented	AgentSettings.tsx; src/main/copilot.ts	0.2.167 从分身的 Runtime 机器菜单选择并保存 GitHub Copilot，模型值按所选提供方读取。
+606	Pi	partial	AgentSettings.tsx; src/main/pi.ts; test/pi-runtime.test.mjs	0.2.167 Windows 在同一菜单选择 Pi，用内置 SDK 接收文本回复并续聊。工作区工具和附件待适配。
+606	Antigravity	partial	AgentSettings.tsx; src/main/antigravity.ts	菜单直接打开安装与配置，支持实际版本检测和程序路径。会话执行与权限隔离仍缺适配。
+606	更多 Runtime	implemented	AgentSettings.tsx; LocalRuntimeInventory.tsx	从当前分身打开本机运行时详情及更多目录，关闭后保留原页面和未保存的编辑。
+606	继承原 Agent 的 Runtime	implemented	src/team/store.ts; src/renderer/src/AgentSettings.tsx; test/preferred-machine.test.mjs	0.2.200 新分身实时跟随原 Agent 的 Runtime 与机器。可固定执行目标或恢复跟随。配对机按账号隔离，已存在的分身可主动恢复跟随。
+607	Codex	external	RuntimeControls.tsx	本机 Codex 已接入，实际安装、登录与执行结果待联调。
+607	GitHub Copilot	implemented	LocalRuntimeInventory.tsx; MachineRuntimeProfiles.tsx; src/main/copilot.ts	本机运行时列表和「支持更多 Runtime」均可进入 Copilot 的检测、安装和运行设置。
+607	Pi	partial	AdditionalRuntimeSettings.tsx; src/main/pi.ts; test/pi-runtime.test.mjs	显示内置版本和凭据状态，能查询模型、保存默认值并发送及续接文本。工作区工具和附件仍待适配。
+607	Antigravity	partial	AdditionalRuntimeSettings.tsx; src/main/antigravity.ts	Windows 验证官方 CLI 路径及版本。当前入口提供检测、安装指南和路径管理，会话执行仍待适配。
+606,607	Pi 真实模型与凭据验证	credential	docs/integration-verification.md	内置 Pi SDK 与回环模型验证模型、流式回复与重启续接。需使用真实提供商凭据验证模型授权和服务端回复。
+607	更多 Runtime	implemented	MachineRuntimeProfiles.tsx	0.2.162 Windows 实测目录与待适配状态，Codex 兼容可配置。
+607	重启服务	implemented	MachineDaemonSettings.tsx; src/main/machine-daemon.ts	0.2.162 Windows 从本机详情重启真实守护进程，新进程沿用配对机器 ID 并恢复在线。
+607	停止服务	implemented	MachineDaemonSettings.tsx; MachinesPage.tsx; src/cli/daemon.ts	0.2.162 Windows 从本机详情与列表停止真实守护进程，团队服务收到离线状态。
+607	重新检测 Runtime	implemented	src/renderer/src/CodexMachineSettings.tsx	0.2.89 核查。从机器页重新检测本机真实 Codex CLI。
+630	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx	
+630	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx	
+630	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx	
+630	保存	implemented	src/renderer/src/WorkspaceSettings.tsx	
+631	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx	
+631	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx	
+631	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx	
+631	保存	implemented	src/renderer/src/WorkspaceSettings.tsx	
+632	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+632	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+632	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+632	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+632	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+630,631	创建时选择空间图标	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	从空间名称内选择图标或恢复默认。Windows 检查往返时保留并与创建请求一起保存。
+632	任务类型图标和说明	implemented	src/renderer/src/WorkspaceSettings.tsx	显示已配置的类型图标，说明可以用键盘打开和关闭。Windows 实测查看需求说明后保留选中项。
+633	未找到页面提示	implemented	WorkspaceSettings.tsx; src/team/store.ts; test/space-create-iteration-mode.test.mjs	0.2.162 Windows 复现来源归档，向导提示重选，保留草稿。服务拒绝归档来源的新创建。
+634	返回上一页面	implemented	App.tsx; Agents.tsx; workspace-navigation.ts	0.2.162 Windows 验证 Agent 权限移除后回到上一条 Agent 详情，前进可再次到恢复页。
+635	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+635	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+635	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+635	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+635	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+636	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+636	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+636	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+636	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+636	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+637	未找到页面提示	implemented	WorkspaceSettings.tsx; App.tsx; Agents.tsx	0.2.162 Windows 验证重选有效复制来源后完成创建。不可访问的 Agent 提示未找到并提供返回与列表入口。
+638	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+638	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+638	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+638	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+638	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+639	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+639	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+639	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+639	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+639	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+640	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx	
+640	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx	
+640	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx	
+640	保存	implemented	src/renderer/src/WorkspaceSettings.tsx	
+641	推荐任务类型/从其他空间复制	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+641	选择来源空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+641	任务类型选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+641	功能模块选择	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+641	继续	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	基于所选来源预览当前任务类型及模块，可更改并保存到新空间。
+642	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx	
+642	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx	
+642	组织公开/私有	implemented	src/renderer/src/WorkspaceSettings.tsx	
+642	保存	implemented	src/renderer/src/WorkspaceSettings.tsx	
+643	新空间任务空状态	implemented	src/renderer/src/Tasks.tsx	
+643	创建任务	implemented	src/renderer/src/Tasks.tsx	
+636	搜索来源空间	implemented	src/renderer/src/ui-kit/Combobox.tsx; src/renderer/src/WorkspaceSettings.tsx	Windows 实测按名称和编号搜索、键盘选择、选中标记和空态。
+640,642	确认复制来源	implemented	src/renderer/src/WorkspaceSettings.tsx	信息表单显示所选来源的名称和标识符。
+643	保存后打开新空间任务页	implemented	src/renderer/src/App.tsx	Windows 实测复制完成即进入新空间的任务页。
+643	任务帮助	implemented	src/renderer/src/Tasks.tsx	从新空间任务空态实测打开空间任务帮助。
+644	空间名称	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+644	标识符	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+644	访问权限	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	空间管理员可从常规页选择访问范围并保存。Windows 验证公开、恢复私有及普通非成员的可见性。
+644	常规设置分组和摘要	implemented	src/renderer/src/WorkspaceSettings.tsx	按通用、成员、任务分组，显示实时成员与任务类型数量、迭代和分拣台配置。
+644	空间用途	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/space-copy-setup.test.mjs	常规页在下拉框调整空间用途。复制默认沿用来源用途。
+644	成员	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+644	任务类型与状态	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+644	标签	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+644	迭代设置	implemented	src/renderer/src/WorkspaceSettings.tsx; src/renderer/src/ProjectPlanning.tsx	空间常规页可编辑基本信息，进入成员、工作流、标签、迭代和分拣设置。
+645	任务类型列表	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+645	启用开关	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+645	添加类型	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+645	类型详情	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+646	类型名称	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	名称、描述及 Git commit 类型属于任务类型配置。复制保留这些配置。
+646	描述	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	名称、描述及 Git commit 类型属于任务类型配置。复制保留这些配置。
+646	Git commit 类型	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	名称、描述及 Git commit 类型属于任务类型配置。复制保留这些配置。
+647	类型自定义字段列表	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+647	添加字段	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+647	无绑定字段空态	implemented	src/renderer/src/TaskTypeSettings.tsx	无字段类型在空态内提供添加入口。Windows 实测附加现有字段并保存。
+647	字段启用开关	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+648	任务类型列表	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+648	启用开关	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+648	添加类型	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+648	类型详情	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	配置保留类型定义，创建时选中的类型启用，可进入详情或再添加类型。
+649	类型自定义字段列表	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+649	添加字段	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+649	字段启用开关	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+650	类型状态列表	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+650	添加状态	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+650	状态菜单	implemented	src/renderer/src/ProjectPlanning.tsx; test/space-copy-setup.test.mjs	按类型配置字段及状态，复制时保留绑定与启用状态。
+651	启用迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+651	迭代使用说明	implemented	src/renderer/src/ProjectPlanning.tsx	打开本地说明，查看手动规划、自动周期、冷却、任务加入与模式切换行为。
+651	迭代时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+651	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	复制空间时可以明确选择模式。选择自动会继承时长及规则并从新空间的周期开始。
+651	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+651	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+651	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	复制空间保留未来迭代数量。服务器启动与定时维护推进生成，不需要访问空间。
+651	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	复制空间保留自动激活与任务自动加入开关，服务器定时执行已启用的规则。
+652	启用迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+652	迭代使用说明	implemented	src/renderer/src/ProjectPlanning.tsx	打开本地说明，查看手动规划、自动周期、冷却、任务加入与模式切换行为。
+652	迭代时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+652	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	手动模式暂停自动维护，再次启用可恢复原先选项。
+652	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	手动模式下保存原值，自动调度恢复后可继续应用。
+652	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	手动模式下保存原值，自动调度恢复后可继续应用。
+652	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	手动模式保存已设定的未来数量，重新启用时可继续使用。
+652	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	手动模式保留自动激活及任务加入规则，恢复自动模式后再次生效。
+653	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	确认切换后暂停自动维护并保留现有迭代及设置。取消保留自动模式。
+653	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+653	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+653	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	切换为手动后停止生成，恢复自动时重新应用已保存的未来数量。
+653	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	自动激活及任务加入规则随设置保存，手动模式期间暂停。
+653	切换模式确认	implemented	ProjectPlanning.tsx	切换前提供确认与取消选项。
+653	取消切换	implemented	ProjectPlanning.tsx	切换前提供确认与取消选项。
+654	启用迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+654	迭代使用说明	implemented	src/renderer/src/ProjectPlanning.tsx	打开本地说明，查看手动规划、自动周期、冷却、任务加入与模式切换行为。
+654	迭代时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+654	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	取消后保留自动模式，现有迭代和参数保持原值。
+654	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+654	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+654	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	取消切换后定时维护继续生效。
+654	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	自动加入规则继续生效。
+655	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	自动模式集中显示周期字段及迭代自动化规则。
+655	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+655	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	设置持久化并用于周期计算。
+655	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	设置预生成迭代的数量，团队服务在后台维护。
+655	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	可分别开关有截止日期的活跃任务、进行中任务和已完成任务的自动加入。
+656	启用迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+656	迭代使用说明	implemented	src/renderer/src/ProjectPlanning.tsx	打开本地说明，查看手动规划、自动周期、冷却、任务加入与模式切换行为。
+656	迭代时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts	
+656	手动/自动模式	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	确认切换后停止自动调度并保留之前创建的迭代。
+656	冷却时长	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	手动模式下保存原值，自动调度恢复后可继续应用。
+656	起始日	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/product.test.mjs	手动模式下保存原值，自动调度恢复后可继续应用。
+656	自动创建未来迭代	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	未来数量随设置保留并在手动模式暂停应用。
+656	自动化开关	implemented	src/renderer/src/ProjectPlanning.tsx; src/team/project.ts; src/team/store.ts; test/iteration-background-maintenance.test.mjs; test/space-create-iteration-mode.test.mjs	自动加入规则随设置保留并在手动模式暂停应用。
+657	迭代列表	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+657	搜索	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+657	状态筛选	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+657	新建迭代	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+658	规划迭代	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+658	待规划任务	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+658	添加任务	implemented	src/renderer/src/ProjectPlanning.tsx	复制空间切为手动模式后可打开列表与规划，已有迭代保留。
+659	创建任务	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+659	再创建一个	implemented	src/renderer/src/TaskDetails.tsx	保留空间和所选属性，清空标题、描述和已提交附件后回到标题。
+659	选择任务类型	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+659	输入标题	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+659	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/TaskDetails.tsx	新建表单可设定或清除属性；类型切换选用有效状态，失效的已完成迭代移除并提示。
+660	创建任务	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+660	选择任务类型	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+660	管理任务类型	implemented	src/renderer/src/TaskDetails.tsx	有空间管理权限的成员可从类型菜单打开当前空间的类型设置。
+660	输入标题	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+660	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/TaskDetails.tsx	新建表单可设定或清除属性；类型切换选用有效状态，失效的已完成迭代移除并提示。
+661	创建任务	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+661	再创建一个	implemented	src/renderer/src/TaskDetails.tsx	保留空间和所选属性，清空标题、描述和已提交附件后回到标题。
+661	选择任务类型	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+661	输入标题	implemented	src/renderer/src/TaskDetails.tsx	用复制后的类型创建任务，保存后检查任务类型和所属空间。
+661	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/TaskDetails.tsx	新建表单可设定或清除属性；类型切换选用有效状态，失效的已完成迭代移除并提示。
+662	空间任务看板/列表	implemented	src/renderer/src/Tasks.tsx	
+662	按状态分组	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx	看板按状态分组，空列可从折叠列表展开，列菜单可折叠和选择。
+662	打开任务	implemented	src/renderer/src/Tasks.tsx	
+663	打开任务详情	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+663	更多属性/开始日期	implemented	src/renderer/src/TaskDetails.tsx	截止日期单列显示，未设置的开始日期从更多属性打开。
+663	专项字段	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+664	打开任务详情	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+664	更多属性/开始日期	implemented	src/renderer/src/TaskDetails.tsx	截止日期单列显示，未设置的开始日期从更多属性打开。
+664	专项字段	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+665	空间任务看板/列表	implemented	src/renderer/src/Tasks.tsx	
+665	按状态分组	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx	看板按状态分组，空列可从折叠列表展开，列菜单可折叠和选择。
+665	打开任务	implemented	src/renderer/src/Tasks.tsx	
+666	空间任务看板/列表	implemented	src/renderer/src/Tasks.tsx	
+666	按状态分组	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx	看板按状态分组，空列可从折叠列表展开，列菜单可折叠和选择。
+666	打开任务	implemented	src/renderer/src/Tasks.tsx	
+667	打开任务详情	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+667	更多属性/开始日期	implemented	src/renderer/src/TaskDetails.tsx	截止日期单列显示，未设置的开始日期从更多属性打开。
+667	专项字段	implemented	src/renderer/src/TaskDetails.tsx	任务可关闭再打开，专项选择只展示当前任务空间可访问的专项。
+668	选择专项	implemented	src/renderer/src/TaskDetails.tsx	本机验证来源独有专项不会出现在复制空间的选项，另用隔离账号验证私有专项不可见。
+668	从专项移除	implemented	src/renderer/src/TaskDetails.tsx; output/task-copy-epic-native-0.2.172.mjs	0.2.173 Windows 从副本移除已预填的共享专项，重载后仍清除，原任务专项不变。
+669	空间专项列表	implemented	src/renderer/src/ProjectPlanning.tsx	
+669	新建专项	implemented	src/renderer/src/ProjectPlanning.tsx	
+669	专项任务进度	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.215 Windows 实测复制任务后从 1/5 更新为 1/6。
+669	参与空间标识	implemented	src/renderer/src/ProjectPlanning.tsx	列表显示用户可访问的主空间和参与空间标识。
+670	专项任务看板	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+670	按状态分组	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+670	打开任务	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+671	专项进度	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.150 便携版实测完成 1/4、处理人计数、同名标签按空间区分、迭代分组下钻及返回全部任务。
+671	按处理人/标签/迭代统计	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.150 便携版实测完成 1/4、处理人计数、同名标签按空间区分、迭代分组下钻及返回全部任务。
+672	添加空间	implemented	src/renderer/src/ProjectPlanning.tsx	0.2.215 Windows 实测按标识搜索并以 Enter 添加空间。
+673	选择并展示多个专项关联空间	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+674	专项任务看板	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+674	按状态分组	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+674	打开任务	implemented	src/renderer/src/ProjectPlanning.tsx	已在隔离工作区把第三个空间加入专项，创建关联任务后按状态分组并可打开详情。
+675	打开任务详情	implemented	src/renderer/src/TaskDetails.tsx	已在跨空间专项流程验证打开任务和保留或清除专项关联。
+675	更多属性/开始日期	implemented	src/renderer/src/TaskDetails.tsx	0.2.150 便携版实测从跨空间专项看板打开任务，并在更多属性打开开始日期。
+675	专项字段	implemented	src/renderer/src/TaskDetails.tsx	已在跨空间专项流程验证打开任务和保留或清除专项关联。
+676	创建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+676	再创建一个	implemented	src/renderer/src/TaskDetails.tsx	保留空间和所选属性，清空标题、描述和已提交附件后回到标题。
+676	看板列操作	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx	从列菜单创建任务、选择本列或折叠。
+676	选择任务类型	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+676	输入标题	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+676	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+677	选择专项	implemented	src/renderer/src/TaskDetails.tsx	新建任务的专项菜单显示当前值，可选无专项以清除。
+677	从专项移除	implemented	src/renderer/src/TaskDetails.tsx	新建任务的专项菜单显示当前值，可选无专项以清除。
+678	创建任务	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+678	再创建一个	implemented	src/renderer/src/TaskDetails.tsx	保留空间和所选属性，清空标题、描述和已提交附件后回到标题。
+678	选择任务类型	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+678	输入标题	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+678	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/Tasks.tsx; src/renderer/src/TaskBoard.tsx; src/renderer/src/TaskDetails.tsx	由空间看板列进入，预填列及泳道属性。唯一专项筛选可预填专项，创建前可清除。
+679	打开任务详情	implemented	src/renderer/src/TaskDetails.tsx	已在跨空间专项流程验证打开任务和保留或清除专项关联。
+679	更多属性/开始日期	implemented	src/renderer/src/TaskDetails.tsx	截止日期单列显示，未设置的开始日期从更多属性打开。
+679	专项字段	implemented	src/renderer/src/TaskDetails.tsx	已在跨空间专项流程验证打开任务和保留或清除专项关联。
+680	创建任务	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+680	选择任务类型	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+680	输入标题	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+680	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/Tasks.tsx	0.2.150 便携版实测选中并清除专项后，从原看板列重新创建。状态、处理人、优先级、专项、迭代和标签均回到该列新建表单的初始值。
+681	创建任务	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+681	选择任务类型	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+681	输入标题	implemented	src/renderer/src/TaskDetails.tsx	专项内可选择目标空间创建任务，预填可保留或清除。
+681	处理人/状态/优先级/专项/迭代/标签	implemented	src/renderer/src/Tasks.tsx	0.2.150 便携版实测表单加载后标题获焦。任务保存到复制空间，保留原列状态，专项仍为空。
+682	邀请角色：成员/管理员/访客	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	本机邀请码工作流
+682	选择加入空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	用 ReUI 下拉弹层搜索名称或标识符、选择多个空间及移除所选空间。
+682,683,684,685	邮箱邀请和链接邀请	implemented	src/renderer/src/WorkspaceSettings.tsx; src/shared/invitation-link.ts; src/main/index.ts	生成与团队服务绑定的一次性邀请链接。使用方登录后确认加入。
+682	输入邮箱并发送邮件邀请	credential	WorkspaceSettings.tsx; src/team/server.ts; src/team/email.ts; test/invitation-email.test.mjs	本机已验证多个邮箱去重、角色、目标空间和逐地址回执。真实邮件送达需已验证发件人及接收邮箱。
+683	邀请角色：成员/管理员/访客	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	本机邀请码工作流
+683	选择加入空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	用 ReUI 下拉弹层搜索名称或标识符、选择多个空间及移除所选空间。
+683	输入邮箱并发送邮件邀请	credential	WorkspaceSettings.tsx; src/team/server.ts; src/team/email.ts; test/invitation-email.test.mjs	本机已验证多个邮箱去重、角色、目标空间和逐地址回执。真实邮件送达需已验证发件人及接收邮箱。
+684	邀请角色：成员/管理员/访客	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	本机邀请码工作流
+684	选择加入空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	用 ReUI 下拉弹层搜索名称或标识符、选择多个空间及移除所选空间。
+684	输入邮箱并发送邮件邀请	credential	WorkspaceSettings.tsx; src/team/server.ts; src/team/email.ts; test/invitation-email.test.mjs	本机已验证多个邮箱去重、角色、目标空间和逐地址回执。真实邮件送达需已验证发件人及接收邮箱。
+685	邀请角色：成员/管理员/访客	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	本机邀请码工作流
+685	选择加入空间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	用 ReUI 下拉弹层搜索名称或标识符、选择多个空间及移除所选空间。
+685	输入邮箱并发送邮件邀请	credential	WorkspaceSettings.tsx; src/team/server.ts; src/team/email.ts; test/invitation-email.test.mjs	本机已验证多个邮箱去重、角色、目标空间和逐地址回执。真实邮件送达需已验证发件人及接收邮箱。
+686	空间成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+686	名称和已授权邮箱搜索	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+686	角色筛选	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+686	添加成员	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.123 空间管理员可打开添加入口。组织成员均已加入时仍可进入。
+687	空间成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+687	名称和已授权邮箱搜索	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+687	角色筛选	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+687	添加成员	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.123 空间管理员可打开添加入口。组织成员均已加入时仍可进入。
+688	空间成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+688	名称和已授权邮箱搜索	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+688	角色筛选	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+688	添加成员	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.123 空间管理员可打开添加入口。组织成员均已加入时仍可进入。
+689	空间成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+689	名称和已授权邮箱搜索	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+689	角色筛选	implemented	src/renderer/src/WorkspaceSettings.tsx	空间成员页可按角色、姓名和可见邮箱筛选。添加成员使用 ReUI 搜索下拉。
+689	添加成员	implemented	src/renderer/src/WorkspaceSettings.tsx	0.2.123 空间管理员可打开添加入口。组织成员均已加入时仍可进入。
+689,690	从空间邀请新组织成员	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	兼具组织邀请权与空间管理权时打开邀请表单并预选当前空间，取消保留原添加操作。
+690	组织成员列表	implemented	src/renderer/src/WorkspaceSettings.tsx	
+690	邀请成员	implemented	src/renderer/src/WorkspaceSettings.tsx	
+764	开始新对话	implemented	src/renderer/src/App.tsx; src/team/store.ts	从会话顶部更多操作打开新会话。
+764	转发会话	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+764	邀请成员	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+764	转让会话	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+764	权限管理	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+764	绑定已有任务	implemented	src/renderer/src/App.tsx; src/team/store.ts	可从会话工具栏或 ReUI 更多操作关联已有任务，打开任务与会话分栏。
+764	复制链接	implemented	src/renderer/src/App.tsx; src/team/store.ts	复制带组织范围的链接，应用打开后只在当前账号有权访问时进入会话。
+764	重命名	implemented	src/renderer/src/ResourceAccess.tsx; src/team/store.ts	会话所有者在权限弹窗内保存新名称。
+764	复制工作目录	implemented	src/renderer/src/App.tsx; src/team/store.ts	本地会话有工作目录时可复制。
+764	工作目录存储管理	implemented	ConversationStorage.tsx; src/main/conversation-storage.ts	0.2.155 便携版实测从未绑定会话菜单查看本机目录，统计文件大小和数量，重新统计，复制或打开目录。
+764	导出 ACP session	excluded		ACP 会话导出已由用户排除；CrewMesh JSON 导出仍可用。
+765	搜索选择关联任务	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+765	显示已关联会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+765	从任务打开会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+766	搜索选择关联任务	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+766	显示已关联会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+766	任务动态中的已关联会话摘要	implemented	TaskDetails.tsx	0.2.155 便携版实测请求、回复与会话状态随任务动态展示，点击卡片可打开会话。
+766	从任务打开会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+767	搜索选择关联任务	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+767	对话记录及摘要	implemented	TaskDetails.tsx	0.2.155 便携版实测对话记录数量、状态、时间、请求与回复摘要。
+767	从任务打开会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+768	搜索选择关联任务	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+768	显示已关联会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+768	从任务打开会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+769	搜索选择关联任务	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+769	显示已关联会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+769	从任务打开会话	implemented	ConversationPickers.tsx; App.tsx; TaskDetails.tsx	搜索并关联、打开任务会话分栏、关闭会话保持任务。
+770	开始新对话	implemented	src/renderer/src/App.tsx	0.2.155 便携版从任务关联会话打开同一 Agent 的新对话，原任务关联仍可访问。
+770	转发会话	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	Forwards to a destination conversation or members.
+770	邀请成员	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	两个本地账号验证收件箱接受后的会话访问。小队会话可按小队成员邀请。
+770	转让会话	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+770	权限管理	implemented	src/renderer/src/ResourceAccess.tsx; src/renderer/src/App.tsx	隔离多人测试验证可访问候选与空态，服务端测试覆盖实际关联、权限和转让状态。
+770	复制链接	implemented	src/renderer/src/App.tsx; src/team/store.ts	复制内部链接，Ctrl+K 粘贴后打开有权访问的会话。
+770	重命名	implemented	src/renderer/src/ResourceAccess.tsx; src/team/store.ts	会话所有者在权限弹窗内保存新名称。
+770	复制工作目录	implemented	src/renderer/src/App.tsx; src/team/store.ts	本地会话有工作目录时可复制。
+770	工作目录存储管理	implemented	ConversationStorage.tsx; src/main/conversation-storage.ts; src/main/assistant.ts	0.2.155 便携版实测已绑定会话的大小和文件数、独立目录迁移、保留备份、变更校验及续聊和重启使用新路径。
+770	导出 ACP session	excluded		ACP 会话导出已由用户排除；CrewMesh JSON 导出仍可用。
+771	转发成员搜索	implemented	src/renderer/src/ResourceForwardDialog.tsx	Member forwarding validated at store level; no external storage is implied.
+771	无可转发对象提示	implemented	src/renderer/src/ResourceForwardDialog.tsx; output/conversation-member-picker-native-0.2.173.mjs	0.2.173 Windows 从绑定任务的会话打开下拉，显示无候选且发送禁用。
+771	取消	implemented	src/renderer/src/ResourceForwardDialog.tsx	Member forwarding validated at store level; no external storage is implied.
+771	发送	implemented	src/renderer/src/ResourceForwardDialog.tsx	Member forwarding validated at store level; no external storage is implied.
+772	邀请成员搜索	implemented	src/renderer/src/ResourceAccess.tsx; output/conversation-member-picker-native-0.2.173.mjs	0.2.173 Windows 核对 ReUI 成员下拉、搜索与无匹配状态。
+772	无可邀请成员提示	implemented	src/renderer/src/ResourceAccess.tsx; output/conversation-member-picker-native-0.2.173.mjs	没有候选成员时显示空态，邀请按钮禁用。
+772	取消	implemented	ResourceAccess.tsx; App.tsx; store.ts	搜索、空态、选择、说明和取消；转让后对方收件箱收到通知。
+772	邀请	implemented	src/renderer/src/ResourceAccess.tsx; src/team/store.ts	0.2.173 Windows 搜索并选择合法成员，Ctrl+Enter 发送，接收者收件箱显示邀请。
+773	转让成员选择	implemented	src/renderer/src/ResourceAccess.tsx; src/team/store.ts	转让候选使用同一 ReUI 成员下拉。团队测试验证所有者更新。
+773	无可转让成员提示	implemented	src/renderer/src/ResourceAccess.tsx; output/conversation-member-picker-native-0.2.173.mjs	0.2.173 Windows 核对此绑定任务的会话无候选且禁用确认。
+773	取消	implemented	ResourceAccess.tsx; App.tsx; store.ts	搜索、空态、选择、说明和取消；转让后对方收件箱收到通知。
+773	转让	implemented	ResourceAccess.tsx; App.tsx; store.ts	搜索、空态、选择、说明和取消；转让后对方收件箱收到通知。
+764	将对话转为任务	implemented	src/renderer/src/App.tsx; src/team/store.ts	原子创建任务并绑定原会话。桌面转任务流程和参与者权限已测试。

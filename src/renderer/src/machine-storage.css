@@ -1,0 +1,50 @@
+.machine-storage { display: grid; gap: 12px; min-width: 0; }
+.storage-card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.storage-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; font-size: 13px; }
+.storage-row + .storage-row { border-top: 1px solid var(--line); padding-top: 12px; }
+.storage-row > div { min-width: 0; }
+.storage-row strong { font-weight: 600; }
+.storage-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.storage-row input { width: 100px; flex-shrink: 0; }
+.storage-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.machine-storage-dialog { width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
+.storage-intro { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.storage-dialog-body { display: grid; gap: 16px; }
+.storage-breakdown { display: grid; gap: 8px; margin: 0; font-size: 12px; }
+.storage-breakdown div { display: flex; justify-content: space-between; gap: 12px; }
+.storage-breakdown dt { color: var(--muted); }.storage-breakdown dd { margin: 0; }
+@media (max-width: 600px) { .storage-row { flex-wrap: wrap; } .storage-row > div { flex: 1 1 180px; } }
+.modal.machine-storage-dialog[open] { display: flex; flex-direction: column; width: min(580px, calc(100vw - 32px)); max-height: min(680px, calc(100dvh - 32px)); overflow: hidden; overscroll-behavior: contain; }
+.machine-storage-dialog > .modal-heading, .machine-storage-dialog > .storage-intro { flex: none; }
+.machine-storage-dialog > .storage-dialog-body { min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 0 2px 2px 0; }
+
+.storage-filter { display: grid; gap: 6px; font-size: 13px; }
+.storage-filter > [data-slot="select-trigger"], .storage-filter > input { width: 100%; }
+.storage-status-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.storage-status-options label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+.storage-row > span { flex: none; white-space: nowrap; }
+.storage-clean-confirm p { margin: 0 0 12px; line-height: 1.5; }
+
+.storage-distribution { display: flex; width: 100%; height: 7px; overflow: hidden; border-radius: 999px; background: var(--inset); }
+.storage-segment { display: block; min-width: 0; height: 100%; }
+.storage-segment-0 { background: #4578ca; } .storage-segment-1 { background: #9a73c9; } .storage-segment-2 { background: #64a58d; }
+.storage-segment-3 { background: #dba046; } .storage-segment-4 { background: #d27a78; } .storage-segment-5 { background: #98a4b6; }
+
+.storage-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: 11px; }
+.storage-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.storage-legend i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+.storage-capacity { display: grid; gap: 5px; padding: 10px; border-radius: 7px; background: var(--inset); font-size: 12px; overflow-wrap: anywhere; }
+.storage-capacity p { margin: 0; color: var(--muted); line-height: 1.45; }
+
+.storage-full-card { border-color: var(--line); }
+.modal.storage-full-confirm[open] { display: flex; flex-direction: column; width: min(580px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); overflow: hidden; }
+.storage-full-confirm > .modal-heading, .storage-full-confirm > .team-actions { flex: none; }
+.storage-full-body { min-height: 0; overflow-y: auto; overflow-x: hidden; display: grid; gap: 12px; }
+.storage-full-body p { margin: 0; line-height: 1.5; }
+.storage-full-list { display: grid; gap: 8px; max-height: 200px; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 7px; }
+.storage-full-list > div { display: grid; gap: 3px; min-width: 0; }
+.storage-full-list small { color: var(--muted); overflow-wrap: anywhere; }
+.storage-full-ack { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+.storage-full-ack button { flex: none; margin-top: 2px; }

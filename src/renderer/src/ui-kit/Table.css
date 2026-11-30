@@ -1,0 +1,22 @@
+/* ReUI v1 table utility equivalents, expressed using CrewMesh tokens. */
+[data-slot='table-wrapper'] { position: relative; width: 100%; min-width: 0; overflow: auto; }
+[data-slot='table'] { width: 100%; caption-side: bottom; color: var(--text); font-size: 14px; }
+[data-slot='table-header'] tr { border-bottom: 0.5px solid var(--divider-subtle); }
+[data-slot='table-body'] tr:last-child { border-bottom: 0; }
+[data-slot='table-footer'] { border-top: 0.5px solid var(--divider-subtle); background: var(--sidebar); font-weight: 500; }
+[data-slot='table-footer'] > tr:last-child { border-bottom: 0; }
+[data-slot='table-row'] { border-bottom: 0; transition: background-color .15s; }
+[data-slot='table-row']:has(td):hover { background: var(--surface-hover, #f5f6f8); }
+[data-slot='table-row'][data-state='selected'] { background: var(--accent-soft); }
+[data-slot='table-head'] { height: 48px; padding-inline: 16px; text-align: start; vertical-align: middle; font-weight: 400; color: var(--muted); }
+[data-slot='table-cell'] { padding: 16px; vertical-align: middle; }
+[data-slot='table-head']:has([role='checkbox']), [data-slot='table-cell']:has([role='checkbox']) { padding-inline-end: 0; }
+[data-slot='table-caption'] { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* Existing dense views keep their compact row heights and scroll geometry. */
+:is(.task-table, .product-table) [data-slot='table-head'], .markdown [data-slot='table-head'] { height: auto; }
+.task-table-wrap[data-slot='table-wrapper'] { width: auto; }
+
+/* Tiptap owns its wrapper and tbody; give them the same ReUI layout without changing editor DOM. */
+.markdown-visual-editor .tableWrapper { position: relative; width: 100%; min-width: 0; overflow: auto; }
+.markdown-visual-editor .tableWrapper > table > tbody > tr:last-child { border-bottom: 0; }

@@ -1,0 +1,9 @@
+.slack-space-bindings { list-style: none; width: 100%; margin: 2px 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; }
+.slack-space-binding { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; }
+.slack-space-binding + .slack-space-binding { border-top: 1px solid var(--line); }
+.slack-space-binding > div { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.slack-space-binding span { color: var(--muted); font-size: 12px; }
+.slack-space-binding button { flex: none; }
+
+.slack-composer-guidance { display: grid; min-width: 0; gap: 7px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
+.slack-composer-guidance p { margin: 0; overflow-wrap: anywhere; }

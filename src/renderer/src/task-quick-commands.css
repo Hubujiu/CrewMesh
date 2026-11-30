@@ -1,0 +1,5 @@
+.task-quick-commands-list { list-style: none; margin: 16px 0; padding: 0; }
+.task-quick-commands-list li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.task-quick-commands-description { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.task-quick-commands-description span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-quick-commands-editor { margin: 16px 0; }

@@ -1,0 +1,9 @@
+.task-draft-properties { display:grid; justify-items:start; gap:8px; min-width:0; }
+.task-draft-property-added { margin-inline-start:auto; color:var(--muted); font-size:11px; }
+.task-draft-properties-list { width:100%; display:flex; flex-wrap:wrap; gap:8px; }
+.task-draft-property-card { min-width:min(220px,100%); max-width:100%; flex:1 1 220px; border:1px solid var(--line); border-radius:8px; padding:8px; }
+.task-draft-property-card[hidden] { display:none; }
+.task-draft-property-heading { display:flex; align-items:center; gap:6px; min-width:0; }
+.task-draft-property-heading strong { flex:1; font-size:12px; overflow-wrap:anywhere; }
+.task-draft-property-heading span { color:var(--muted); font-size:11px; }
+.task-draft-property-control { min-width:0; margin-top:5px; }

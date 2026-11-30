@@ -1,0 +1,27 @@
+.modal.document-context-dialog[open] { display: flex; flex-direction: column; width: min(520px, calc(100vw - 32px)); max-height: min(680px, calc(100dvh - 32px)); overflow: hidden; }
+.document-context-dialog > .modal-heading { flex: none; }
+.document-context-dialog > form { min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.document-context-dialog > form > :not(.product-reference-tree) { flex-shrink: 0; }
+.document-context-dialog .search-field:has(.reui-input:focus-visible) { outline: 1px solid var(--focus); outline-offset: 1px; }
+.document-context-dialog .search-field .reui-input:focus-visible { outline: none; }
+.document-context-dialog .product-reference-tree { min-height: 72px; overflow: auto; }
+.document-context-dialog .product-reference-tree:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.document-context-toggle { width: 100%; min-height: 28px; justify-content: flex-start; gap: 6px; text-align: left; min-width: 0; }
+.document-context-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.document-context-toggle > svg { flex-shrink: 0; }
+.document-context-closed { transform: rotate(-90deg); }
+.document-context-option { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px; border-radius: 6px; cursor: pointer; }
+.document-context-option:hover { background: var(--inset); }
+.document-context-option > span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.document-context-option strong { font-size: 12px; font-weight: 500; }
+.document-context-option small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.document-context-empty, .document-context-count { margin: 3px 6px; font-size: 12px; }
+.document-context-dialog .search-field .reui-input { border: 0; box-shadow: none; min-height: 0; }
+.document-context-dialog .document-context-option, .document-context-dialog label.search-field { display: flex; }
+.document-context-selected { display: flex; flex-wrap: wrap; gap: 5px; max-height: 94px; overflow: auto; list-style: none; padding: 2px; margin: 0; }
+.document-context-selected li { min-width: 0; max-width: 100%; }
+.document-context-selected button { display: flex; gap: 6px; max-width: 100%; }
+.document-context-selected button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.document-context-selected button :is(small, svg) { flex-shrink: 0; }
+.document-context-selected small { color: var(--muted); font-size: 11px; }
+.document-context-selected [data-unavailable] button { border-color: var(--error); color: var(--error); }

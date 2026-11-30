@@ -1,0 +1,8 @@
+.organization-mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; flex: none; border-radius: 7px; color: var(--organization-mark-color); background: color-mix(in srgb, var(--organization-mark-color) 15%, transparent); }
+.organization-mark[data-color="blue"] { --organization-mark-color: #2867c8; }
+.organization-mark[data-color="purple"] { --organization-mark-color: #8250c6; }
+.organization-mark[data-color="teal"] { --organization-mark-color: #087e83; }
+.organization-mark[data-color="green"] { --organization-mark-color: #298149; }
+.organization-mark[data-color="orange"] { --organization-mark-color: #b86613; }
+.organization-mark[data-color="rose"] { --organization-mark-color: #bc4c69; }
+.organization-mark[data-color="slate"] { --organization-mark-color: #617084; }

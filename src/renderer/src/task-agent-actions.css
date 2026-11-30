@@ -1,0 +1,15 @@
+.task-agent-menu { width: min(290px, calc(100vw - 24px)); max-height: min(420px, var(--radix-popover-content-available-height)); overflow: auto; padding: 5px; }
+.task-agent-menu button { display: flex; justify-content: flex-start; gap: 8px; width: 100%; min-height: 33px; text-align: start; }
+.task-agent-menu button > svg:nth-of-type(2) { margin-inline-start: auto; color: var(--muted); }
+.task-agent-menu button > span { overflow: hidden; text-overflow: ellipsis; }
+.task-agent-menu section { margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--line); }
+.task-agent-menu h3, .task-agent-menu p { padding: 6px 12px; font-size: 12px; }
+.task-agent-menu h3 { color: var(--muted); font-weight: 600; }
+.task-agent-empty { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 7px; background: var(--inset); }
+.task-agent-feedback { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+
+.task-assignment-run { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 12px; }
+.task-assignment-run small { flex-basis: 100%; overflow-wrap: anywhere; }
+.task-assignment-consent-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.task-assignment-consent-row > span { display: grid; gap: 4px; }
+.task-assignment-consent-row small { color: var(--muted); }

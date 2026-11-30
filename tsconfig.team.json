@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "out/team-server",
+    "noEmit": false
+  },
+  "include": ["src/team/**/*.ts", "src/shared/**/*.ts", "src/cli/**/*.ts"],
+  "exclude": ["src/cli/application.ts", "src/cli/application-handlers.ts", "src/cli/terminal-surface.ts"]
+}

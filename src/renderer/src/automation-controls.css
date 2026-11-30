@@ -1,0 +1,12 @@
+.modal.automation-state-dialog {
+  width: min(422px, calc(100vw - 32px));
+}
+
+.automation-state-dialog p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.automation-state-dialog .team-actions {
+  margin-top: 18px;
+}

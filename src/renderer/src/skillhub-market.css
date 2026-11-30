@@ -1,0 +1,26 @@
+.skillhub-market { display: grid; gap: 14px; min-width: 0; }
+.skillhub-market-intro h2 { margin: 0; font-size: 16px; }
+.skillhub-market-intro p, .skillhub-note { margin: 4px 0 0; color: var(--muted); }
+.skillhub-market-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.skillhub-market-controls > label:not(.skillhub-search) { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.skillhub-search { display: flex; align-items: center; flex: 1 1 230px; gap: 6px; min-width: 0; }
+.skillhub-search input { min-width: 0; }
+.skillhub-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-content: start; gap: 10px; block-size: clamp(210px, 42dvh, 460px); overflow: auto; }
+.skillhub-card { height: auto; min-height: 130px; display: grid; align-content: start; justify-items: start; gap: 8px; min-width: 0; padding: 14px; text-align: left; white-space: normal; }
+.skillhub-card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.skillhub-category { color: var(--muted); font-size: 12px; }
+.skillhub-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: var(--muted); }
+.skillhub-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.skillhub-message { border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-wrap: anywhere; }
+.skillhub-message p { margin: 0 0 10px; }
+.skillhub-pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 740px) { .skillhub-market-controls > label:not(.skillhub-search) { flex: 1 1 130px; } .skillhub-results { grid-template-columns: 1fr; } }
+.skillhub-recommendations { display: grid; gap: 10px; }
+.skillhub-recommendations h3 { margin: 0; font-size: 14px; }
+.skillhub-recommendation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-content: start; gap: 10px; block-size: 160px; overflow: auto; }
+.skillhub-feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.skillhub-feedback .skillhub-note { block-size: 2.9em; margin: 0; overflow: auto; overflow-wrap: anywhere; }
+.skillhub-recommendation { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; align-content: start; gap: 3px; min-width: 0; }
+.skillhub-recommendation > div { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-width: 0; }
+.skillhub-recommendation > div strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skillhub-recommendation > button { justify-content: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,278 @@
+/* Unified <SegmentedToggle> component inspired by @shedsgns <assetToggle>:
+   recessed matte track, concentric elevated white indicator pill with spring slide/width morph,
+   and active-only icon materialization with blur/scale reveal. */
+
+.reui-segmented-toggle {
+  --seg-padding: 3px;
+  --seg-radius: 11px;
+  --seg-item-radius: 8px;
+  --seg-item-height: 30px;
+  --seg-item-px: 12px;
+  --seg-font-size: 13px;
+  --seg-icon-size: 16px;
+  --seg-icon-gap: 6px;
+  --seg-track-bg: color-mix(in srgb, var(--inset) 78%, var(--line) 22%);
+  --seg-track-ring: inset 0 0 0 1px color-mix(in srgb, var(--ink) 5%, transparent);
+  --seg-pill-bg: var(--surface);
+  --seg-pill-border: color-mix(in srgb, var(--ink) 7%, transparent);
+  --seg-pill-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--seg-padding);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--seg-radius);
+  background: var(--seg-track-bg);
+  box-shadow: var(--seg-track-ring);
+  vertical-align: middle;
+}
+
+:root[data-theme]:not([data-theme='light']) .reui-segmented-toggle {
+  --seg-track-bg: color-mix(in srgb, var(--inset) 86%, black 14%);
+  --seg-track-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --seg-pill-bg: color-mix(in srgb, var(--surface) 90%, white 10%);
+  --seg-pill-border: rgba(255, 255, 255, 0.1);
+  --seg-pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+
+.reui-segmented-toggle[data-size='sm'] {
+  --seg-padding: 3px;
+  --seg-radius: 10px;
+  --seg-item-radius: 7px;
+  --seg-item-height: 27px;
+  --seg-item-px: 10px;
+  --seg-font-size: 12px;
+  --seg-icon-size: 15px;
+  --seg-icon-gap: 5px;
+}
+
+.reui-segmented-toggle[data-layout='inline'] {
+  flex-wrap: nowrap;
+  width: fit-content;
+  justify-self: start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+
+.reui-segmented-toggle[data-layout='inline']::-webkit-scrollbar {
+  display: none;
+}
+
+.reui-segmented-toggle[data-layout='equal'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.reui-segmented-toggle[data-layout='grid'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.reui-segmented-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--seg-item-radius);
+  background: var(--seg-pill-bg);
+  border: 1px solid var(--seg-pill-border);
+  box-shadow: var(--seg-pill-shadow);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease, box-shadow 160ms ease;
+  will-change: transform, width, height;
+}
+
+.reui-segmented-toggle[data-pressed-active='true'] .reui-segmented-indicator {
+  box-shadow: 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.reui-segmented-toggle .reui-segmented-item {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--seg-item-height);
+  padding: 0 var(--seg-item-px);
+  border: 1px solid transparent;
+  border-radius: var(--seg-item-radius);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: var(--seg-font-size);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 180ms ease, opacity 160ms ease;
+}
+
+.reui-segmented-toggle[data-layout='equal'] .reui-segmented-item,
+.reui-segmented-toggle[data-layout='grid'] .reui-segmented-item {
+  width: 100%;
+  padding-inline: 8px;
+}
+
+.reui-segmented-toggle[data-layout='grid'] .reui-segmented-item {
+  white-space: normal;
+  text-align: center;
+}
+
+.reui-segmented-toggle .reui-segmented-item[data-icon-only='true'] {
+  padding: 0;
+  width: calc(var(--seg-item-height) + 4px);
+}
+
+.reui-segmented-toggle .reui-segmented-item:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ink);
+}
+
+.reui-segmented-toggle .reui-segmented-item[data-active='true'] {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+/* Pre-measurement static fallback before JS positions the floating indicator */
+.reui-segmented-toggle:not([data-ready='true']) .reui-segmented-item[data-active='true'] {
+  background: var(--seg-pill-bg);
+  border-color: var(--seg-pill-border);
+  box-shadow: var(--seg-pill-shadow);
+}
+
+.reui-segmented-toggle[data-ready='true'] .reui-segmented-item[data-active='true'],
+.reui-segmented-toggle[data-ready='true'] .reui-segmented-item[data-active='true']:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.reui-segmented-toggle .reui-segmented-item:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.reui-segmented-toggle .reui-segmented-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+/* Icon reveal slot: smoothly collapses to 0 width when inactive, materializes when active */
+.reui-segmented-icon-slot {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--seg-icon-size);
+  height: var(--seg-icon-size);
+  margin-inline-end: var(--seg-icon-gap);
+  overflow: visible;
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-inline-end 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reui-segmented-item[data-icon-only='true'] .reui-segmented-icon-slot {
+  margin-inline-end: 0;
+}
+
+.reui-segmented-item[data-icon-reveal='active'][data-active='false'] .reui-segmented-icon-slot {
+  width: 0;
+  margin-inline-end: 0;
+}
+
+.reui-segmented-icon-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--seg-icon-size);
+  height: var(--seg-icon-size);
+  flex: none;
+  transform-origin: center;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) 25ms,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1) 15ms,
+    filter 240ms ease-out 15ms;
+}
+
+.reui-segmented-item[data-icon-reveal='active'][data-active='false'] .reui-segmented-icon-inner {
+  opacity: 0;
+  transform: scale(0.62) translateX(-4px);
+  filter: blur(3px);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease-out,
+    transform 170ms ease-in,
+    filter 150ms ease-in;
+}
+
+/* Keep icons inside active-reveal slots in bold Solar weight so exit dissolve never flickers to outline */
+.reui-segmented-item[data-icon-reveal='active'] svg.solar-adaptive .solar-layer-outline {
+  display: none;
+}
+
+.reui-segmented-item[data-icon-reveal='active'] svg.solar-adaptive .solar-layer-bold {
+  display: inline;
+}
+
+.reui-segmented-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.reui-segmented-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 5px;
+  padding: 0 5px;
+  min-height: 17px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.reui-segmented-item[data-active='true'] .reui-segmented-badge {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+:root[data-theme]:not([data-theme='light']) .reui-segmented-badge {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reui-segmented-indicator,
+  .reui-segmented-toggle .reui-segmented-item,
+  .reui-segmented-icon-slot,
+  .reui-segmented-icon-inner,
+  .reui-segmented-badge {
+    transition: none;
+  }
+  .reui-segmented-item[data-icon-reveal='active'][data-active='false'] .reui-segmented-icon-inner {
+    filter: none;
+    transform: none;
+  }
+}

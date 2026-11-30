@@ -1,0 +1,17 @@
+.shortcuts-page > * { max-width: 720px; }
+.shortcut-card { padding: 16px; }
+.shortcut-card h2 { margin: 0; font-size: 15px; }
+.shortcut-card > p { margin: 5px 0 13px; }
+.shortcut-send-option { display: flex; align-items: flex-start; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.shortcut-send-option:has([aria-checked='true']) { border-color: var(--focus); background: var(--accent-soft); }
+.shortcut-send-option span, .shortcut-command > div { display: grid; gap: 4px; }
+.shortcut-send-option strong, .shortcut-command strong { font-size: 13px; font-weight: 600; }
+.shortcut-send-option small, .shortcut-command small { color: var(--muted); }
+.shortcut-command { display: grid; grid-template-columns: minmax(0, 1fr) max-content auto auto; align-items: center; gap: 10px; min-height: 57px; }
+.shortcut-command + .shortcut-command { border-top: 1px solid var(--line); }
+.shortcut-command kbd { white-space: nowrap; }
+.shortcut-command .project-text-button { padding: 6px; }
+.shortcut-recorder { display: grid; gap: 9px; justify-items: center; padding: 23px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
+.shortcut-recorder:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.shortcut-recorder small { color: var(--muted); }
+@media (max-width: 610px) { .shortcut-command { padding: 9px 0; } .shortcut-command > div { grid-column: 1 / -1; } }

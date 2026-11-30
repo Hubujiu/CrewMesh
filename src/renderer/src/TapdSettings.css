@@ -1,0 +1,133 @@
+.tapd-page {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 22px clamp(18px, 3vw, 40px) 50px;
+}
+.tapd-back {
+  margin-inline-start: -8px;
+  color: var(--muted);
+}
+.tapd-content {
+  width: min(100%, 804px);
+  margin: 42px auto 0;
+}
+.tapd-heading {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.tapd-heading h1 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.tapd-heading p,
+.tapd-card p,
+.tapd-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tapd-icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: #176dc2;
+  background: var(--surface);
+}
+.tapd-section {
+  margin-top: 35px;
+}
+.tapd-section > h2 {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 610;
+}
+.tapd-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.tapd-card + .tapd-card {
+  margin-top: 12px;
+}
+.tapd-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+}
+.tapd-card h3 + p {
+  margin-top: 4px;
+}
+.tapd-card-title,
+.tapd-row {
+  padding: 14px 16px;
+}
+.tapd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  font-size: 13px;
+}
+.tapd-row > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tapd-card-title + .tapd-row,
+.tapd-divider {
+  border-top: 1px solid var(--line);
+}
+.tapd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tapd-feedback {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.tapd-feedback p {
+  margin: 0;
+}
+.tapd-dialog.modal {
+  width: min(560px, calc(100vw - 34px));
+}
+.tapd-form {
+  display: grid;
+  gap: 13px;
+}
+.tapd-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.tapd-form label > input {
+  width: 100%;
+}
+.tapd-form .tapd-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tapd-card .team-error,
+.tapd-dialog .team-error {
+  color: var(--error);
+}
+@media (max-width: 850px) {
+  .tapd-list-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

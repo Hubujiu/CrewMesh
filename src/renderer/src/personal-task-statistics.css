@@ -1,0 +1,26 @@
+.project-statistics { --stat-done: #167b63; --stat-open: color-mix(in srgb, var(--accent), var(--surface) 55%); container: personal-statistics / inline-size; }
+.project-statistics .project-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.personal-stat-zero { position: absolute; inset: 46% 0 auto; color: var(--muted); text-align: center; font-size: 12px; }
+.personal-stat-line { position: relative; min-height: 190px; padding: 8px 0 10px 24px; }
+.personal-stat-line svg { display: block; width: 100%; height: 150px; overflow: visible; }
+.personal-stat-line line { stroke: var(--line); stroke-width: 1; }
+.personal-stat-line polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.personal-stat-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.personal-stat-yaxis { position: absolute; inset: 21px auto 42px 0; display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.personal-stat-drill.reui-button { display: grid; width: 100%; height: auto; min-height: 32px; margin-block: 3px; text-align: start; white-space: normal; }
+.personal-stat-drill .reui-progress { width: 100%; height: 7px; }
+.personal-stat-drill .reui-progress-fill { background: var(--status-tone, var(--accent)); }
+.personal-stat-distribution-value { display: grid; justify-items: end; white-space: nowrap; }
+.personal-stat-distribution-value small { color: var(--muted); font-size: 10px; }
+.personal-stat-trend-data > button { margin-block-start: 7px; }
+.personal-stat-daily-scroll { max-height: 240px; margin-block-start: 6px; border: 1px solid var(--line); border-radius: 7px; }
+.personal-stat-daily-scroll thead th { position: sticky; top: 0; z-index: 1; height: 32px; background: var(--sidebar); }
+.personal-stat-daily-scroll td { padding-block: 6px; }
+.personal-stat-daily-scroll :is(th, td):last-child { text-align: end; font-variant-numeric: tabular-nums; }
+.personal-stat-completion { display: grid; grid-template-columns: minmax(92px, 135px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.personal-stat-donut { display: grid; place-items: center; width: min(100%, 120px); aspect-ratio: 1; margin: 8px auto; border-radius: 50%; }
+.personal-stat-donut span { display: grid; place-content: center; text-align: center; width: 64%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); color: var(--muted); }
+.personal-stat-donut strong { color: var(--ink); font-size: 20px; }
+.personal-stat-detail-list { display: grid; gap: 4px; max-height: 60vh; overflow: auto; }
+@container personal-statistics (max-width: 780px) { .personal-stat-completion { grid-template-columns: minmax(0, 1fr); } }
+@container personal-statistics (max-width: 610px) { .project-statistics .project-stat-grid { grid-template-columns: minmax(0, 1fr); } }

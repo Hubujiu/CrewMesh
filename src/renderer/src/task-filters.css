@@ -1,0 +1,84 @@
+.task-filter-trigger.secondary-button { min-height: 32px; gap: 6px; }
+.task-filter-trigger:has(span), .task-filter-trigger[aria-expanded='true'] { color: var(--accent-ink); background: var(--accent-soft); }
+.task-filter-trigger > span { min-width: 17px; padding: 0 4px; border-radius: 6px; background: var(--surface); text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+.triage-filter-trigger { position: relative; }
+.triage-filter-trigger[data-filtered='true'] { color: var(--accent-ink); background: var(--accent-soft); }
+.triage-filter-trigger > span { position: absolute; inset: -4px -5px auto auto; border: 1px solid var(--line); }
+.reui-dropdown-menu.triage-filter-categories { width: min(208px, calc(100vw - 20px)); }
+.triage-filter-categories [data-slot='dropdown-menu-item'] > span { min-width: 0; flex: 1; }
+.triage-filter-categories small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.task-filter-popover.triage-filter-editor { width: min(272px, calc(100vw - 20px)); }
+.triage-filter-editor .task-filter-body { grid-template-columns: minmax(0, 1fr); }
+.triage-filter-editor .task-filter-heading { padding-inline-start: 6px; }
+.triage-filter-editor .triage-filter-back { font-weight: 600; }
+.task-filter-popover {
+  display: flex;
+  flex-direction: column;
+  width: min(392px, calc(100vw - 20px));
+  max-height: min(520px, var(--radix-popover-content-available-height), calc(100dvh - 20px));
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px #172c4526;
+  font-size: 13px;
+}
+.task-filter-heading, .task-filter-popover footer { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 7px 9px 7px 12px; gap: 8px; }
+.task-filter-heading .icon-button { width: 28px; height: 28px; }
+.task-filter-heading { border-bottom: 1px solid var(--line); }
+.task-filter-popover footer { border-top: 1px solid var(--line); padding-block: 8px; }
+.task-filter-body { display: grid; grid-template: minmax(0, 1fr) / 135px minmax(0, 1fr); min-height: 0; }
+.task-filter-categories, .task-filter-options { min-width: 0; min-height: 0; max-height: 421px; overflow: auto; }
+.task-filter-categories { padding: 5px; background: var(--inset); border-inline-end: 1px solid var(--line); }
+.task-filter-categories button {
+  display: flex; align-items: center; gap: 7px; width: 100%; min-height: 31px; padding: 4px 7px;
+  border-radius: 7px; background: transparent; color: var(--ink); text-align: start; white-space: nowrap;
+}
+.task-filter-categories button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.task-filter-categories button svg, .task-filter-categories button small { color: var(--muted); flex: none; }
+.task-filter-categories button:hover { background: var(--hover); }
+.task-filter-categories button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); }
+.task-filter-categories button[aria-pressed='true'] svg { color: inherit; }
+.task-filter-options { display: flex; flex-direction: column; gap: 7px; padding: 10px; }
+.task-filter-options header { display: flex; align-items: center; justify-content: space-between; min-height: 20px; }
+.task-filter-options > label:not(.team-checkbox, .task-filter-search) { display: grid; gap: 4px; }
+.task-filter-options > label:not(.task-filter-search) > :is(input:not([type='checkbox']), [data-slot='select-trigger']), .task-filter-options .task-filter-search {
+  width: 100%; min-width: 0; min-height: 31px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; color: var(--ink); background: var(--surface);
+}
+.task-filter-options .task-filter-search { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.task-filter-options .task-filter-search input { width: 100%; min-width: 0; min-height: 19px; padding: 0; border: 0; background: transparent; color: var(--ink); outline: none; }
+.task-filter-search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.task-filter-choice-list { display: grid; align-content: start; gap: 2px; }
+.task-filter-zero-group { border-top: 1px solid var(--line); padding-top: 4px; }
+.task-filter-zero-summary.reui-collapsible-trigger { justify-content: flex-start; color: var(--muted); font-size: 12px; text-align: start; }
+.task-filter-zero-summary svg { flex: none; }
+.task-filter-zero-summary[aria-expanded='true'] svg { transform: rotate(90deg); }
+.task-filter-choice {
+  display: flex; align-items: center; gap: 7px; min-height: 31px; padding: 4px 6px; border-radius: 6px;
+}
+.task-filter-choice:hover { background: var(--hover); }
+.task-filter-choice:has([data-state='checked']) { background: var(--accent-soft); color: var(--accent-ink); }
+.task-filter-choice > [data-slot='checkbox'] { flex: none; }
+.task-filter-choice > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-filter-choice small { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.task-filter-choice i { width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; color: var(--muted); flex: none; }
+.task-filter-choice i[data-group='triage'] { color: #c26839; }
+.task-filter-choice i[data-group='doing'] { color: #a17606; }
+.task-filter-choice i[data-group='done'] { color: #167459; }
+.task-filter-chips { display: flex; flex: 0 0 100%; flex-wrap: wrap; min-width: 0; gap: 5px; padding-top: 3px; order: 2; }
+.task-filter-chip { display: inline-flex; max-width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--inset); }
+.task-filter-chip button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; background: transparent; color: var(--ink); font-size: 12px; min-height: 25px; min-width: 0; }
+.task-filter-chip button:focus-visible { outline-offset: -2px; }
+.task-filter-chip button:hover { background: var(--hover); }
+.task-filter-chip button svg { flex: none; }
+.task-filter-chip-value span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-filter-chip button.task-filter-chip-remove { border-inline-start: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 440px) {
+  .task-filter-popover { width: min(392px, calc(100vw - 24px)); }
+  .task-filter-popover:not(.triage-filter-editor) .task-filter-body { grid-template-columns: 109px minmax(0, 1fr); }
+  .task-filter-categories button { gap: 4px; padding-inline: 4px; }
+  .task-filter-chevron { display: none; }
+}

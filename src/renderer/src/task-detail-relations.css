@@ -1,0 +1,13 @@
+.task-relation-item { min-width: 0; display: grid; gap: 4px; }
+.task-relation-kind { color: var(--muted); font-size: 11px; }
+.task-relation-card { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding-right: 4px; }
+.task-relation-card .task-relation-open { flex: 1; min-width: 0; background: transparent; }
+.task-relation-open .task-relation-key { white-space: nowrap; flex: none; }
+.task-relation-open .task-relation-meta { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+.task-relation-meta > span:last-child:not(.task-status-mark) { overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
+@media (max-width: 800px) { .task-relation-open .task-relation-meta > span:last-child:not(.task-status-mark) { max-width: 55px; } }
+
+.task-creation-metadata { display: grid; gap: 5px; margin: 12px 4px 0; color: var(--muted); font-size: 12px; }
+.task-creation-metadata div { display: flex; flex-wrap: wrap; gap: 4px; }
+.task-creation-metadata dt::after { content: '：'; }
+.task-creation-metadata dd { margin: 0; overflow-wrap: anywhere; }

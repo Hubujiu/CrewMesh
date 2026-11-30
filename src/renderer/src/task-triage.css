@@ -1,0 +1,33 @@
+.modal.task-triage-dialog[open] { display: flex; flex-direction: column; width: min(620px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); overflow: hidden; padding: 18px 20px 15px; }
+.task-triage-dialog > .modal-heading { flex: none; }
+.task-triage-dialog > .team-form { display: flex; flex-direction: column; min-height: 0; }
+.task-triage-body { display: grid; gap: 15px; min-height: 0; overflow: auto; padding: 2px 3px 4px; overscroll-behavior: contain; }
+.task-triage-title { margin: 0; color: var(--ink); font-weight: 640; overflow-wrap: anywhere; }
+.task-triage-body textarea { min-height: 84px; resize: vertical; }
+.task-triage-properties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; min-width: 0; margin: 0; padding: 9px 11px 11px; border: 1px solid var(--line); border-radius: 8px; }
+.task-triage-properties legend { padding: 0 4px; font-size: 12px; font-weight: 630; }
+.task-triage-properties > div { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.task-triage-properties > div > span { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.task-triage-properties .reui-select-trigger { width: 100%; min-width: 0; }
+.task-triage-field-wide { grid-column: 1 / -1; }
+.task-triage-labels { display: grid; gap: 2px; max-height: min(280px, var(--radix-popover-content-available-height)); min-width: min(180px, calc(100vw - 32px)); overflow: auto; padding: 6px; }
+.task-triage-labels label { min-height: 31px; gap: 7px; padding: 4px 7px; border-radius: 5px; overflow-wrap: anywhere; }
+.task-triage-labels label:hover { background: var(--accent-soft); }
+.task-triage-conflict { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.task-triage-footer { flex: none; padding-top: 9px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .task-triage-properties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.task-triage-footer .task-triage-subscribe { display: inline-flex; align-items: center; gap: 7px; margin-inline-end: auto; font-size: 12px; color: var(--muted); }
+.triage-duplicate-picker { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; gap: 8px; }
+.triage-duplicate-query { position: relative; }
+.triage-duplicate-query > svg { position: absolute; inset-inline-start: 11px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.task-triage-dialog .team-form .triage-duplicate-query > input[data-slot='input'] { padding-inline-start: 34px; }
+.triage-duplicate-results { display: grid; align-content: start; gap: 2px; max-height: min(34dvh, 265px); overflow: auto; padding: 3px; }
+.triage-duplicate-results > .team-muted { margin: 3px 6px; }
+.triage-duplicate-results > button { width: 100%; min-height: 36px; padding: 5px 8px; justify-content: flex-start; text-align: start; }
+.triage-duplicate-results > button[aria-pressed='true'] { background: var(--accent-soft); }
+.triage-duplicate-task { display: flex; align-items: baseline; gap: 7px; min-width: 0; flex: 1; }
+.triage-duplicate-task > small { color: var(--muted); flex: none; }
+.triage-duplicate-task > strong { font-weight: 560; overflow-wrap: anywhere; }
+.triage-duplicate-status { color: var(--muted); flex: none; font-size: 12px; }
+.triage-duplicate-help { margin: 0; font-size: 12px; }

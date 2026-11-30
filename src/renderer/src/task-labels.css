@@ -1,0 +1,50 @@
+.task-label-settings { display: grid; gap: 17px; min-width: 0; }
+.task-label-settings-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.task-label-settings-heading h2 { margin: 0; font-size: 21px; }
+.task-label-settings-heading p { margin: 4px 0 0; }
+.task-label-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.task-label-tools .task-label-search { width: min(280px, 100%); margin: 0; min-width: 0; }
+.task-label-search .reui-input { min-height: 0; border: 0; box-shadow: none; }
+.task-label-scope { min-width: min(122px, 100%); max-width: min(208px, 100%); }
+.task-label-create-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.task-label-table-wrap { max-width: 100%; border: 1px solid var(--line); border-radius: 9px; }
+.task-label-table { min-width: 580px; }
+.task-label-cell-name { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.task-label-cell-name small { color: var(--muted); white-space: nowrap; }
+.task-label-cell-name .task-label-shared { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; }
+.task-label-color { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.task-label-nested-row td:first-child { padding-inline-start: 23px; }
+.task-label-group-row { background: var(--sidebar); }
+.task-label-row-actions { text-align: end; }
+.task-label-empty { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 140px; border: 1px dashed var(--line); border-radius: 8px; }
+.task-label-feedback { margin: 0; }
+.modal.task-label-dialog { width: min(520px, calc(100vw - 32px)); }
+.task-label-color-field { display: flex; align-items: end; gap: 8px; }
+.task-label-color-field label { flex: 1; min-width: 0; }
+.task-label-palette { display: flex; padding: 4px; }
+.task-label-mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.task-label-mode-options .task-label-mode { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 7px; }
+.task-label-mode[data-selected='true'] { border-color: var(--focus); background: var(--accent-soft); }
+.task-label-mode small { display: block; margin-top: 3px; color: var(--muted); }
+.task-label-picker { display: grid; gap: 9px; }
+.task-label-picker-title { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; font-size: 12px; font-weight: 630; }
+.task-label-picker-title small { color: var(--muted); font-weight: 400; }
+.task-label-picker-popover { width: min(320px, calc(100vw - 24px)); max-height: min(340px, var(--radix-popover-content-available-height)); padding: 9px; overflow: auto; }
+.task-detail-labels { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.task-detail-labels .team-tag { display: inline-flex; align-items: center; gap: 5px; }
+
+.task-label-quick-menu { display: grid; gap: 6px; min-width: 0; }
+.task-label-quick-menu > .reui-input { width: 100%; }
+.task-label-quick-list { display: grid; gap: 2px; min-width: 0; }
+.task-label-quick-group, .task-label-quick-back, .task-label-quick-clear { width: 100%; justify-content: flex-start; text-align: left; }
+.task-label-quick-group > span { display: grid; flex: 1; min-width: 0; }
+.task-label-quick-group small, .task-label-menu-option small { display: block; color: var(--muted); font-size: 11px; font-weight: normal; overflow-wrap: anywhere; }
+.task-label-menu-option { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px; border-radius: 6px; cursor: pointer; }
+.task-label-menu-option:hover { background: var(--inset); }
+.task-label-menu-option > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.task-label-menu-option strong { font-size: 12px; font-weight: 500; }
+.task-label-quick-list > p { margin: 8px; font-size: 12px; }
+
+.task-label-empty-state { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 280px; text-align: center; }
+.task-label-empty-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); }
+.task-label-empty-state p { max-width: 360px; margin: 0; line-height: 1.55; }

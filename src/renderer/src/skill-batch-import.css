@@ -1,0 +1,15 @@
+.modal.skill-batch-dialog[open] { display:flex; flex-direction:column; width:min(620px,calc(100vw - 32px)); max-height:min(720px,calc(100dvh - 32px)); overflow:hidden; }
+.skill-batch-dialog .modal-heading { flex:none; }
+.skill-batch-body { display:flex; flex-direction:column; gap:10px; min-height:0; }
+.skill-batch-body > :not(.skill-batch-list) { flex:none; }
+.skill-batch-body > p { margin:0; }
+.skill-batch-destination { display:grid; gap:6px; max-width:260px; }
+.skill-batch-picker { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px; border:1px dashed var(--line); border-radius:10px; }
+.skill-batch-picker > small { flex-basis:100%; color:var(--muted); }
+.skill-batch-picker .skill-batch-file-input { display:none; }
+.skill-batch-list { min-height:0; overflow:auto; display:grid; gap:8px; }
+.skill-batch-item { border:1px solid var(--line); border-radius:8px; padding:9px; min-width:0; }
+.skill-batch-row { display:flex; align-items:center; gap:8px; }
+.skill-batch-row > span { display:grid; flex:1; min-width:0; overflow-wrap:anywhere; }
+.skill-batch-row small { color:var(--muted); }
+.skill-batch-item .team-error { overflow-wrap:anywhere; }

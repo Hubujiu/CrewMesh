@@ -1,0 +1,26 @@
+.agent-task-draft {
+  margin: 8px 0 16px auto; width: min(100%, 495px); display: grid; gap: 8px;
+  padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); min-width: 0;
+}
+.agent-task-draft-header { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.agent-task-draft-header svg { flex: none; color: var(--accent-ink); }
+.agent-task-draft-title { font-size: 14px; font-weight: 620; overflow-wrap: anywhere; }
+.agent-task-draft .agent-task-draft-task-link { display: flex; justify-content: flex-start; min-width: 0; gap: 8px; text-align: start; }
+.agent-task-draft-task-link > span { flex: none; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.agent-task-draft-task-link > strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-task-draft-task-link > svg { flex: none; }
+.agent-task-draft-environment { border-top: 1px solid var(--line); padding-top: 5px; min-width: 0; }
+.agent-task-draft-environment > .reui-collapsible-trigger { min-height: 30px; padding-inline: 0; font-size: 12px; color: var(--muted); }
+.agent-task-draft-environment dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 4px 0 2px; padding: 8px; border-radius: 7px; background: var(--inset); }
+.agent-task-draft-environment dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: baseline; min-width: 0; font-size: 12px; }
+.agent-task-draft-environment dt { color: var(--muted); }
+.agent-task-draft-environment dd { overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+.agent-task-draft-actions { gap: 6px; }
+.agent-task-draft-request-context { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; }
+.agent-task-draft-request-context > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; min-width: 0; }
+.agent-task-draft-request-context dt { color: var(--muted); }
+.agent-task-draft-request-context dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .agent-task-draft { padding: 10px; }
+  .agent-task-draft-environment dl { grid-template-columns: 1fr; }
+}

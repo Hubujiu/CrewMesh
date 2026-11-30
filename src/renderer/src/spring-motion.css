@@ -1,0 +1,148 @@
+/* Spring physics motion system (stiffness: 400, damping: 30, mass: 1; zeta = 0.75, peak overshoot ~2.83%) */
+:root {
+  --spring-stiffness: 400;
+  --spring-damping: 30;
+  --spring-duration: 480ms;
+  --spring-easing: linear(
+    0, 0.0387, 0.1325, 0.2547, 0.3862, 0.5143, 0.6308, 0.7317,
+    0.8153, 0.882, 0.9329, 0.9702, 0.9962, 1.013, 1.0228, 1.0274,
+    1.0283, 1.0269, 1.0241, 1.0205, 1.0168, 1.0132, 1.01, 1.0072,
+    1.0049, 1.0031, 1.0017, 1.0007, 1, 0.9996, 0.9993, 0.9992, 1
+  );
+}
+
+/* Physical slider thumb & range spring displacement (Codex reasoning effort capsule slider + ReUI Slider) */
+.reui-slider > span:has(> [data-slot='slider-thumb']) {
+  transition:
+    left var(--spring-duration) var(--spring-easing),
+    bottom var(--spring-duration) var(--spring-easing);
+  will-change: left;
+}
+.reui-slider-range,
+.model-effort-range {
+  transition:
+    width var(--spring-duration) var(--spring-easing),
+    left var(--spring-duration) var(--spring-easing),
+    right var(--spring-duration) var(--spring-easing);
+  will-change: width;
+}
+
+/* Real-time JS spring-driven selection pill / underline / overlay indicators */
+[data-spring-group] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spring-group] > :where(button, a, label, li):not(.sidebar-expand) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-spring-group='pill']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--spring-w, 0px);
+  height: var(--spring-h, 0px);
+  transform: translate3d(var(--spring-x, 0px), var(--spring-y, 0px), 0);
+  border-radius: var(--spring-r, var(--radius-control, 10px));
+  background: var(--spring-pill-bg, var(--accent-soft));
+  box-shadow: var(--spring-pill-shadow, none);
+  border: var(--spring-pill-border, 1px solid transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  will-change: transform, width, height;
+}
+[data-spring-group='pill'][data-spring-ready='true'][data-spring-active='true']::before {
+  opacity: 1;
+}
+
+/* Floating white card pill variant (rail) */
+.rail[data-spring-group='pill'] {
+  --spring-pill-bg: var(--surface);
+  --spring-pill-shadow: var(--shadow-control);
+  --spring-pill-border: 1px solid var(--line);
+}
+
+/* Clear static active background once spring indicator is active (keeps static fallback intact pre-mount) */
+:root .rail[data-spring-ready='true'][data-spring-active='true'] > .rail-button[aria-current='page'],
+:root .rail[data-spring-ready='true'][data-spring-active='true'] > .rail-button[aria-current='page']:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.home-nav[data-spring-ready='true'][data-spring-active='true'] > .home-nav-item[aria-current='page'],
+.home-nav[data-spring-ready='true'][data-spring-active='true'] > .home-nav-item[aria-current='page']:hover,
+.product-space-links[data-spring-ready='true'][data-spring-active='true'] > .home-nav-item[aria-current='page'],
+.product-space-links[data-spring-ready='true'][data-spring-active='true'] > .home-nav-item[aria-current='page']:hover,
+.conversation-list[data-spring-ready='true'][data-spring-active='true'] > li > .history-button.selected,
+.conversation-list[data-spring-ready='true'][data-spring-active='true'] > li > .history-button.selected:hover,
+.slash-command-tabs[data-spring-ready='true'][data-spring-active='true'] > .slash-command-tab.active,
+.slash-command-tabs[data-spring-ready='true'][data-spring-active='true'] > .slash-command-tab.active:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Overlay highlight frame mode (for opaque card-style tabs such as inbox status cards) */
+[data-spring-group='overlay']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--spring-w, 0px);
+  height: var(--spring-h, 0px);
+  transform: translate3d(var(--spring-x, 0px), var(--spring-y, 0px), 0);
+  border-radius: var(--spring-r, 12px);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 46%, var(--line));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  will-change: transform, width, height;
+}
+[data-spring-group='overlay'][data-spring-ready='true'][data-spring-active='true']::after {
+  opacity: 1;
+}
+.product-inbox-status[data-spring-ready='true'][data-spring-active='true'] > [role='tab'][aria-selected='true'] {
+  background: var(--card, var(--surface));
+  border-color: var(--line);
+}
+
+/* Underline sliding indicator mode (for bottom-bordered tab bars) */
+[data-spring-group='underline']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--spring-w, 0px);
+  height: 2px;
+  transform: translate3d(var(--spring-x, 0px), calc(var(--spring-y, 0px) + var(--spring-h, 0px) - 2px), 0);
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  will-change: transform, width;
+}
+[data-spring-group='underline'][data-spring-ready='true'][data-spring-active='true']::before {
+  opacity: 1;
+}
+.team-tabs[data-spring-ready='true'][data-spring-active='true'] > [aria-current='page'],
+.agent-detail-tabs[data-spring-ready='true'][data-spring-active='true'] > [aria-pressed='true'] {
+  border-bottom-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spring-duration: 0ms;
+  }
+  .reui-slider > span:has(> [data-slot='slider-thumb']),
+  .reui-slider-range,
+  .model-effort-range {
+    transition: none;
+  }
+}

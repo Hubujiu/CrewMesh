@@ -1,0 +1,9 @@
+.task-attachments { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.task-attachment { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; padding: 4px 7px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; }
+.task-attachment [data-slot="attachment-media"], .task-attachment [data-slot="attachment-actions"] { display: flex; flex: none; }
+.task-attachment [data-slot="attachment-content"] { min-width: 0; flex: 1; }
+.task-attachment [data-slot="attachment-title"], .task-attachment [data-slot="attachment-description"] { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-attachment [data-slot="attachment-description"] { color: var(--muted); font-size: 11px; }
+.task-attachment [data-slot="attachment-action"] { min-width: 22px; min-height: 22px; padding: 2px; }
+.task-attachment-section { display: grid; gap: 8px; margin: 12px 0; }
+.task-attachment-section h3 { margin: 0; font-size: 13px; }

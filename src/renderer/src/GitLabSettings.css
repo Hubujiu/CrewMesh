@@ -1,0 +1,35 @@
+.gitlab-page { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 22px clamp(18px, 3vw, 40px) 50px; }
+.gitlab-back { margin-inline-start: -8px; color: var(--muted); }
+.gitlab-content { width: min(100%, 804px); margin: 42px auto 0; }
+.gitlab-heading { display: flex; gap: 18px; align-items: center; }
+.gitlab-heading h1 { margin: 0 0 5px; font-size: 18px; font-weight: 650; }
+.gitlab-heading p, .gitlab-card p, .gitlab-dialog p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+.gitlab-icon { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--surface); }
+.gitlab-section { margin-top: 35px; }
+.gitlab-section > h2 { margin: 0 0 14px; color: var(--muted); font-size: 13px; font-weight: 610; }
+.gitlab-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.gitlab-card + .gitlab-card { margin-top: 12px; }
+.gitlab-card h3, .gitlab-card-title { margin: 0; font-size: 14px; font-weight: 620; }
+.gitlab-card h3 + p { margin-top: 4px; }
+.gitlab-card-title { padding: 14px 16px; }
+.gitlab-card-title + .gitlab-card-row, .gitlab-toggle + .gitlab-toggle, .gitlab-rule { border-top: 1px solid var(--line); }
+.gitlab-card-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; padding: 14px 16px; }
+.gitlab-card-row > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.gitlab-card-row > .reui-button, .gitlab-toggle [role='switch'] { flex: none; }
+.gitlab-toggle { min-height: 47px; padding-block: 10px; font-size: 13px; }
+.gitlab-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.gitlab-feedback { margin-top: 12px; font-size: 13px; }
+.gitlab-feedback p { margin: 0; }
+.gitlab-dialog.modal { width: min(560px, calc(100vw - 34px)); }
+.gitlab-form { display: grid; gap: 13px; }
+.gitlab-form label { display: grid; gap: 5px; font-size: 13px; }
+.gitlab-form label > input { width: 100%; }
+.gitlab-form .gitlab-checkbox { display: flex; gap: 8px; align-items: center; min-height: 28px; }
+.gitlab-dialog-actions { margin-top: 8px; }
+.gitlab-card .team-error, .gitlab-dialog .team-error { color: var(--error); }
+@media (max-width: 850px) { .gitlab-rule { flex-direction: column; align-items: flex-start; } }
+
+.gitlab-icon-gitee { color: #c7313c; background: #fff5f5; }
+.gitlab-icon-gitcode { color: #286bd6; background: #f2f7ff; }
+
+.gitlab-icon-gongfeng { color: #1767b5; background: #f1f7fd; }

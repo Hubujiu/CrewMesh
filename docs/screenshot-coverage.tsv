@@ -1,0 +1,777 @@
+﻿截图编号	原文件	能力域	盘点时状态	参考说明
+01	01-organization-settings.png	组织与空间	部分对应	组织设置
+02	02-inbox.png	对话与收件箱	部分对应	收件箱
+03	03-my-tasks.png	任务基本操作	缺口	我的任务
+04	04-task-detail.png	任务基本操作	缺口	task detail
+05	05-agents.png	Agent 配置与分身	部分对应	全部 Agent 和小队
+06	06-agent-detail.png	Agent 配置与分身	部分对应	agent detail
+07	07-skill-market.png	技能与市场	缺口	技能市场
+08	08-agent-templates.png	技能与市场	缺口	Agent 模板
+09	09-space-tasks.png	任务基本操作	缺口	space tasks
+10	10-automation.png	自动化	缺口	automation
+11	11-documents.png	文档库与上下文	缺口	文档库
+12	12-space-skills.png	技能与市场	部分对应	space skills
+13	13-space-menu.png	组织与空间	部分对应	space menu
+14	14-space-labels.png	任务标签	缺口	space labels
+15	15-machines.png	机器与 Runtime	部分对应	机器列表
+16	16-machine-detail.png	机器与 Runtime	部分对应	机器详情
+17	17-integrations.png	连接器与外部集成	缺口	集成目录
+18	18-crews.png	小队	缺口	小队列表
+19	19-create-crew.png	小队	缺口	创建
+20	20-conversation.png	对话与收件箱	已有对应流程	新对话
+21	21-assistant-conversation.png	对话与收件箱	已有对应流程	小助手
+22	22-members.png	组织与空间	部分对应	成员
+23	23-create-agent.png	Agent 配置与分身	部分对应	创建
+24	24-create-automation.png	自动化	缺口	create automation
+25	25-create-space-type.png	组织与空间	缺口	创建空间
+26	26-create-space-modules.png	组织与空间	缺口	选择模块
+27	27-iteration-mode.png	迭代和待规划	缺口	iteration mode
+28	28-create-space-details.png	组织与空间	部分对应	空间信息
+29	29-assistant-start.png	对话与收件箱	已有对应流程	assistant start
+30	30-sample-space-empty.png	任务基本操作	缺口	空间任务
+31	31-create-task.png	任务基本操作	缺口	创建任务
+32	32-sample-task-detail.png	任务基本操作	缺口	任务详情
+33	33-iterations-empty.png	迭代和待规划	缺口	iterations empty
+34	34-create-iteration.png	迭代和待规划	缺口	create iteration
+35	35-iterations-list.png	迭代和待规划	缺口	迭代列表
+36	36-iteration-tasks.png	迭代和待规划	缺口	iteration tasks
+37	37-iteration-overview.png	迭代和待规划	缺口	iteration overview
+38	38-iteration-planning.png	迭代和待规划	缺口	iteration planning
+39	39-views-empty.png	筛选与视图	缺口	视图空列表
+40	40-create-view.png	筛选与视图	缺口	创建视图
+41	41-saved-view.png	筛选与视图	缺口	视图内容
+42	42-space-modules-menu.png	组织与空间	缺口	space modules menu
+43	43-epics-empty.png	跨空间专项	缺口	epics empty
+44	44-create-epic.png	跨空间专项	缺口	create epic
+45	45-epic-overview.png	跨空间专项	缺口	epic overview
+46	46-epic-link-task.png	跨空间专项	缺口	epic link task
+47	47-epic-progress.png	跨空间专项	缺口	epic progress
+48	48-epic-tasks.png	跨空间专项	缺口	专项
+49	49-space-agents-empty.png	Agent 配置与分身	已有对应流程	space agents empty
+50	50-agent-validation.png	Agent 配置与分身	缺口	agent validation
+51	51-sample-agent.png	Agent 配置与分身	部分对应	Agent 详情
+52	52-crew-detail.png	小队	缺口	小队详情
+53	53-crew-members.png	小队	缺口	crew members
+54	54-crew-run-settings.png	小队	缺口	crew run settings
+55	55-agent-instructions.png	Agent 配置与分身	已有对应流程	Agent 设置
+56	56-agent-triggers.png	Agent 配置与分身	部分对应	agent triggers
+57	57-agent-tools.png	Agent 配置与分身	部分对应	agent tools
+58	58-agent-runtime.png	Agent 配置与分身	部分对应	Agent 运行环境
+59	59-agent-runtime-options.png	机器与 Runtime	部分对应	agent runtime options
+60	60-agent-runtime-limits.png	Agent 配置与分身	部分对应	agent runtime limits
+61	61-agent-repository.png	Agent 配置与分身	缺口	Agent 仓库配置
+62	62-agent-skills.png	技能与市场	已有对应流程	技能
+63	63-agent-automation.png	自动化	缺口	agent automation
+64	64-automation-trigger-types.png	自动化	缺口	自动化触发器
+65	65-automation-task-trigger.png	自动化	缺口	automation task trigger
+66	66-agent-automation-created.png	自动化	缺口	agent automation created
+67	67-pause-automation-confirm.png	自动化	缺口	pause automation confirm
+68	68-automation-list.png	自动化	缺口	自动化列表
+69	69-automation-detail.png	自动化	缺口	规则详情
+70	70-automation-running.png	自动化	缺口	手动运行
+71	71-run-conversation-working.png	自动化	缺口	run conversation working
+72	72-run-conversation-complete.png	自动化	缺口	手动运行对话
+73	73-triage-empty.png	分拣台	缺口	triage empty
+74	74-create-triage-task.png	分拣台	缺口	create triage task
+75	75-triage-list.png	分拣台	缺口	分拣台
+76	76-triage-detail.png	分拣台	缺口	分拣详情
+77	77-settings-spaces.png	组织与空间	已有对应流程	空间列表
+78	78-settings-members.png	组织与空间	已有对应流程	组织成员
+79	79-external-accounts.png	组织与空间	缺口	external accounts
+80	80-import-export.png	导入导出	缺口	导入导出
+81	81-global-labels.png	任务标签	缺口	global labels
+82	82-global-statuses.png	任务状态与类型	缺口	global statuses
+83	83-task-relations.png	任务关系与子任务	缺口	task relations
+84	84-custom-fields.png	任务字段	缺口	自定义字段
+85	85-global-git.png	连接器与外部集成	缺口	global git
+86	86-profile.png	个人设置	已有对应流程	profile
+87	87-preferences.png	个人设置	缺口	个人偏好
+88	88-onboarding.png	个人设置	缺口	onboarding
+89	89-shortcuts.png	个人设置	缺口	shortcuts
+90	90-notifications.png	个人设置	缺口	通知
+91	91-access-tokens-empty.png	个人设置	缺口	access tokens empty
+92	92-account-bindings.png	个人设置	缺口	account bindings
+93	93-proxy-dialog.png	个人设置	缺口	proxy dialog
+94	94-about.png	个人设置	缺口	about
+95	95-space-settings.png	组织与空间	部分对应	空间设置
+96	96-space-task-types.png	任务状态与类型	缺口	space task types
+97	97-type-general.png	任务状态与类型	缺口	type general
+98	98-type-fields.png	任务状态与类型	缺口	type fields
+99	99-type-statuses.png	任务状态与类型	缺口	type statuses
+100	100-space-members.png	组织与空间	已有对应流程	space members
+101	101-iteration-settings.png	迭代和待规划	缺口	iteration settings
+102	102-triage-settings.png	分拣台	缺口	triage settings
+103	103-space-settings-more.png	组织与空间	部分对应	space settings more
+104	104-estimates-settings.png	任务字段	缺口	estimates settings
+105	105-new-document.png	文档库与上下文	缺口	新建
+106	106-document-editor.png	文档库与上下文	缺口	编辑文档
+107	107-add-skill-menu.png	技能与市场	部分对应	添加菜单
+108	108-create-skill.png	技能与市场	缺口	create skill
+109	109-skill-detail.png	技能与市场	缺口	skill detail
+110	110-skills-list.png	技能与市场	部分对应	技能列表
+111	111-connectors-empty.png	连接器与外部集成	缺口	connectors empty
+112	112-connector-catalog.png	连接器与外部集成	缺口	连接器目录
+113	113-connector-detail.png	连接器与外部集成	缺口	详情
+114	114-task-board-populated.png	任务基本操作	缺口	任务列表
+115	115-task-assignee-menu.png	任务基本操作	缺口	处理人选择
+116	116-task-assigned-working.png	任务执行与绑定	缺口	指派 Agent
+117	117-task-run-preparing.png	任务执行与绑定	缺口	执行中对话
+118	118-task-run-completed.png	任务执行与绑定	缺口	对话完成
+119	119-task-conversation-history.png	任务执行与绑定	缺口	任务对话记录
+120	120-agent-history.png	Agent 配置与分身	部分对应	agent history
+121	121-agent-tasks.png	任务执行与绑定	缺口	agent tasks
+122	122-agent-add-skill-menu.png	技能与市场	部分对应	agent add skill menu
+123	123-agent-select-skill.png	技能与市场	部分对应	agent select skill
+124	124-agent-skill-bound.png	技能与市场	部分对应	Agent 绑定
+125	125-market-skill-detail.png	技能与市场	缺口	技能详情
+126	126-agent-template-detail.png	技能与市场	缺口	模板详情
+127	127-global-search.png	对话与收件箱	部分对应	搜索入口
+128	128-global-search-results.png	对话与收件箱	部分对应	全局搜索
+129	129-task-filter-menu.png	筛选与视图	缺口	task filter menu
+130	130-task-filter-status.png	筛选与视图	缺口	task filter status
+131	131-task-filter-applied.png	筛选与视图	缺口	筛选
+132	132-board-display-settings.png	筛选与视图	缺口	board display settings
+133	133-task-list-view.png	筛选与视图	缺口	列表
+134	134-task-table-view.png	筛选与视图	缺口	表格
+135	135-task-gantt-empty.png	筛选与视图	缺口	task gantt empty
+136	136-task-due-date-picker.png	任务基本操作	缺口	task due date picker
+137	137-task-more-properties.png	任务基本操作	缺口	task more properties
+138	138-task-gantt-scheduled.png	筛选与视图	缺口	甘特图
+139	139-task-iteration-picker.png	迭代和待规划	缺口	task iteration picker
+140	140-iteration-with-task.png	迭代和待规划	缺口	iteration with task
+141	141-iteration-overview-populated.png	迭代和待规划	缺口	iteration overview populated
+142	142-planning-populated.png	迭代和待规划	缺口	迭代规划
+143	143-start-iteration-confirm.png	迭代和待规划	缺口	开始确认
+144	144-task-link-menu.png	任务关系与子任务	缺口	task link menu
+145	145-task-relation-picker.png	任务关系与子任务	缺口	task relation picker
+146	146-task-relation-types.png	任务关系与子任务	缺口	task relation types
+147	147-task-relation-search.png	任务关系与子任务	缺口	task relation search
+148	148-task-relations-linked.png	任务关系与子任务	缺口	关联任务
+149	149-create-subtask.png	任务关系与子任务	缺口	create subtask
+150	150-task-subtask-and-relations.png	任务关系与子任务	缺口	子任务
+151	151-subtask-detail.png	任务关系与子任务	缺口	subtask detail
+152	152-task-more-menu.png	任务基本操作	缺口	task more menu
+153	153-inbox-snoozed.png	对话与收件箱	缺口	inbox snoozed
+154	154-inbox-cleared.png	对话与收件箱	缺口	inbox cleared
+155	155-my-tasks-all-spaces.png	任务基本操作	缺口	my tasks all spaces
+156	156-my-assigned-tasks.png	任务基本操作	缺口	my assigned tasks
+157	157-my-created-tasks.png	任务基本操作	缺口	my created tasks
+158	158-my-task-statistics.png	任务基本操作	缺口	my task statistics
+159	159-my-task-statistics-breakdown.png	任务基本操作	缺口	my task statistics breakdown
+160	160-my-task-statistics-assignees.png	任务基本操作	缺口	my task statistics assignees
+161	161-layout-options.png	对话与收件箱	部分对应	layout options
+162	162-conversation-first-nav.png	对话与收件箱	部分对应	conversation first nav
+163	163-conversation-first.png	对话与收件箱	部分对应	conversation first
+164	164-conversation-slack-mode.png	对话与收件箱	部分对应	conversation slack mode
+165	165-conversation-multisession.png	对话与收件箱	部分对应	对话列表
+166	166-assistant-settings-panel.png	对话与收件箱	部分对应	assistant settings panel
+167	167-chat-attachment-menu.png	对话与收件箱	部分对应	chat attachment menu
+168	168-chat-document-picker.png	文档库与上下文	缺口	选择文档
+169	169-chat-document-tree.png	文档库与上下文	缺口	chat document tree
+170	170-integration-jira.png	连接器与外部集成	可用代表适配覆盖范围	Jira 详情
+171	171-jira-bind-dialog.png	连接器与外部集成	可用代表适配覆盖范围	jira bind dialog
+172	172-agent-variant-create.png	Agent 配置与分身	已有对应流程	agent variant create
+173	173-agent-variant-detail.png	Agent 配置与分身	已有对应流程	agent variant detail
+174	174-agent-variant-inheritance.png	Agent 配置与分身	部分对应	分身
+175	175-team-collection-create.png	文档库与上下文	缺口	team collection create
+176	176-team-collection-empty.png	文档库与上下文	缺口	team collection empty
+177	177-team-document.png	文档库与上下文	缺口	team document
+178	178-team-document-history.png	文档库与上下文	缺口	team document history
+179	179-team-document-menu.png	文档库与上下文	缺口	team document menu
+180	180-document-search-results.png	文档库与上下文	缺口	document search results
+181	181-agent-variant-override.png	Agent 配置与分身	已有对应流程	agent variant override
+182	182-agent-variant-restore.png	Agent 配置与分身	已有对应流程	agent variant restore
+183	183-agent-variant-restored-reopen.png	Agent 配置与分身	已有对应流程	agent variant restored reopen
+184	184-triage-snooze-menu.png	分拣台	缺口	triage snooze menu
+185	185-triage-snoozed.png	分拣台	缺口	稍后处理
+186	186-triage-accept-form.png	分拣台	缺口	triage accept form
+187	187-triage-reject-form.png	分拣台	缺口	triage reject form
+188	188-triage-duplicate-picker.png	分拣台	缺口	triage duplicate picker
+189	189-triage-filter.png	分拣台	缺口	triage filter
+190	190-triage-display-options.png	分拣台	缺口	triage display options
+191	191-triage-show-snoozed.png	分拣台	缺口	triage show snoozed
+192	192-triage-unsnooze-menu.png	分拣台	缺口	triage unsnooze menu
+193	193-create-task-type.png	任务状态与类型	缺口	create task type
+194	194-task-type-icon-picker.png	任务状态与类型	缺口	task type icon picker
+195	195-task-type-created.png	任务状态与类型	缺口	task type created
+196	196-task-type-detail.png	任务状态与类型	缺口	task type detail
+197	197-task-type-field-picker.png	任务状态与类型	缺口	task type field picker
+198	198-create-custom-field.png	任务字段	缺口	create custom field
+199	199-custom-field-types.png	任务字段	缺口	custom field types
+200	200-custom-field-select.png	任务字段	缺口	custom field select
+201	201-custom-field-attached.png	任务字段	缺口	custom field attached
+202	202-task-type-add-status.png	任务状态与类型	缺口	task type add status
+203	203-task-type-status-picker.png	任务状态与类型	缺口	task type status picker
+204	204-task-type-status-added.png	任务状态与类型	缺口	task type status added
+205	205-create-task-type-picker.png	任务状态与类型	缺口	create task type picker
+206	206-create-task-custom-field.png	任务字段	缺口	create task custom field
+207	207-create-task-field-values.png	任务字段	缺口	create task field values
+208	208-task-custom-field-detail.png	任务字段	缺口	task custom field detail
+209	209-task-custom-status-menu.png	任务状态与类型	缺口	task custom status menu
+210	210-global-field-library.png	任务字段	缺口	global field library
+211	211-global-field-detail.png	任务字段	缺口	global field detail
+212	212-edit-custom-field.png	任务字段	缺口	edit custom field
+213	213-field-number-form.png	任务字段	缺口	field number form
+214	214-field-boolean-form.png	任务字段	缺口	field boolean form
+215	215-field-date-form.png	任务字段	缺口	field date form
+216	216-field-date-picker.png	任务字段	缺口	field date picker
+217	217-field-member-form.png	任务字段	缺口	field member form
+218	218-field-member-scope.png	任务字段	缺口	field member scope
+219	219-field-member-default.png	任务字段	缺口	field member default
+220	220-field-url-form.png	任务字段	缺口	field url form
+221	221-field-richtext-form.png	任务字段	缺口	field richtext form
+222	222-global-status-populated.png	任务状态与类型	缺口	global status populated
+223	223-create-status.png	任务状态与类型	缺口	create status
+224	224-status-localization.png	任务状态与类型	缺口	status localization
+225	225-status-group-picker.png	任务状态与类型	缺口	status group picker
+226	226-automation-paused.png	自动化	缺口	暂停
+227	227-task-comment-thread.png	评论与快捷回复	缺口	评论线程
+228	228-task-comment-reply.png	评论与快捷回复	缺口	task comment reply
+229	229-comment-menu.png	评论与快捷回复	缺口	comment menu
+230	230-comment-resolved.png	评论与快捷回复	缺口	comment resolved
+231	231-resolved-topic-detail.png	评论与快捷回复	缺口	已解决讨论
+232	232-triage-duplicate-result.png	分拣台	缺口	标记重复
+233	233-triage-duplicate-activity.png	分拣台	缺口	triage duplicate activity
+234	234-triage-accept-custom-field.png	分拣台	缺口	triage accept custom field
+235	235-triage-accepted-result.png	分拣台	缺口	接受结果
+236	236-triage-rejected-result.png	分拣台	缺口	拒绝结果
+237	237-task-list-after-triage.png	分拣台	缺口	task list after triage
+238	238-create-relation-type.png	任务关系与子任务	缺口	create relation type
+239	239-relation-type-created.png	任务关系与子任务	缺口	relation type created
+240	240-create-label-group.png	任务标签	缺口	create label group
+241	241-create-label.png	任务标签	缺口	create label
+242	242-label-group-populated.png	任务标签	缺口	label group populated
+243	243-task-label-group-picker.png	任务标签	缺口	task label group picker
+244	244-task-label-applied.png	任务标签	缺口	task label applied
+245	245-custom-relation-picker.png	任务关系与子任务	缺口	custom relation picker
+246	246-custom-relation-outgoing.png	任务关系与子任务	缺口	custom relation outgoing
+247	247-custom-relation-incoming.png	任务关系与子任务	缺口	custom relation incoming
+248	248-integration-github.png	连接器与外部集成	缺口	GitHub 详情
+249	249-github-pr-commit-link.png	连接器与外部集成	缺口	github pr commit link
+250	250-github-backlinks-branch.png	连接器与外部集成	缺口	github backlinks branch
+251	251-github-branch-formats.png	连接器与外部集成	缺口	github branch formats
+252	252-integration-tapd.png	连接器与外部集成	可用代表适配覆盖范围	integration tapd
+253	253-integration-zentao.png	连接器与外部集成	可用代表适配覆盖范围	integration zentao
+254	254-integration-bugly.png	连接器与外部集成	可用代表适配覆盖范围	integration bugly
+255	255-integration-linear.png	连接器与外部集成	可用代表适配覆盖范围	integration linear
+256	256-integration-yunxiao.png	连接器与外部集成	可用代表适配覆盖范围	integration yunxiao
+257	257-integration-teambition.png	连接器与外部集成	可用代表适配覆盖范围	integration teambition
+258	258-integration-pingcode.png	连接器与外部集成	可用代表适配覆盖范围	integration pingcode
+259	259-integration-ones.png	连接器与外部集成	可用代表适配覆盖范围	integration ones
+260	260-integration-trello.png	连接器与外部集成	可用代表适配覆盖范围	integration trello
+261	261-integration-asana.png	连接器与外部集成	可用代表适配覆盖范围	integration asana
+262	262-integration-clickup.png	连接器与外部集成	可用代表适配覆盖范围	integration clickup
+263	263-integration-jihu-gitlab.png	连接器与外部集成	可用代表适配覆盖范围	integration jihu gitlab
+264	264-integration-selfhosted-gitlab.png	连接器与外部集成	可用代表适配覆盖范围	integration selfhosted gitlab
+265	265-integration-gitee.png	连接器与外部集成	可用代表适配覆盖范围	integration gitee
+266	266-integration-gitcode.png	连接器与外部集成	可用代表适配覆盖范围	integration gitcode
+267	267-integration-tencent-gongfeng.png	连接器与外部集成	可用代表适配覆盖范围	integration tencent gongfeng
+268	268-integrations-directory-middle.png	连接器与外部集成	缺口	integrations directory middle
+269	269-integration-azure-repos.png	连接器与外部集成	可用代表适配覆盖范围	integration azure repos
+270	270-azure-boards-sync.png	连接器与外部集成	可用代表适配覆盖范围	azure boards sync
+271	271-integration-shortcut.png	连接器与外部集成	可用代表适配覆盖范围	integration shortcut
+272	272-integration-zoho-bugtracker.png	连接器与外部集成	可用代表适配覆盖范围	integration zoho bugtracker
+273	273-integration-codeup.png	连接器与外部集成	可用代表适配覆盖范围	integration codeup
+274	274-integration-cnb.png	连接器与外部集成	可用代表适配覆盖范围	integration cnb
+275	275-integrations-git-directory.png	连接器与外部集成	缺口	Git 集成目录
+276	276-integration-bitbucket.png	连接器与外部集成	可用代表适配覆盖范围	integration bitbucket
+277	277-integration-codecommit.png	连接器与外部集成	可用代表适配覆盖范围	integration codecommit
+278	278-integrations-collaboration-directory.png	连接器与外部集成	缺口	协作工具目录
+279	279-integration-feishu.png	连接器与外部集成	可用代表适配覆盖范围	飞书详情
+280	280-feishu-assistant-agent.png	连接器与外部集成	可用代表适配覆盖范围	feishu assistant agent
+281	281-integration-wecom.png	连接器与外部集成	可用代表适配覆盖范围	integration wecom
+282	282-integration-dingtalk.png	连接器与外部集成	可用代表适配覆盖范围	钉钉详情
+283	283-integration-dingtalk-agents.png	连接器与外部集成	可用代表适配覆盖范围	integration dingtalk agents
+284	284-integration-discord.png	连接器与外部集成	可用代表适配覆盖范围	integration discord
+285	285-integration-wechat.png	连接器与外部集成	可用代表适配覆盖范围	integration wechat
+286	286-integration-qq.png	连接器与外部集成	可用代表适配覆盖范围	integration qq
+287	287-integration-slack.png	连接器与外部集成	可用代表适配覆盖范围	Slack 详情
+288	288-integration-slack-agent.png	连接器与外部集成	可用代表适配覆盖范围	integration slack agent
+289	289-integration-teams.png	连接器与外部集成	可用代表适配覆盖范围	integration teams
+290	290-integration-telegram.png	连接器与外部集成	可用代表适配覆盖范围	integration telegram
+291	291-integration-lark.png	连接器与外部集成	可用代表适配覆盖范围	integration lark
+292	292-integration-lark-agent.png	连接器与外部集成	可用代表适配覆盖范围	integration lark agent
+293	293-iteration-started-tasks.png	迭代和待规划	缺口	任务
+294	294-iteration-active-overview.png	迭代和待规划	缺口	进行中概览
+295	295-iteration-progress-label.png	迭代和待规划	缺口	iteration progress label
+296	296-iteration-complete-dialog.png	迭代和待规划	缺口	iteration complete dialog
+297	297-iteration-complete-destinations.png	迭代和待规划	缺口	iteration complete destinations
+298	298-iteration-complete-selected.png	迭代和待规划	缺口	iteration complete selected
+299	299-iteration-progress-priority.png	迭代和待规划	缺口	iteration progress priority
+300	300-iteration-progress-epic.png	迭代和待规划	缺口	iteration progress epic
+301	301-iteration-progress-space.png	迭代和待规划	缺口	iteration progress space
+302	302-iteration-active-menu.png	迭代和待规划	缺口	iteration active menu
+303	303-iteration-edit.png	迭代和待规划	缺口	iteration edit
+304	304-iteration-date-menu.png	迭代和待规划	缺口	iteration date menu
+305	305-iteration-end-date.png	迭代和待规划	缺口	iteration end date
+306	306-task-multiple-selected.png	批量任务	缺口	task multiple selected
+307	307-task-bulk-actions.png	批量任务	缺口	批量操作
+308	308-task-bulk-status.png	批量任务	缺口	task bulk status
+309	309-task-bulk-label.png	批量任务	缺口	task bulk label
+310	310-task-bulk-label-success.png	批量任务	缺口	task bulk label success
+311	311-task-bulk-label-result.png	批量任务	缺口	task bulk label result
+312	312-document-add-to-task.png	文档库与上下文	缺口	添加到任务
+313	313-document-created-task.png	文档库与上下文	缺口	document created task
+314	314-document-tree-menu.png	文档库与上下文	缺口	document tree menu
+315	315-document-move-dialog.png	文档库与上下文	缺口	document move dialog
+316	316-document-child-create-menu.png	文档库与上下文	缺口	document child create menu
+317	317-document-child-spreadsheet.png	文档库与上下文	缺口	document child spreadsheet
+318	318-document-spreadsheet-populated.png	文档库与上下文	缺口	document spreadsheet populated
+319	319-document-spreadsheet-menu.png	文档库与上下文	缺口	document spreadsheet menu
+320	320-document-spreadsheet-reopened.png	文档库与上下文	缺口	document spreadsheet reopened
+321	321-document-forward-empty.png	文档库与上下文	缺口	document forward empty
+322	322-document-forward-form.png	文档库与上下文	缺口	document forward form
+323	323-task-forward-empty.png	评论与快捷回复	缺口	task forward empty
+324	324-quick-reply-empty.png	评论与快捷回复	缺口	quick reply empty
+325	325-quick-reply-create.png	评论与快捷回复	缺口	quick reply create
+326	326-quick-reply-saved.png	评论与快捷回复	缺口	quick reply saved
+327	327-quick-reply-management.png	评论与快捷回复	缺口	quick reply management
+328	328-quick-reply-posted.png	评论与快捷回复	缺口	quick reply posted
+329	329-document-second-version.png	文档库与上下文	缺口	文档历史
+330	330-document-history-two-versions.png	文档库与上下文	缺口	document history two versions
+331	331-document-history-v1.png	文档库与上下文	缺口	document history v1
+332	332-document-restored-v3.png	文档库与上下文	缺口	document restored v3
+333	333-document-restored-editor.png	文档库与上下文	缺口	恢复结果
+334	334-document-upload-menu.png	文档库与上下文	缺口	document upload menu
+335	335-document-uploaded-tree.png	文档库与上下文	缺口	document uploaded tree
+336	336-document-text-preview.png	文档库与上下文	缺口	document text preview
+337	337-document-text-menu.png	文档库与上下文	缺口	document text menu
+338	338-triage-reject-reason.png	分拣台	缺口	triage reject reason
+339	339-triage-reject-reason-result.png	分拣台	缺口	triage reject reason result
+340	340-crew-two-agents.png	小队	缺口	成员
+341	341-crew-instructions.png	小队	缺口	crew instructions
+342	342-crew-task-picker.png	小队	缺口	crew task picker
+343	343-crew-task-create.png	小队	缺口	crew task create
+344	344-crew-task-started.png	小队	缺口	crew task started
+345	345-crew-handoff-completed.png	小队	缺口	crew handoff completed
+346	346-crew-conversation-status-menu.png	小队	缺口	crew conversation status menu
+347	347-crew-conversation-marked-complete.png	小队	缺口	协作对话
+348	348-view-label-filter-unsaved.png	筛选与视图	缺口	view label filter unsaved
+349	349-view-filter-save-options.png	筛选与视图	缺口	view filter save options
+350	350-view-filter-reopened.png	筛选与视图	缺口	view filter reopened
+351	351-view-edit-saved-filter.png	筛选与视图	缺口	view edit saved filter
+352	352-view-visibility-options.png	筛选与视图	缺口	view visibility options
+353	353-boolean-field-bind-type.png	任务字段	缺口	boolean field bind type
+354	354-boolean-field-created.png	任务字段	缺口	boolean field created
+355	355-task-boolean-field-more.png	任务字段	缺口	task boolean field more
+356	356-task-boolean-options.png	任务字段	缺口	task boolean options
+357	357-task-boolean-yes.png	任务字段	缺口	task boolean yes
+358	358-task-boolean-reopened.png	任务字段	缺口	task boolean reopened
+359	359-automation-trigger-task.png	自动化	缺口	automation trigger task
+360	360-automation-no-event-run.png	自动化	缺口	一次状态变更后没有新增自动运行记录
+361	361-automation-paused-after-test.png	自动化	缺口	automation paused after test
+362	362-automation-status-mismatch.png	自动化	缺口	状态选择器显示触发器保存值与界面状态的观察差异
+363	363-automation-retest-no-run.png	自动化	缺口	调整触发器后再次尝试，仍未出现自动运行记录
+364	364-automation-retest-paused.png	自动化	缺口	automation retest paused
+365	365-epic-status-options.png	跨空间专项	缺口	epic status options
+366	366-epic-completed-overview.png	跨空间专项	缺口	epic completed overview
+367	367-epic-completed-menu.png	跨空间专项	缺口	epic completed menu
+368	368-epic-completed-list.png	跨空间专项	缺口	epic completed list
+369	369-epic-add-space-picker.png	跨空间专项	缺口	epic add space picker
+370	370-skill-runtime-import.png	技能与市场	部分对应	skill runtime import
+371	371-skill-runtime-selector.png	技能与市场	部分对应	skill runtime selector
+372	372-skill-runtime-empty.png	技能与市场	部分对应	skill runtime empty
+373	373-skill-url-import.png	技能与市场	缺口	skill url import
+374	374-skill-upload-dialog.png	技能与市场	部分对应	skill upload dialog
+375	375-status-example-create.png	任务状态与类型	缺口	status example create
+376	376-status-example-created.png	任务状态与类型	缺口	status example created
+377	377-status-bind-example-type.png	任务状态与类型	缺口	status bind example type
+378	378-status-bound-example-type.png	任务状态与类型	缺口	status bound example type
+379	379-status-example-menu.png	任务状态与类型	缺口	status example menu
+380	380-status-example-edit.png	任务状态与类型	缺口	status example edit
+381	381-example-task-status-picker.png	任务状态与类型	缺口	example task status picker
+382	382-example-task-status-applied.png	任务状态与类型	缺口	example task status applied
+383	383-example-status-list-group.png	任务状态与类型	缺口	example status list group
+384	384-example-status-reopened.png	任务状态与类型	缺口	example status reopened
+385	385-number-field-create.png	任务字段	缺口	number field create
+386	386-number-field-created.png	任务字段	缺口	number field created
+387	387-number-field-bind.png	任务字段	缺口	number field bind
+388	388-number-field-bound.png	任务字段	缺口	number field bound
+389	389-number-field-task-empty.png	任务字段	缺口	number field task empty
+390	390-number-field-more-properties.png	任务字段	缺口	number field more properties
+391	391-number-field-input.png	任务字段	缺口	number field input
+392	392-number-field-value.png	任务字段	缺口	number field value
+393	393-number-field-reopened.png	任务字段	缺口	number field reopened
+394	394-multiselect-field-create.png	任务字段	缺口	multiselect field create
+395	395-multiselect-field-options.png	任务字段	缺口	multiselect field options
+396	396-multiselect-field-created.png	任务字段	缺口	multiselect field created
+397	397-multiselect-bind.png	任务字段	缺口	multiselect bind
+398	398-multiselect-more-properties.png	任务字段	缺口	multiselect more properties
+399	399-multiselect-picker.png	任务字段	缺口	multiselect picker
+400	400-multiselect-first.png	任务字段	缺口	multiselect first
+401	401-multiselect-both.png	任务字段	缺口	multiselect both
+402	402-multiselect-reopened.png	任务字段	缺口	multiselect reopened
+403	403-date-field-create.png	任务字段	缺口	date field create
+404	404-date-field-bind.png	任务字段	缺口	date field bind
+405	405-date-field-more-properties.png	任务字段	缺口	date field more properties
+406	406-date-field-picker.png	任务字段	缺口	date field picker
+407	407-date-field-selected.png	任务字段	缺口	date field selected
+408	408-date-field-reopened.png	任务字段	缺口	date field reopened
+409	409-richtext-field-create.png	任务字段	缺口	richtext field create
+410	410-richtext-field-bind.png	任务字段	缺口	richtext field bind
+411	411-richtext-more-properties.png	任务字段	缺口	richtext more properties
+412	412-richtext-editor.png	任务字段	缺口	richtext editor
+413	413-richtext-value-edit.png	任务字段	缺口	richtext value edit
+414	414-richtext-reopened.png	任务字段	缺口	richtext reopened
+415	415-richtext-selection.png	任务字段	缺口	richtext selection
+416	416-richtext-bold-result.png	任务字段	缺口	richtext bold result
+417	417-richtext-bold-reopened.png	任务字段	缺口	richtext bold reopened
+418	418-text-field-create.png	任务字段	缺口	text field create
+419	419-text-field-bind.png	任务字段	缺口	text field bind
+420	420-text-field-more-properties.png	任务字段	缺口	text field more properties
+421	421-text-field-input.png	任务字段	缺口	text field input
+422	422-text-field-value.png	任务字段	缺口	text field value
+423	423-text-field-reopened.png	任务字段	缺口	text field reopened
+424	424-url-field-create.png	任务字段	缺口	url field create
+425	425-url-field-bind.png	任务字段	缺口	url field bind
+426	426-url-field-more-properties.png	任务字段	缺口	url field more properties
+427	427-url-field-input.png	任务字段	缺口	url field input
+428	428-url-field-value.png	任务字段	缺口	url field value
+429	429-url-field-reopened.png	任务字段	缺口	url field reopened
+430	430-member-field-create.png	任务字段	缺口	member field create
+431	431-member-field-scope.png	任务字段	缺口	member field scope
+432	432-member-field-bind.png	任务字段	缺口	member field bind
+433	433-member-field-more-properties.png	任务字段	缺口	member field more properties
+434	434-member-field-picker.png	任务字段	缺口	member field picker
+435	435-member-field-selected.png	任务字段	缺口	member field selected
+436	436-member-field-reopened.png	任务字段	缺口	member field reopened
+437	437-skill-upload-selected.png	技能与市场	缺口	上传
+438	438-skill-upload-result.png	技能与市场	缺口	skill upload result
+439	439-skill-upload-list.png	技能与市场	缺口	列表
+440	440-url-task-link.png	任务字段	缺口	url task link
+441	441-url-task-click.png	任务字段	缺口	url task click
+442	442-url-icon-click.png	任务字段	缺口	url icon click
+443	443-imported-skill-agent-picker.png	技能与市场	部分对应	添加技能
+444	444-imported-skill-selected.png	技能与市场	部分对应	imported skill selected
+445	445-imported-skill-agent-bound.png	技能与市场	部分对应	Agent 绑定
+446	446-imported-skill-usage-list.png	技能与市场	部分对应	imported skill usage list
+447	447-imported-skill-conversation-prompt.png	技能与市场	部分对应	imported skill conversation prompt
+448	448-imported-skill-conversation-running.png	技能与市场	部分对应	imported skill conversation running
+449	449-imported-skill-conversation-complete.png	技能与市场	部分对应	imported skill conversation complete
+450	450-imported-skill-run-details.png	技能与市场	部分对应	imported skill run details
+451	451-imported-skill-environment-details.png	技能与市场	部分对应	imported skill environment details
+452	452-bulk-priority-selected.png	批量任务	缺口	bulk priority selected
+453	453-bulk-priority-picker.png	批量任务	缺口	bulk priority picker
+454	454-bulk-priority-applied.png	批量任务	缺口	bulk priority applied
+455	455-bulk-priority-task-detail.png	批量任务	缺口	bulk priority task detail
+456	456-bulk-priority-second-detail.png	批量任务	缺口	bulk priority second detail
+457	457-bulk-due-date-picker.png	批量任务	缺口	bulk due date picker
+458	458-bulk-due-date-applied.png	批量任务	缺口	bulk due date applied
+459	459-bulk-due-date-first-detail.png	批量任务	缺口	bulk due date first detail
+460	460-bulk-due-date-second-detail.png	批量任务	缺口	bulk due date second detail
+461	461-bulk-epic-picker.png	批量任务	缺口	bulk epic picker
+462	462-bulk-epic-applied.png	批量任务	缺口	bulk epic applied
+463	463-bulk-epic-task-detail.png	批量任务	缺口	bulk epic task detail
+464	464-bulk-epic-list-progress.png	批量任务	缺口	bulk epic list progress
+465	465-bulk-epic-task-list.png	批量任务	缺口	bulk epic task list
+466	466-bulk-status-picker.png	批量任务	缺口	bulk status picker
+467	467-bulk-status-applied.png	批量任务	缺口	bulk status applied
+468	468-bulk-status-first-detail.png	批量任务	缺口	bulk status first detail
+469	469-bulk-status-second-detail.png	批量任务	缺口	bulk status second detail
+470	470-bulk-assignee-selected.png	批量任务	缺口	bulk assignee selected
+471	471-bulk-assignee-menu.png	批量任务	缺口	bulk assignee menu
+472	472-bulk-assignee-applied.png	批量任务	缺口	bulk assignee applied
+473	473-bulk-assignee-first-detail.png	批量任务	缺口	bulk assignee first detail
+474	474-bulk-assignee-second-detail.png	批量任务	缺口	bulk assignee second detail
+475	475-blocked-relation-picker.png	任务关系与子任务	缺口	blocked relation picker
+476	476-blocked-relation-source.png	任务关系与子任务	缺口	任务依赖
+477	477-blocked-relation-target.png	任务关系与子任务	缺口	反向关系
+478	478-blocked-task-status-picker.png	任务关系与子任务	缺口	blocked task status picker
+479	479-blocked-task-marked-complete.png	任务关系与子任务	缺口	blocked task marked complete
+480	480-epic-progress-after-task-complete.png	跨空间专项	缺口	专项列表
+481	481-epic-task-board-after-completion.png	跨空间专项	缺口	任务看板
+482	482-epic-overview-after-completion.png	跨空间专项	缺口	专项概览
+483	483-epic-distribution-labels.png	跨空间专项	缺口	epic distribution labels
+484	484-epic-distribution-iterations.png	跨空间专项	缺口	epic distribution iterations
+485	485-epic-distribution-iteration-click.png	跨空间专项	缺口	epic distribution iteration click
+486	486-member-field-change-picker.png	任务字段	缺口	member field change picker
+487	487-member-field-crew-selected.png	任务字段	缺口	member field crew selected
+488	488-member-field-agent-attempt.png	任务字段	缺口	尝试选择 Agent 成员值
+489	489-member-field-agent-reopened.png	任务字段	缺口	重开任务以核对成员字段的保存结果
+490	490-richtext-italic-selection.png	任务字段	缺口	richtext italic selection
+491	491-richtext-italic-toolbar.png	任务字段	缺口	richtext italic toolbar
+492	492-richtext-block-style-menu.png	任务字段	缺口	richtext block style menu
+493	493-richtext-italic-saved.png	任务字段	缺口	richtext italic saved
+494	494-richtext-italic-reopened.png	任务字段	缺口	richtext italic reopened
+495	495-richtext-link-popover.png	任务字段	缺口	richtext link popover
+496	496-richtext-link-entered.png	任务字段	缺口	richtext link entered
+497	497-richtext-link-applied.png	任务字段	缺口	richtext link applied
+498	498-richtext-link-display.png	任务字段	缺口	richtext link display
+499	499-richtext-link-click.png	任务字段	缺口	richtext link click
+500	500-richtext-list-menu.png	任务字段	缺口	richtext list menu
+501	501-richtext-bullet-applied.png	任务字段	缺口	richtext bullet applied
+502	502-richtext-bullet-saved.png	任务字段	缺口	richtext bullet saved
+503	503-richtext-bullet-reopened.png	任务字段	缺口	richtext bullet reopened
+504	504-richtext-numbered-applied.png	任务字段	缺口	richtext numbered applied
+505	505-richtext-numbered-reopened.png	任务字段	缺口	richtext numbered reopened
+506	506-richtext-to-subtask-toolbar.png	任务关系与子任务	缺口	richtext to subtask toolbar
+507	507-richtext-to-subtask-result.png	任务关系与子任务	缺口	richtext to subtask result
+508	508-richtext-created-subtask-detail.png	任务关系与子任务	缺口	richtext created subtask detail
+509	509-subtask-breadcrumb-parent.png	任务关系与子任务	缺口	subtask breadcrumb parent
+510	510-richtext-task-reference-click.png	任务关系与子任务	缺口	richtext task reference click
+511	511-subtask-completed.png	任务关系与子任务	缺口	subtask completed
+512	512-parent-after-subtask-completion.png	任务关系与子任务	缺口	parent after subtask completion
+513	513-second-space-product-template.png	组织与空间	缺口	second space product template
+514	514-second-space-private-form.png	组织与空间	已有对应流程	second space private form
+515	515-second-space-created.png	组织与空间	缺口	second space created
+516	516-epic-second-space-picker.png	跨空间专项	缺口	epic second space picker
+517	517-epic-two-spaces.png	跨空间专项	缺口	epic two spaces
+518	518-epic-second-space-click.png	跨空间专项	缺口	epic second space click
+519	519-second-space-epic-list.png	跨空间专项	缺口	second space epic list
+520	520-cross-space-epic-create-task.png	跨空间专项	缺口	cross space epic create task
+521	521-cross-space-task-space-picker.png	跨空间专项	缺口	cross space task space picker
+522	522-cross-space-task-epic-picker.png	跨空间专项	缺口	cross space task epic picker
+523	523-cross-space-task-ready.png	跨空间专项	缺口	cross space task ready
+524	524-cross-space-task-created.png	跨空间专项	缺口	cross space task created
+525	525-cross-space-epic-progress.png	跨空间专项	缺口	cross space epic progress
+526	526-cross-space-epic-board.png	跨空间专项	缺口	跨空间示例
+527	527-cross-space-relation-picker.png	任务关系与子任务	缺口	cross space relation picker
+528	528-cross-space-relation-search.png	任务关系与子任务	缺口	cross space relation search
+529	529-cross-space-relation-source.png	任务关系与子任务	缺口	cross space relation source
+530	530-cross-space-relation-target.png	任务关系与子任务	缺口	cross space relation target
+531	531-second-space-task-list.png	任务基本操作	缺口	second space task list
+532	532-first-space-task-list.png	任务基本操作	缺口	first space task list
+533	533-second-space-view-create.png	筛选与视图	缺口	创建
+534	534-second-space-view-filter.png	筛选与视图	缺口	second space view filter
+535	535-second-space-view-epic-filter.png	筛选与视图	缺口	second space view epic filter
+536	536-second-space-view-filtered.png	筛选与视图	缺口	second space view filtered
+537	537-second-space-view-ready.png	筛选与视图	缺口	second space view ready
+538	538-second-space-view-saved.png	筛选与视图	缺口	second space view saved
+539	539-second-space-view-list.png	筛选与视图	缺口	保存后的列表
+540	540-second-space-view-reopened.png	筛选与视图	缺口	second space view reopened
+541	541-saved-view-menu.png	筛选与视图	缺口	saved view menu
+542	542-saved-view-edit.png	筛选与视图	缺口	saved view edit
+543	543-saved-view-renamed-edit.png	筛选与视图	缺口	saved view renamed edit
+544	544-saved-view-renamed.png	筛选与视图	缺口	saved view renamed
+545	545-view-visibility-edit.png	筛选与视图	缺口	view visibility edit
+546	546-view-private-selected.png	筛选与视图	缺口	view private selected
+547	547-view-private-list.png	筛选与视图	缺口	view private list
+548	548-view-private-reopened.png	筛选与视图	缺口	私人状态
+549	549-unbound-field-filter-options.png	筛选与视图	缺口	unbound field filter options
+550	550-unbound-field-filter-empty.png	筛选与视图	缺口	unbound field filter empty
+551	551-unbound-field-filter-removed.png	筛选与视图	缺口	unbound field filter removed
+552	552-second-space-add-field.png	任务字段	缺口	second space add field
+553	553-second-space-field-bound.png	任务字段	缺口	类型绑定
+554	554-second-space-task-more-fields.png	任务字段	缺口	second space task more fields
+555	555-second-space-field-picker.png	任务字段	缺口	second space field picker
+556	556-second-space-field-set.png	任务字段	缺口	任务赋值
+557	557-bound-field-filter-match.png	筛选与视图	缺口	筛选结果
+558	558-field-library-two-types.png	任务字段	缺口	组织字段库
+559	559-field-library-actions.png	任务字段	缺口	field library actions
+560	560-field-library-edit-dialog.png	任务字段	缺口	field library edit dialog
+561	561-shared-field-new-option.png	任务字段	缺口	shared field new option
+562	562-shared-field-option-saved.png	任务字段	缺口	shared field option saved
+563	563-uxb-shared-field-new-option.png	任务字段	缺口	uxb shared field new option
+564	564-jtsl-shared-field-new-option.png	任务字段	缺口	jtsl shared field new option
+565	565-second-space-iteration-disabled.png	迭代和待规划	缺口	second space iteration disabled
+566	566-second-space-iteration-enable.png	迭代和待规划	缺口	second space iteration enable
+567	567-second-space-iteration-manual.png	迭代和待规划	缺口	second space iteration manual
+568	568-second-space-iteration-enabled.png	迭代和待规划	缺口	启用设置
+569	569-second-space-iteration-menu.png	迭代和待规划	缺口	启用迭代后的菜单
+570	570-second-space-iterations-empty.png	迭代和待规划	缺口	空列表
+571	571-second-space-iteration-planning-empty.png	迭代和待规划	缺口	规划
+572	572-second-space-new-iteration.png	迭代和待规划	缺口	second space new iteration
+573	573-second-space-planned-iteration.png	迭代和待规划	缺口	second space planned iteration
+574	574-second-space-planning-drag-attempt.png	迭代和待规划	缺口	试拖未形成迭代归属变更
+575	575-second-space-planning-task-selected.png	迭代和待规划	缺口	second space planning task selected
+576	576-second-space-planning-selected-actions.png	迭代和待规划	缺口	second space planning selected actions
+577	577-second-space-planning-iteration-picker.png	迭代和待规划	缺口	second space planning iteration picker
+578	578-second-space-task-planned.png	迭代和待规划	缺口	加入任务
+579	579-second-space-iteration-list-planned.png	迭代和待规划	缺口	second space iteration list planned
+580	580-second-space-iteration-detail.png	迭代和待规划	缺口	详情
+581	581-second-space-iteration-overview.png	迭代和待规划	缺口	概览
+582	582-iteration-progress-label.png	迭代和待规划	缺口	iteration progress label
+583	583-iteration-progress-priority.png	迭代和待规划	缺口	iteration progress priority
+584	584-iteration-progress-epic.png	迭代和待规划	缺口	iteration progress epic
+585	585-iteration-progress-space.png	迭代和待规划	缺口	iteration progress space
+586	586-iteration-progress-space-click.png	迭代和待规划	缺口	iteration progress space click
+587	587-iteration-task-open.png	迭代和待规划	缺口	iteration task open
+588	588-iteration-task-status-menu.png	迭代和待规划	缺口	iteration task status menu
+589	589-iteration-task-in-progress.png	迭代和待规划	缺口	iteration task in progress
+590	590-iteration-task-progress-group.png	迭代和待规划	缺口	iteration task progress group
+591	591-iteration-overview-task-started.png	迭代和待规划	缺口	iteration overview task started
+592	592-iteration-overview-task-started-settled.png	迭代和待规划	缺口	iteration overview task started settled
+593	593-iteration-task-completed.png	迭代和待规划	缺口	iteration task completed
+594	594-iteration-completed-task-group.png	迭代和待规划	缺口	iteration completed task group
+595	595-iteration-overview-task-completed.png	迭代和待规划	缺口	任务完成
+596	596-iteration-task-restored.png	迭代和待规划	缺口	iteration task restored
+597	597-variant-inherited-skills.png	Agent 配置与分身	部分对应	variant inherited skills
+598	598-variant-skill-inheritance.png	Agent 配置与分身	部分对应	variant skill inheritance
+599	599-variant-tools-inheritance.png	Agent 配置与分身	部分对应	variant tools inheritance
+600	600-variant-repository-settings.png	Agent 配置与分身	缺口	variant repository settings
+601	601-variant-runtime-expanded.png	Agent 配置与分身	部分对应	variant runtime expanded
+602	602-variant-runtime-details.png	Agent 配置与分身	部分对应	variant runtime details
+603	603-variant-approval-mode-options.png	Agent 配置与分身	部分对应	variant approval mode options
+604	604-variant-collaboration-mode-options.png	Agent 配置与分身	缺口	variant collaboration mode options
+605	605-variant-model-options.png	Agent 配置与分身	部分对应	variant model options
+606	606-variant-runtime-options.png	Agent 配置与分身	部分对应	variant runtime options
+607	607-variant-more-runtime-list.png	机器与 Runtime	部分对应	variant more runtime list
+608	608-machine-run-settings.png	机器与 Runtime	缺口	machine run settings
+609	609-runtime-copilot-details.png	机器与 Runtime	可用代表适配覆盖范围	runtime copilot details
+610	610-runtime-copilot-install-alternatives.png	机器与 Runtime	可用代表适配覆盖范围	runtime copilot install alternatives
+611	611-machine-development-environments.png	机器与 Runtime	缺口	machine development environments
+612	612-machine-supported-runtimes.png	机器与 Runtime	可用代表适配覆盖范围	machine supported runtimes
+613	613-custom-runtime-form.png	机器与 Runtime	可用代表适配覆盖范围	custom runtime form
+614	614-custom-runtime-protocol-options.png	机器与 Runtime	可用代表适配覆盖范围	custom runtime protocol options
+615	615-custom-runtime-acp-selected.png	机器与 Runtime	可用代表适配覆盖范围	custom runtime acp selected
+616	616-machine-codex-runtime-expanded.png	机器与 Runtime	部分对应	machine codex runtime expanded
+617	617-machine-runtime-default-model.png	机器与 Runtime	部分对应	machine runtime default model
+618	618-machine-runtime-path-dialog.png	机器与 Runtime	部分对应	machine runtime path dialog
+619	619-machine-bound-agents.png	机器与 Runtime	部分对应	machine bound agents
+620	620-machine-agent-row-click.png	机器与 Runtime	部分对应	machine agent row click
+621	621-machine-agent-actions.png	机器与 Runtime	缺口	machine agent actions
+622	622-machine-daemon-start-options.png	机器与 Runtime	缺口	machine daemon start options
+623	623-machine-proxy-options.png	机器与 Runtime	缺口	machine proxy options
+624	624-machine-storage-settings.png	机器与 Runtime	缺口	machine storage settings
+625	625-machine-manage-storage.png	机器与 Runtime	缺口	machine manage storage
+626	626-skill-read-request.png	技能与市场	部分对应	skill read request
+627	627-skill-read-running.png	技能与市场	部分对应	skill read running
+628	628-skill-read-reply.png	技能与市场	部分对应	skill read reply
+629	629-skill-read-run-details.png	技能与市场	部分对应	skill read run details
+630	630-space-template-marketing.png	组织与空间	缺口	space template marketing
+631	631-space-template-design.png	组织与空间	缺口	space template design
+632	632-space-template-software.png	组织与空间	缺口	space template software
+633	633-space-copy-route-not-found.png	组织与空间	缺口	复制空间相关入口偶发找不到页面
+634	634-space-copy-route-back.png	组织与空间	缺口	找不到页面后返回来路
+635	635-space-copy-recheck.png	组织与空间	缺口	space copy recheck
+636	636-space-copy-source-picker.png	组织与空间	缺口	space copy source picker
+637	637-space-copy-example-not-found.png	组织与空间	缺口	再次观察到复制相关页面没有找到
+638	638-space-copy-second-source.png	组织与空间	缺口	space copy second source
+639	639-space-copy-first-source-retry.png	组织与空间	缺口	space copy first source retry
+640	640-space-copy-details-step.png	组织与空间	缺口	space copy details step
+641	641-copy-source-before-create.png	组织与空间	缺口	来源选择
+642	642-copy-space-private-form.png	组织与空间	缺口	copy space private form
+643	643-copy-space-created.png	组织与空间	缺口	copy space created
+644	644-copy-space-settings.png	组织与空间	缺口	copy space settings
+645	645-copy-space-types.png	组织与空间	缺口	新空间类型
+646	646-copy-custom-type-details.png	组织与空间	缺口	copy custom type details
+647	647-copy-custom-type-fields.png	组织与空间	缺口	复制后的新类型未复制原字段绑定
+648	648-copy-source-types-comparison.png	组织与空间	缺口	copy source types comparison
+649	649-copy-source-custom-fields.png	组织与空间	缺口	来源字段
+650	650-copy-source-statuses.png	组织与空间	缺口	copy source statuses
+651	651-copy-space-iteration-settings.png	迭代和待规划	缺口	复制后的空间显示其初始迭代方式
+652	652-copy-source-iteration-settings.png	迭代和待规划	缺口	copy source iteration settings
+653	653-copy-space-switch-manual.png	迭代和待规划	缺口	copy space switch manual
+654	654-copy-space-automatic-retained.png	迭代和待规划	缺口	取消切换后仍保留自动模式
+655	655-copy-space-iteration-automation.png	迭代和待规划	缺口	copy space iteration automation
+656	656-copy-space-manual-confirmed.png	迭代和待规划	缺口	copy space manual confirmed
+657	657-copy-space-iterations-after-switch.png	迭代和待规划	缺口	copy space iterations after switch
+658	658-copy-space-planning-after-switch.png	迭代和待规划	缺口	copy space planning after switch
+659	659-copy-space-task-create.png	任务基本操作	缺口	copy space task create
+660	660-copy-space-task-type-picker.png	任务基本操作	缺口	copy space task type picker
+661	661-copy-type-task-form.png	任务基本操作	缺口	copy type task form
+662	662-copy-type-task-created.png	任务基本操作	缺口	copy type task created
+663	663-copy-type-task-details.png	任务基本操作	缺口	copy type task details
+664	664-copy-type-task-more-properties.png	任务基本操作	缺口	copy type task more properties
+665	665-copy-task-board-revisited.png	任务基本操作	缺口	copy task board revisited
+666	666-copy-task-board-reopened.png	任务基本操作	缺口	copy task board reopened
+667	667-copy-task-detail-reopened.png	任务基本操作	缺口	copy task detail reopened
+668	668-copy-task-epic-picker.png	跨空间专项	缺口	copy task epic picker
+669	669-epic-six-task-count.png	跨空间专项	缺口	关联前计数
+670	670-epic-after-copy-task.png	跨空间专项	缺口	epic after copy task
+671	671-epic-overview-after-copy-task.png	跨空间专项	缺口	epic overview after copy task
+672	672-epic-add-copy-space-picker.png	跨空间专项	缺口	epic add copy space picker
+673	673-epic-three-spaces.png	跨空间专项	缺口	epic three spaces
+674	674-epic-three-space-tasks.png	跨空间专项	缺口	任务看板
+675	675-copy-task-epic-now-visible.png	跨空间专项	缺口	任务详情
+676	676-space-board-new-task.png	任务基本操作	缺口	space board new task
+677	677-space-create-prefilled-epic.png	跨空间专项	缺口	space create prefilled epic
+678	678-space-create-cleared-epic.png	跨空间专项	缺口	space create cleared epic
+679	679-space-task-no-epic.png	跨空间专项	缺口	space task no epic
+680	680-space-create-after-cleared.png	跨空间专项	缺口	space create after cleared
+681	681-space-create-after-cleared-settled.png	跨空间专项	缺口	再次创建确认之前清空的专项不被误带入
+682	682-organization-invite-dialog.png	组织与空间	已有对应流程	邮箱邀请
+683	683-invite-role-options.png	组织与空间	已有对应流程	角色
+684	684-invite-guest-role.png	组织与空间	已有对应流程	invite guest role
+685	685-invite-space-picker.png	组织与空间	已有对应流程	空间选择
+686	686-private-space-members.png	组织与空间	已有对应流程	私有空间成员
+687	687-space-member-role-filter.png	组织与空间	缺口	角色筛选
+688	688-space-member-filter-empty.png	组织与空间	缺口	space member filter empty
+689	689-space-add-member-picker.png	组织与空间	已有对应流程	添加成员
+690	690-space-invite-to-organization-members.png	组织与空间	缺口	组织成员
+691	691-owner-member-actions.png	组织与空间	部分对应	成员行菜单
+692	692-owner-manage-spaces.png	组织与空间	缺口	管理空间
+693	693-board-column-actions.png	任务基本操作	缺口	列操作
+694	694-board-select-column.png	任务基本操作	缺口	全选结果
+695	695-board-column-collapsed.png	任务基本操作	缺口	折叠区
+696	696-board-collapsed-column-menu.png	任务基本操作	缺口	取消折叠
+697	697-board-column-restored.png	任务基本操作	缺口	恢复
+698	698-board-custom-type-filter.png	任务基本操作	缺口	自定义类型
+699	699-board-requirement-type-filter.png	任务基本操作	缺口	需求
+700	700-board-empty-defect-type.png	任务基本操作	缺口	缺陷空状态
+701	701-board-empty-defect-create.png	任务基本操作	缺口	创建缺陷
+702	702-agent-create-task-mode.png	任务执行与绑定	缺口	Agent 创建
+703	703-agent-create-task-picker.png	任务执行与绑定	缺口	选择 Agent
+704	704-agent-create-task-selected.png	任务执行与绑定	缺口	选择结果
+705	705-agent-create-reopened.png	任务执行与绑定	缺口	重新打开
+706	706-agent-create-runtime-picker.png	任务执行与绑定	缺口	agent create runtime picker
+707	707-agent-create-type-picker.png	任务执行与绑定	缺口	类型
+708	708-agent-create-custom-type.png	任务执行与绑定	缺口	自定义类型
+709	709-manual-create-retained-type.png	任务执行与绑定	缺口	手动模式的类型
+710	710-agent-create-draft.png	任务执行与绑定	缺口	Agent 草稿
+711	711-agent-draft-switch-manual.png	任务执行与绑定	缺口	手动表单
+712	712-agent-draft-switch-back.png	任务执行与绑定	缺口	返回 Agent
+713	713-agent-create-assignee-picker.png	任务执行与绑定	缺口	处理人
+714	714-agent-create-epic-picker.png	任务执行与绑定	缺口	专项
+715	715-agent-create-iteration-picker.png	任务执行与绑定	缺口	迭代
+716	716-agent-create-conversation-working.png	任务执行与绑定	缺口	运行中
+717	717-agent-create-conversation-complete.png	任务执行与绑定	缺口	Agent 对话结果
+718	718-agent-created-task-detail.png	任务执行与绑定	缺口	任务详情
+719	719-agent-created-task-no-conversations.png	任务执行与绑定	缺口	Agent 创建任务后，独立对话还没有绑定到任务历史
+720	720-agent-create-run-expanded.png	任务执行与绑定	部分对应	agent create run expanded
+721	721-agent-create-environment-details.png	任务执行与绑定	部分对应	agent create environment details
+722	722-agent-created-task-board.png	任务执行与绑定	缺口	agent created task board
+723	723-agent-created-task-from-board.png	任务执行与绑定	缺口	从卡片打开详情
+724	724-task-summon-agent-menu.png	任务执行与绑定	缺口	召唤菜单
+725	725-task-summon-new-chat-no-agent.png	任务执行与绑定	缺口	当前空间没有可供新开对话的 Agent
+726	726-task-assign-agent-empty.png	任务执行与绑定	缺口	当前空间没有可供指派的 Agent
+727	727-iteration-completion-ready.png	迭代和待规划	缺口	完成确认
+728	728-iteration-completed-toast.png	迭代和待规划	缺口	iteration completed toast
+729	729-iteration-list-after-completion.png	迭代和待规划	缺口	默认列表
+730	730-iteration-status-filter-default.png	迭代和待规划	缺口	iteration status filter default
+731	731-iteration-completed-visible.png	迭代和待规划	缺口	显示已完成
+732	732-completed-iteration-empty-tasks.png	迭代和待规划	缺口	completed iteration empty tasks
+733	733-iteration-backlog-after-completion.png	迭代和待规划	缺口	待规划
+734	734-iteration-sidebar-filter.png	迭代和待规划	缺口	iteration sidebar filter
+735	735-iteration-sidebar-completed-selected.png	迭代和待规划	缺口	iteration sidebar completed selected
+736	736-completed-iteration-selected.png	迭代和待规划	缺口	详情
+737	737-completed-iteration-overview.png	迭代和待规划	缺口	概览
+738	738-completed-iteration-menu.png	迭代和待规划	缺口	completed iteration menu
+739	739-planned-iteration-actions.png	迭代和待规划	缺口	未开始菜单
+740	740-second-space-start-confirm.png	迭代和待规划	缺口	确认
+741	741-second-space-iteration-started.png	迭代和待规划	缺口	进行中
+742	742-active-iteration-actions.png	迭代和待规划	缺口	进行中菜单
+743	743-active-iteration-task-retained.png	迭代和待规划	缺口	迭代任务
+744	744-iteration-task-marked-complete.png	迭代和待规划	缺口	iteration task marked complete
+745	745-active-iteration-all-tasks-complete.png	迭代和待规划	缺口	任务完成
+746	746-active-iteration-complete-overview.png	迭代和待规划	缺口	完成前概览
+747	747-complete-iteration-no-unfinished.png	迭代和待规划	缺口	完成确认
+748	748-completed-iteration-full-toast.png	迭代和待规划	缺口	completed iteration full toast
+749	749-completed-iteration-retained-overview.png	迭代和待规划	缺口	完成后概览
+750	750-completed-iteration-retained-task.png	迭代和待规划	缺口	保留的任务
+751	751-completed-iteration-by-label.png	迭代和待规划	缺口	标签
+752	752-completed-iteration-by-priority.png	迭代和待规划	缺口	优先级
+753	753-completed-iteration-by-epic.png	迭代和待规划	缺口	专项
+754	754-completed-iteration-by-space.png	迭代和待规划	缺口	空间
+755	755-unfinished-task-iteration-picker.png	迭代和待规划	缺口	未完成任务选项
+756	756-completed-task-past-iteration-picker.png	迭代和待规划	缺口	已完成任务选项
+757	757-completed-task-added-past-iteration.png	迭代和待规划	缺口	任务关联
+758	758-past-iteration-backfilled-count.png	迭代和待规划	缺口	迭代统计
+759	759-past-iteration-backfilled-task.png	迭代和待规划	缺口	任务列表
+760	760-reopened-task-in-completed-iteration.png	迭代和待规划	缺口	任务进行中
+761	761-completed-iteration-reopened-task.png	迭代和待规划	缺口	迭代内任务
+762	762-completed-iteration-reopened-count.png	迭代和待规划	缺口	迭代 0/1
+763	763-reopened-task-restored-complete.png	迭代和待规划	缺口	恢复完成
+764	764-create-conversation-more-menu.png	任务执行与绑定	部分对应	对话菜单
+765	765-conversation-bind-task-picker.png	任务执行与绑定	缺口	选择任务
+766	766-conversation-bound-split-view.png	任务执行与绑定	缺口	绑定已有任务
+767	767-bound-task-conversation-history.png	任务执行与绑定	缺口	bound task conversation history
+768	768-bound-task-history-standalone.png	任务执行与绑定	缺口	任务记录
+769	769-bound-history-opens-conversation.png	任务执行与绑定	缺口	重新打开
+770	770-bound-task-conversation-menu.png	任务执行与绑定	部分对应	绑定后菜单
+771	771-bound-conversation-forward-empty.png	任务执行与绑定	部分对应	转发
+772	772-bound-conversation-invite-empty.png	任务执行与绑定	部分对应	邀请
+773	773-bound-conversation-transfer-empty.png	任务执行与绑定	部分对应	转让
+774	774-agent-create-cli-steps.png	任务执行与绑定	部分对应	步骤列表
+775	775-agent-create-cli-command.png	任务执行与绑定	部分对应	创建命令
+776	776-agent-create-cli-help-step.png	任务执行与绑定	部分对应	帮助命令

@@ -1,0 +1,12 @@
+.reui-checkbox { display: grid; place-items: center; flex: none; width: 20px; height: 20px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); transition: background-color 120ms ease, border-color 120ms ease; }
+.reui-checkbox-sm { width: 18px; height: 18px; }
+.reui-checkbox-lg { width: 22px; height: 22px; }
+.reui-checkbox[data-state='checked'], .reui-checkbox[data-state='indeterminate'] { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
+.reui-checkbox:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.reui-checkbox:disabled { opacity: .5; cursor: not-allowed; }
+.reui-checkbox[aria-invalid='true'] { border-color: var(--error); }
+.reui-checkbox-indicator { display: grid; place-items: center; }
+.reui-checkbox-indicator svg { width: 14px; height: 14px; }
+.reui-checkbox-sm svg { width: 12px; height: 12px; }
+.reui-checkbox-lg svg { width: 16px; height: 16px; }
+.reui-checkbox[data-state='indeterminate'] svg:first-child, .reui-checkbox:not([data-state='indeterminate']) svg:last-child { display: none; }

@@ -1,0 +1,22 @@
+.reui-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: var(--radius-control, 9px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 1.5px rgba(15, 23, 42, 0.025);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.reui-input-sm { min-height: 31px; padding-inline: 10px; font-size: 12px; }
+.reui-input-lg { min-height: 38px; padding-inline: 14px; }
+.reui-input::placeholder { color: var(--muted-soft, var(--muted)); }
+.reui-input:hover:not(:disabled):not([readonly]):not(:focus) { border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.reui-input:focus-visible { border-color: var(--input-focus-border, var(--focus)); outline: none; box-shadow: var(--input-focus-shadow, 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)); }
+.reui-input[readonly] { background: var(--inset); }
+.reui-input:disabled { cursor: not-allowed; opacity: .6; }
+.reui-input[aria-invalid='true'] { border-color: var(--error); }
+@media (prefers-reduced-motion: reduce) { .reui-input { transition: none; } }

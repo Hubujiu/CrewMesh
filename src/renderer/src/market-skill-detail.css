@@ -1,0 +1,26 @@
+.market-skill-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); border-radius: 8px; }
+.market-skill-facts[data-remote] { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.market-skill-source { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; }
+.market-skill-source > .ecosystem-tag { min-width: 0; overflow-wrap: anywhere; }
+.market-skill-source-stats { display: flex; gap: 5px 12px; flex-wrap: wrap; margin-inline-start: auto; }
+.market-skill-description > p { margin: 0; overflow-wrap: anywhere; }
+.market-skill-description > p[data-clamped] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.market-skill-description > .reui-button { min-height: 24px; padding: 2px 5px; margin-inline-start: -5px; color: var(--muted); }
+.market-skill-facts > div { display: grid; gap: 3px; padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.market-skill-facts > div + div { border-left: 1px solid var(--line); }
+.market-skill-facts small, .market-skill-install-state span { color: var(--muted); }
+.market-skill-install-state { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+@media (max-width: 740px) { .market-skill-facts > div { padding: 8px; } }
+.modal.market-skill-dialog[open] { width: min(980px, calc(100vw - 32px)); block-size: min(680px, calc(100dvh - 36px)); max-width: none; }
+.market-skill-dialog .skill-url-body { flex: 1; align-content: start; gap: 8px; }
+.market-skill-dialog .skill-url-body > .skill-files { margin-block-start: 0; }
+.market-skill-dialog .market-skill-target { flex: none; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr); gap: 6px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.market-skill-target > .agent-field { min-width: 0; }
+.market-skill-target > .ecosystem-note { grid-column: 1 / -1; margin: 0; }
+.market-skill-target > p[role] { margin: 0; min-width: 0; }
+.market-skill-target .market-skill-install-state { padding: 5px 8px; gap: 1px; font-size: 12px; block-size: 70px; overflow: auto; align-content: start; }
+.market-skill-dialog .skill-url-footer { flex-wrap: wrap; margin-top: 0; }
+@media (max-width: 740px) { .market-skill-dialog .market-skill-target { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; } }
+@media (max-height: 700px) { .modal.market-skill-dialog[open] { max-height: calc(100dvh - 28px); } }
+.market-skill-install-feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px; }
+.market-skill-install-button.reui-button { min-inline-size: 104px; }

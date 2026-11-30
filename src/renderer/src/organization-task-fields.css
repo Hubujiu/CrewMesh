@@ -1,0 +1,24 @@
+.organization-task-fields { display:grid; gap:18px; max-width:820px; min-width:0; container-type:inline-size; }
+.organization-task-fields-heading,.organization-task-fields-hint { display:flex; justify-content:space-between; align-items:start; gap:12px; flex-wrap:wrap; }
+.organization-task-fields-heading p,.organization-task-fields-hint p { color:var(--muted); margin-top:5px; }
+.organization-task-fields-hint { padding:14px; border:1px solid var(--line); border-radius:8px; }
+.organization-task-field-heading-row { display:flex; align-items:center; gap:4px; padding-inline-end:8px; border-radius:8px; }
+.organization-task-field-heading-row > .reui-accordion-heading { flex:1; min-width:0; }
+.organization-task-fields-list [data-slot="accordion-trigger"] > span { display:grid; flex:1; min-width:0; overflow-wrap:anywhere; gap:4px; }
+.organization-task-fields-list [data-state="open"] > .organization-task-field-heading-row { background:var(--inset); border-radius:8px 8px 0 0; border-bottom:1px solid var(--line); }
+.organization-task-fields-list small { color:var(--muted); }
+.organization-task-fields-list dl { display:grid; gap:8px; margin:0; padding:12px 13px; }
+.organization-task-fields-list dl div { display:grid; grid-template-columns:100px minmax(0,1fr); gap:8px; }
+.organization-task-fields-list dt { color:var(--muted); }
+.organization-task-fields-list dd { margin:0; overflow-wrap:anywhere; }
+.organization-task-field-options { display:flex; flex-wrap:wrap; gap:6px; }
+.organization-task-field-options span { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:12px; padding:2px 8px; }
+.organization-task-field-options i { width:8px; height:8px; border-radius:50%; }
+.organization-task-field-uses { display:flex; flex-wrap:wrap; gap:5px; }
+@container (max-width: 400px) {
+  .organization-task-fields-list dl div { grid-template-columns: 64px minmax(0,1fr); }
+}
+.organization-task-fields-empty { min-height: 170px; display: grid; justify-items: center; align-content: center; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; color: var(--muted); text-align: center; }
+.organization-task-fields-empty p { margin: 0; }
+.organization-task-field-uses > button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; height: auto; }
+.organization-task-fields-heading > div, .organization-task-fields-hint > div { min-width: 0; overflow-wrap: anywhere; }

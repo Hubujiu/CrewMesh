@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "jsPlugins": [
+    "./scripts/oxlint-scroll-plugin.mjs",
+    "./scripts/oxlint-layout-plugin.mjs",
+    "./scripts/oxlint-runtime-controls-plugin.mjs"
+  ],
+  "rules": {
+    "crewmesh-scroll/no-vertical-scrollbar": "error",
+    "crewmesh-scroll/no-horizontal-scrollbar": "error",
+    "crewmesh-scroll/require-horizontal-edge-fade-arrows": "error",
+    "crewmesh-layout/no-async-layout-controls": "error",
+    "crewmesh-runtime/reuse-conversation-runtime-controls": "error",
+    "import/no-cycle": "error",
+    "no-control-regex": "off"
+  },
+  "ignorePatterns": [
+    "out/**",
+    "output/**",
+    "release/**",
+    "node_modules/**"
+  ],
+  "plugins": [
+    "import"
+  ]
+}

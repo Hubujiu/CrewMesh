@@ -1,0 +1,99 @@
+.project-planning.project-planning--epics { display: block; min-width: 0; }
+.project-planning--epics > .project-planning-detail { min-width: 0; }
+.project-planning--epics .project-planning-heading h2 { font-size: 20px; }
+.project-planning--epics .project-planning-heading > div:first-child { min-width: 0; }
+.project-planning--epics .project-planning-actions { flex-wrap: wrap; }
+.epic-view-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.project-planning-detail > .epic-overview-body { display: grid; gap: 16px; width: min(100%, 700px); margin: 20px auto 0; }
+.epic-index, .epic-table-wrap { min-width: 0; }
+.epic-empty-state { display: grid; place-items: center; min-height: clamp(280px, 54vh, 560px); }
+.epic-empty-state > div { width: min(100%, 360px); }
+.epic-empty-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-block-end: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+.epic-empty-state h2 { margin: 0; font-size: 17px; }
+.epic-empty-state p { margin: 6px 0 14px; font-size: 13px; line-height: 1.6; }
+.epic-empty-state .team-inline { flex-wrap: wrap; }
+.epic-help-content p, .epic-help-content ul { margin: 0; }
+.epic-help-content ul { display: grid; gap: 7px; padding-inline-start: 20px; }
+.epic-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+.epic-table-name { display: inline-flex; align-items: center; gap: 8px; white-space: normal; text-align: left; }
+.epic-table-name > svg, .epic-table-state > svg { flex: none; }
+.epic-table-identity, .epic-table-spaces, .epic-overview-spaces { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.epic-table-spaces small, .epic-overview-spaces button small { padding: 1px 5px; border-radius: 4px; background: var(--inset); color: var(--muted); font-size: 11px; }
+.epic-overview-spaces > span:first-child { margin-inline-end: 3px; }
+.epic-overview-spaces > button { max-width: 100%; min-width: 0; gap: 5px; }
+.epic-overview-spaces > button > span:not(.reui-combobox-value) { overflow: hidden; text-overflow: ellipsis; }
+.epic-overview-spaces > button small { flex: none; }
+.epic-overview-spaces > .epic-add-space { width: auto; color: var(--muted); }
+.epic-add-space-error { margin: 4px 5px; font-size: 12px; }
+.epic-table-state { display: inline-flex; align-items: center; gap: 6px; }
+.epic-status-icon { color: var(--muted); margin-inline-end: 4px; vertical-align: -3px; }
+.epic-status-icon[data-status='active'] { color: var(--accent); }
+.epic-status-icon[data-status='completed'] { color: var(--accent-ink); }
+.epic-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.epic-metadata-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
+.epic-metadata-controls > label, .epic-metadata-controls > div { display: grid; gap: 6px; min-width: 128px; }
+.epic-metadata-controls > div { align-self: center; font-size: 12px; color: var(--muted); }
+.epic-metadata-controls > div strong { font-weight: 500; }
+.epic-index > .project-heading-row { flex-wrap: wrap; gap: 8px; }
+.epic-index > .project-heading-row h2 { color: var(--muted); font-size: 13px; font-weight: 500; }
+.epic-index > .project-heading-row .team-inline { flex-wrap: wrap; }
+.epic-table-wrap table { min-width: 680px; }
+.epic-table-wrap [data-slot='table-head'] { background: var(--inset); }
+.epic-labels { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.epic-label-items { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.epic-label-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; }
+.epic-label-popover { width: 280px; max-width: calc(100vw - 20px); max-height: min(360px, var(--radix-popover-content-available-height)); overflow: auto; }
+.epic-task-shortcuts { flex-wrap: wrap; }
+.epic-summary-tasks { gap: 5px 9px; }
+.modal.epic-edit-dialog { width: min(620px, calc(100vw - 36px)); }
+.modal.epic-edit-expanded { width: min(860px, calc(100vw - 36px)); }
+.epic-edit-expanded textarea { min-height: 140px; }
+.epic-edit-space { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); }
+.epic-edit-space small { font-size: 11px; }
+.epic-edit-properties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: 8px; }
+.epic-edit-spaces { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.epic-edit-space-picker { display: grid; gap: 4px; width: min(260px, calc(100vw - 32px)); padding: 7px; max-height: min(300px, var(--radix-popover-content-available-height)); overflow: auto; }
+.epic-edit-space-picker .team-checkbox { min-height: 28px; margin: 0; padding-inline: 4px; border-radius: 5px; cursor: pointer; }
+.epic-edit-space-picker .team-checkbox:is(:hover, :focus-within) { background: var(--accent-soft); }
+.epic-edit-space-picker small { color: var(--muted); }
+.epic-summary-tasks > strong { font-weight: 550; font-variant-numeric: tabular-nums; }
+.epic-link-feedback { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--accent-ink); font-size: 13px; }
+.modal.epic-link-dialog { width: min(500px, calc(100vw - 34px)); }
+.epic-link-form { display: grid; gap: 8px; }
+.epic-link-search { position: relative; }
+.epic-link-search > svg { position: absolute; inset-inline-start: 10px; inset-block-start: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.epic-link-search > input { width: 100%; padding-inline-start: 33px; }
+.epic-link-results { max-height: min(40vh, 300px); overflow: auto; overscroll-behavior: contain; border-block: 1px solid var(--line); }
+.epic-link-results ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 3px; }
+.epic-link-results > p { margin: 0; padding: 16px 6px; text-align: center; }
+.epic-link-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+.epic-link-row:is(:hover, :focus-within), .epic-link-row:has([data-state='checked']) { background: var(--accent-soft); }
+.epic-link-row:has(:disabled) { cursor: default; }
+.epic-link-row > :is(button, .task-status-mark) { flex: none; }
+.epic-link-task { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.epic-link-task > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; }
+.epic-link-task strong { font-size: 13px; font-weight: 550; }
+.epic-link-task small { color: var(--muted); font-size: 11px; }
+.epic-link-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.epic-link-actions > span { margin-inline-end: auto; font-size: 12px; }
+.epic-link-form > .team-error { margin: 0; }
+.epic-progress { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-block: 8px; }
+.epic-progress > div { display: grid; gap: 3px; }
+.epic-progress > span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.epic-overview-body progress { appearance: none; width: 100%; height: 6px; border: 0; border-radius: 5px; background: var(--inset); }
+.epic-overview-body progress::-webkit-progress-bar { border-radius: 5px; background: var(--inset); }
+.epic-overview-body progress::-webkit-progress-value { border-radius: 5px; background: var(--accent); }
+.epic-overview-body > .project-heading-row, .epic-overview-body .project-tabs { flex-wrap: wrap; }
+.epic-overview-body .project-breakdown-row { margin: 0; }
+.epic-description { border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+
+.epic-task-board { min-width: 0; max-width: 100%; }
+.epic-task-toolbar, .epic-task-toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.epic-task-toolbar { align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.epic-task-toolbar-actions { justify-content: flex-end; margin-inline-start: auto; }
+.epic-task-toolbar-actions .task-display-tools { margin-inline-start: 0; }
+.epic-task-toolbar-actions .task-filter-chips { justify-content: flex-end; }
+.epic-task-assignee[data-slot='select-trigger'] { width: auto; min-width: 118px; max-width: min(230px, 100%); }
+.epic-task-board .task-board { max-width: 100%; padding-inline: 0; overflow-x: auto; }
+.iteration-mode-choice.team-row { display: flex; cursor: pointer; }
+.iteration-mode-choice:has([data-state='checked']) { border-color: var(--accent); background: var(--accent-soft); }

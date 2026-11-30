@@ -1,0 +1,469 @@
+screenshot_id	visible_control	status	evidence	notes
+05	搜索 Agent 或小队	implemented	src/renderer/src/Agents.tsx	0.2.173 Windows 实测按名称、简介或 Agent 职位搜索。
+05	创建 Agent	implemented	src/renderer/src/Agents.tsx	
+05	按空间筛选	implemented	src/renderer/src/Agents.tsx	
+05	开始 Agent 对话	implemented	src/renderer/src/Agents.tsx	
+05	全部/Agent/小队/我的筛选	implemented	src/renderer/src/Agents.tsx; output/agent-directory-native-0.2.173.mjs	0.2.173 Windows 验证同页筛选及按空间分组。我的小队包括本人参与的小队。
+05	创建小队	implemented	src/renderer/src/Operations.tsx; output/agent-directory-native-0.2.173.mjs	从统一目录打开创建表单，保存后进入小队详情。
+06	Agent 配置	implemented	src/renderer/src/Agents.tsx	
+06	职位或角色	implemented	src/renderer/src/Agents.tsx; src/team/store.ts	详情显示职位或角色，管理者可独立编辑。
+06	开始对话	implemented	src/renderer/src/Agents.tsx	
+06	指令设置	implemented	src/renderer/src/Agents.tsx	
+06	工具/MCP	implemented	src/renderer/src/Agents.tsx	
+06	Runtime 设置	implemented	src/renderer/src/Agents.tsx	
+06	技能设置	implemented	src/renderer/src/Agents.tsx	
+51	Agent 配置	implemented	src/renderer/src/Agents.tsx	
+51	职位或角色	implemented	src/renderer/src/Agents.tsx; test/team.test.mjs	职位与简介分别保存。兼容客户端省略此字段时保留已保存职位。
+51	开始对话	implemented	src/renderer/src/Agents.tsx	
+51	指令设置	implemented	src/renderer/src/Agents.tsx	
+51	工具/MCP	implemented	src/renderer/src/Agents.tsx	
+51	Runtime 设置	implemented	src/renderer/src/Agents.tsx	
+51	技能设置	implemented	src/renderer/src/Agents.tsx	
+06	成员权限	implemented	src/renderer/src/ResourceAccess.tsx	
+06	归档 Agent	implemented	src/renderer/src/ResourceAccess.tsx	
+51	成员权限	implemented	src/renderer/src/ResourceAccess.tsx	
+51	归档 Agent	implemented	src/renderer/src/ResourceAccess.tsx	
+06	运行历史	implemented	src/renderer/src/Agents.tsx; output/agent-history-native-0.2.173.mjs	0.2.173 Windows 验证来源、摘要、状态、时间和关联跳转。只读成员按会话权限查看。
+51	运行历史	implemented	src/renderer/src/Agents.tsx; output/agent-history-native-0.2.173.mjs	0.2.173 Windows 验证成员权限边界与私有运行隐藏。
+06	任务标签	implemented	src/renderer/src/Agents.tsx	详情中的任务视图
+06	收藏 Agent	implemented	src/renderer/src/Agents.tsx	本机按账号和组织保存
+06	从 Agent 直接创建任务	implemented	src/renderer/src/Agents.tsx; src/team/project.ts	创建任务默认分配当前 Agent；隔离原生验收。
+06	从 Agent 指派已有任务	implemented	src/renderer/src/Agents.tsx; src/team/project.ts	可搜索同空间任务并确认指派；隔离原生验收。
+06	Agent 内联自动化列表	implemented	src/renderer/src/Agents.tsx	显示当前 Agent 的可见规则
+06	Git 仓库设置	partial	src/renderer/src/Agents.tsx	可选择本机仓库工作目录；不提供远程仓库管理
+51	任务标签	implemented	src/renderer/src/Agents.tsx	详情中的任务视图
+51	收藏 Agent	implemented	src/renderer/src/Agents.tsx	本机按账号和组织保存
+51	从 Agent 直接创建任务	implemented	src/renderer/src/Agents.tsx	默认分配给当前 Agent
+51	Agent 内联自动化列表	implemented	src/renderer/src/Agents.tsx	显示当前 Agent 的可见规则
+51	Git 仓库设置	partial	src/renderer/src/Agents.tsx	可选择本机仓库工作目录；不提供远程仓库管理
+15	本机状态	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	区分本机 Codex 执行状态及团队设备连接状态。
+15	刷新运行时	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	可操作地刷新当前团队状态和本机 Codex。
+15	添加另一台机器	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	使用一次性配对码在其他设备启动真实 CLI，登记后显示心跳在线状态。
+15	共享机器	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	机器所有者可在私有和组织共享之间切换。
+15	机器断开连接	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	确认断开后旧机器凭据立即失效，可生成新配对码恢复。
+15	机器重命名	implemented	MachinesPage.tsx; src/team/machine-registry.ts; test/machine-connection.test.mjs	本机可改本机别名，已配对机器的所有者可改团队内名称。
+15	第二台真实机器与部署环境验证	external	src/cli/machine.ts; src/team/server.ts; test/machine-connection.test.mjs	回环真实团队服务和 CLI 验证连接、心跳、共享、撤销与重新配对；异机 HTTPS 和现场网络待联调。
+15	从机器列表重启守护服务	implemented	MachinesPage.tsx; src/main/machine-daemon.ts; test/machine-daemon.test.mjs	本机列表行可用已保存凭据重启后台连接进程。
+15	从机器列表停止守护服务	implemented	MachinesPage.tsx; src/main/machine-daemon.ts; test/machine-daemon.test.mjs	本机列表行可停止后台进程并向团队报告离线，保留已配对设备记录。
+16	机器详情	implemented	MachinesPage.tsx; LocalMachineOverview.tsx; src/cli/machine.ts	列表可打开本机或远程机器详情。远程详情显示设备 ID、系统、架构、Codex CLI 版本和连接时间。
+16	Codex 状态	implemented	MachinesPage.tsx; LocalMachineOverview.tsx; src/cli/machine.ts	本机显示实际 Codex 探测状态及版本；远程设备显示报告的 CLI 版本。
+16	Pi Runtime	partial	LocalRuntimeInventory.tsx; src/main/pi.ts	本机详情显示内置 Pi SDK 的版本和凭据状态，支持设置默认模型。当前支持文本运行。
+16	Antigravity Runtime	partial	LocalRuntimeInventory.tsx; src/main/antigravity.ts	本机详情显示 Antigravity CLI 版本、安装指南与配置入口。会话执行仍缺适配。
+16	GitHub Copilot Runtime	implemented	LocalMachineOverview.tsx; src/main/copilot.ts; test/copilot-runtime.test.mjs	0.2.166 本机详情可打开 GitHub Copilot，查看连接状态、版本和程序路径。Windows 使用官方 CLI 验证了未登录状态。
+16	OpenCode Runtime	missing		非 Codex Runtime 尚未接入
+16	CodeBuddy Runtime	missing		非 Codex Runtime 尚未接入
+16	Claude Code Runtime	missing		非 Codex Runtime 尚未接入
+16	机器并发统计	implemented	LocalMachineOverview.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	本机显示实际执行槽占用，可暂停或恢复接收新执行；固定单槽。
+16	机器守护进程命令	implemented	MachineDaemonSettings.tsx; src/cli/daemon.ts; test/machine-daemon.test.mjs	本机详情和 CLI 支持启动、停止、重启和查看状态，配对凭据由 Windows 当前用户保护。
+16	机器绑定 Agent 数量	implemented	src/renderer/src/LocalMachineOverview.tsx; src/renderer/src/machine-agents.ts; src/team/store.ts	0.2.199 Windows 实测合并本机执行和当前电脑的配对绑定。概览总数、分 Runtime 数量与实际名单一致。
+18	创建小队	implemented	src/renderer/src/Operations.tsx	
+18	共享小队	implemented	src/renderer/src/Operations.tsx	
+18	私有小队	implemented	src/renderer/src/Operations.tsx	
+18	小队搜索	implemented	src/renderer/src/Operations.tsx	
+19	小队名称	implemented	src/renderer/src/Operations.tsx	
+19	小队说明	implemented	src/renderer/src/Operations.tsx	
+19	所属空间	implemented	src/renderer/src/Operations.tsx	
+19	可见性	implemented	src/renderer/src/Operations.tsx	
+19	队长	implemented	src/renderer/src/Operations.tsx	
+19	选择成员	implemented	src/renderer/src/Operations.tsx; src/team/operations.ts	Windows 验证可按名称搜索并选择同空间的 Agent 和空间成员，服务校验空间写权限。
+19	取消	implemented	src/renderer/src/Operations.tsx	
+19	保存小队	implemented	src/renderer/src/Operations.tsx	
+50	名称	implemented	src/renderer/src/Agents.tsx	
+50	职位或角色	implemented	src/renderer/src/Agents.tsx; output/agent-directory-native-0.2.173.mjs	创建时可选填，详情和目录显示，支持搜索或清空。
+50	简介	implemented	src/renderer/src/Agents.tsx	
+50	空间	implemented	src/renderer/src/Agents.tsx	
+50	可见性	implemented	src/renderer/src/Agents.tsx	
+50	指令	implemented	src/renderer/src/Agents.tsx	创建 Agent 时可编辑指令。模板指令作为初始内容。
+50	创建	implemented	src/renderer/src/Agents.tsx	
+50	取消	implemented	src/renderer/src/Agents.tsx	
+50	必填校验	implemented	src/renderer/src/Agents.tsx	
+50	Runtime	partial	src/renderer/src/Agents.tsx	仅 Codex
+50	工作方式选择	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	支持无需仓库、手动指定代码目录和 Agent 自行克隆 Git 仓库，执行按所选方式准备目录。
+50	关联 Git 仓库	implemented	src/renderer/src/Agents.tsx; src/main/git-workspace.ts	可绑定获准的本机 Git 工作树或 HTTPS 仓库。克隆模式必须附加仓库才能保存。
+50	按用途切换创建预设	implemented	src/renderer/src/Agents.tsx; output/agent-presets-native-0.2.174.mjs	0.2.174 Windows 核对代码开发和日常事务、手动工作设置保留和保存。设计与创意为禁用入口。
+52	小队说明	implemented	src/renderer/src/Operations.tsx	
+52	小队成员	implemented	src/renderer/src/Operations.tsx	成员列表区分队长、Agent、创建者和空间成员。
+52	小队指令	implemented	src/renderer/src/Operations.tsx	
+52	归档	implemented	src/renderer/src/Operations.tsx	
+52	开始小队运行	implemented	src/renderer/src/Operations.tsx	
+52	小队收藏	implemented	src/renderer/src/Operations.tsx	本机按账号和组织保存
+52	从小队直接创建任务	implemented	Operations.tsx; CrewTaskAssignment.tsx	可创建新任务并指派给小队。立即执行是独立操作。
+52	指派已有任务	implemented	CrewTaskAssignment.tsx	已有任务可只指派或指派并执行。仅指派不依赖空闲 Runtime，并校验任务版本。
+53	添加成员	implemented	src/renderer/src/Operations.tsx; src/team/operations.ts	成员区打开独立选择窗口，分别选择空间成员和 Agent。
+53	移除成员	implemented	src/renderer/src/Operations.tsx; src/team/operations.ts	人类成员可在列表内确认移除，Agent 勾选和队长可在成员窗口调整。
+53	选择队长	implemented	src/renderer/src/Operations.tsx	
+53	成员上限	implemented	src/renderer/src/Operations.tsx	
+340	添加成员	implemented	src/renderer/src/Operations.tsx	使用独立成员选择窗口，保存后回到成员列表。
+340	移除成员	implemented	src/renderer/src/Operations.tsx	可确认移除空间成员，也可取消勾选 Agent 并保存。
+340	选择队长	implemented	src/renderer/src/Operations.tsx	
+340	成员上限	implemented	src/renderer/src/Operations.tsx	
+53	搜索成员	implemented	src/renderer/src/Operations.tsx	Agent 和空间成员均按名称筛选。
+340	搜索成员	implemented	src/renderer/src/Operations.tsx	Agent 和空间成员均按名称筛选。
+54	小队任务运行设置	implemented	src/renderer/src/Operations.tsx; src/main/assistant.ts; test/team.test.mjs; test/ecosystem.test.mjs	展开后可切换共享目录。目录按本机账号、组织、小队和任务复用，首次准备不会并发分叉。旧版独立目录继续由原会话使用，共享目录缺失或被替换会得到明确提示。
+54	自动协作开关	implemented	src/renderer/src/Operations.tsx; src/main/assistant.ts; src/team/operations.ts; test/ecosystem.test.mjs	在运行设置中开启图 345 的协作流程，默认关闭。启用任务目录共享后，委派成员和队长汇总以只读权限访问同一目录内的文件。
+55	指令编辑	implemented	src/renderer/src/AgentInstructionEditor.tsx	0.2.187 Windows 实测展开、输入和 Markdown 预览。output/playwright/agent-instructions-baseline-0.2.187/
+55	保存指令	implemented	src/renderer/src/Agents.tsx; test/agent-instruction-history.test.mjs	0.2.187 Windows 实测独立保存、成功通知和原文服务回读。
+55	指令历史	implemented	src/renderer/src/AgentInstructionEditor.tsx; test/agent-instruction-history.test.mjs	可预览真实历史版本、载入草稿并按当前版本重新保存。
+55	指令用量	implemented	output/playwright/instruction-tokens-0.2.191/01-agent-text-usage.png	Windows 实测中英文正文和 Markdown 估算、24,000 字符粘贴、快速更换草稿和展开预览。
+55	自动翻译指令为英文	implemented	output/playwright/instruction-translation-0.2.193/03-translation-ready.png	Windows 使用本机 Codex 协议替身验证开关、改版、原文回退、重试和运行输入。真实模型翻译质量待联调。
+174	指令编辑	implemented	src/renderer/src/AgentInstructionEditor.tsx	可展开编辑和预览，沿用同一份指令草稿。
+174	保存指令	implemented	src/renderer/src/Agents.tsx; test/agent-instruction-history.test.mjs	独立保存覆盖，旧 revision 无法改写现有指令。
+174	指令历史	implemented	src/renderer/src/AgentInstructionEditor.tsx; test/agent-instruction-history.test.mjs	可查看分身自身历史。旧继承内容须有当前来源管理权限。
+174	指令用量	implemented	output/playwright/instruction-tokens-0.2.191/03-variant-inherited-980.png	Windows 实测从原 Agent 读取继承正文并估算 Token，980 像素窗口内计数可读。
+174	继承指令及自动翻译	implemented	output/playwright/instruction-translation-0.2.193/05-variant-inherits-980.png	Windows 实测继承设置与实际运行的译文。服务回归覆盖独立覆盖及恢复继承。
+181	指令编辑	implemented	src/renderer/src/Agents.tsx	
+181	保存指令	implemented	src/renderer/src/Agents.tsx	
+174	继承状态与覆盖	implemented	src/renderer/src/Agents.tsx	分身的指令区显示继承状态，保存覆盖后可直接恢复。
+181	继承状态与覆盖	implemented	src/renderer/src/Agents.tsx; src/team/store.ts	Windows 验证分身保存自定义指令，原 Agent 指令未受影响。
+56	被指派任务触发	implemented	src/renderer/src/Agents.tsx, src/renderer/src/TaskAgentActions.tsx, src/team/store.ts, test/agent-assignment-runs.test.mjs	站内新指派支持本机和配对机器。0.2.198 Windows 实测远程单独授权、状态等待、离线、单次只读运行、会话跳转和取消。外部应用的指派来源按当前优先级暂缓。output/playwright/paired-assignment-0.2.198/
+56	私聊触发	implemented	src/renderer/src/Agents.tsx, src/team/store.ts, test/agent-entry-controls.test.mjs, test/preferred-machine.test.mjs	控制本机和远程 Agent 私聊的发起与续聊，旧会话保持可读。
+56	加入小队与协作	implemented	src/renderer/src/Agents.tsx, src/team/operations.ts, test/agent-entry-controls.test.mjs	控制新成员、队长启动、Agent 协作及交接。已有成员和历史保留。
+56	被 @ 提到触发	implemented	src/renderer/src/TaskComments.tsx; src/renderer/src/DirectMessages.tsx; src/team/store.ts; test/channels.test.mjs	任务评论和站内频道可显式选择 Agent 触发本机只读运行。0.2.174 Windows 验证频道确认、慢启动时普通消息仍可发送、运行访问和返回来源。关闭开关、归档频道或移除成员会取消未启动的请求。
+56	被工作流调用触发	partial	src/renderer/src/Agents.tsx, src/team/operations.ts, test/remote-automation.test.mjs	控制本机与远程自动化规则调用，包含待领取触发清理。当前覆盖应用内自动化。
+56	连接消息平台	credential	src/renderer/src/SlackAgentConnections.tsx, src/team/store.ts, test/slack-agent-webhook.test.mjs	Slack 代表适配提供 Agent 专属工作区和频道绑定、签名验收、待审消息和任务关联运行。真实 Slack 凭据与公网回调待联调。
+57	查看继承 MCP 连接	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 用 Codex 协议替身验证读取本机配置、停用状态及分身恢复继承。output/playwright/agent-tools-0.2.187/
+57	刷新 MCP 连接	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 通过实际 IPC 重读本机配置，替换显示记录。output/agent-tools-native-0.2.187.log
+57	继承连接行首方框	implemented	src/renderer/src/AgentSettings.tsx; src/main/codex.ts; test/turn-execution.test.mjs	0.2.202 支持按 Agent 停用与恢复本机继承连接，设置应用到下一轮和已有对话。Windows 使用真实 Codex 验证被停用的本机服务未启动，其他连接可用。
+57	移除 Agent 连接	implemented	src/renderer/src/AgentSettings.tsx	
+57	添加连接	partial	src/renderer/src/AgentSettings.tsx	通过外部集成绑定目录连接器
+58	本机 Codex Runtime	implemented	src/renderer/src/AgentSettings.tsx	
+58	默认模型	implemented	src/renderer/src/AgentSettings.tsx	
+58	默认权限	implemented	src/renderer/src/AgentSettings.tsx; src/renderer/src/RuntimeControls.tsx	0.2.219 Windows 实测每项权限说明、跟随本机配置、草稿保存、重启恢复和新会话协议参数。配对机器显示权限来源。真实 Codex 沙箱执行待联调。
+58	工作目录选择	implemented	src/renderer/src/AgentSettings.tsx	
+59	本机 Codex Runtime	implemented	src/renderer/src/AgentSettings.tsx	
+59	默认模型	implemented	src/renderer/src/AgentSettings.tsx	
+59	默认权限	implemented	src/renderer/src/AgentSettings.tsx	
+59	工作目录选择	implemented	src/renderer/src/AgentSettings.tsx	
+59	协作模式	implemented	src/renderer/src/AgentSettings.tsx; src/main/codex.ts; test/ecosystem.test.mjs	设置跟随 Runtime、默认或计划模式。计划轮通过原生 Codex 协议运行并接收用户应答。
+59	环境变量	implemented	AgentLocalRuntimeSettings.tsx; src/main/agent-local-runtime.ts; test/ecosystem.test.mjs	本机 Agent 可以覆盖同名机器环境变量，值加密保存，界面只回显名称。
+59	自定义启动参数	implemented	PasteCodexParameters.tsx; src/shared/agent-local-runtime.ts; src/main/codex.ts; test/turn-execution.test.mjs	Windows 实测逐行批量粘贴、整批校验、编辑、Agent 级覆盖及重启保留。原生 Codex 0.169.1 回读全部 10 项新增参数。
+60	单轮运行最长时间	implemented	src/renderer/src/AgentLocalRuntimeSettings.tsx; src/main/assistant.ts	1–180 分钟，未指定时沿用 15 分钟默认值。使用 Agent 资料保存入口。
+60	最大并发运行任务数	implemented	AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	本机 Agent 任务额度可独立配置，受机器总额度约束。超额任务在本机等待。
+60	最大并发对话数	implemented	AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	本机 Agent 的对话额度与指派任务独立计算。
+59,60	指定工作时间	implemented	src/renderer/src/AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/agent-local-runtime.test.mjs; test/ecosystem.test.mjs	本机保存每周工作日和时段，支持跨午夜与夏令时。时段外用户请求排队，计划任务保留待领取，协作成员在进入运行前检查时段。
+60	排队超时时间	implemented	AgentLocalRuntimeSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	可选 1–168 小时，默认 24 小时。过期请求结束，团队服务中无运行记录。
+60	真实 Agent 模型执行联调	external	src/main/assistant.ts; docs/integration-verification.md	本机团队数据层验证了两类额度、工作时段与过期行为。现场账号与多个真实 Codex 进程待联调。
+61	添加 Git 仓库	implemented	src/renderer/src/Agents.tsx; src/main/git-workspace.ts	可给 Agent 绑定本机 Git 仓库、公开 HTTPS 地址或个人 GitHub 账号有权读取的仓库，新会话建立独立托管克隆。
+61	选择 Git 仓库	implemented	src/renderer/src/Agents.tsx; src/renderer/src/GitSettings.tsx	可选择本机授权的已登记仓库，从目录选择器授权，或分页搜索 GitHub 列表中的公开及私有仓库。
+61	仓库高级设置	implemented	src/renderer/src/Agents.tsx; src/main/git-workspace.ts	Agent 可覆盖作者、邮箱和联名签名，真实 Git 提交使用新托管克隆的设置。
+62	添加技能	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 从空状态打开添加技能。output/playwright/agent-local-skills-0.2.187/
+62	空间技能库选择	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 选择两项本机技能并保存。
+62	Runtime 导入	implemented	src/renderer/src/AgentSettings.tsx	
+62	本地文件选择	implemented	src/renderer/src/AgentSettings.tsx	
+62	搜索技能	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 验证按名称搜索本机空间候选。
+62	多选技能	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 验证跨搜索保留勾选并显示总数。
+62	移除技能	implemented	src/renderer/src/AgentSettings.tsx	0.2.187 Windows 验证移除一项后保存并保留另一项。
+122	添加技能	implemented	src/renderer/src/AgentSettings.tsx	
+122	空间技能库选择	implemented	src/renderer/src/AgentSettings.tsx	
+122	Runtime 导入	implemented	src/renderer/src/AgentSettings.tsx	
+122	本地文件选择	implemented	src/renderer/src/AgentSettings.tsx	
+122	搜索技能	implemented	src/renderer/src/AgentSettings.tsx	
+122	多选技能	implemented	src/renderer/src/AgentSettings.tsx	
+122	移除技能	implemented	src/renderer/src/AgentSettings.tsx	
+123	添加技能	implemented	src/renderer/src/AgentSettings.tsx	
+123	空间技能库选择	implemented	src/renderer/src/AgentSettings.tsx	
+123	Runtime 导入	implemented	src/renderer/src/AgentSettings.tsx	
+123	本地文件选择	implemented	src/renderer/src/AgentSettings.tsx	
+123	搜索技能	implemented	src/renderer/src/AgentSettings.tsx	
+123	多选技能	implemented	src/renderer/src/AgentSettings.tsx	
+123	移除技能	implemented	src/renderer/src/AgentSettings.tsx	
+124	添加技能	implemented	src/renderer/src/AgentSettings.tsx	
+124	空间技能库选择	implemented	src/renderer/src/AgentSettings.tsx	
+124	Runtime 导入	implemented	src/renderer/src/AgentSettings.tsx	
+124	本地文件选择	implemented	src/renderer/src/AgentSettings.tsx	
+124	搜索技能	implemented	src/renderer/src/AgentSettings.tsx	
+124	多选技能	implemented	src/renderer/src/AgentSettings.tsx	
+124	移除技能	implemented	src/renderer/src/AgentSettings.tsx	
+124	Agent 目录显示已绑定技能数	implemented	src/renderer/src/Agents.tsx	0.2.190 Windows 验证本机计数 1、组合计数 2 与返回后保持。普通使用者显示授权的共享计数 1。output/playwright/agent-skill-count-0.2.190/
+122	通过 URL 导入技能	implemented	SkillAdd.tsx; SkillFilePreview.tsx; AgentSettings.tsx; src/main/skill-url-import.ts; test/skill-url-import.test.mjs	Windows 打包版验证 Skills.sh 多文件预览、先保存到空间再明确保存 Agent 绑定。
+122	上传技能压缩包	implemented	AgentSettings.tsx; SkillFilePreview.tsx; src/main/skill-archive.ts; src/main/ecosystem.ts; test/ecosystem.test.mjs	Windows 打包版验证文本和二进制预览、保存到空间、另行保存 Agent 绑定。支持文件只读。
+63	创建自动化	implemented	Agents.tsx; Operations.tsx	0.2.187 Windows 实测从 Agent 设置空态打开规则编辑器，预填 Agent 和空间。取消不写入。output/playwright/agent-automation-section-0.2.187/
+63	显示自动化	implemented	Agents.tsx	设置内按当前 Agent 列出规则，可打开相应规则详情。
+63	启用/暂停	implemented	Agents.tsx; src/team/operations.ts	有权限的规则创建者可从 Agent 设置启用或暂停，使用团队服务实际保存。
+66	创建自动化	implemented	output/playwright/automation-core-0.2.172/01-agent-create-rule.png	Windows 从 Agent 详情直接创建绑定此 Agent 的规则。
+66	显示自动化	implemented	output/playwright/automation-core-0.2.172/02-agent-rule.png	保存后显示同一 Agent 的规则、触发摘要和查看详情菜单。
+66	启用/暂停	implemented	output/playwright/automation-core-0.2.172/03-agent-confirm-pause.png	Agent 卡内开关与菜单共用确认，取消时状态保留。
+64	名称	implemented	src/renderer/src/Operations.tsx	
+64	运行指令	implemented	src/renderer/src/Operations.tsx	
+64	执行 Agent	implemented	src/renderer/src/Operations.tsx	
+64	自动化执行位置	implemented	src/renderer/src/Operations.tsx; src/team/operations.ts	可选择规则创建者的本机桌面端，或同一账号拥有的 Agent 默认配对机器。
+64	定时运行	implemented	src/renderer/src/Operations.tsx	
+64	任务状态变更	implemented	src/renderer/src/Operations.tsx	
+64	任务有新评论	implemented	src/renderer/src/Operations.tsx	
+64	取消	implemented	src/renderer/src/Operations.tsx	
+64	保存规则	implemented	src/renderer/src/Operations.tsx	
+64	Webhook 触发	implemented	AutomationWebhookSettings.tsx; automation-webhook.ts; automation-webhook-http.test.mjs	单条规则有独立接收地址、签名密钥与持久去重，支持团队服务队列及本机或远程执行。
+64	Webhook 发送端和部署联调	external	automation-webhook-http.test.mjs; integration-verification.md	本机回环 HTTP 已覆盖真实端点及远程领取协议。真实发送端与公网 HTTPS 部署待联调。
+64	添加多个触发器	implemented	Operations.tsx; operations.ts; automation-triggers.test.mjs	0.2.187 Windows 实测一起保存状态变更与任务新评论，服务回读两个条件。单条规则支持最多 8 个，任一条件命中即可触发。output/automation-trigger-types-native-0.2.187.log
+64	通知接收人选择	implemented	Operations.tsx; Inbox.tsx; src/team/store.ts; test/team.test.mjs	按配置的结束状态通知选择的空间成员，并重新检查接收人的空间和会话权限。
+65	任务状态触发	implemented	src/renderer/src/Operations.tsx; src/main/assistant.ts	0.2.220 Windows 实测暂停接收执行时匹配事件排队，恢复本机执行后由调度器领取，隔离 Codex 协议确认只读访问。
+65	目标状态选择	implemented	src/renderer/src/Operations.tsx	
+65	按任务范围过滤	implemented	Operations.tsx; src/team/operations.ts; test/team.test.mjs	0.2.187 Windows 验证选择与服务回读任务类型、优先级、标签和本空间处理人。四项条件同时满足才匹配。output/automation-task-trigger-native-0.2.187.log
+65	配置通知接收人	implemented	Operations.tsx; Inbox.tsx; src/team/store.ts; test/team.test.mjs	按配置的结束状态通知选择的空间成员，并重新检查接收人的空间和会话权限。
+65	触发者作为负责人	implemented	Operations.tsx; AutomationConsentList.tsx; automation-triggerer-store.test.mjs	0.2.220 Windows 实测触发者审阅与授权、任务事件排队、归属、撤回和排队清理。
+65	负责人作为动态通知接收人	implemented	Operations.tsx; src/shared/inbox-items.ts; automation-triggerer-store.test.mjs	0.2.220 Windows 实测动态接收、权限范围、按运行标题和任务识别结果、打开会话与已读持久化。
+67	暂停自动化	implemented	output/playwright/automation-core-0.2.172/03-agent-confirm-pause.png	Windows 实测 Agent 开关取消和菜单确认暂停。现有队列清理语义由服务端执行。
+67	恢复自动化	implemented	output/playwright/automation-core-0.2.172/04-detail-confirm-resume.png	Windows 在规则详情确认恢复，列表同步显示已启用。
+68	搜索自动化	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 验证匹配规则及搜索无结果。
+68	创建规则	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 创建站内任务评论规则后出现在列表。
+68	打开规则	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 从行菜单打开规则详情。
+68	查看启用状态	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 验证暂停、恢复与服务回读。
+68	自动化列表过滤菜单	implemented	src/renderer/src/Operations.tsx	0.2.182 Windows 验证启用状态和触发类型筛选。
+69	编辑规则	implemented	src/renderer/src/Operations.tsx	
+69	暂停/恢复	implemented	src/renderer/src/Operations.tsx	
+69	立即运行	implemented	src/renderer/src/Operations.tsx	
+69	运行记录	implemented	src/renderer/src/Operations.tsx	
+69	打开运行对话	implemented	src/renderer/src/Operations.tsx	Electron 已验证从过滤后的运行记录打开对应对话。
+69	删除规则	implemented	src/renderer/src/Operations.tsx	
+70	编辑规则	implemented	src/renderer/src/Operations.tsx	
+70	暂停/恢复	implemented	src/renderer/src/Operations.tsx	
+70	立即运行	implemented	output/playwright/automation-manual-receipt-0.2.191/01-rule-running.png	Windows 实测在规则页提交后保留当前详情。
+70	自动化已触发回执	implemented	output/playwright/automation-manual-receipt-0.2.191/01-rule-running.png	成功提交后显示回执及本次运行入口。运行记录筛选时仍可打开此次会话。
+70	运行记录	implemented	output/playwright/automation-manual-receipt-0.2.191/01-rule-running.png	新增运行显示在记录首位，状态与基本信息一致。
+70	打开运行对话	implemented	output/playwright/automation-manual-receipt-0.2.191/02-open-run.png	从运行记录打开分栏会话。
+70	删除规则	implemented	src/renderer/src/Operations.tsx	
+69	规则基础信息	implemented	output/playwright/automation-core-0.2.172/05-rule-next-run.png; test/automation-next-run.test.mjs	Windows 实测规则、创建信息及 Asia/Shanghai 下次运行。服务端回归覆盖待运行、暂停、恢复和夏令时切换。
+70	规则基础信息	implemented	output/playwright/automation-manual-receipt-0.2.191/01-rule-running.png	0.2.191 Windows 实测运行中显示执行对象、创建者、创建时间、下次运行和上次运行。
+71	运行中状态	implemented	src/renderer/src/App.tsx	0.2.183 Windows 核对分栏会话和规则记录同时显示运行中。
+71	打开运行对话	implemented	output/playwright/automation-manual-receipt-0.2.191/02-open-run.png	0.2.191 Windows 实测运行记录和回执两个入口。关闭分栏继续运行并回焦到对应记录。
+71	查看运行进度	implemented	src/renderer/src/App.tsx	0.2.183 Windows 确认运行详情和进度在会话栏内显示。
+71	停止运行	implemented	src/renderer/src/App.tsx	0.2.183 Windows 从会话点停止，服务记录为 stopped，重启后回读一致。
+72	完成状态	implemented	src/renderer/src/App.tsx	0.2.183 Windows 会话与规则历史同步显示已完成。
+72	打开已完成会话	implemented	src/renderer/src/App.tsx	0.2.183 Windows 从规则历史重新打开分栏。
+72	查看完成输出	implemented	src/renderer/src/App.tsx	0.2.183 Windows 核对完整回复，服务重启后回读一致。
+72	返回规则详情	implemented	src/renderer/src/App.tsx	0.2.183 Windows 验证关闭分栏仍保留原自动化规则和运行历史。
+115	任务负责人选择	implemented	TaskDetails.tsx; AssigneePicker.tsx; src/team/project.ts	可搜索与选择小队、Agent 或成员，普通属性指派只保存数据。已验证小队保存、可见性和任务关联。
+116	任务关联对话	implemented	TaskAgentActions.tsx; App.tsx; src/team/store.ts	指派处理人、关联会话及远程排队在同一事务完成。发生冲突时可重新选择。
+116	运行进度	implemented	TaskAgentActions.tsx; App.tsx; src/main/assistant.ts	本机 Codex 显示启动阶段，远程任务显示等待配对机器、运行或完成。
+116	查看运行结果	implemented	App.tsx; TaskDetails.tsx	按偏好打开并排会话，从任务操作和对话记录查看。
+117	任务关联对话	implemented	App.tsx; src/team/store.ts	指派并执行在任务旁打开同一绑定会话。
+117	运行进度	implemented	App.tsx; src/main/assistant.ts	桌面显示准备或运行。远程任务支持取消队列、停止与同一任务内追问。
+117	查看运行结果	implemented	App.tsx; TaskDetails.tsx	执行完成后原面板显示回复，也可随后打开。
+118	任务关联对话	implemented	App.tsx; src/team/store.ts	完成后仍保持任务绑定。
+118	运行进度	implemented	App.tsx; TaskDetails.tsx	桌面验证准备到完成。
+118	查看运行结果	implemented	App.tsx; TaskDetails.tsx	实测并排面板和对话记录都能回查完成结果。
+119	任务对话历史	implemented	TaskDetails.tsx	按更新时间列出有权访问的会话，提供执行者、消息摘要和状态。
+119	打开关联对话	implemented	TaskDetails.tsx; App.tsx	桌面从任务对话记录打开绑定会话。
+120	Agent 运行历史	implemented	src/renderer/src/Agents.tsx	
+120	按最近更新排序	implemented	src/renderer/src/Agents.tsx	
+120	打开运行对话	implemented	src/renderer/src/Agents.tsx	
+120	运行状态和来源	implemented	src/renderer/src/Agents.tsx; output/agent-history-native-0.2.173.mjs	0.2.173 Windows 用隔离 TeamStore 验证对话、任务和手动自动化记录，以及任务和规则跳转。
+121	Agent 任务标签	implemented	src/renderer/src/Agents.tsx	0.2.189 Windows 验证指派与创建的总数去重和两个来源独立计数。
+121	按 Agent 列出任务	implemented	src/renderer/src/Agents.tsx	0.2.189 Windows 验证当前账号可见的指派和 Agent 草稿创建记录，打开任务回到原空间。
+121	Agent 任务筛选	implemented	src/renderer/src/Agents.tsx	按标题、编号、描述和状态筛选。0.2.189 Windows 验证没有显式空间配置时也可用默认工作流状态。
+121	状态分组与折叠	implemented	src/renderer/src/Agents.tsx	0.2.189 Windows 验证按真实工作流显示组名、数量、折叠及展开。output/playwright/agent-tasks-0.2.189/01-assigned.png
+121	组内添加与指派	implemented	src/renderer/src/Agents.tsx	根据任务类型绑定预填状态和类型。0.2.189 Windows 从进行中组创建并回读 Agent 指派和状态。output/playwright/agent-tasks-0.2.189/04-group-create.png
+121	任务行菜单	implemented	src/renderer/src/TaskMoreMenu.tsx	复用打开任务与复制链接菜单。0.2.189 Windows 验证复制准确链接及任务行跳转。output/playwright/agent-tasks-0.2.189/01b-task-menu.png
+121	任务列表显示设置	implemented	src/renderer/src/AgentTaskDisplayOptions.tsx	按状态分组或平铺、显隐任务编号。偏好按当前设备、账号、组织和 Agent 保存。0.2.190 Windows 两次重启验证。output/playwright/agent-task-display-0.2.190/
+125	技能详情	implemented	Market.tsx; SkillFilePreview.tsx; src/main/ecosystem.ts	内置详情显示真实版本指纹和文件数，按所选空间回读实际安装状态。
+125	安装技能	implemented	Market.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	安装和绑定后可打开对应技能库详情或 Agent。并发重复安装合并为同一份本地技能包，已有内容保留。
+125	技能文件树预览	implemented	SkillFilePreview.tsx; src/shared/ecosystem.ts; test/ecosystem.test.mjs	桌面验证内置多文件示例以及 URL 和 ZIP 导入的预览与重开；支持文件只读，二进制显示大小。
+125	版本/下载量/安装量	implemented	Market.tsx; src/main/skillhub-market.ts; src/main/ecosystem.ts; test/ecosystem.test.mjs	SkillHub 显示实际发行标签与远端下载和安装统计，空间状态只表示本机所选目标；发行版本和来源随安装保留。
+126	模板详情	implemented	Market.tsx; AgentTemplateMarket.tsx	含六项本机技能及各自简介；底部操作固定。
+126	从模板创建 Agent	implemented	Agents.tsx; src/main/assistant.ts; src/team/store.ts; test/ecosystem.test.mjs	记录技能准备状态，使用同一创建回执恢复本机配置失败。旧团队服务结果不明确时提示先检查 Agent。
+172	创建分身	implemented	src/renderer/src/ResourceAccess.tsx	
+172	选择空间	implemented	src/renderer/src/ResourceAccess.tsx	
+172	设置分身名称	implemented	src/renderer/src/ResourceAccess.tsx; src/team/store.ts	创建前可修改建议名称，并按所填名称保存。
+172	取消	implemented	src/renderer/src/ResourceAccess.tsx	
+173	分身详情	implemented	src/renderer/src/Agents.tsx; src/team/store.ts	0.2.190 Windows 验证目标空间详情、实际名称、来源、可见性和所有者。服务测试验证撤销源 Agent 权限后隐藏来源名称。
+173	创建后打开目标详情与返回	implemented	src/renderer/src/App.tsx	0.2.190 Windows 从源空间创建到目标私有空间，后退回源 Agent。普通 Agent 创建和同空间克隆也验证选择目标详情。
+173	分身与副本成功反馈	implemented	src/renderer/src/App.tsx; src/renderer/src/ResourceAccess.tsx	创建成功后显示实际名称，可关闭回执。0.2.189 团队服务返回 ID 时也能打开新详情。output/agent-variant-cross-space-native-0.2.190.log
+173	继承状态	implemented	src/renderer/src/Agents.tsx	指令、技能、工具和 Git 设置在各自区域显示状态与来源。
+174	指令继承	implemented	src/renderer/src/Agents.tsx	
+174	恢复指令继承	implemented	src/renderer/src/Agents.tsx	
+182	指令继承	implemented	src/renderer/src/Agents.tsx	
+182	恢复指令继承	implemented	src/renderer/src/Agents.tsx	
+183	指令继承	implemented	src/renderer/src/Agents.tsx	
+183	恢复指令继承	implemented	src/renderer/src/Agents.tsx	
+174	技能实时继承	implemented	src/main/assistant.ts; src/renderer/src/Agents.tsx; test/ecosystem.test.mjs	可恢复同空间原 Agent 当前技能，或单独配置本机技能（含留空）。技能来源或内容改变后续聊重建运行线程。
+174	工具实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	原 Agent 的本机连接在分身下一轮生效，可自定义和恢复继承。
+174	仓库实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	分身新会话读取原 Agent 当前工作方式和仓库授权，已有会话继续使用原目录。
+182	技能实时继承	implemented	src/main/assistant.ts; src/renderer/src/Agents.tsx	技能与指令独立，覆盖或恢复指令不会改变技能继承。
+182	工具实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	工具连接可独立恢复继承，不随指令恢复而变更。
+182	仓库实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	仓库设置可独立恢复继承，新会话使用原 Agent 当前仓库与作者设置。
+183	技能实时继承	implemented	src/main/assistant.ts; src/renderer/src/Agents.tsx	重新打开详情可查看原 Agent 当前本机技能。
+183	工具实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	重新打开分身详情可查看当前工具来源，恢复模式在本机持久化。
+183	仓库实时继承	implemented	src/renderer/src/Agents.tsx; src/main/assistant.ts	重新打开可查看当前仓库来源，既有会话目录在失去授权后不能继续使用。
+175	创建文档集合	implemented	Documents.tsx; document-collections.test.mjs	可写空间内可新建独立文档集。
+175	输入集合名称	implemented	Documents.tsx; documents.ts	名称最多 64 字，显示用量，服务端检查同空间重名。
+175	取消	implemented	Documents.tsx	取消关闭创建弹窗，不生成集合。
+176	查看集合内容	implemented	Documents.tsx; documents.ts	可在空间文档集列表切换集合及浏览其内容。
+176	创建文档	implemented	Documents.tsx; document-collections.test.mjs	空集合提供创建首篇入口，文档存入当前集合。
+177	打开文档	implemented	Documents.tsx	查看空间、集合及父文档路径。
+177	编辑文档	implemented	Documents.tsx	有可写权限时进入已有编辑器。
+177	保存文档	implemented	Documents.tsx; document-version-author.test.mjs	保存内容变更形成新版本并记录当前保存人。
+178	历史版本	implemented	Documents.tsx; document-version-author.test.mjs	版本列表并排显示正文预览、当前版本、时间与已有署名。
+178	查看版本	implemented	Documents.tsx; documents.ts	选定版本通过团队服务读取对应副本，旧记录缺少署名时明确提示。
+178	恢复旧版本	implemented	Documents.tsx; document-version-author.test.mjs	有写权限时从旧版本生成新版本，保存恢复人的署名。
+179	文档操作菜单	implemented	src/renderer/src/Documents.tsx	文档主栏使用 ReUI 菜单，按照可写权限及文档格式控制可用操作。
+179	重命名	implemented	src/renderer/src/Documents.tsx	名称单独确认，保持现有正文及表格样式。
+179	移动	implemented	src/renderer/src/Documents.tsx; test/document-relocation-search.test.mjs	保留子树、文档标识和版本，校验权限及目标位置。
+179	删除	implemented	src/renderer/src/Documents.tsx	确认后删除，无写权限不显示入口，仍有下级的文档由服务拒绝删除。
+179	版本历史	implemented	src/renderer/src/Documents.tsx	菜单进入已有版本预览和恢复页面。
+180	文档搜索	implemented	DocumentSearchDialog.tsx; test/document-relocation-search.test.mjs	只对当前有权访问的文档搜索最新正文，并限制查询规模。
+180	打开搜索结果	implemented	DocumentSearchDialog.tsx; Documents.tsx; App.tsx	文档页搜索保留未保存修改确认，可跳到其他空间的集合或个人库。
+341	编辑小队指令	implemented	src/renderer/src/Operations.tsx	详情中直接编辑，折叠可保留草稿。
+341	保存小队指令	implemented	src/renderer/src/Operations.tsx; src/team/operations.ts	保存只更新指令，并核验编辑时的原值。
+341	展开编辑小队指令	implemented	src/renderer/src/Operations.tsx	展开版与详情共用草稿，关闭后焦点回到展开按钮。
+341	小队指令用量提示	implemented	output/playwright/instruction-tokens-0.2.191/04-crew-expanded-count.png	Windows 实测 8,000 字符上限、空白正文、离线 Token 估算和展开保存回读。
+342	选择已有任务	implemented	CrewTaskAssignment.tsx; Operations.tsx	从小队详情选择同空间任务，明确确认后指派并执行。
+342	不关联任务	implemented	src/renderer/src/Operations.tsx	独立小队运行可不选择关联任务。
+342	从小队运行弹窗新建任务	implemented	CrewTaskAssignment.tsx; TaskDetails.tsx	使用完整任务表单预填小队，提供创建或创建并执行。
+342	任务搜索	implemented	CrewTaskAssignment.tsx	按编号、标题和 CrewMesh 任务链接查询，跨空间链接不会被选择。
+343	从小队运行弹窗新建任务	implemented	CrewTaskAssignment.tsx; TaskDetails.tsx	创建时处理人为小队，选择创建并执行时由队长启动会话。
+343	任务搜索	implemented	CrewTaskAssignment.tsx	从任务创建返回小队任务选择后可继续搜索。
+344	开始小队运行	implemented	src/renderer/src/Operations.tsx	
+344	关联任务	implemented	src/renderer/src/Operations.tsx	
+344	运行状态	implemented	src/renderer/src/Operations.tsx	
+345	成员交接	implemented	App.tsx; src/main/assistant.ts; src/team/store.ts	Windows 通过 Codex 替身验证队长自主委派一位 Agent 并汇总。保留手动交接操作。
+345	查看交接内容	implemented	App.tsx; src/shared/assistant.ts	在同一会话展示队长请求、队友回复和最终汇总，打开原任务历史可复查。
+346	手动修改对话工作状态	implemented	src/renderer/src/App.tsx	Conversation header supports completed, discarded and clear work status independently of run status.
+346	标记对话完成	implemented	src/renderer/src/App.tsx	Conversation header supports completed, discarded and clear work status independently of run status.
+347	手动修改对话工作状态	implemented	src/renderer/src/App.tsx	Conversation header supports completed, discarded and clear work status independently of run status.
+347	标记对话完成	implemented	src/renderer/src/App.tsx	Conversation header supports completed, discarded and clear work status independently of run status.
+608	最大并发任务数	implemented	MachineRunSettings.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	本机桌面按设定接受 1–20 个并发执行，默认单槽。超额请求排队，可取消消息队列中的请求。
+608	空闲会话回收时间	implemented	src/renderer/src/MachineRunSettings.tsx; src/main/codex-session-pool.ts; test/turn-execution.test.mjs	0.2.201 本机 Codex 支持空闲进程复用与回收。默认 10 分钟，设为 0 可每轮退出。进程释放后使用原原生线程续聊。
+608	会话最大存活时间	implemented	src/renderer/src/MachineRunSettings.tsx; src/main/codex-session-pool.ts; test/turn-execution.test.mjs	0.2.201 本机 Codex 进程默认最多保留 120 分钟。到期的空闲进程退出，正在运行的轮次先完成。测试检验真实进程退出及续聊。
+608	内存保护	implemented	MachineRunSettings.tsx; src/main/local-run-policy.ts; test/local-run-policy.test.mjs	按操作系统可用内存控制本机任务准入，保留至少一个执行槽。
+608	最低可用内存	implemented	MachineRunSettings.tsx; src/main/local-run-policy.ts; test/local-run-policy.test.mjs	以 MiB 保存阈值。可用内存不足时，额外任务等待。
+608	负载保护	implemented	MachineRunSettings.tsx; src/main/local-run-policy.ts; test/local-run-policy.test.mjs	采样系统 CPU 使用率。额外任务按当前策略等候，已有运行继续。
+608	负载策略	implemented	MachineRunSettings.tsx; src/main/local-run-policy.ts; test/local-run-policy.test.mjs	保守、均衡和性能优先分别使用 50%、70%、90% 的 CPU 使用率阈值。
+608	允许机器运行工作流	implemented	MachineRunSettings.tsx; src/core/machine-workflow-storage.ts; src/cli/daemon.ts; test/remote-automation.test.mjs; test/machine-workflow-claim.test.mjs	开关约束桌面和同一 Windows 用户的配对守护进程。关闭后团队服务继续派发普通任务，远程工作流保留至重新开启，尚未启动的工作流可退回队列，已运行的工作继续。
+608	代理模式	implemented	MachineProxySettings.tsx; src/cli/machine-proxy.ts; test/machine-proxy.test.mjs	本机执行设置下方提供四种后台连接代理方式和手动地址。
+608	真实 Codex 并行运行验证	external	src/main/assistant.ts; test/ecosystem.test.mjs	本机团队服务测试已验证调度、取消和停止隔离。多个已登录 Codex 进程并行推理与账户限流待现场联调。
+609	Copilot Runtime	implemented	LocalMachineOverview.tsx; AgentSettings.tsx; src/main/copilot.ts; test/copilot-runtime.test.mjs	0.2.166 从 Agent 详情或本机详情可进入。通过 GitHub Copilot CLI 原生会话发送、审批、停止和续接。
+609	Node 安装方式	implemented	CodexMachineSettings.tsx; src/shared/copilot-launch.ts	Windows 验证 Node.js 选项、下载链接和复制 npm 命令。
+609	WinGet 安装方式	implemented	CodexMachineSettings.tsx; src/shared/copilot-launch.ts	「其他方式」可展开并复制 winget install GitHub.Copilot。
+609	Copilot CLI 路径	implemented	CodexMachineSettings.tsx; src/main/copilot.ts	支持自动检测和选择本机程序。Windows 验证有效路径和错误提示。
+609	Copilot 默认模型	implemented	CodexMachineSettings.tsx; src/main/assistant.ts	模型查询、保存和实际启动参数已用原生协议替身验证。Agent 明确选择和 COPILOT_MODEL 可覆盖机器默认值。
+610	Copilot Runtime	implemented	LocalMachineOverview.tsx; AgentSettings.tsx; src/main/copilot.ts; test/copilot-runtime.test.mjs	0.2.166 Windows 验证官方 CLI 连接及未登录反馈。隔离桌面测试验证会话重启续接、Agent 覆盖和审批。
+610	Node 安装方式	implemented	CodexMachineSettings.tsx; src/shared/copilot-launch.ts	「我已有 Node.js」与「先安装 Node.js」均可复制 npm 安装命令。
+610	WinGet 安装方式	implemented	CodexMachineSettings.tsx; src/shared/copilot-launch.ts	Windows 验证展开「其他方式」、复制 WinGet 命令与打开官方指南。
+610	Copilot CLI 路径	implemented	CodexMachineSettings.tsx; src/main/copilot.ts	程序路径可保存或恢复自动检测，设置保存在本机。
+610	Copilot 默认模型	implemented	CodexMachineSettings.tsx; src/main/copilot.ts	从已连接的 CLI 查询模型，选择机器默认值，应用于未单独选择模型的新会话。
+609	Runtime 专属参数	implemented	CodexMachineSettings.tsx; PasteCodexParameters.tsx; test/copilot-runtime.test.mjs	支持逐项配置及粘贴日志级别与无颜色输出。Windows 验证 CLI 参数和 Agent 覆盖。
+609	Runtime 环境变量	implemented	CodexMachineSettings.tsx; src/main/copilot.ts	Windows 加密保存变量并注入进程。界面仅显示已保存的变量名。
+610	Runtime 专属参数	implemented	CodexMachineSettings.tsx; PasteCodexParameters.tsx; test/copilot-runtime.test.mjs	支持逐项配置、批量粘贴、修改与移除。
+610	Runtime 环境变量	implemented	CodexMachineSettings.tsx; src/main/copilot.ts	同名 Agent 设置优先，保留、替换或删除已保存的变量。
+609,610	测试连接与重新检测	implemented	CodexMachineSettings.tsx; src/main/assistant.ts; test/copilot-runtime.test.mjs	Windows 用官方 CLI 验证实际版本和未登录反馈，用隔离协议替身验证成功并返回模型。
+609,610	官方安装指南	implemented	CodexMachineSettings.tsx; src/shared/copilot-launch.ts	Windows 验证外部链接指向 GitHub 官方 Copilot CLI 安装说明。
+609,610	真实账号模型与推理验证	credential	docs/integration-verification.md	使用有 Copilot 权限的 GitHub 账号联调模型权限、真实回复、工具审批与续接。
+611	开发环境检测	implemented	DevelopmentEnvironments.tsx; src/main/local-machine.ts	开发环境可展开查看，重新检测时读取 PATH 和受限版本输出。
+611	bun 版本路径	implemented	DevelopmentEnvironments.tsx; src/main/local-machine.ts; test/local-machine-environments.test.mjs	Windows 本机验证显示实际版本和可执行路径。
+611	node 版本路径	implemented	DevelopmentEnvironments.tsx; src/main/local-machine.ts; test/local-machine-environments.test.mjs	Windows 本机验证显示实际版本和可执行路径。
+611	npm 版本路径	implemented	DevelopmentEnvironments.tsx; src/main/local-machine.ts; test/local-machine-environments.test.mjs	Windows 本机验证通过 npm.cmd 读取实际版本和路径。
+612	Qoder CN	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Cursor	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	OpenClaw	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Gemini CLI	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Grok Build	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Kimi Code	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Kiro	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	Qwen Code	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	QwenPaw	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+612	添加自定义 Runtime	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+612	自定义 Runtime 名称	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+612	启动命令	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+612	描述	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+612	保存自定义 Runtime	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+613	添加自定义 Runtime	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+613	自定义 Runtime 名称	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+613	启动命令	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+613	描述	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+613	保存自定义 Runtime	implemented	MachineRuntimeProfiles.tsx; src/main/machine-runtime-profiles.ts	0.2.161 Windows 验证目录入口、表单、命令校验、保存、切换和重启。
+614	ACP 协议	excluded		ACP 协议专用的配置已由用户排除。
+614	OpenCode 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	CodeBuddy 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	Claude Code 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	Codex 协议	credential	src/main/machine-runtime-profiles.ts; test/machine-runtime-profiles.test.mjs	0.2.161 验证可检索协议、真实进程握手、模型列表及会话；实际登录和真实推理待联调。
+614	Qoder 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	Qoder CN 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	Hermes 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+614	Cursor 协议	missing	MachineRuntimeProfiles.tsx	目录列出该选项；Runtime 适配尚未实现。
+615	ACP 兼容表单及专用启动命令	excluded	615-custom-runtime-acp-selected.png	图中下拉框已收起并选中 ACP。协议选项按图 614 核查，通用表单按图 613 核查。
+616	Codex 检测	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	本机可重试检测，支持验证用户选择的绝对 CLI 路径。
+616	版本	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	可查看实际本机探测的 Codex CLI 版本。
+616	状态	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	显示实际本机登录和运行时探测状态。
+616	模型列表	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	模型来自所选本机 Codex CLI。
+616	Codex CLI 路径设置	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	本机保存前执行有时间限制的版本验证，支持恢复自动检测。
+616	Runtime 专属参数	implemented	src/renderer/src/LocalMachineOverview.tsx; src/renderer/src/CodexMachineSettings.tsx; test/codex-launch-transport.test.mjs	0.2.89 核查。可收起 Codex 配置，保留参数草稿并在展开时继续编辑。支持的参数经本机启动校验。
+616	环境变量	implemented	CodexMachineSettings.tsx; src/main/codex-launch-settings.ts; test/codex-runtime-settings.test.mjs	保存受保护的机器 Runtime 环境变量，允许替换或删除，设置快照只提供名称。
+616	Agent 同名环境变量优先级	implemented	src/main/agent-local-runtime.ts; src/main/assistant.ts; test/ecosystem.test.mjs	本机 Agent 的同名变量覆盖机器默认值，临时应用凭据保持独立。
+616	测试连接	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-launch-transport.test.mjs	使用当前启动配置检查本机 App Server、账号状态和模型列表。
+616	真实 Codex 配置联调	external	src/main/codex.ts; docs/integration-verification.md	真实账号、模型对配置项的支持和第三方 Provider 环境变量需要现场凭据与环境。
+617	选择默认模型	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	应用机器级默认值。Agent 设置优先，既有原生会话保留原模型。
+618	检测 Codex CLI 路径命令	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	配置弹窗可复制两个 Windows 路径检测命令。
+618	手动输入 CLI 路径	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	配置弹窗接收可执行文件的绝对路径。
+618	保存 CLI 路径	implemented	CodexMachineSettings.tsx; src/main/codex.ts; test/codex-runtime-settings.test.mjs	验证后保存并刷新 Codex 状态，支持恢复自动检测。
+619	查看 Agent	implemented	src/renderer/src/LocalMachineOverview.tsx; src/renderer/src/MachineAgentTable.tsx	0.2.199 Windows 实测从概览定位绑定名单，再打开 Agent 设置。
+619	机器绑定 Agent 列表	implemented	src/renderer/src/MachineAgentTable.tsx; src/team/store.ts	0.2.199 Windows 实测本机、配对设备及共享成员的权限内名单和解绑同步。换机后的过期解绑请求整批拒绝。
+619	Agent 状态	implemented	src/renderer/src/MachineAgentTable.tsx	根据本机或配对执行路径显示运行中、等待领取、可用与离线等状态。
+619	Agent 可见性	implemented	src/renderer/src/MachineAgentTable.tsx	显示空间公开或私有状态。
+619	Agent 所有者	implemented	src/renderer/src/MachineAgentTable.tsx	通过可见成员资料显示所有者。
+619	机器 UUID	implemented	LocalMachineOverview.tsx; MachinesPage.tsx; src/main/history.ts	本机配置保留独立设备 UUID，远程登记设备也有可复制的 UUID。
+619	守护进程状态	implemented	MachineDaemonSettings.tsx; src/cli/daemon.ts	显示配对、运行、重试、停止和撤销状态，以及运行时的启动时间。
+619	运行日志路径	implemented	MachineDaemonSettings.tsx; src/cli/daemon.ts	显示本机日志路径，可在弹窗中查看受限长度的日志。
+619	派发远程 Agent 运行	implemented	src/renderer/src/MachineRuns.tsx; src/team/machine-runs.ts; test/machine-remote-runs.test.mjs	在已配对机器详情手动派发已有 Agent，可查看、取消和回查输出。
+619	持久绑定 Agent 到远程机器	implemented	src/team/store.ts; src/team/machine-runs.ts; test/preferred-machine.test.mjs	所有者的普通文字对话使用保存的配对机器，支持多轮上下文、取消、离线阻止发送及重新绑定。
+620	打开 Agent 配置	implemented	src/renderer/src/LocalMachineOverview.tsx; src/renderer/src/Agents.tsx	点击本机 Agent 的名称，在机器页右侧打开详情。关闭后回到原位置。
+621	Agent 设置	implemented	src/renderer/src/MachineAgentTable.tsx; src/renderer/src/Agents.tsx	从行菜单打开同一 Agent 详情。
+621	Agent 归档	implemented	src/renderer/src/MachineAgentTable.tsx; src/team/store.ts	有管理权限的用户可从本机表格确认归档。
+621	从机器解绑 Agent	implemented	src/renderer/src/MachineAgentTable.tsx; src/main/assistant.ts; src/team/store.ts; test/team.test.mjs; test/ecosystem.test.mjs	可单个解绑及重新绑定本机。解绑时停止已在运行的进程、拒绝新请求并退出排队。
+621	解绑全部	implemented	src/renderer/src/MachineAgentTable.tsx; src/team/store.ts; test/team.test.mjs	一次确认解绑当前组织中可管理的全部本机 Agent。服务端原子验证所选项的管理权限。
+622	登录 Windows 时启动守护进程	implemented	src/main/index.ts; src/main/machine-daemon.ts; test/machine-daemon-desktop.test.mjs	通过当前用户登录项启动连接，启动过程不打开桌面窗口。
+622	打开客户端时启动	implemented	src/main/index.ts; src/main/machine-daemon.ts; test/machine-daemon-desktop.test.mjs	仅在所选启动方式为打开客户端时启动且本机已配对时触发。
+622	手动启动	implemented	MachineDaemonSettings.tsx; src/cli/daemon.ts; test/machine-daemon.test.mjs	桌面详情和 CLI 都可手动启动。
+622	关闭客户端后保持连接服务运行	implemented	MachineDaemonSettings.tsx; src/main/index.ts; test/machine-daemon-desktop.test.mjs	桌面退出时依据设置维持连接或请求守护进程平滑下线。
+622	守护进程后台执行手动派发的 Agent	implemented	src/renderer/src/MachineDaemonSettings.tsx; src/cli/daemon.ts; src/cli/runner.ts; test/machine-remote-daemon.test.mjs	可本机授权接收运行。独立 Windows 守护进程领取机器租约，回读只读权限，支持结果回传和取消。
+622	后台领取规则和关联任务事件	implemented	src/team/store.ts; src/team/operations.ts; test/remote-automation.test.mjs; test/machine-remote-daemon.test.mjs	守护进程可领取远程规则的手动、每日定时、任务状态及评论事件。任务触发的只读运行记录关联原任务。
+622	直接派发已指派的空间任务	implemented	src/renderer/src/TaskAgentActions.tsx; src/team/store.ts; test/remote-task-runs.test.mjs; test/machine-remote-daemon.test.mjs	配对守护进程可领取任务、只读执行，输出回到原任务会话。可在原会话继续追问。
+622	自动更新守护进程	implemented	src/cli/daemon.ts; src/main/machine-daemon.ts; test/machine-daemon.test.mjs	0.2.203 打开新便携版时将已有服务交接到附带版本。同一设备保留配对和运行授权，当前任务完成后交接，排队任务由新版领取。
+622	Windows 真实登录会话自动启动验证	external	src/main/index.ts; docs/integration-verification.md	桌面测试替身验证注册和启动条件。系统注销、重启和登录链路待真实环境核查。
+623	跟随本机桌面端代理	implemented	MachineProxySettings.tsx; src/core/machine-proxy-storage.ts; test/desktop-network.test.mjs	Windows 既有桌面设置迁移至共用配置，后台配对和心跳读取最新设置。
+623	使用系统代理	implemented	MachineProxySettings.tsx; src/cli/machine-proxy.ts; test/machine-proxy.test.mjs	独立后台进程通过 Windows 当前用户系统代理解析器取得目标地址的代理结果。
+623	不使用代理	implemented	MachineProxySettings.tsx; src/cli/machine-proxy.ts; test/machine-proxy.test.mjs	后台连接可显式直连，回环地址始终直连。
+623	自定义代理	implemented	MachineProxySettings.tsx; src/cli/machine-proxy.ts; test/machine-proxy.test.mjs	可保存无凭据 HTTP、HTTPS 或 SOCKS5 代理，代理失败时继续按所选方式重试。
+623	现场 Windows 系统代理和部署验证	external	src/cli/machine-proxy.ts; docs/integration-verification.md	Windows 系统 PAC、WPAD、企业证书和代理部署待联调。
+624	存储位置	implemented	src/renderer/src/MachineStorage.tsx; src/main/storage-location.ts	显示当前服务数据根目录及有记录的原位置。
+624	查看存储位置	implemented	src/renderer/src/MachineStorage.tsx; src/main/index.ts	可在文件管理器打开当前服务数据根目录。
+624	修改存储位置	implemented	src/renderer/src/MachineStorage.tsx; src/main/storage-location.ts; test/storage-location.test.mjs	选择父目录并预览体积。重启时迁移本机及各团队服务数据，验证后切换。原位置保留。
+624	可清理缓存	implemented	src/renderer/src/MachineStorage.tsx; src/main/managed-storage.ts	合计浏览器网络缓存和可丢弃的守护进程运行缓存。仓库缓存单独统计，并按所设保留期清理。
+624	存储总占用	implemented	src/main/device-storage.ts; src/renderer/src/MachineStorage.tsx; test/device-storage.test.mjs	合计本机与所有已识别团队服务的数据，以及共享守护进程运行目录和 Chromium 网络缓存。读失败时标出统计范围。
+624	一键清理	implemented	src/renderer/src/MachineStorage.tsx; src/main/managed-storage.ts	一次预览与确认可清理的浏览器及守护进程缓存，两类分别反馈结果。
+624	管理存储	implemented	src/renderer/src/MachineStorage.tsx	本机应用存储区域可进入独立管理窗口。
+624	机器可见性	implemented	src/renderer/src/LocalMachineOverview.tsx; src/team/store.ts	配对本机可在设备概览设置仅自己或同组织成员可见。展示当前配对组织与所有者。
+625	存储总占用	implemented	src/main/device-storage.ts; src/renderer/src/MachineStorage.tsx; test/device-storage.test.mjs	按分类显示设备上所有已识别服务的数据、代码仓库缓存和共用缓存。运行缓存中的可清理部分单独标明，避免重复计入总量。
+625	重新计算	implemented	src/renderer/src/MachineStorage.tsx	可重新扫描并更新时间和分类用量。
+625	按时间清理	implemented	src/main/managed-storage.ts; src/renderer/src/MachineStorage.tsx	按保留天数预览符合条件的终态工作目录与守护进程运行缓存，确认后再次检查。
+625	按任务状态清理	implemented	src/main/assistant.ts; src/renderer/src/MachineStorage.tsx; test/ecosystem.test.mjs	按完成、取消、归档筛选当前账号的空闲托管目录。任务恢复后跳过。
+625	一键清理缓存	implemented	src/renderer/src/MachineStorage.tsx; src/main/managed-storage.ts	在管理存储直接预览和确认浏览器网络缓存及符合条件的守护进程运行缓存。
+625	清理频率（小时）	implemented	src/renderer/src/MachineStorage.tsx; src/main/managed-storage.ts; test/managed-storage.test.mjs	守护进程终态缓存与仓库缓存共用按小时清理策略，浏览器缓存可单独设置。显示上次和下次清理时间。
+625	终态运行保留天数	implemented	src/main/managed-storage.ts; src/cli/runner.ts; test/managed-storage.test.mjs	按已安全退出且有标记的守护进程运行目录的终态时间保留。
+625	最低可用空间（GiB）	implemented	src/main/managed-storage.ts; test/managed-storage.test.mjs	周期检查守护进程缓存所在磁盘，空间低于目标时优先清理较早的可丢弃运行缓存。
+625	代码仓库缓存保留天数	implemented	src/main/git-repository-cache.ts; src/main/managed-storage.ts; src/renderer/src/MachineStorage.tsx; test/git-repository-cache.test.mjs	当前数据位置内的各服务按最后使用时间保留至少 30 天。Git HTTPS 检出拥有独立对象，清理后继续可用。
+625	托管存储上限（GiB）	implemented	src/main/managed-storage.ts; src/main/device-storage.ts; src/renderer/src/MachineStorage.tsx; test/managed-storage.test.mjs	按各服务的托管工作目录、仓库缓存和共享运行目录设置目标。超额时回收安全可丢弃的缓存并复测，显示已达标、仍超额或统计不完整。0 可关闭。
+625	清理全部	implemented	src/main/assistant.ts; src/main/managed-storage.ts; src/renderer/src/MachineStorage.tsx; test/ecosystem.test.mjs	独立预览和明确确认后，取消清单中的排队请求，停止并等待可授权本机运行退出，复核后清理托管目录和可丢弃缓存。保留对话文本，报告跳过项。
+626	向 Agent 发送技能读取请求	implemented	src/renderer/src/App.tsx	
+626	选择权限	implemented	src/renderer/src/App.tsx	
+626	发送	implemented	src/renderer/src/App.tsx	
+627	查看运行状态	implemented	src/renderer/src/App.tsx	
+627	停止运行	implemented	src/renderer/src/App.tsx	
+628	查看回复	implemented	src/renderer/src/App.tsx	
+628	继续对话	implemented	src/renderer/src/App.tsx	
+629	查看运行详情	implemented	src/renderer/src/App.tsx	0.2.89 核查。隔离协议替身验证实际阶段、详情展开及重开后保留，真实模型待联调。
+774	查看 Agent 运行步骤	implemented	src/renderer/src/App.tsx; output/tool-steps-native-0.2.174.mjs	0.2.174 Windows 隔离协议验证实际活动列表。
+774	展开工具调用	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	识别并展开独立的帮助与创建步骤。
+774	查看命令输出	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	运行详情显示经协议投递的包内 CLI 输出。
+775	查看 Agent 运行步骤	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	真实单轮 CLI 授权后获得两种调用记录。
+775	展开工具调用	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	点击创建任务调用可展开命令。
+775	查看命令输出	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	实际创建输出显示，测试任务已落库并关联会话。
+776	查看 Agent 运行步骤	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	帮助和创建调用分别展示。
+776	展开工具调用	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	点击帮助调用可展开。
+776	查看命令输出	implemented	src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	包内 CLI 实际帮助输出在运行详情中可读。
+774	CrewMesh CLI 创建任务命令	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	真实 CLI 已通过团队 HTTP 和单轮代理桥接测试，支持指定空间、类型、状态和 JSON 输出。
+774	CrewMesh CLI 帮助	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	独立 CLI 与任务创建帮助可直接执行。Codex 的真实终端活动在独立联调项中记录。
+775	CrewMesh CLI 创建任务命令	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	真实 CLI 已通过团队 HTTP 和单轮代理桥接测试，支持指定空间、类型、状态和 JSON 输出。
+775	CrewMesh CLI 帮助	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	独立 CLI 与任务创建帮助可直接执行。Codex 的真实终端活动在独立联调项中记录。
+776	CrewMesh CLI 创建任务命令	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	真实 CLI 已通过团队 HTTP 和单轮代理桥接测试，支持指定空间、类型、状态和 JSON 输出。
+776	CrewMesh CLI 帮助	implemented	src/cli/main.ts; src/main/agent-cli.ts; test/cli-task-access.test.mjs	独立 CLI 与任务创建帮助可直接执行。Codex 的真实终端活动在独立联调项中记录。
+776	真实 Codex 环境的 CLI 执行和活动	external	src/main/codex.ts; src/renderer/src/App.tsx; output/tool-steps-cli-native-0.2.174.mjs	Windows 已用隔离协议替身与包内 CLI 验证单轮桥接、创建关联和 UI 输出。真实 Codex 模型调用、沙箱和事件仍待联调。

@@ -1,0 +1,51 @@
+.about-card {
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 20px;
+}
+.about-brand-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--accent) 20%, rgba(15, 23, 42, 0.14)));
+}
+.about-brand-copy {
+  display: grid;
+  gap: 4px;
+}
+.about-brand-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.about-brand-title strong {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.about-version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.about-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.about-actions [role='status'] {
+  font-size: 12px;
+  color: var(--muted);
+}

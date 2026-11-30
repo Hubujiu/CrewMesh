@@ -1,0 +1,40 @@
+screenshot_id	visible_control	status	evidence	notes
+02	收件箱／稍后／已清理标签与各自空状态	implemented	Inbox.tsx	支持方向键、Home 和 End，标签显示状态计数。
+02	全部／重要／其他、类型筛选和搜索	implemented	Inbox.tsx	可组合筛选；类型在漏斗菜单内，搜索可展开并聚焦。
+02	批量清理与恢复	implemented	Inbox.tsx; store.ts	每批最多清理 50 条；需明确处理的邀请保留接受和拒绝。
+02,153,154	全部标为已读	implemented	Inbox.tsx; assistant.ts; inbox-read.test.mjs; inbox-local-read.test.mjs	适用于当前分区和筛选。团队通知与本机派生结果按各自归属保存已读。
+02,153,154	标为已读／未读及打开通知	implemented	Inbox.tsx; inbox-read.test.mjs; inbox-local-read.test.mjs	打开任务通知会将对应分组的可见条目标为已读。本机运行结果可独立切换。
+11	个人文档库、搜索、新建与上传	implemented	Documents.tsx	Markdown、CSV、文本与文件夹
+11	个人与空间文档独立树形导航	implemented	Documents.tsx	访问范围沿用组织与空间授权
+11	文档库快速添加与空态上传	implemented	Documents.tsx	0.2.186 Windows 核查主区操作，实测取消和上传 TXT。output/playwright/document-directory-0.2.186/11-personal-empty.png
+176	个人文档主区目录	implemented	Documents.tsx	0.2.186 Windows 核查名称、更新人和更新时间，点击目录行可打开正文。output/playwright/document-directory-0.2.186/176-personal-directory.png
+153	稍后空态、提醒时间、重新设置与移回	implemented	Inbox.tsx	提供 1 小时、4 小时、24 小时和一周选项
+154	已清理空态、搜索与移回待处理	implemented	Inbox.tsx	按用户持久化
+153,154	漏斗筛选、展开搜索、批量清理状态	implemented	Inbox.tsx	可组合通知类型、重要性与搜索；批量已读和清理仅操作组内匹配的通知。已清理页可移回待处理。
+179	团队文档编辑、转发、下载、菜单与版本	implemented	Documents.tsx	转发只可发送给已有访问权限的空间成员，下载可从工具栏或菜单打开。
+179	添加到已有任务	implemented	Documents.tsx; documents.ts	可写成员选择同空间现有任务，对同一任务可解除关联。
+179	复制链接和下载原文	implemented	Documents.tsx; App.tsx; test/document-deep-link.test.mjs	链接含组织与文档标识，可从应用或桌面打开，按当前权限解析。旧链接限当前组织，有未保存修改时先确认。CSV 导出会防止公式注入。
+179	页面宽度	implemented	Documents.tsx	ReUI 子菜单可切换标准宽度或宽页面，按本机保留选择。
+180	按文档标题与正文查询并打开结果	implemented	DocumentSearchDialog.tsx; src/shared/document-search.ts; test/document-search-unicode.test.mjs	个人库和有权访问空间统一查询，支持全角、半角与等价组合字符；旧团队服务仍可按标题搜索。
+180	独立搜索结果视图	implemented	DocumentSearchDialog.tsx; test/document-search-matcher.test.mjs	显示有权访问的空间、集合、上级路径和正文片段，高亮在原文边界定位。
+314	重命名、复制内部链接、版本、下载和删除	implemented	Documents.tsx	树菜单提供重命名、复制链接、移动和删除；版本及下载位于文档详情
+314	在文档树节点直接打开上下文菜单	implemented	Documents.tsx	节点菜单支持新建和上传下级、重命名、复制链接、移动及删除；按权限显示
+314	在文档树菜单直接添加到任务	implemented	Documents.tsx	0.2.186 Windows 核查取消、确认、同空间关联回读、另一文档的未保存草稿和重启恢复。output/playwright/document-directory-0.2.186/314-tree-task-linked.png
+315	搜索和选择目标后移动文档树	implemented	Documents.tsx; documents.ts; test/document-relocation-search.test.mjs	可选个人库、空间根或文档集及内部位置，保留整树，拒绝循环、并发变更及跨空间的既有任务关联。
+316	新建下级 Markdown、文本、表格和文件夹	implemented	Documents.tsx; documents.ts	支持 Markdown 节点和文件夹作为父级
+317	新建子表格与可编辑网格	implemented	Documents.tsx	CSV 数据模型
+318	表格行列新增与保存内容	implemented	DocumentSpreadsheet.tsx; Documents.tsx	0.2.152 便携版实测在文档中编辑单元格、添加并聚焦新行、撤销和批量保存。版本冲突保留草稿。新增列等操作位于完整编辑器。网格支持 100 个数据行和 20 列。
+318	CSV 公式与格式扩展	supported	Documents.tsx; spreadsheet.ts; document-controls.test.mjs	图 318 展示普通文本单元格录入。现有完整编辑器另提供部分公式、错误和循环检查、行列引用调整、版本化粗体与对齐。CSV 导出保留公式文本。
+319	表格功能菜单、宽度、下载与内部链接	implemented	Documents.tsx	下载 CSV
+320	重新打开表格查看已保存内容	implemented	Documents.tsx; test/document-controls.test.mjs	由文档版本持久化
+321	转发文档的成员查找和无可用收件人状态	implemented	Documents.tsx; ResourceForwardDialog.tsx	仅列出已有权限的空间成员
+322	多选收件人、留言和发送文档	implemented	ResourceForwardDialog.tsx; store.ts	收件人收件箱提供原文档入口
+323	任务转发与空收件人状态	implemented	TaskDetails.tsx; ResourceForwardDialog.tsx	不额外授予任务访问权限
+334	从本地上传下级文档	implemented	Documents.tsx; src/team/documents.ts; test/document-controls.test.mjs	支持从目录操作选择上传文件或文件夹。接受 Markdown、TXT、CSV，实际验证预览、保留层级和打开文件。
+335	上传成功后在父文档下显示文件	implemented	Documents.tsx; src/team/documents.ts	桌面验证递归目录保留上级，导入结果可直接打开。
+336	文本文件预览	implemented	Documents.tsx	UTF-8 纯文本
+337	文本文件重命名、复制链接、下载、移动、删除	implemented	Documents.tsx	目录节点和文档详情提供相应操作，下载位于详情
+691	成员操作、角色与管理空间入口	implemented	WorkspaceSettings.tsx; store.ts	0.2.216 Windows 实测角色变更、管理空间，以及有权限时在独立确认框取消或移出组织。
+690,691	组织成员可见空间与加入时间	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts; test/team.test.mjs	0.2.123 表格显示可见空间数和已记录的加入时间。历史日期未知时显示破折号。
+691	成员与外部账号标签页及绑定入口	implemented	src/renderer/src/WorkspaceSettings.tsx; src/team/store.ts	组织所有者与管理员可查看计数、切换目录并往返个人绑定。成员和访客无组织外部账号目录数据。
+692	按成员搜索空间、勾选和确认加入或移除	implemented	WorkspaceSettings.tsx; store.ts; test/team.test.mjs	0.2.216 Windows 实测按标识符搜索、跨搜索保留变更、保存后回读空间成员，以及唯一管理员与键盘焦点保护。

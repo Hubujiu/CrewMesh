@@ -1,0 +1,777 @@
+截图编号	原文件	0.2.0前基线	对应入口（源码结构推定）	截图中的具体状态	验证状态
+01	01-organization-settings.png	已对应	设置 → 组织设置 → 基本信息、任务默认设置或危险操作	组织设置 [01-organization-settings]	0.2.131 核对资料、组织图标、地址短名称、默认语言、任务优先级、退出与删除。地址以 CrewMesh 深链打开设置。
+02	02-inbox.png	已实测	首页 → 收件箱 → 收件箱	收件箱 [02-inbox]	可搜索、筛选，并将当前分区的团队通知与本机运行结果标为已读。 0.2.230 Windows 实测空态、键盘切换、搜索折叠显示关键词、清除后恢复焦点及按类别批量已读。
+03	03-my-tasks.png	已实测	首页 → 我的任务	个人任务范围与卡片	0.2.172 Windows 核对「全部」「指派给我的」「我创建的」计数，并实测多人指派、私有空间权限和卡片详情。
+04	04-task-detail.png	已实测	任务 → 打开任务 → 属性	任务详情与创建信息	0.2.172 Windows 验证估点、创建人和创建时间。0.2.226 实测英文任务属性的处理人、优先级与日期。
+05	05-agents.png	已实测	首页 → 全部 Agent，或空间 → Agents	统一目录、筛选、空间分组与创建	0.2.173 Windows 实测四个筛选、搜索两类资源、空间分组与折叠、可见性、小队收藏、切换详情和创建后跳转。
+06	06-agent-detail.png	已实测主体	首页 → 全部 Agent → 选择 Agent	Agent 详情和操作	0.2.173 Windows 从统一目录核对详情、职位或角色、直接对话和运行历史。外部仓库支持另见控件表。
+07	07-skill-market.png	已对应	首页 → 市场 → 技能 → SkillHub	技能市场 [07-skill-market]	0.2.134 接入 SkillHub 公开分类、推荐、搜索、排序、分页及实际统计。内置目录可以离线使用。
+08	08-agent-templates.png	已对应	首页 → 市场 → Agent 模板	Agent 模板 [08-agent-templates]	0.2.135 对照图中可见类别，采用 CrewMesh 内置模板；支持名称、角色、标签搜索、类别筛选和详情。
+09	09-space-tasks.png	已实测	首页 → 空间 → 任务 → 看板	空间任务类型和数量	0.2.172 Windows 实测查看所有任务、选择类型、计数与恢复全部。核对 980 像素布局。
+10	10-automation.png	已对应	空间 → 自动化	自动化空状态与创建	0.2.182 Windows 从空状态创建任务评论触发规则，服务回读确认。output/playwright/automation-list-0.2.182/01-empty.png
+11	11-documents.png	已实测	首页 → 空间 → 文档库 → 我的文档	个人文档库空状态	0.2.186 Windows 实测主区快速添加、取消和实际上传 TXT，保存后进入文档。output/playwright/document-directory-0.2.186/11-personal-empty.png
+12	12-space-skills.png	已对应	首页 → 空间 → 技能	空间共享及本机技能库	0.2.184 Windows 双账号实测成员可在另一客户端见到共享技能、读取 Agent 绑定并使用对应技能正文。output/playwright/shared-skills-0.2.184/03-member-shared.png
+13	13-space-menu.png	已实测	首页 → 空间 → 更多空间设置	任务标签、任务类型与状态、更多设置	0.2.186 Windows 实测三个快捷项分别进入当前空间的任务标签、任务类型与状态及空间常规。output/playwright/space-shortcuts-0.2.186/01-shortcut-menu.png
+14	14-space-labels.png	已实测	全部设置 → 你的空间 → 选择空间 → 任务标签	标签空态、范围切换和创建	0.2.186 Windows 核对空态、搜索和创建。0.2.187 实测组织与可访问空间切换、前进后退、权限范围及在第二空间创建标签。output/playwright/label-scope-0.2.187/02-options.png
+15	15-machines.png	已实现	设置 → 机器	机器列表 [15-machines]	0.2.25 在本机行提供守护进程重启和停止；已配对机器可按共享和私有浏览。
+16	16-machine-detail.png	已实测机器概览	设置 → 机器 → 机器详情 → 查看绑定的 Agent	概览统计、运行时、并发和可见范围	0.2.199 Windows 实测本机执行与同机配对绑定的总数、分 Runtime 数量和名单联动。其他 Runtime 按当前优先级暂缓。
+17	17-integrations.png	缺口	设置 → 管理 → 外部应用集成	集成目录 [17-integrations]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测
+18	18-crews.png	已对应	设置 → Agent 与资源 → 小队	小队列表 [18-crews]	0.2.13 桌面验证共享和私有空状态、创建入口以及打开已建小队。
+19	19-create-crew.png	已对应	设置 → Agent 与资源 → 小队 → 创建小队	创建 [19-create-crew]	0.2.14 Windows 验证选择真实空间成员、过滤访客和空间外账号，以及保存后进入小队详情。
+20	20-conversation.png	已实测	成员 → Agent → 对话 → 聊天	选定 Agent 的新会话、历史下拉、收藏和设置	0.2.207 Windows 实测保留聊天页与 Agent、桌面图片发送、完成和停止、以及配置返回时保留草稿。证据 output/playwright/conversation-start-0.2.207/01-20-agent-draft.png 和 02-20-agent-history.png。
+21	21-assistant-conversation.png	已实测	聊天 → 小助手历史会话 → 回复工具条	历史、标题下拉、新建、复制、引用、转发回复和创建分支	0.2.208 Windows 双账号实测转发到收件箱并定位到回复、创建私有分支、返回来源、使用本地 Codex 协议替身续聊。最后一个图标无文字标签，按分支会话实现。证据 output/playwright/reply-actions-0.2.208/。
+22	22-members.png	已实测	成员 → Agent → 全部或我的	名称、创建人、可见性、搜索与筛选、创建 Agent、成员资源计数	0.2.206 Windows 用不同创建人的可访问 Agent 实测目录、筛选、详情往返和新增入口。见 output/playwright/member-agents-0.2.206/。
+23	23-create-agent.png	已实测入口	成员 → 全部 Agent → 创建 Agent；或空间 → Agents → 创建 Agent	Agent 创建入口	0.2.186 Windows 从成员导航和空间 Agents 打开并取消创建。表单具体用途见图 50。output/playwright/space-agents-empty-0.2.186/03-member-create.png
+24	24-create-automation.png	缺口	空间 → Agent 自动化 → 创建自动化 → 添加触发方式	create automation [24-create-automation]	0.2.4 Electron 保存多本地触发条件；后端验证任一条件及一次领取
+25	25-create-space-type.png	已实测	全部设置 → 创建空间 → 选择空间用途	空间用途	0.2.186 Windows 核对用途列表，选择软件研发后继续配置。output/playwright/space-wizard-0.2.186/01-purpose.png
+26	26-create-space-modules.png	已实测	全部设置 → 创建空间 → 配置任务类型和模块	任务类型来源和模块	0.2.186 Windows 从来源空间复制并保留自定义任务类型，保存后回读模块状态。output/playwright/space-wizard-0.2.186/03-copy-source.png
+27	27-iteration-mode.png	已实测	创建空间 → 配置任务类型和模块 → 启用迭代	迭代模式	0.2.186 修复模式弹窗打开时向导被关闭。Windows 实测取消和 Escape 保留向导并回焦，确认自动模式后实际创建初始周期。output/playwright/space-wizard-0.2.186/04-iteration-mode.png
+28	28-create-space-details.png	已实测	创建空间 → 配置任务类型和模块 → 继续	空间信息和可见性	0.2.186 Windows 填写名称和标识符并选择私有，返回时草稿保留。实际创建、第二位组织成员的访问范围和服务重启均已核对。output/playwright/space-wizard-0.2.186/07-created.png
+29	29-assistant-start.png	已有对应流程	首页 → 小助手	assistant start [29-assistant-start]	0.2.150 便携版实测会话切换、创建和关闭草稿、Agent 与任务直达、往返保留草稿、空间私有会话隔离及工作目录选择。证据 output/playwright/assistant-epic-0.2.150-final/029-start.png 和 029-recent.png。
+30	30-sample-space-empty.png	已实测	空间 → 任务 → 空状态	首个任务与任务帮助	0.2.172 Windows 实测主区创建、任务帮助和 C 快捷键。
+31	31-create-task.png	已实测	空间 → 任务 → 创建任务	创建方式与连续创建	0.2.172 Windows 实测手动与 Agent 入口切换，在同一空间连续创建两个任务。
+32	32-sample-task-detail.png	已实测	空间 → 任务 → 选择任务	任务详情与属性	0.2.172 Windows 打开新任务，设置和清除估点，重载后核对估点与创建信息。
+33	33-iterations-empty.png	已实测	首页 → 空间 → 任务 → 迭代 → 迭代列表	空列表创建与规划	0.2.185 Windows 实测空态直接打开新建表单及规划。output/playwright/iteration-unscheduled-0.2.185/33-empty.png
+34	34-create-iteration.png	已实测	首页 → 空间 → 任务 → 迭代 → 新建迭代	迭代名称、可选排期、负责人和说明	0.2.185 Windows 实测取消、仅填写名称保存及单端日期不可提交。0.2.184 团队服务上验证预填和必填兼容。output/playwright/iteration-unscheduled-0.2.185/34-unscheduled-create.png
+35	35-iterations-list.png	已实测	首页 → 空间 → 任务 → 迭代 → 迭代列表	迭代列表、搜索、状态和操作	0.2.185 Windows 实测名称搜索、状态筛选、未排期字段及行菜单跳转。output/playwright/iteration-unscheduled-0.2.185/35-unscheduled-list.png
+36	36-iteration-tasks.png	已实测	首页 → 空间 → 任务 → 迭代 → 选择迭代 → 任务	迭代任务空态、筛选与显示	0.2.185 Windows 从空态创建并回读任务归属。0.2.186 在空态和有任务时验证筛选与显示菜单，应用后核查实际任务。output/playwright/iteration-toolbar-0.2.186/01-empty-toolbar.png
+37	37-iteration-overview.png	已实测主流程	首页 → 空间 → 任务 → 迭代 → 概览	迭代概览与进度	0.2.181 Windows 实测英文页签、范围、已开始、已完成、进度和任务分布。证据 output/playwright/iteration-language-0.2.181/03-overview.png。
+38	38-iteration-planning.png	已实测	首页 → 空间 → 任务 → 迭代 → 规划迭代	待规划、搜索和筛选、任务行菜单、拖放、批量加入、迭代分组与组内创建	0.2.209 Windows 核对空态、焦点、状态筛选、组内与待规划创建、原生拖放、行菜单移动、批量分配、进度、概览返回和窄窗排列。证据 output/playwright/iteration-planning-0.2.209/。
+39	39-views-empty.png	已对应	首页 → 空间 → 任务 → 视图	视图空状态	0.2.183 Windows 实测创建第一个视图以及打开和关闭应用内帮助。output/playwright/saved-views-0.2.183/39-empty-directory.png
+40	40-create-view.png	已对应	首页 → 空间 → 任务 → 视图 → 创建第一个视图	配置并保存视图	0.2.183 Windows 设置私有可见性、说明、高优先级筛选和列表布局，保存结果及服务回读一致。output/playwright/saved-views-0.2.183/40-create-view.png
+41	41-saved-view.png	已对应	首页 → 空间 → 任务 → 视图 → 选择已保存视图	已保存视图和收藏	0.2.183 Windows 验证创建提示、个人收藏、编辑、复制及删除副本。重启后原视图的筛选、布局和收藏保留。output/playwright/saved-views-0.2.183/41-reopened-after-restart.png
+42	42-space-modules-menu.png	已实测	首页 → 空间 → 展开任务模块 → 更多	任务模块导航与侧栏固定	0.2.186 Windows 核对迭代、分拣台、视图和专项四项，实测固定专项、重启恢复、取消固定和菜单直达。output/playwright/space-modules-0.2.186/01-four-rows.png
+43	43-epics-empty.png	已实测	首页 → 空间 → 任务 → 专项	专项空态和帮助	0.2.186 Windows 从空态打开专项帮助和新建表单。output/playwright/epic-empty-baseline-0.2.186/01-empty.png
+44	44-create-epic.png	已实测	首页 → 空间 → 任务 → 专项 → 新建专项	跨空间新建专项	0.2.186 Windows 实测选择参与空间、表单展开缩回保留草稿、取消以及保存后重开。两个账号回读一致，权限外空间不进入选择器且服务拒绝伪造提交。output/playwright/epic-multispace-0.2.186/01-expanded-draft.png
+45	45-epic-overview.png	已实测主流程	首页 → 空间 → 任务 → 专项 → 概览	专项概览、属性、进度及关联任务	0.2.181 Windows 从英文概览打开关联对话框，搜索和勾选任务后从服务回读，核对任务计数及任务页。证据 output/playwright/epic-language-0.2.181/04-linked-task.png。
+46	46-epic-link-task.png	已实测	专项 → 概览 → 关联已有任务	跨空间批量关联已有任务	0.2.186 Windows 在两个参与空间间切换搜索仍保留选择。取消无写入，确认后从服务回读两项关联。output/playwright/epic-link-progress-0.2.186/01-selection-across-search.png
+47	47-epic-progress.png	已实测	专项 → 概览 → 任务分布	专项进度与分布下钻	0.2.186 Windows 验证批量关联后显示 3 项、完成 1 项，从指定标签和专项分组进入对应任务范围。output/playwright/epic-link-progress-0.2.186/02-batch-progress.png
+48	48-epic-tasks.png	已实测	专项 → 任务	专项看板、列表、筛选、显示及任务操作	0.2.187 Windows 实测两空间同状态任务归入同列、空列展开、范围隔离、处理人与内容过滤、编号显隐和取消及确认移除。output/playwright/epic-tasks-0.2.187/48-board.png
+49	49-space-agents-empty.png	已实测	首页 → 空间 → Agents	空间 Agent 空态与创建	0.2.188 Windows 核对空间标题和首用空态，验证清除筛选回焦、从小队分类创建首个 Agent、归档查看及重启后读取。980 像素窗口可用。output/playwright/space-agents-empty-0.2.188/
+50	50-agent-validation.png	已实测主体	首页 → 全部 Agent，或空间 → Agents → 创建 Agent	创建用途、职位或角色与工作方式	0.2.174 Windows 实测代码开发和日常事务的工作方式默认值，切换保留草稿与手动设置，日常配置保存生效。设计与创意在参考图中为禁用入口。
+51	51-sample-agent.png	已实测主体	空间 → Agents → 选择 Agent	Agent 详情和可访问的运行历史	0.2.173 Windows 核对职位或角色、直接对话、运行历史及只读成员的可见范围。外部仓库支持另见控件表。
+52	52-crew-detail.png	已对应	空间 → Agents → 小队 → 创建或指派任务	小队详情 [52-crew-detail]	0.2.97 可仅指派已有任务，也可指派并执行；校验任务版本。
+53	53-crew-members.png	已对应	空间 → Agents → 小队 → 成员 → 添加成员	小队成员 [53-crew-members]	0.2.14 Windows 验证独立成员选择、名称搜索、移除与重新添加空间成员。
+54	54-crew-run-settings.png	已对应	空间 → Agents → 小队 → 任务运行设置	小队运行设置 [54-crew-run-settings]	0.2.132 核对两个独立开关，已验证同任务目录复用、首次并发保护及自动协作读取实际文件。
+55	55-agent-instructions.png	已实测	空间 → Agents → Agent 设置 → 指令	Agent 指令编辑、保存与英文翻译	0.2.191 实测 Token 估算及保存。0.2.193 使用 Codex 协议替身验证自动翻译、原文回退和运行时选择。真实模型翻译质量待联调。output/playwright/instruction-translation-0.2.193/03-translation-ready.png
+56	56-agent-triggers.png	已实测站内提及和自动指派	首页 → 全部 Agent → Agent 详情 → 触发器与消息；空间 → 任务详情 → 召唤 Agent → 自动指派运行授权；对话 → 频道 → 提及 Agent	站内自动指派、显式提及和私有运行记录	0.2.198 Windows 实测配对指派授权、等待、只读启动、查看运行及取消。0.2.195 实测本机，0.2.174 实测频道提及。外部应用按当前优先级暂缓。
+57	57-agent-tools.png	部分实测	首页 → Agents → 选择 Agent；或空间 → Agents	工具、知识库与 MCP	0.2.202 Windows 实测继承连接复选框、重启保留、恢复及已有对话。另用本机 Codex CLI 验证实际 MCP 子进程和工具列表。外部连接适配后置。output/playwright/agent-runtime-mcp-0.2.202/
+58	58-agent-runtime.png	已实测审批模式	空间 → Agents → Agent 详情 → 机器、Runtime 与工作目录	Agent 运行环境和默认审批模式	0.2.219 Windows 实测本机配置说明、键盘操作、保存、重启与新会话协议回读。配对机器配置说明按目标切换。真实沙箱执行待联调。证据 output/playwright/agent-approval-0.2.219/。
+59	59-agent-runtime-options.png	已实测	首页 → 全部 Agent → Agent 设置 → 机器、Runtime 与工作目录 → 自定义参数	逐行输入与批量粘贴启动配置	0.2.204 Windows 实测错误行定位、整批应用、窄窗口编辑、Agent 覆盖机器默认值及重开。原生 Codex 0.169.1 验证新增配置类型。证据 output/playwright/codex-parameters-0.2.204/。
+60	60-agent-runtime-limits.png	已对应	空间 → Agents → Agent 详情 → 机器、Runtime 与工作目录	agent runtime limits [60-agent-runtime-limits]	0.2.30 支持本机工作时段、任务和对话的独立并发、单次时长与排队超时。多进程模型验证待联调。
+61	61-agent-repository.png	已对应	空间 → Agents → 选择 Agent → Git 仓库与设置	Agent 仓库配置 [61-agent-repository]	0.2.17 可绑定仓库并配置提交作者，运行使用新托管克隆。
+62	62-agent-skills.png	已实测本机技能	首页 → Agents → 选择 Agent；或空间 → Agents	Agent 本机技能设置	0.2.187 Windows 验证空态、空间技能库、搜索、跨搜索多选、保存与移除。output/playwright/agent-local-skills-0.2.187/
+63	63-agent-automation.png	已实测入口	首页 → Agents → 选择 Agent → 设置 → 自动化	Agent 自动化空态与创建	0.2.187 Windows 实测空态创建入口，规则弹窗预填当前 Agent，取消不写入。已存在规则的启停参见图 66、67。output/playwright/agent-automation-section-0.2.187/
+64	64-automation-trigger-types.png	已实测主体	空间 → Agent 自动化 → 创建或编辑规则 → 触发方式	自动化触发器选择与保存	0.2.187 Windows 实测定时的时间与时区，以及任务状态和新评论组合保存并回读。Webhook 有回环协议测试，外部发送端按当前优先级暂缓。output/playwright/automation-trigger-types-0.2.187/
+65	65-automation-task-trigger.png	已实测	空间 → Agent 自动化 → 创建规则 → 任务状态变更 → 负责人	任务事件规则、触发者授权与负责人通知	0.2.187 配置实测。0.2.220 Windows 核对授权、优先级匹配、排队、只读协议回执、收件箱打开会话和撤回清理。真实模型待联调。证据 output/playwright/automation-triggerer-0.2.220/。
+66	66-agent-automation-created.png	已实测	首页 → 全部 Agent → 选择 Agent → 自动化	从 Agent 创建和查看规则	0.2.172 Windows 在绑定的 Agent 内创建规则并显示触发摘要；通过规则菜单进入详情。
+67	67-pause-automation-confirm.png	已实测	Agent → 自动化 → 暂停或恢复	规则状态确认	0.2.172 Windows 实测取消暂停、确认暂停、详情恢复及列表状态。
+68	68-automation-list.png	已对应	空间 → 自动化	自动化列表与规则详情	0.2.182 Windows 实测名称搜索、状态和触发筛选、暂停恢复与打开详情。output/playwright/automation-list-0.2.182/
+69	69-automation-detail.png	已实测	空间 → Agent 自动化 → 选择规则 → 基本信息	规则详情与下次运行	0.2.172 Windows 实测按规则时区显示下次运行，暂停时显示状态，确认恢复后更新。
+70	70-automation-running.png	已实测	空间 → Agent 自动化 → 选择规则 → 立即运行	手动运行的回执、运行记录与基本信息	0.2.191 Windows 使用本机 Codex 协议替身确认启动后停留规则页，显示回执，记录与上次运行同步为运行中。output/playwright/automation-manual-receipt-0.2.191/01-rule-running.png
+71	71-run-conversation-working.png	已实测	空间 → Agent 自动化 → 规则 → 运行记录 → 打开会话	手动运行会话分栏	0.2.191 Windows 从运行记录打开分栏，关闭回焦到对应记录。实测前进后退、850 像素排列、完成后回读和停止。output/playwright/automation-manual-receipt-0.2.191/02-open-run.png
+72	72-run-conversation-complete.png	已对应	首页 → 空间 → Agent 自动化 → 规则 → 运行记录	已完成运行的会话和输出	0.2.183 Windows 核对完成状态和输出，从历史重新打开，团队服务重启后读取完成回复及另一轮的停止状态。output/playwright/automation-run-0.2.183/02-completed.png
+73	73-triage-empty.png	已实测	首页 → 空间 → 任务 → 分拣台	已启用的分拣空态与新建	0.2.188 实测创建和快捷键，0.2.192 实测空队列计数、星标收藏和侧栏入口。output/playwright/triage-favorites-0.2.192/01-empty-with-star.png
+74	74-create-triage-task.png	已实测主体	首页 → 空间 → 任务 → 分拣台 → 创建待分拣任务	手动创建与 Agent 起草	0.2.188 Windows 验证手动保存及本机协议替身起草、审核和服务重启回读。同空间队列展示两项结果。output/playwright/triage-core-0.2.188/
+75	75-triage-list.png	已实测	首页 → 空间 → 任务 → 分拣台	分拣队列、筛选和时间	0.2.187 实测搜索、筛选和批量优先级，0.2.188 实测进入时间及快捷键。0.2.192 实测收藏后的队列计数和重启恢复。output/playwright/triage-favorites-0.2.192/02-queue-favorite.png 0.2.234 Windows 核对两个空间、收藏及更多菜单的待分拣计数和权限隔离。
+76	76-triage-detail.png	已实测	首页 → 空间 → 任务 → 分拣台 → 任务	分拣详情和队列更新	0.2.187 实测接受、带原因拒绝、标记重复、稍后处理与回读。0.2.192 确认打开任务后队列星标保留。output/playwright/triage-favorites-0.2.192/03-detail-favorite.png 0.2.234 Windows 核对侧栏和队列标题使用同一待处理数。
+77	77-settings-spaces.png	已对应	设置 → 管理 → 空间	空间数据表格、过滤、排序和行操作	0.2.181 Windows 实测指针排序、键盘排序、首页与设置侧栏同步及重启恢复。0.2.180 已实测数据列、详情跳转、编辑、停用及恢复。证据 output/playwright/space-order-0.2.181/01-pointer-order.png。
+78	78-settings-members.png	已实测	设置 → 管理 → 成员	组织成员列表与邀请	0.2.179 核对英文成员表格。0.2.218 Windows 实测邮箱校验与提交回执、访客邀请链接、复制、受邀方接受及空间角色。真实邮件投递待联调。证据 output/playwright/settings-language-0.2.218/。
+79	79-external-accounts.png	缺口	全部设置 → 成员 → 外部账号	external accounts [79-external-accounts]	0.2.124 支持账号搜索与平台、来源、关联状态筛选。GitHub、Slack 真实凭据待联调。
+80	80-import-export.png	部分对应	设置 → 导入与导出	TAPD Excel、Trello 看板与禅道 CSV 导入	0.2.171 Windows 实测 TAPD 新入口、目标空间、Excel 预览、导入任务及返回目录。其他来源状态和既有验收见功能核查。
+81	81-global-labels.png	已实测空态	全部设置 → 全局默认设置 → 任务标签	组织标签空态和新建入口	0.2.187 Windows 验证新组织的标题、共享说明、顶部和空态的创建入口，输入草稿后取消无写入。output/playwright/global-label-empty-0.2.187/
+82	82-global-statuses.png	已实测主体	全部设置 → 全局默认设置 → 任务状态	全局状态分组与行操作	0.2.187 Windows 验证七组状态、组内添加、无效颜色拦截、英文名与描述保存、行菜单及编辑后回读。旧有状态引用和排序见对应测试。output/playwright/global-statuses-0.2.187/
+83	83-task-relations.png	已实测	全部设置 → 全局默认设置 → 任务关联类型	内置锁定、链出与链入、创建、编辑和删除	0.2.221 Windows 实测英文界面、内置方向、自定义名称与组织同步。实测任务关联保存、双方方向与关闭弹窗后恢复焦点。证据 output/playwright/relation-language-0.2.221/。
+84	84-custom-fields.png	已实测	全部设置 → 全局默认设置 → 自定义字段	组织字段库、字段详情和任务类型绑定	0.2.128 实测中文入口。0.2.223 实测英文空态双入口、跨空间选择性绑定、使用位置跳转到类型的自定义字段页及返回原字段。
+85	85-global-git.png	已实测	设置 → Git 仓库与设置 → 全局 Git 设置	组织默认提交名称、邮箱来源和联署签名。新托管克隆采用组织默认值，可由空间或 Agent 覆盖。	0.2.217 Windows 实测，真实 Git 提交和独立桌面配置回读。证据 output/playwright/git-author-0.2.217/01-85-global-author-policy.png。
+86	86-profile.png	已有对应流程	全部设置 → 你的设置 → 个人资料	头像、姓名、邮箱、简介和注销	0.2.177 Windows 用回环团队服务和发件替身实测绑定邮箱、错误验证码、使用新凭据登录原账号及重启恢复，实际到达邮箱待联调。0.2.175 已验证头像、姓名、简介、成员资料、注销与只读私信。证据 output/playwright/profile-login-email-0.2.177/01-code-sent.png 和 03-bound.png。
+87	87-preferences.png	部分对应	全部设置 → 你的设置 → 偏好设置	外观、常规界面语言及任务会话	0.2.178 至 0.2.181 实测账号选项及主要界面。0.2.218 实测英文 Git 设置和成员邀请，0.2.221 实测英文任务关联。0.2.222 验证旧空间状态在看板、选择器和搜索中随独立语言偏好显示。0.2.223 实测英文组织字段库的创建、绑定、导航和任务字段编辑。其他高级设置和服务错误仍有翻译缺口。证据见 control-review.md。
+88	88-onboarding.png	已有对应流程	设置 → 开始使用	onboarding [88-onboarding]	0.2.156 Windows 便携版实测六组 36 项、总分 560、向导菜单和账号可访问组织的并列与名次变动。验证文档集、小队、自动化及分拣台跳转，实际启用分拣台后加 15 分。折叠组按参考数量及 CrewMesh 已有流程补齐。证据 output/playwright/onboarding-rank-0.2.156/88-guide-second-place.png 和 88-guide-triage-completed.png。
+89	89-shortcuts.png	缺口	设置 → 快捷键	shortcuts [89-shortcuts]	0.2.10 桌面验证录制、冲突、重置、会话和评论发送、当前视图查找与跨空间任务移动。
+90	90-notifications.png	缺口	全部设置 → 你的设置 → 通知	通知 [90-notifications]	0.2.160 Windows 新增邮件通知验收，核对无已登记邮箱、验证、订阅、测试及关闭客户端后的投递。各渠道实现和联调状态见功能核查。
+91	91-access-tokens-empty.png	已对应	全部设置 → 你的设置 → 个人访问令牌	个人访问令牌 [91-access-tokens-empty]	0.2.12 桌面实测独立入口、空状态、一次性显示、复制、列表和撤销确认，以及 740×570 布局。
+92	92-account-bindings.png	缺口	全部设置 → 你的设置 → 第三方账号绑定；登录 CrewMesh	account bindings [92-account-bindings]	0.2.125 接入 GitHub、Slack 个人授权与 Linear 导入密钥。0.2.158 Windows 包实测 Jira Cloud 个人绑定与导入。0.2.159 使用 Slack 代表第三方登录，Windows 包实测主动开启、取消、浏览器回环、重启和退出。证据 output/playwright/slack-signin-0.2.159/92-slack-sign-in-enabled.png。真实授权待联调，其他提供商状态见逐项索引。
+93	93-proxy-dialog.png	已对应	全部设置 → 你的设置 → 网络代理	代理设置 [93-proxy-dialog]	0.2.11 桌面实测 HTTP CONNECT、回环直连、测试不修改活动设置、保存与重启。也可从登录页打开。
+94	94-about.png	已对应	全部设置 → 其他 → 关于 CrewMesh	关于 [94-about]	0.2.12 桌面验证版本、检查更新及发布页面入口。以本机清单验证，生产 HTTPS 更新源待部署联调。
+95	95-space-settings.png	部分对应	全部设置 → 你的空间 → 选择空间	空间常规、显示编号、空间图标与任务设置	0.2.176 Windows 实测编辑先预览编号再确认，返回修改保留草稿；旧号、新号与原链接可打开同一任务。自定义空间图标在设置和首页同步，重启后恢复。实测任务类型、状态、字段与标签入口。证据 output/playwright/space-identifier-0.2.176/01-confirmation.png、02-saved-settings.png 和 05-old-key-search.png。
+96	96-space-task-types.png	已对应	全部设置 → 你的空间 → 选择空间 → 任务类型与状态	任务类型列表	0.2.119 补齐推荐类型、搜索和分类，任务类型行可打开更多操作或详情。
+97	97-type-general.png	已对应	任务类型与状态 → 编辑任务类型 → 基本信息	任务类型详情	0.2.119 在基本信息编辑名称、图标、描述和 Git 提交类型，状态页签显示数量。
+98	98-type-fields.png	已对应	全部设置 → 你的空间 → 选择空间 → 任务类型与状态	任务类型自定义字段	0.2.182 Windows 实测空状态、打开选择器、关联已有字段及服务回读。output/playwright/task-type-detail-0.2.182/01-fields-before.png
+99	99-type-statuses.png	已对应	全部设置 → 你的空间 → 选择空间 → 任务类型与状态	任务类型状态	0.2.182 Windows 实测默认标记、同组上移、移除和重新添加已有状态及服务回读。output/playwright/task-type-detail-0.2.182/02-statuses.png
+100	100-space-members.png	已实测主体	全部设置 → 你的空间 → 选择空间 → 空间成员	空间成员列表、内部添加与角色	0.2.188 Windows 实测在私有空间添加已有组织成员并改为管理员。0.2.189 英文验证 Admin、Member、Guest 与角色值一一对应，选择 Admin 后返回并服务回读。列表筛选已有 0.2.179 验收。output/playwright/space-members-english-0.2.189/
+101	101-iteration-settings.png	已实测主体	全部设置 → 你的空间 → 选择空间 → 迭代	迭代模式、时长与周期保存	0.2.188 Windows 取消启用无写入，自动模式保存 3 周时长、1 周冷却和提前 3 个周期，实际生成 3 个计划迭代。切换手动后可恢复配置，关闭保留周期，服务重启后回读。output/playwright/iteration-settings-0.2.188/
+102	102-triage-settings.png	已实测	空间 → 任务 → 分拣台 → 前往分拣台设置	分拣台启用、优先级、责任与规则	0.2.172 Windows 用不同账号验证空间设置跳转、开关、关键词规则和访客提交后的管理员队列。
+103	103-space-settings-more.png	已实测 Git 路径	全部设置 → 你的空间 → 选择空间 → Git 仓库与设置	空间继承组织默认值，也可单独选择作者邮箱与联署策略。	0.2.217 Windows 实测，真实 Git 提交和独立桌面配置回读。证据 output/playwright/git-author-0.2.217/02-103-space-author-policy.png。 0.2.123 核对工作流、标签、迭代、分拣与估点入口；0.2.126 验证多处理人。
+104	104-estimates-settings.png	已实测	设置 → 你的空间 → 选择空间 → 任务估点	刻度切换和旧数据	0.2.227 Windows 实测关闭、斐波那契和线性，设置摘要显示当前刻度。验证原值、新建任务选项、关闭后只读旧值及服务重载回读。
+105	105-new-document.png	已实测主流程	首页 → 空间 → 文档库 → 新建文档	文档标题、正文、斜杠插入与保存	0.2.180 Windows 实测新建弹窗和文档页编辑的斜杠菜单，键盘标题、任务列表和文本保留已用服务端回读验证。证据 output/playwright/document-slash-0.2.180/01-slash-menu.png 和 04-narrow-task-list-menu.png。
+106	106-document-editor.png	已实测主流程	首页 → 空间 → 文档库 → 打开文档 → 编辑	编辑文档并保存	0.2.179 Windows 实测英文 Markdown 编辑、保存、历史版本及正文搜索。证据 output/playwright/document-language-0.2.179/02a-markdown-edit.png、03-versions.png、04-content-search.png。
+107	107-add-skill-menu.png	部分对应	空间 → 技能 → 添加技能	添加菜单 [107-add-skill-menu]	0.2.11 桌面验证 ZIP 和真实 Skills.sh 多文件预览、保存及回查；Runtime 仅复制 SKILL.md。
+108	108-create-skill.png	已对应	首页 → 空间 → 技能 → 添加技能 → 创建空间共享技能	手写共享技能表单	0.2.184 Windows 验证取消不产生记录，保存名称、描述及正文后直达详情，另一账号可读取。output/playwright/shared-skills-0.2.184/01-owner-create.png
+109	109-skill-detail.png	已对应	首页 → 空间 → 技能 → 打开技能	已保存技能详情	0.2.184 Windows 实测打开共享详情、查看 SKILL.md 和编辑。更新后服务回读与另一个空间成员的实际运行请求一致。output/playwright/shared-skills-0.2.184/02-owner-detail.png
+110	110-skills-list.png	已实测	空间 → 技能	技能列表、使用量排序和筛选	0.2.194 Windows 实测本机和共享技能按可见 Agent 绑定数统一排序。支持按名称、绑定情况、添加者筛选和搜索。output/playwright/skill-library-usage-0.2.194/04-shared-first-980.png
+111	111-connectors-empty.png	缺口	空间 → 技能 → 连接器	connectors empty [111-connectors-empty]	0.2.10 桌面验证技能切换连接器，所选空间展示已绑定的连接器。
+112	112-connector-catalog.png	缺口	空间 → 技能 → 连接器 → 添加连接器	连接器目录 [112-connector-catalog]	0.2.10 桌面验证真实目录、搜索、选择以及从详情返回保留搜索。目录包含 GitHub 与 Notion。
+113	113-connector-detail.png	缺口	空间 → 技能 → 连接器 → 添加连接器 → Notion	详情 [113-connector-detail]	0.2.10 桌面用替身验证检测与真实 Agent 绑定，打包 Node 桥工具由本地响应复验。Notion 只读。
+114	114-task-board-populated.png	已实测主体	首页 → 空间 → 任务	有数据的状态看板与卡片动作	0.2.189 Windows 核对类型标识、处理人范围与高级筛选同步、折叠列和列内新建。验证卡片属性、复制链接、收藏、更改状态与优先级、打开原任务、访客写入限制和 980 像素宽度。output/playwright/space-task-board-0.2.189/
+115	115-task-assignee-menu.png	已对应	空间 → 任务 → 打开任务 → 处理人	处理人选择 [115-task-assignee-menu]	0.2.13 验证小队、成员、Agent 分组和普通指派。更改小队处理人只保存任务属性。
+116	116-task-assigned-working.png	已对应	空间 → 任务 → 召唤 Agent → 指派给 Agent 或小队并执行	指派执行 [116-task-assigned-working]	支持本机 Agent、小队和自有远程 Agent。远程指派与运行关联原子保存，测试覆盖冲突和撤销。
+117	117-task-run-preparing.png	已对应	空间 → 任务 → 召唤 Agent → 指派给 Agent 并执行	执行中对话 [117-task-run-preparing]	配对机器运行时在任务旁显示排队、运行、停止和输出。ACP 已退出验收范围。
+118	118-task-run-completed.png	已对应	空间 → 任务 → 执行会话	对话完成 [118-task-run-completed]	0.2.12 桌面验证完成后的回复与持久化。
+119	119-task-conversation-history.png	已对应	空间 → 任务 → 对话	任务对话记录 [119-task-conversation-history]	0.2.12 桌面验证列表排序、摘要、状态及打开并排会话。
+120	120-agent-history.png	已实测	首页 → 全部 Agent → Agent 详情 → 运行历史	运行记录来源、状态、时间、摘要与关联跳转	0.2.173 Windows 用隔离团队服务验证对话、任务和手动自动化记录，点击可访问的会话、任务或规则。验证只读成员不见私有记录。
+121	121-agent-tasks.png	已实测主体	首页 → 全部 Agent → Agent 详情 → 任务	任务来源、状态分组、组内添加和显示设置	0.2.189 Windows 验证计数、筛选、回原空间和组内指派。0.2.190 实测显示菜单切换分组和平铺、显隐任务编号，重启后保留修改和恢复操作。output/playwright/agent-task-display-0.2.190/
+122	122-agent-add-skill-menu.png	已对应	空间 → Agents → Agent 详情 → 技能 → 添加技能	agent add skill menu [122-agent-add-skill-menu]	0.2.11 Windows 打包版验证真实 Skills.sh 与 ZIP 包的支持文件预览、先存技能以及保存 Agent 后持久化。
+123	123-agent-select-skill.png	部分对应	首页 → Agents → 选择 Agent；或空间 → Agents	agent select skill [123-agent-select-skill]	0.2.9 Windows 桌面验证 Agent 技能搜索、全选匹配项与绑定保存。
+124	124-agent-skill-bound.png	已实测本机与共享绑定	首页 → 空间 → Agents → Agent 设置 → 技能	已绑定技能与目录计数	0.2.190 Windows 验证保存本机技能后的计数、加入空间共享绑定、返回后回读，普通使用者只显示可见的共享绑定。output/playwright/agent-skill-count-0.2.190/
+125	125-market-skill-detail.png	已对应	首页 → 市场 → 技能 → SkillHub → 技能详情 → 添加到目标或打开技能库	技能详情 [125-market-skill-detail]	0.2.134 对照发布者、下载量、文件数、发行版本、文件树和 Agent 添加。图中是发布者字段，界面无发布操作。
+126	126-agent-template-detail.png	已对应	首页 → 市场 → Agent 模板 → 查看模板 → 使用该模板创建 Agent	模板详情 [126-agent-template-detail]	0.2.135 核对自动化测试专家的发布日期、版本、六项实际技能、指令、取消返回和创建后 Agent 跳转。
+127	127-global-search.png	已实测	顶部搜索或 Ctrl+K → 空间范围、类型和命令	搜索入口 [127-global-search]	0.2.136 对照空查询分组、新建任务/专项/空间及迭代导航命令。 0.2.231 Windows 实测 Ctrl+K 聚焦、空查询分组、类型键盘操作、打开空间命令及 870×580 窗口。
+128	128-global-search-results.png	已实测	顶部搜索 → 输入关键词 → 选择分组结果	全局搜索 [128-global-search-results]	0.2.136 对照授权范围、命中片段、编号/状态、键盘选择和实际结果跳转。 0.2.231 Windows 实测授权空间内结果、全角及组合字符高亮、任务/专项/视图/文档跳转和同一空间内的文档正文搜索，返回保留查询和筛选。
+129	129-task-filter-menu.png	已对应	空间 → 任务 → 筛选	task filter menu [129-task-filter-menu]	0.2.137 分别提供处理人、Agent 和小队入口，按任务指派类型筛选，同名选项保持独立。 0.2.239 Windows 核对 13 个参考类别，实测仅显示归档及清除后返回活跃任务范围。
+130	130-task-filter-status.png	已对应	空间 → 任务 → 筛选 → 状态	task filter status [130-task-filter-status]	状态可多选，匹配其中任一状态，零匹配值显示 0。 0.2.239 Windows 实测任务计数、键盘展开零匹配状态、零匹配状态可选及所选状态按任一匹配。
+131	131-task-filter-applied.png	已实测	空间 → 任务 → 筛选 → 已应用筛选	筛选 [131-task-filter-applied]	可移除单个筛选项、重置筛选或保存为视图。不同字段同时匹配。 0.2.229 Windows 实测英文优先级筛选、已应用筛选标签及单项移除。 0.2.239 Windows 实测标签旁添加、状态和优先级组合、单独移除和全部清除，验证窄窗底部操作、保存焦点和服务端回读。
+132	132-board-display-settings.png	已实测	空间 → 任务 → 显示设置	board display settings [132-board-display-settings]	0.2.137 核对布局、列/行分组、排序、完成时间、子任务、空列/空行、任务属性、重置和空间默认。 0.2.229 Windows 实测英文显示设置、优先级列分组及任务属性。
+133	133-task-list-view.png	已实测	空间 → 任务 → 显示设置 → 列表	列表 [133-task-list-view]	0.2.137 核对分组及子分组、嵌套与平铺、隐藏子任务、空分组和组尾添加。 0.2.229 Windows 实测列表按优先级分组，核对未指派和优先级名称。
+134	134-task-table-view.png	已实测	空间 → 任务 → 表格 → 显示设置	表格 [134-task-table-view]	0.2.138 编号与任务名为独立固定列，各自排序；属性列支持横向滚动。 0.2.229 Windows 实测优先级升降序、表头混合选中状态、全选与清除，键盘横向滚动时编号和任务名保持固定，隐藏编号后保留全选入口。
+135	135-task-gantt-empty.png	已实测	空间 → 任务 → 甘特图 → 未安排日期	task gantt empty [135-task-gantt-empty]	0.2.138 排期为空时显示引导；未安排日期的任务可展开，按视图设置分组、排序并显示属性。 0.2.229 Windows 实测英文空白提示及展开未排期任务。
+136	136-task-due-date-picker.png	已对应	空间 → 任务 → 任务详情 → 属性 → 截止日期	task due date picker [136-task-due-date-picker]	0.2.138 从属性直接打开 ReUI 日历；支持键盘输入、清空、取消并检查日期范围和编辑修订。
+137	137-task-more-properties.png	已对应	空间 → 任务 → 选择任务 → 属性 → 更多属性	任务属性	0.2.119 截止日期单独显示，未设置的开始日期可从更多属性启用并保存。
+138	138-task-gantt-scheduled.png	已实测	空间 → 任务 → 甘特图 → 定位日期	甘特图 [138-task-gantt-scheduled]	0.2.138 时间轴展示单日及跨年排期，应用视图分组、二级分组、排序和属性；设置可随视图保存。 0.2.229 Windows 实测跳转日期、日粒度和从时间轴打开任务。
+139	139-task-iteration-picker.png	已对应	空间 → 任务 → 任务详情 → 属性 → 迭代	task iteration picker [139-task-iteration-picker]	0.2.138 ReUI 可搜选择器显示迭代名、日期和状态，可切换并清除迭代。
+140	140-iteration-with-task.png	已对应	空间 → 任务 → 迭代 → 选中迭代 → 任务	iteration with task [140-iteration-with-task]	0.2.138 核对状态分组、任务跳转、父子层级、组尾添加和切回概览。
+141	141-iteration-overview-populated.png	已对应	空间 → 任务 → 迭代 → 选中迭代 → 概览	iteration overview populated [141-iteration-overview-populated]	0.2.138 实际范围、已开始和已完成、进度历史及分布下钻。新启动的迭代展示相对启动范围的净增减，旧数据仅显示当前范围。
+142	142-planning-populated.png	已对应	首页 → 空间 → 任务 → 迭代 → 规划迭代	迭代规划	0.2.139 待规划和各迭代任务行显示编号、状态、类型和处理人；分组可折叠，支持拖放、组内创建和批量分配。
+143	143-start-iteration-confirm.png	已对应	迭代 → 选择计划中的迭代 → 启动迭代	启动确认	确认显示名称、空间内编号和原计划日期，可取消。启动沿用日期并记录启动范围。 0.2.240 Windows 实测概览确认、取消回焦、已同步与提交时并发改期、在弹窗复核日期后再启动，以及团队服务重载回读日期和启动范围。
+144	144-task-link-menu.png	已对应	空间 → 任务 → 选择任务 → 正文更多操作	添加链接和关联任务	0.2.119 正文后的子任务与更多操作相邻，菜单可打开外链和任务关联表单。
+145	145-task-relation-picker.png	已对应	空间 → 任务详情 → 正文更多操作 → 添加关联任务	task relation picker [145-task-relation-picker]	0.2.139 先选关系类型，搜索或粘贴任务链接，候选包含任务类型、状态和处理人。
+146	146-task-relation-types.png	已对应	添加关联任务 → 关联方式	task relation types [146-task-relation-types]	父子、链出和链入方向可选；选项按授权空间的关系配置生成。替换已有父任务需要确认。 0.2.238 Windows 实测从正文菜单及关联区进入，核对分组、权限、父子循环和同空间限制。关闭时焦点回到原入口。
+147	147-task-relation-search.png	已对应	添加关联任务 → 搜索目标任务	task relation search [147-task-relation-search]	支持标题、编号、同组织任务链接，方向键浏览，Enter 选择；普通关联可再次 Enter 保存。 0.2.238 Windows 用编号和内部任务链接搜索，实测方向键和 Enter。两个父子方向在并发冲突后刷新保留目标，并再次确认后才写入。
+148	148-task-relations-linked.png	已对应	空间 → 任务详情 → 关联任务	关联任务 [148-task-relations-linked]	展示关系方向、目标类型、编号、标题、状态及处理人；可折叠、打开任务及按源空间权限移除。 0.2.238 Windows 在 920×640 验证关联卡片、收起、展开、跨空间跳转、反向关系、返回及有权限移除。
+149	149-create-subtask.png	已实测	空间 → 任务 → 父任务详情 → 子任务 → 新建子任务	新建子任务	0.2.226 Windows 实测英文表单及父任务归属，并验证创建后打开子任务详情。既有附件、连续创建和尺寸切换证据保留。
+150	150-task-subtask-and-relations.png	已实测	空间 → 任务 → 父任务详情 → 子任务	子任务列表、完成进度和批量状态	0.2.226 Windows 实测英文列表、折叠、键盘展开、选择和清除、批量完成后焦点返回及进度更新。
+151	151-subtask-detail.png	已实测	空间 → 任务 → 父任务详情 → 子任务 → 选择子任务	子任务详情与父任务导航	0.2.226 Windows 实测面包屑、标题区及属性卡的英文父任务入口。来源评论快捷按钮可按 Enter 打开并聚焦评论。
+152	152-task-more-menu.png	已对应	空间 → 任务 → 任务详情 → 更多操作	task more menu [152-task-more-menu]	ID 与编号可分别复制，Git 分支名支持可配置快捷键。菜单可复制链接、Prompt、提交信息并进行关联、收藏、移动、改属性及删除。 0.2.241 Windows 核对中英文菜单、两种 Prompt、原生 IPC 复制、分支快捷键、弹窗回焦、窄窗菜单及服务回读。
+153	153-inbox-snoozed.png	已实测	首页 → 收件箱 → 稍后	inbox snoozed [153-inbox-snoozed]	支持提醒、筛选、展开搜索、批量清理及全部标为已读。0.2.140 批量操作仅处理组内符合当前筛选条件的通知。 0.2.230 Windows 实测设置与重设稍后提醒、按类别筛选后清理，离开收件箱仍同步到期计数。
+154	154-inbox-cleared.png	已实测	首页 → 收件箱 → 已清理	inbox cleared [154-inbox-cleared]	支持筛选、展开搜索、移回待处理及全部标为已读。操作只处理符合当前筛选条件的通知。 0.2.230 Windows 实测空态、清理筛选结果、移回待处理，并核对保留的单项已读状态。
+155	155-my-tasks-all-spaces.png	已对应	首页 → 我的任务 → 所有空间 → 全部	my tasks all spaces [155-my-tasks-all-spaces]	默认状态看板显示可访问空间中我创建或直接分配给我的任务，并提供空间筛选及折叠状态列收纳。
+156	156-my-assigned-tasks.png	已对应	首页 → 我的任务 → 分配给我	my assigned tasks [156-my-assigned-tasks]	显示本人是直接处理人的任务，包含多人指派中的本人。空状态列自动收纳，可手动折叠和展开。
+157	157-my-created-tasks.png	已对应	首页 → 我的任务 → 我创建的	my created tasks [157-my-created-tasks]	按本人创建及所选空间筛选。空状态和折叠状态可在看板中展开。
+158	158-my-task-statistics.png	已实测	首页 → 我的任务 → 统计	my task statistics [158-my-task-statistics]	统计沿用个人任务范围、空间及任务筛选。走势按实际记录的完成日期计算，缺少完成时间的旧任务不计入趋势。 0.2.235 Windows 实测范围同口径、空间筛选、五项指标和可键盘滚动的 30 天数据表。
+159	159-my-task-statistics-breakdown.png	已实测	首页 → 我的任务 → 统计	my task statistics breakdown [159-my-task-statistics-breakdown]	0.2.141 提供状态、完成情况、逾期风险及优先级分布，选择分项查看实际任务。 0.2.235 Windows 实测分项数量和占比、逾期明细、任务详情跳转及 1060×720 分栏。
+160	160-my-task-statistics-assignees.png	已实测	首页 → 我的任务 → 统计	my task statistics assignees [160-my-task-statistics-assignees]	按可见处理人身份统计，同名对象分列，隐藏指派以匿名分项汇总。可打开下钻、逾期和七天内到期任务。 0.2.235 Windows 实测处理人明细、近期到期列表以及英文统计和数据表。
+161	161-layout-options.png	已对应	主导航底部 → 布局选项	layout options [161-layout-options]	两个布局均可预览，切换保持正在使用的页面。 0.2.237 Windows 在统计页打开布局选项，核对两种预览及任务优先的当前标记。
+162	162-conversation-first-nav.png	已对应	主导航 → 工作	conversation first nav [162-conversation-first-nav]	对话优先把对话入口移到首位，当前工作页和统计范围保持。 0.2.237 Windows 验证切换后主导航顺序、工作侧栏标题、保留统计和重启记忆。
+163	163-conversation-first.png	已对应	主导航 → 对话 → 最近	conversation first [163-conversation-first]	最近列表显示实际摘要、更新时间及运行状态。切换目录时保留正在查看的会话。 0.2.237 Windows 用三条团队会话实测最近顺序、摘要、失败状态、时间和打开对应会话。
+164	164-conversation-slack-mode.png	已对应	主导航 → 对话 → 成员与私信或频道	conversation slack mode [164-conversation-slack-mode]	成员纯文本私信支持分页、已读、置顶及隐藏。组织内可创建私密多人频道、管理成员、发送消息及标为已读；Slack 平台联调见外部集成。
+165	165-conversation-multisession.png	已对应	主导航 → 对话 → 多会话模式	对话列表 [165-conversation-multisession]	按 Agent 分组并可折叠，选择后继续该会话。目录模式按账号保存，切换时当前会话继续打开。 0.2.237 Windows 实测当前会话分组重显、其它分组合拢、同会话草稿保留、920×640 下键盘切换和重启记忆。
+166	166-assistant-settings-panel.png	部分对应	小助手会话 → 顶部小助手设置 → 触发器与消息	assistant settings panel [166-assistant-settings-panel]	0.2.151 包实测小助手专用工作目录，0.2.153 包实测知识库及运行端引用，0.2.154 包实测专属触发器与自动化。0.2.157 Windows 包实测 Slack 私信绑定、签名收件、等待本机执行、只读续聊、线程回复、私有记录和解绑。证据 output/playwright/slack-assistant-0.2.157/166-slack-assistant-bound-compact.png。真实 Slack 与 Codex 联调见 integration-verification.md。
+167	167-chat-attachment-menu.png	已对应	会话 → 添加附件 → 本地文件	chat attachment menu [167-chat-attachment-menu]	同一系统选择器可选择图片和 UTF-8 文本。验证后添加附件及正文。
+168	168-chat-document-picker.png	已实测	会话 → 添加附件 → 从文档库选择	选择文档 [168-chat-document-picker]	可见空间与个人库有明确入口，可按文档名或目录路径搜索。 0.2.232 Windows 从会话附件菜单实测打开、搜索聚焦、按库名和目录定位、取消返回原草稿。
+169	169-chat-document-tree.png	已实测	会话 → 添加附件 → 从文档库选择	chat document tree [169-chat-document-tree]	可按树多选真实文件，提交时重新检查访问权限并读取勾选时的版本，失败保留选择。 0.2.232 Windows 实测键盘勾选、跨搜索核对与移除、超长及权限变化失败恢复、按勾选时版本复制正文，以及 840×560 窗口。
+170	170-integration-jira.png	部分对应	设置 → 外部应用集成 → Jira Cloud → 管理 Jira 账号或预览导入	Jira 详情 [170-integration-jira]	0.2.158 Windows 包实测从外部集成打开 Jira 并在账号绑定与导入之间往返。导入预览按已验证账号 ID 匹配本人，确认后可保留处理人。证据 output/playwright/jira-personal-0.2.158/170-jira-integration-management-entry.png 与 170-jira-import-assignee-preview.png。真实项目权限待联调，持续同步和组织共享站点绑定仍待实现。
+171	171-jira-bind-dialog.png	部分对应	设置 → 第三方账号绑定或外部应用集成 → Jira Cloud → 绑定 Jira Cloud	jira bind dialog [171-jira-bind-dialog]	0.2.158 Windows 包从个人绑定页实测凭据表单初始焦点、令牌遮罩、鉴权失败及验证成功。证据 output/playwright/jira-personal-0.2.158/92-jira-rejected.png。私有化和带范围令牌待实现。
+172	172-agent-variant-create.png	已对应	空间 → Agents → 打开原 Agent → 创建分身	创建分身 [172-agent-variant-create]	0.2.16 支持在创建时编辑分身名称并打开同空间的分身详情。
+173	173-agent-variant-detail.png	已实测主体	空间 → Agents → 创建分身 → 目标空间 → 分身详情	目标空间、分身来源与创建反馈	0.2.190 Windows 实测跨空间创建、编辑名称、选择目标、显示成功回执与后退。来源名称按访问权限投影。同空间克隆及 0.2.189 服务兼容路径均通过。output/playwright/agent-variant-cross-space-0.2.190/
+174	174-agent-variant-inheritance.png	已实测	空间 → Agents → 打开分身 → 指令或技能等设置	分身指令继承、覆盖与恢复	0.2.193 Windows 实测继承翻译开关和运行所用译文。服务回归核对覆盖与恢复。真实模型翻译质量待联调。output/playwright/instruction-translation-0.2.193/05-variant-inherits-980.png
+175	175-team-collection-create.png	已对应	文档库 → 我的文档 → 团队文档 → 新建文档集；或空间文档集 → 新建文档集	team collection create [175-team-collection-create]	0.2.242 Windows 实测个人库直接创建、可写空间选择、64 字名称限制、取消回焦、前进后退，以及新文档和文档集的服务回读。
+176	176-team-collection-empty.png	已实测	首页 → 空间 → 文档库 → 我的文档或空间文档集	文档库主区目录	0.2.186 Windows 验证个人列表的名称、更新人、更新时间及点击打开。空间文档集可切换并进入所选目录。output/playwright/document-directory-0.2.186/176-personal-directory.png
+177	177-team-document.png	已对应	首页 → 空间 → 文档库 → 文档集 → 文档	team document [177-team-document]	可打开文档与定位集合或父文档，空间可写成员可保存变更。 0.2.236 Windows 逐级打开团队空间、文档集、父文档和子文档。点击空间路径返回空间根目录，点击文档集路径打开其目录。
+178	178-team-document-history.png	已对应	首页 → 空间 → 文档库 → 文档 → 版本	team document history [178-team-document-history]	并排预览并显示当前版本、时间和署名，可恢复旧版本。 0.2.236 Windows 实测延迟响应不会覆盖已选预览、预览失败重试、多人并发恢复、重载后保留选择，以及新增版本的正文与作者回读。
+179	179-team-document-menu.png	已对应	首页 → 空间 → 文档库 → 更多操作	文档菜单 [179-team-document-menu]	提供任务关联、重命名、复制链接、移动、下载、版本、页宽和删除。0.2.145 链接可从应用搜索、正文和桌面入口打开，按当前权限解析。 0.2.236 Windows 对照操作菜单，键盘打开页面宽度并应用宽页面。从更多操作打开版本历史，关闭后焦点返回更多操作。
+180	180-document-search-results.png	已对应	文档库 → 搜索文档，或全局搜索 → 在文档中搜索	文档搜索结果 [180-document-search-results]	标题和正文支持兼容宽度与等价组合字符匹配，高亮保留原文。结果显示有权限的库、集合和路径，可打开原位置。 0.2.236 Windows 从文档库和全局搜索验证标题、当前版本正文、路径、高亮、键盘打开及跨库跳转。另一成员的私有文档未出现在结果中。
+181	181-agent-variant-override.png	已对应	打开分身 → 指令 → 保存指令	指令覆盖 [181-agent-variant-override]	0.2.16 Windows 验证显示已覆盖，原 Agent 指令保持原值。
+182	182-agent-variant-restore.png	已对应	打开分身 → 指令 → 恢复继承	恢复继承 [182-agent-variant-restore]	0.2.16 Windows 验证在指令区回到原 Agent 指令，状态回到继承中。
+183	183-agent-variant-restored-reopen.png	已对应	重新打开分身 → 指令	复查继承 [183-agent-variant-restored-reopen]	0.2.16 Windows 验证关闭与重新打开后仍显示已恢复的指令。
+184	184-triage-snooze-menu.png	已实测	首页 → 空间 → 分拣台 → 待分拣任务 → 稍后处理	分拣稍后时间 [184-triage-snooze-menu]	0.2.66 菜单显示预设和实际本地时间，可输入短语或打开日期与时间选择。 0.2.233 Windows 实测中英文时间短语和自定义日期，发生并发更新时可原位刷新并保留时间，需确认后再提交。
+185	185-triage-snoozed.png	已实测	首页 → 空间 → 分拣台 → 设为稍后	稍后处理 [185-triage-snoozed]	默认列表收起暂缓项，到期自动恢复并同步待处理计数。页面回到前台时立即重算。 0.2.233 Windows 实测暂缓后默认隐藏，实际到期后队列计数更新。 0.2.234 Windows 核对暂缓时隐藏零数角标，离开队列后到期仍恢复侧栏计数。
+186	186-triage-accept-form.png	已实测	首页 → 空间 → 分拣台 → 待分拣任务 → 接受	接受任务 [186-triage-accept-form]	评论、任务属性和订阅选择在一个表单保存。 0.2.187 Windows 从对话框接受并回读状态迁移。output/playwright/triage-detail-0.2.187/02-accept-dialog.png
+187	187-triage-reject-form.png	已实测	首页 → 空间 → 分拣台 → 待分拣任务 → 拒绝	拒绝任务 [187-triage-reject-form]	0.2.66 拒绝原因和自己的订阅设置同事务生效。 0.2.187 Windows 输入退回原因并确认，服务回读拒绝状态和原因。output/playwright/triage-detail-0.2.187/04-reject-dialog.png
+188	188-triage-duplicate-picker.png	已实测	首页 → 空间 → 分拣台 → 待分拣任务 → 标记重复	选择原任务 [188-triage-duplicate-picker]	0.2.147 输入原任务名称或编号，候选显示实时状态，按 Enter 选择后单独确认。 0.2.187 Windows 搜索并选中原任务后确认，服务回读重复任务引用。output/playwright/triage-detail-0.2.187/05b-duplicate.png
+189	189-triage-filter.png	已实测	首页 → 空间 → 分拣台 → 筛选 → 订阅者	分拣筛选	0.2.147 类别菜单可进入订阅者选项，搜索并多选有权在当前空间显示的成员。本人可一同匹配，筛选值按账号和空间保存。参考图只展示类别菜单。 0.2.233 Windows 实测进入订阅者筛选、搜索空间成员、筛选和清除。
+190	190-triage-display-options.png	已实测	首页 → 空间 → 分拣台 → 显示选项	分拣显示 [190-triage-display-options]	0.2.66 切换排序、显示稍后、任务 ID 和截止日期。 0.2.233 Windows 实测按创建时间从早到晚、关闭任务编号并显示截止日期。
+191	191-triage-show-snoozed.png	已实测	首页 → 空间 → 分拣台 → 显示选项 → 显示稍后处理	显示暂缓任务 [191-triage-show-snoozed]	0.2.66 暂缓项显示真实恢复时间。显示开关按账户和空间保留。 0.2.233 Windows 开启显示稍后处理，核对列表显示与实际存储的暂缓截止时间。 0.2.234 Windows 核对 1060×720 分栏下到期时间及任务名完整显示。
+192	192-triage-unsnooze-menu.png	已实测	首页 → 空间 → 分拣台 → 已稍后任务 → 稍后处理	重设或取消稍后 [192-triage-unsnooze-menu]	0.2.66 已稍后任务使用同菜单重设，也可立即恢复。 0.2.233 Windows 实测打开重设菜单、取消自定义返回焦点、冲突后恢复重设和取消暂缓。 0.2.234 Windows 核对取消暂缓后空间和收藏入口计数一同恢复。
+193	193-create-task-type.png	已对应	空间设置 → 任务类型与状态 → 添加任务类型	新增任务类型 [193-create-task-type]	0.2.148 桌面复验名称、描述、Git 提交类型和外观写入。
+194	194-task-type-icon-picker.png	已对应	空间设置 → 任务类型 → 选择任务类型图标	图标选择器 [194-task-type-icon-picker]	0.2.148 桌面复验图标搜索、表情、PNG 预览及背景色。
+195	195-task-type-created.png	已对应	空间设置 → 任务类型与状态	任务类型列表 [195-task-type-created]	0.2.148 新建后返回列表，鼠标拖动和键盘排序均持久化。列表支持设默认、启停及从推荐添加。
+196	196-task-type-detail.png	已对应	任务类型列表 → 编辑 → 基本信息	任务类型详情 [196-task-type-detail]	0.2.148 桌面复验基本信息、字段、状态三个入口。
+197	197-task-type-field-picker.png	已对应	任务类型详情 → 自定义字段 → 添加自定义字段	字段搜索 [197-task-type-field-picker]	0.2.148 复验现有字段搜索、无匹配提示及创建入口。
+198	198-create-custom-field.png	已对应	任务类型详情 → 添加自定义字段 → 创建自定义字段	创建字段 [198-create-custom-field]	0.2.148 复验新建字段及一次提交关联当前类型。
+199	199-custom-field-types.png	已对应	创建自定义字段 → 字段类型	字段类型下拉 [199-custom-field-types]	0.2.148 桌面复验 ReUI 下拉显示九种字段类型，单选切换后显示其选项设置。
+200	200-custom-field-select.png	已对应	创建自定义字段 → 字段类型 → 单选	单选选项配置 [200-custom-field-select]	0.2.148 在 740×570 窗口复验选项名称、颜色、默认值及保存。
+201	201-custom-field-attached.png	已对应	空间设置 → 任务类型与状态 → 任务类型 → 编辑 → 自定义字段	已关联字段 [201-custom-field-attached]	0.2.148 复验创建后回到字段页、键盘改序、取消以及保存后重开。
+202	202-task-type-add-status.png	已对应	任务类型详情 → 状态 → 添加状态	类型状态范围 [202-task-type-add-status]	0.2.148 添加状态在单独弹窗确认。支持全部或指定状态范围。
+203	203-task-type-status-picker.png	已对应	添加状态 → 选择状态	可选状态搜索 [203-task-type-status-picker]	0.2.148 复验 ReUI 分组搜索，已包含的状态禁用，可直接转入新建状态。
+204	204-task-type-status-added.png	已对应	任务类型详情 → 状态 → 保存类型	已关联状态 [204-task-type-status-added]	0.2.148 复验关联现有状态、原子新建并关联、同组拖拽排序和重启后读取。
+205	205-create-task-type-picker.png	已对应	空间 → 任务 → 新建任务 → 任务类型	任务类型搜索 [205-create-task-type-picker]	0.2.68 标题旁显示当前类型及图标，可搜索并切换。
+206	206-create-task-custom-field.png	已实测	新建任务 → 更多属性	选择任务属性	0.2.227 Windows 验证键盘新增估点，以及展开日期、文本和富文本时直接聚焦控件。关闭菜单或隐藏属性时焦点回到「更多属性」。
+207	207-create-task-field-values.png	已实测	新建任务 → 已显示的任务属性	填写字段值	0.2.68 验证默认值可覆盖或清除。0.2.227 Windows 验证收起后保留输入、隐藏的无效链接会重新展开以便修正，提交后服务回读所有填写的属性。
+208	208-task-custom-field-detail.png	已对应	空间 → 任务 → 任务详情 → 属性	内联字段编辑 [208-task-custom-field-detail]	0.2.68 点击字段值编辑、清除并保存，检查任务版本。
+209	209-task-custom-status-menu.png	已对应	空间 → 任务 → 任务详情 → 任务状态	状态选择与管理 [209-task-custom-status-menu]	0.2.68 状态按组、颜色和文字显示，可搜索，管理员可就地打开状态管理。
+210	210-global-field-library.png	已对应	设置 → 全局默认设置 → 自定义字段	组织字段库 [210-global-field-library]	0.2.69 支持创建字段及进入可见空间的任务类型列表。
+211	211-global-field-detail.png	已对应	全局自定义字段 → 展开字段	字段摘要 [211-global-field-detail]	0.2.69 查看内容、默认值、选项、实际创建者及可见使用位置，点击进入类型字段页。
+212	212-edit-custom-field.png	已对应	全局自定义字段 → 字段操作 → 编辑字段	编辑自定义字段 [212-edit-custom-field]	0.2.149 从字段操作编辑定义。ReUI 选项排序支持鼠标及键盘，重排后默认值和颜色保留。
+213	213-field-number-form.png	已对应	全局自定义字段 → 添加自定义字段 → 数字	数字默认值 [213-field-number-form]	0.2.149 桌面实测数字默认值 0 正常写入。
+214	214-field-boolean-form.png	已对应	全局自定义字段 → 添加自定义字段 → 是 / 否	布尔默认值 [214-field-boolean-form]	0.2.149 桌面实测明确选择「否」按布尔值保存。
+215	215-field-date-form.png	已对应	全局自定义字段 → 添加自定义字段 → 日期	日期默认值 [215-field-date-form]	0.2.149 日期可直接输入，也可打开日历选择。
+216	216-field-date-picker.png	已对应	创建日期字段 → 字段默认值 → 日历	ReUI 日历 [216-field-date-picker]	0.2.149 在 740×570 窗口操作 ReUI 日历，切换月份、选日及写入后日期一致。
+217	217-field-member-form.png	已对应	全局自定义字段 → 添加自定义字段 → 成员	成员字段 [217-field-member-form]	0.2.149 新建成员字段默认可选成员、Agent 和小队。
+218	218-field-member-scope.png	已对应	创建成员字段 → 可选择对象	可选择对象范围 [218-field-member-scope]	0.2.149 支持全部、仅成员、仅 Agent 和仅小队。范围变化会保留兼容的默认值。
+219	219-field-member-default.png	已对应	创建成员字段 → 字段默认值	分组搜索默认对象 [219-field-member-default]	0.2.149 桌面实测分组候选和私有标记，团队测试验证无权限成员看不到私有默认值。
+220	220-field-url-form.png	已对应	全局自定义字段 → 添加自定义字段 → 链接	链接默认值 [220-field-url-form]	0.2.149 桌面验证 FTP 默认链接被拒绝，修改为 HTTPS 后可继续保存。
+221	221-field-richtext-form.png	已对应	全局自定义字段 → 添加自定义字段 → 多行文本	富文本默认值 [221-field-richtext-form]	0.2.149 实测 Markdown 结构可作为富文本默认值持久化。
+222	222-global-status-populated.png	已对应	设置 → 全局默认设置 → 任务状态	组织状态列表 [222-global-status-populated]	0.2.149 实测状态任务用量、组内鼠标和键盘排序，以及跨组拖放取消。
+223	223-create-status.png	已对应	设置 → 全局默认设置 → 任务状态 → 添加状态	create status [223-create-status]	0.2.149 从状态组创建，填名称、描述、色值，再关联到任务类型。
+224	224-status-localization.png	已对应	设置 → 全局默认设置 → 任务状态 → 添加状态 → 多语言名称	status localization [224-status-localization]	0.2.149 展开多语言名称并实测英文字段和简体中文字段同时保存。
+225	225-status-group-picker.png	已对应	设置 → 全局默认设置 → 任务状态 → 添加状态 → 状态组	status group picker [225-status-group-picker]	0.2.149 实测短窗口滚动后状态分组下拉可点击，菜单在视口内，可选择重复并保存。
+226	226-automation-paused.png	已对应	空间 → Agent 自动化 → 列表启用开关	暂停与恢复 [226-automation-paused]	0.2.70 ReUI 表格显示创建者和触发方式，规则所有者可在原地暂停、恢复，行菜单可查看详情、编辑或打开删除确认。
+227	227-task-comment-thread.png	已实测	空间 → 任务 → 选择任务 → 动态或评论 → 添加附件	评论线程	0.2.225 Windows 实测英文评论以纯附件发布，核验打开和另存标题、真实上传下载与文件内容。
+228	228-task-comment-reply.png	已实测	空间 → 任务 → 选择任务 → 动态或评论 → 话题内回复	话题回复和表情回应	0.2.225 Windows 实测英文编辑器获焦、回复归属于所选评论、表情回应含数量。
+229	229-comment-menu.png	已实测	空间 → 任务 → 选择任务 → 动态或评论 → 更多操作	评论菜单、分享和创建子任务	0.2.225 Windows 实测编辑、向有权限成员分享、来源评论深链和从评论创建子任务。接收账号收件箱回读所选评论和留言。
+230	230-comment-resolved.png	已实测	空间 → 任务 → 选择任务 → 动态或评论 → 解决话题	解决和重新打开话题	0.2.225 Windows 实测评论并解决、摘要评论数、详情关闭和重新打开后的焦点，以及团队服务重载回读。
+231	231-resolved-topic-detail.png	已对应	空间 → 任务 → 选择任务 → 动态或评论 → 已解决话题	已解决讨论 [231-resolved-topic-detail]	0.2.50 开启话题详情、关闭返回摘要焦点、重新打开和深链定位回复已验证。
+232	232-triage-duplicate-result.png	已实测	首页 → 空间 → 任务 → 分拣台 → 标记重复	标记重复 [232-triage-duplicate-result]	0.2.246 Windows 按编号查找原任务，保存后从状态属性打开原任务并实测后退。
+233	233-triage-duplicate-activity.png	已实测	首页 → 空间 → 任务 → 分拣台 → 动态	triage duplicate activity [233-triage-duplicate-activity]	0.2.246 Windows 实测分拣决定和状态变化分别显示在动态中。
+234	234-triage-accept-custom-field.png	已实测	首页 → 空间 → 任务 → 分拣台 → 接受	triage accept custom field [234-triage-accept-custom-field]	0.2.246 Windows 实测设置自定义字段、评论与订阅，团队服务回读确认同次保存。
+235	235-triage-accepted-result.png	已实测	首页 → 空间 → 任务 → 分拣台 → 接受 → 动态	接受结果 [235-triage-accepted-result]	0.2.246 Windows 实测接受结果，保存的字段、评论和订阅经服务回读。
+236	236-triage-rejected-result.png	已实测	首页 → 空间 → 任务 → 分拣台 → 拒绝 → 动态	拒绝结果 [236-triage-rejected-result]	0.2.246 Windows 实测取消类结果、拒绝动态和评论定位。团队服务回读确认订阅。
+237	237-task-list-after-triage.png	已实测	首页 → 空间 → 任务 → 列表 → 按状态分组	分组任务列表 [237-task-list-after-triage]	0.2.246 Windows 实测从分拣切回分组任务列表并重新打开已处理任务。原有分组折叠、批量和层级对应见功能核查。
+238	238-create-relation-type.png	已实测	设置 → 全局默认设置 → 任务关联类型 → 新建关联类型	新建关联类型 [238-create-relation-type]	0.2.248 Windows 实测填写名称与双向描述并保存，已有空间回读同一共享类型。
+239	239-relation-type-created.png	已实测	设置 → 全局默认设置 → 任务关联类型	relation type created [239-relation-type-created]	0.2.248 Windows 核对共享类型创建后的列表与内置锁定状态。编辑和删除操作见既有桌面验收记录。
+240	240-create-label-group.png	已实测	设置 → 全局默认设置 → 任务标签 → 新建分组	新建标签分组 [240-create-label-group]	0.2.247 Windows 实测名称焦点、描述、色板、单选设置及同步到两个已有空间。
+241	241-create-label.png	已实测	设置 → 全局默认设置 → 任务标签 → 新建标签	新建标签 [241-create-label]	0.2.247 Windows 实测创建带描述的组织标签、选择分组和同步。已有空间回读相同标签标识。
+242	242-label-group-populated.png	已实测	设置 → 全局默认设置 → 任务标签 → 展开分组	label group populated [242-label-group-populated]	0.2.247 Windows 实测分组展开与收起，任务使用后组织表格显示用量和最后应用时间。
+243	243-task-label-group-picker.png	已实测	空间 → 任务 → 任务详情 → 标签	选择标签分组 [243-task-label-group-picker]	0.2.247 Windows 实测描述搜索、进入分组、返回保留搜索及焦点，并用 Enter 重新进入。
+244	244-task-label-applied.png	已实测	空间 → 任务 → 任务详情 → 标签	task label applied [244-task-label-applied]	0.2.247 Windows 实测单选替换、单组清除、多选独立切换和详情回显。服务重载核对标签及子任务归属。
+245	245-custom-relation-picker.png	已实测	空间 → 任务 → 任务详情 → 关联任务 → 添加关联	选择自定义关联 [245-custom-relation-picker]	0.2.248 Windows 实测按源空间选择描述。保存时并发修改会阻止写入，保留查询并要求重新选择。
+246	246-custom-relation-outgoing.png	已实测	空间 → 任务 → 任务详情 → 关联任务	custom relation outgoing [246-custom-relation-outgoing]	0.2.248 Windows 实测源任务显示链出描述和目标任务信息，可打开另一空间的目标任务。
+247	247-custom-relation-incoming.png	已实测	空间 → 任务 → 对方任务详情 → 关联任务	custom relation incoming [247-custom-relation-incoming]	0.2.248 Windows 实测目标显示源空间的链入描述，可打开源任务并从目标侧移除指定关联。
+248	248-integration-github.png	待真实部署验证	设置 → 外部应用集成 → GitHub	GitHub 详情 [248-integration-github]	组织绑定、个人授权、同步链路与回链状态均有入口。真实 App 权限、处理人变化和署名待联调。
+249	249-github-pr-commit-link.png	待真实部署验证	设置 → 外部应用集成 → GitHub → 通过任务编号关联	github pr commit link [249-github-pr-commit-link]	Webhook 配置、任务编号示例、PR 和提交关联及回链开关可用。实际公网投递和评论待联调。
+250	250-github-backlinks-branch.png	已实现	设置 → 外部应用集成 → GitHub	github backlinks branch [250-github-backlinks-branch]	回链配置与分支格式可用。真实评论见联调表。
+251	251-github-branch-formats.png	已实现	设置 → 外部应用集成 → GitHub → 分支格式	github branch formats [251-github-branch-formats]	0.2.55 原生 IPC 验证九种选项和保存后复制结果，剪贴板接口使用隔离测试替身。
+252	252-integration-tapd.png	已实现，待联调	设置 → 外部应用集成 → TAPD	实例绑定、持续同步、需求与缺陷导入	0.2.171 Windows 实测未绑定、两类凭据、项目与空间选择、历史导入、同步方向与返回导航。验证 1442、980 和 850 像素宽度。
+253	253-integration-zentao.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration zentao [253-integration-zentao]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+254	254-integration-bugly.png	已实现，待联调	设置 → 外部应用集成 → Bugly	integration bugly [254-integration-bugly]	0.2.164 Windows 便携版和回环 HTTP 验证截图的六项操作、返回目录、记录跳转、两级映射、重复提单、签名回写与失败重试。截图见 output/playwright/bugly-0.2.164/。公网投递及真实接口权限见联调表。
+255	255-integration-linear.png	部分对应	设置 → 外部应用集成 → Linear	integration linear [255-integration-linear]	可查找来源项目、选择目标空间、预览并确认一次性导入。账号绑定和持续同步待实现，API 的真实工作区权限待联调。
+256	256-integration-yunxiao.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration yunxiao [256-integration-yunxiao]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+257	257-integration-teambition.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration teambition [257-integration-teambition]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+258	258-integration-pingcode.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration pingcode [258-integration-pingcode]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+259	259-integration-ones.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration ones [259-integration-ones]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+260	260-integration-trello.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration trello [260-integration-trello]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+261	261-integration-asana.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration asana [261-integration-asana]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+262	262-integration-clickup.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration clickup [262-integration-clickup]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+263	263-integration-jihu-gitlab.png	已实现，待联调	设置 → 外部应用集成 → 极狐 GitLab.cn	integration jihu gitlab [263-integration-jihu-gitlab]	0.2.165 Windows 从目录进入专页，实测组织与个人绑定、项目与空间同步、公开及私有 Issue 回链、返回保持目录筛选。真实极狐联调见联调表。
+264	264-integration-selfhosted-gitlab.png	部分对应	设置 → 外部应用集成 → GitLab 自部署版	integration selfhosted gitlab [264-integration-selfhosted-gitlab]	0.2.165 Windows 实测四项控件，截图见 output/playwright/gitlab-0.2.165/。内网访问走团队服务配置的 HTTP CONNECT，参考文档的桌面选择在线代理机器待实现。真实实例联调见联调表。
+265	265-integration-gitee.png	已实现，待联调	设置 → 外部应用集成 → Gitee	组织绑定、个人关联、Issue 同步和回链	0.2.168 Windows 实测专页与返回目录、独立个人关联、组织绑定、空间下拉及历史导入、私有和公开回链设置。正式 Gitee 环境见联调表。
+266	266-integration-gitcode.png	已实现，待联调	设置 → 外部应用集成 → GitCode（AtomGit）	组织绑定、个人关联、Issue 同步和回链	0.2.168 Windows 实测专页与返回目录、独立个人关联、组织绑定、空间下拉及历史导入、私有和公开回链设置。正式 GitCode 环境见联调表。
+267	267-integration-tencent-gongfeng.png	已实现，待联调	设置 → 外部应用集成 → 腾讯工蜂	组织绑定、个人关联、Issue 同步和回链	0.2.169 Windows 实测目录搜索与返回、独立个人关联、组织绑定、空间下拉、历史导入、回链设置及任务详情的提交和合并请求。正式工蜂环境见联调表。
+268	268-integrations-directory-middle.png	已对应	设置 → 管理 → 外部应用集成 → 任务导入	任务导入目录 [268-integrations-directory-middle]	0.2.72 按类别和搜索查找有实现的导入器，进入专页再返回时保留筛选。
+269	269-integration-azure-repos.png	已实现，待联调	设置 → 外部应用集成 → Azure Repos	组织应用绑定、独立个人账户、启用代码库、Boards 同步	0.2.170 Windows 实测目录进入和返回、先个人 Entra 授权再绑定组织、启用仓库、选择空间和工作项历史导入。真实环境见联调表。
+270	270-azure-boards-sync.png	已实现，待联调	设置 → 外部应用集成 → Azure Repos → 同步 Azure Boards 工作项或 Git PR 与提交关联	图 269 向下滚动后的同步、关联和回链设置	0.2.170 Windows 实测同页上下段、PR/提交及回链开关、任务详情显示已关联代码和作者。回环验证 Boards 工作项更新、写回和回链权限。
+271	271-integration-shortcut.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration shortcut [271-integration-shortcut]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+272	272-integration-zoho-bugtracker.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration zoho bugtracker [272-integration-zoho-bugtracker]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+273	273-integration-codeup.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration codeup [273-integration-codeup]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+274	274-integration-cnb.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration cnb [274-integration-cnb]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+275	275-integrations-git-directory.png	已对应	设置 → 管理 → 外部应用集成 → 代码仓库	Git 集成目录 [275-integrations-git-directory]	0.2.72 为现有 GitHub 任务同步、关联和只读 Agent 连接器提供统一入口。
+276	276-integration-bitbucket.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration bitbucket [276-integration-bitbucket]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+277	277-integration-codecommit.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration codecommit [277-integration-codecommit]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+278	278-integrations-collaboration-directory.png	已对应	设置 → 管理 → 外部应用集成 → 协作工具	协作工具目录 [278-integrations-collaboration-directory]	0.2.72 从协作目录打开 Notion 或 Slack 的配置，并可返回筛选结果。
+279	279-integration-feishu.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	飞书详情 [279-integration-feishu]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+280	280-feishu-assistant-agent.png	可用代表适配覆盖范围	全部设置 → 外部应用集成 → Slack	feishu assistant agent [280-feishu-assistant-agent]	Slack 代表适配包含工作区授权、个人账号、每个空间的任务助手和 Agent 绑定。0.2.157 Windows 包验证个人私信的授权状态、空间选择以及进入会话的路径。证据 output/playwright/slack-assistant-0.2.157/280-representative-slack-dm-setup.png。真实工作区、应用、频道与 Codex 联调见 integration-verification.md。
+281	281-integration-wecom.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration wecom [281-integration-wecom]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+282	282-integration-dingtalk.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	钉钉详情 [282-integration-dingtalk]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+283	283-integration-dingtalk-agents.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration dingtalk agents [283-integration-dingtalk-agents]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+284	284-integration-discord.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration discord [284-integration-discord]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+285	285-integration-wechat.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration wechat [285-integration-wechat]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+286	286-integration-qq.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration qq [286-integration-qq]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+287	287-integration-slack.png	部分对应	设置 → 外部应用集成 → 协作工具 → Slack	Slack 详情	0.2.118 显示工作区链接预览授权状态。任务更多操作可复制 Slack 任务链接，输入时可显示通用卡，发布后向有权限的发布者投递详情。真实 Slack 授权、输入框与投递待联调。
+288	288-integration-slack-agent.png	部分对应	设置 → 外部应用集成 → Slack → 绑定 Agent	绑定 Slack Agent	0.2.113 从 Slack 详情进入 Agent 绑定，配置与线程收件箱各有入口。真实 Slack 应用创建、事件验证、OAuth 与消息菜单待联调。
+289	289-integration-teams.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration teams [289-integration-teams]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+290	290-integration-telegram.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration telegram [290-integration-telegram]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+291	291-integration-lark.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration lark [291-integration-lark]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+292	292-integration-lark-agent.png	可用代表适配覆盖范围	设置 → 管理 → 外部应用集成	integration lark agent [292-integration-lark-agent]	入口已运行时截图证实（output/playwright/navigation/06-integrations.png）；此行具体弹窗/数据/交互未逐项实测；该第三方提供商未在当前连接器目录实现（源码仅列 GitHub），参考授权/绑定状态无对应实现
+293	293-iteration-started-tasks.png	已对应	首页 → 空间 → 任务 → 迭代 → 任务	任务 [293-iteration-started-tasks]	0.2.73 任务按状态分组并显示子任务及跨状态父任务入口。
+294	294-iteration-active-overview.png	已对应	首页 → 空间 → 任务 → 迭代 → 概览	进行中概览 [294-iteration-active-overview]	0.2.74 记录并显示真实日观察点和工作日参考计划，支持查阅原始数据。
+295	295-iteration-progress-label.png	已对应	首页 → 空间 → 任务 → 迭代 → 概览 → 标签	iteration progress label [295-iteration-progress-label]	0.2.73 标签分组显示当前任务范围及完成数，可点开对应任务。
+296	296-iteration-complete-dialog.png	已对应	首页 → 空间 → 任务 → 迭代 → 完成迭代	iteration complete dialog [296-iteration-complete-dialog]	0.2.73 对话框显示迭代和日期，有未完成任务时须选择去向。
+297	297-iteration-complete-destinations.png	已对应	首页 → 空间 → 任务 → 迭代 → 完成迭代 → 未完成任务去向	iteration complete destinations [297-iteration-complete-destinations]	0.2.73 ReUI 下拉框可选择待规划、已有计划迭代或新建。
+298	298-iteration-complete-selected.png	已对应	首页 → 空间 → 任务 → 迭代 → 完成迭代 → 确认	iteration complete selected [298-iteration-complete-selected]	0.2.73 选择有效去向后可提交，新目标与结转在同一事务写入。
+299	299-iteration-progress-priority.png	已对应	首页 → 空间 → 任务 → 迭代 → 概览 → 优先级	iteration progress priority [299-iteration-progress-priority]	0.2.73 按优先级显示实际进度，点开可查看匹配任务。
+300	300-iteration-progress-epic.png	已对应	首页 → 空间 → 任务 → 迭代 → 概览 → 专项	iteration progress epic [300-iteration-progress-epic]	0.2.73 按专项显示实际进度，点开可查看匹配任务。
+301	301-iteration-progress-space.png	已对应	首页 → 空间 → 任务 → 迭代 → 概览 → 空间	iteration progress space [301-iteration-progress-space]	0.2.73 按空间显示实际进度，点开可查看匹配任务。
+302	302-iteration-active-menu.png	已对应	首页 → 空间 → 任务 → 迭代 → 更多操作	iteration active menu [302-iteration-active-menu]	0.2.73 运行中的迭代可编辑、改日期、完成、收藏、复制链接和删除。
+303	303-iteration-edit.png	已对应	首页 → 空间 → 任务 → 迭代 → 更多操作 → 编辑迭代	iteration edit [303-iteration-edit]	0.2.73 迭代名称、说明和负责人可编辑。
+304	304-iteration-date-menu.png	已对应	首页 → 空间 → 任务 → 迭代 → 更多操作 → 更改迭代日期	iteration date menu [304-iteration-date-menu]	0.2.73 ReUI 子菜单可打开移动结束日期。
+305	305-iteration-end-date.png	已对应	首页 → 空间 → 任务 → 迭代 → 更多操作 → 更改迭代日期 → 移动结束日期	iteration end date [305-iteration-end-date]	0.2.73 ReUI 日历支持键盘、跳到今天和相邻计划压缩预览，以实际写入验证日期。
+306	306-task-multiple-selected.png	已对应	空间 → 任务 → 选择任务	批量选择任务	0.2.182 Windows 选中两条任务，验证选择数及状态更新后保留选中。output/playwright/task-bulk-0.2.182/306-selected.png
+307	307-task-bulk-actions.png	已对应	空间 → 任务 → 选择任务 → 批量操作	批量操作 [307-task-bulk-actions]	0.2.75 可搜索并执行指派、状态、优先级、专项、标签、迭代、跨空间移动和日期调整。
+308	308-task-bulk-status.png	已对应	空间 → 任务 → 选择任务	批量更改状态	0.2.182 Windows 在同一可搜索操作菜单选择共有状态，并回读两条任务。output/playwright/task-bulk-0.2.182/308-status-options.png
+309	309-task-bulk-label.png	已对应	空间 → 任务 → 选择任务	分组批量标签面板	0.2.182 Windows 从批量操作打开独立标签面板，显示分组和混合选中。output/playwright/task-bulk-0.2.182/309-label-options.png
+310	310-task-bulk-label-success.png	已对应	空间 → 任务 → 选择任务	批量标签结果提示	0.2.182 Windows 验证仅更新一条与两条的计数、保持面板与选择，并回读单选组标签替换。output/playwright/task-bulk-0.2.182/310-label-success.png
+311	311-task-bulk-label-result.png	已对应	空间 → 任务 → 选择任务	任务详情标签结果	0.2.182 Windows 从同批任务打开详情，核对变更标签与保留标签。output/playwright/task-bulk-0.2.182/311-task-label.png
+312	312-document-add-to-task.png	已实测主流程	空间 → 文档库 → 团队文档 → 更多操作 → 从文档创建任务	来源文档、手动创建、用 Agent 创建、任务属性、附件与连续创建	0.2.205 Windows 实测完整表单、连续创建、附件与 Agent 草稿审核。真实模型输出待联调。见 output/playwright/document-task-flow-0.2.205/01-312-task-form.png 和 04-312-agent-draft.png。
+313	313-document-created-task.png	已实测	从文档创建任务 → 文档库内任务详情 → 来源文档	保留文档目录、查看创建动态、打开来源、展开或关闭详情	0.2.205 Windows 实测创建后原位打开任务详情、窄窗口展开、来源跳转和焦点恢复。见 output/playwright/document-task-flow-0.2.205/02-313-task-in-document-library.png。
+314	314-document-tree-menu.png	已实测	空间 → 文档库 → 树节点菜单 → 添加到任务	文档树操作和关联任务	0.2.186 Windows 在另一文档仍有未保存草稿时从树菜单添加到同空间任务，实际关联与草稿保留均已验证。output/playwright/document-directory-0.2.186/314-tree-task-linked.png
+315	315-document-move-dialog.png	已实测	首页 → 空间 → 文档库 → 更多操作 → 移动到	选择目标文档库 [315-document-move-dialog]	0.2.245 Windows 实测目标文档库起始焦点、三步选址、跨空间迁移以及完整子树回读。
+316	316-document-child-create-menu.png	缺口	空间 → 文档库 → 选择父文档 → 更多操作 → 新建下级文档	document child create menu [316-document-child-create-menu]	0.2.2 以 CSV 下级文档流程实测
+317	317-document-child-spreadsheet.png	缺口	空间 → 文档库 → 新建下级文档 → CSV 表格	document child spreadsheet [317-document-child-spreadsheet]	0.2.2 桌面截图 317-child-table.png
+318	318-document-spreadsheet-populated.png	部分对应	空间 → 文档库 → 打开 CSV → 原位编辑单元格或添加一行	CSV 网格录入与添加行	0.2.152 便携版实测原位编辑、添加行、撤销、批量保存和保留冲突草稿。0.2.176 复查原图 316–320 后确认图 318 展示普通文本录入，公式与格式是另有的产品扩展。原有运行证据 output/playwright/document-sheet-0.2.152-final/318-edit-in-place.png、318-append-in-place.png 和 318-conflict-retained.png。
+319	319-document-spreadsheet-menu.png	已对应	空间 → 文档库 → 打开 CSV → 更多操作	document spreadsheet menu [319-document-spreadsheet-menu]	0.2.74 菜单提供添加到任务、重命名、复制链接、移动、下载和删除。
+320	320-document-spreadsheet-reopened.png	已对应	空间 → 文档库 → 重新打开 CSV	document spreadsheet reopened [320-document-spreadsheet-reopened]	0.2.74 新版本保存后离开并重新打开，显示更新后的单元格。
+321	321-document-forward-empty.png	已实测	空间 → 文档库 → 打开文档 → 转发	document forward empty [321-document-forward-empty]	0.2.243 Windows 实测成员选择框、搜索焦点、空名单与取消。
+322	322-document-forward-form.png	已实测	空间 → 文档库 → 打开文档 → 转发	document forward form [322-document-forward-form]	0.2.243 Windows 实测窄窗搜索、多选、留言、Ctrl+Enter 发送，收件人从收件箱打开原 CSV。
+323	323-task-forward-empty.png	已实测	空间 → 任务 → 打开任务 → 转发	task forward empty [323-task-forward-empty]	0.2.243 Windows 实测空名单、发件与收件跳转。权限撤销后阻止发送并保留留言。
+324	324-quick-reply-empty.png	已实测	空间 → 任务 → 评论 → 快捷回复	quick reply empty [324-quick-reply-empty]	0.2.243 Windows 实测评论发送按钮旁的空快捷回复菜单。
+325	325-quick-reply-create.png	已实测	空间 → 任务 → 评论 → 快捷回复 → 新建	quick reply create [325-quick-reply-create]	0.2.243 Windows 实测进入输入框和按 Enter 保存，原评论没有一起发送。
+326	326-quick-reply-saved.png	已实测	空间 → 任务 → 评论 → 快捷回复	quick reply saved [326-quick-reply-saved]	0.2.243 Windows 实测保存后立即可插入并可在重启后读取。
+327	327-quick-reply-management.png	已实测	空间 → 任务 → 评论 → 快捷回复 → 管理	quick reply management [327-quick-reply-management]	0.2.243 Windows 实测移动按钮重排、编辑、删除、关闭回焦及重启后顺序。
+328	328-quick-reply-posted.png	已实测	空间 → 任务 → 评论 → 快捷回复 → 发表评论	quick reply posted [328-quick-reply-posted]	0.2.243 Windows 实测选中短语后回到对应编辑器并保留已有草稿。服务回读评论与话题回复。
+329	329-document-second-version.png	已对应	空间 → 文档库 → 打开文档	文档历史 [329-document-second-version]	0.2.75 保存新修订后正文可直接打开。
+330	330-document-history-two-versions.png	已对应	空间 → 文档库 → 打开文档 → 版本	document history two versions [330-document-history-two-versions]	0.2.75 历史侧面板展示版本、时间、作者和当前版本。
+331	331-document-history-v1.png	已对应	空间 → 文档库 → 打开文档 → 版本 → 选择旧版本	document history v1 [331-document-history-v1]	0.2.75 可选择旧版本并预览当时的内容。
+332	332-document-restored-v3.png	已对应	空间 → 文档库 → 打开文档 → 版本 → 恢复	document restored v3 [332-document-restored-v3]	0.2.75 恢复为新版本后留在历史面板，并选中新修订。
+333	333-document-restored-editor.png	已对应	空间 → 文档库 → 打开文档 → 关闭历史	恢复结果 [333-document-restored-editor]	0.2.75 回到更新后的正文，键盘焦点回到版本按钮。
+334	334-document-upload-menu.png	已实测	空间 → 文档库 → 父节点「+」→ 上传和导入	document upload menu [334-document-upload-menu]	0.2.245 Windows 实测 ReUI 上传子菜单、单文件预览和目录预览。取消时无写入。
+335	335-document-uploaded-tree.png	已实测	空间 → 文档库 → 父节点 → 已导入的子文档	document uploaded tree [335-document-uploaded-tree]	0.2.245 Windows 实测导入后保留当前文档和草稿，目录可打开新增项。无效 UTF-8 时整组无写入。
+336	336-document-text-preview.png	已实测	空间 → 文档库 → 打开 TXT	document text preview [336-document-text-preview]	0.2.245 Windows 实测 UTF-8、原样换行、符号以及返回父文档。
+337	337-document-text-menu.png	已实测	空间 → 文档库 → 打开 TXT → 更多操作	document text menu [337-document-text-menu]	0.2.245 Windows 核对菜单入口，实测链接经原生 IPC 复制、下载原文及移动流程。
+338	338-triage-reject-reason.png	已实测	首页 → 空间 → 任务 → 分拣台 → 拒绝	triage reject reason [338-triage-reject-reason]	0.2.246 Windows 实测理由输入框初始焦点、填写理由及订阅结果。
+339	339-triage-reject-reason-result.png	已实测	首页 → 空间 → 任务 → 分拣台 → 拒绝结果	triage reject reason result [339-triage-reject-reason-result]	0.2.246 Windows 实测自动定位理由评论、重复跳转、回复和重开可用。删除评论后隐藏入口，服务重载验证评论关系。
+340	340-crew-two-agents.png	已对应	空间 → Agents → 小队 → 成员	成员 [340-crew-two-agents]	0.2.14 Windows 验证按名称筛选，并确认列表区分队长、Agent 和空间成员。
+341	341-crew-instructions.png	已实测	空间 → Agents → 小队详情 → 小队指令	小队指令与用量提示	0.2.191 Windows 实测 8,000 字符上限、当前正文 Token 估算、两种编辑方式同步及保存回读。output/playwright/instruction-tokens-0.2.191/05-crew-inline-saved.png
+342	342-crew-task-picker.png	已对应	小队详情 → 创建或指派任务	小队任务选择 [342-crew-task-picker]	0.2.13 实测标题、编号和任务链接选取，限制同空间，检查 740×570 边界。
+343	343-crew-task-create.png	已对应	小队详情 → 创建或指派任务 → 新建任务	小队新建任务 [343-crew-task-create]	0.2.13 复用完整任务表单，验证预填小队、创建不执行及明确创建并执行。
+344	344-crew-task-started.png	已对应	小队详情 → 创建或指派任务 → 指派并执行	启动小队任务 [344-crew-task-started]	0.2.13 实测队长执行、任务持久化和并排会话。
+345	345-crew-handoff-completed.png	已对应	任务 → 小队指派并执行 → 打开任务会话	小队交接 [345-crew-handoff-completed]	0.2.15 Windows 使用 Codex 替身在同一任务会话验证队长请求、队友回复和队长汇总，重启后可复查。
+346	346-crew-conversation-status-menu.png	已对应	打开小队会话 → 会话工作状态	会话工作状态 [346-crew-conversation-status-menu]	0.2.13 Windows 复验小队执行结束后可更改工作状态。
+347	347-crew-conversation-marked-complete.png	已对应	打开小队会话 → 会话工作状态 → 标记为已完成	协作对话 [347-crew-conversation-marked-complete]	0.2.13 桌面验证完成标记持久化，并保持原任务关联。
+348	348-view-label-filter-unsaved.png	已实测	空间 → 任务 → 视图 → 筛选 → 标签	view label filter unsaved [348-view-label-filter-unsaved]	0.2.244 Windows 实测已应用标签、未保存提示和任务即时筛选。保存前服务上的筛选保持原值。
+349	349-view-filter-save-options.png	已实测	空间 → 任务 → 视图 → 保存视图选项	view filter save options [349-view-filter-save-options]	0.2.244 Windows 核对新建与保存到当前视图的入口，实测保存后服务修订和标签更新。
+350	350-view-filter-reopened.png	已实测	空间 → 任务 → 视图 → 已保存视图	view filter reopened [350-view-filter-reopened]	0.2.244 Windows 实测从目录重开，已保存的标签范围正确恢复。
+351	351-view-edit-saved-filter.png	已实测	空间 → 任务 → 视图 → 保存到此视图	view edit saved filter [351-view-edit-saved-filter]	0.2.244 Windows 实测内联编辑、并发冲突后主动刷新并保留草稿，以及恢复最新设置。
+352	352-view-visibility-options.png	已实测	空间 → 任务 → 视图 → 编辑 → 可见性	view visibility options [352-view-visibility-options]	0.2.244 Windows 实测窄窗 ReUI 选择方式。并发时另存私有视图，服务回读核对与共享原件的访问范围。
+353	353-boolean-field-bind-type.png	已对应	设置 → 全局默认设置 → 自定义字段 → 创建并添加到任务类型	boolean field bind type [353-boolean-field-bind-type]	0.2.77 可搜索空间或任务类型，多选后批量绑定。
+354	354-boolean-field-created.png	已对应	设置 → 全局默认设置 → 自定义字段	boolean field created [354-boolean-field-created]	0.2.77 字段库显示字段类型和已绑定的可见任务类型。
+355	355-task-boolean-field-more.png	已对应	空间 → 任务 → 打开任务 → 更多属性	task boolean field more [355-task-boolean-field-more]	0.2.77 列出尚未填写且已启用的任务字段，选择后打开编辑。
+356	356-task-boolean-options.png	已对应	空间 → 任务 → 更多属性 → 布尔字段	task boolean options [356-task-boolean-options]	0.2.77 ReUI 单选菜单提供是、否、未设置。
+357	357-task-boolean-yes.png	已对应	空间 → 任务 → 属性 → 布尔字段 → 是	task boolean yes [357-task-boolean-yes]	0.2.77 选择值后按任务版本直接保存，属性区显示当前值。
+358	358-task-boolean-reopened.png	已对应	空间 → 任务 → 重新打开任务	task boolean reopened [358-task-boolean-reopened]	0.2.77 重开后展示此前保存的布尔值。
+359	359-automation-trigger-task.png	已对应	空间 → 分拣台 → 打开任务 → 标记为重复	标记任务重复并关联已有任务	0.2.78 本机团队服务验证实际重复状态、取消状态回退和规则排队。
+360	360-automation-no-event-run.png	已对应	空间 → Agent 自动化 → 规则详情 → 运行记录	一次状态变更后检查触发结果	0.2.78 详情展示真实待调度数量，重复匹配只计一次。
+361	361-automation-paused-after-test.png	已对应	空间 → Agent 自动化 → 规则详情 → 顶部规则开关	暂停整条规则，查看各触发器的设置	0.2.78 规则暂停保留各个触发器的启用状态。
+362	362-automation-status-mismatch.png	已对应	空间 → Agent 自动化 → 规则详情 → 编辑 → 任务状态变更	显示目标状态名称并保存精确 ID	0.2.78 服务按实际变更后的状态 ID 匹配。详情和编辑器展示空间的状态名称。
+363	363-automation-retest-no-run.png	已对应	空间 → Agent 自动化 → 规则详情 → 触发器和运行记录	再次检查触发与运行结果	0.2.78 真正匹配时事件入队，可在机器恢复后单次领取。
+364	364-automation-retest-paused.png	已对应	空间 → Agent 自动化 → 规则详情 → 顶部规则开关和触发器	独立暂停触发器并保留其余匹配	0.2.78 本机服务和桌面验证规则暂停、恢复，以及单个触发器的独立状态。
+365	365-epic-status-options.png	已对应	首页 → 空间 → 任务 → 专项 → 概览 → 状态	选择五种专项状态之一	0.2.79 使用 ReUI 状态选择器，版本变动时拒绝旧更新。
+366	366-epic-completed-overview.png	已对应	首页 → 空间 → 任务 → 专项 → 概览	查看已完成专项、标签、关联任务及其进度	0.2.79 专项完成状态与任务进度分别显示，概览包含标签和任务快捷入口。
+367	367-epic-completed-menu.png	已对应	首页 → 空间 → 任务 → 专项 → 更多操作	复制链接或确认删除专项	0.2.79 搜索与系统路径使用同一链接，删除后保留关联任务。
+368	368-epic-completed-list.png	已对应	首页 → 空间 → 任务 → 专项列表	查看已完成专项和负责人、进度、创建日期	0.2.79 专项使用 ReUI 表格，从名称或行菜单打开详情。
+369	369-epic-add-space-picker.png	已对应	首页 → 空间 → 任务 → 专项 → 概览 → 添加空间	搜索并关联有写权限的空间	0.2.79 概览提供按名称或标识搜索，关联后可添加目标空间的任务。
+370	370-skill-runtime-import.png	部分对应	空间 → 技能 → 添加技能 → 从 Runtime 导入	浏览本机 Codex 技能并确认导入	0.2.78 支持搜索、分批勾选、预览和保存。已用实际 Codex 验证代表来源。
+371	371-skill-runtime-selector.png	部分对应	空间 → 技能 → 添加技能 → 从 Runtime 导入 → 技能来源	从本机四个 Runtime 的技能目录复制	0.2.167 Windows 实测 Codex、GitHub Copilot、Pi 与 Antigravity 的来源切换、包预览及保存。旧 Codex 技能查询保留。
+372	372-skill-runtime-empty.png	部分对应	空间 → 技能 → 添加技能 → 从 Runtime 导入	无 Codex 技能或搜索结果时禁用预览	0.2.77 实际 Codex 验证无搜索结果和未选择时的禁用状态。Pi 仍待适配。
+373	373-skill-url-import.png	已对应	空间 → 技能 → 添加技能 → 通过 URL 导入	预览公开技能并保存到空间	0.2.77 Windows 便携版通过真实 HTTPS 验证 Skills.sh 公开技能预览和保存。
+374	374-skill-upload-dialog.png	已实测本机和共享上传	空间 → 技能 → 添加技能 → 上传技能文件 → 保存至 → 空间共享技能；空间 → Agents → 技能 → 保存共享技能绑定	选择文件或文件夹、预览、上传至团队或本机	0.2.197 Windows 实测共享包、普通成员预览、Agent 绑定和会话读取辅助文件。0.2.196 实测本机混合批次、取消和限制。output/playwright/shared-skill-package-0.2.197/
+375	375-status-example-create.png	已对应	设置 → 全局默认设置 → 任务状态 → 添加状态	创建组织状态	0.2.80 支持名称、翻译、描述、颜色与分组。
+376	376-status-example-created.png	已对应	设置 → 任务状态 → 创建后添加到任务类型	搜索空间和类型，可暂不添加	0.2.80 跳过绑定保留状态，之后可从状态行菜单打开。
+377	377-status-bind-example-type.png	已对应	设置 → 任务状态 → 添加到任务类型	勾选多个已授权空间的类型	0.2.80 批量确认检查权限、类型和绑定版本。
+378	378-status-bound-example-type.png	已对应	设置 → 任务状态 → 查看状态行	查看绑定结果和使用数量	0.2.80 只统计可见空间的数据并反馈实际绑定数量。
+379	379-status-example-menu.png	已对应	设置 → 任务状态 → 状态行操作	编辑、解除类型绑定、同步和移除状态	0.2.80 移除独立确认，使用中的状态会保留并提示。
+380	380-status-example-edit.png	已对应	设置 → 任务状态 → 编辑状态	保存名称、描述、颜色及默认折叠	0.2.80 使用版本保护编辑，绑定空间由管理员显式同步。
+381	381-example-task-status-picker.png	已对应	空间 → 任务 → 任务详情 → 状态	根据任务类型列出可用状态	0.2.80 状态列表应用当前类型范围。
+382	382-example-task-status-applied.png	已对应	空间 → 任务 → 任务详情 → 选择状态	保存已绑定的组织状态	0.2.80 状态写入当前任务并在详情回显。
+383	383-example-status-list-group.png	已对应	空间 → 任务 → 列表 → 按状态分组	任务移动到所选状态分组	0.2.80 支持配置默认折叠并手动展开。
+384	384-example-status-reopened.png	已对应	空间 → 任务 → 重开同一任务	查看已保存的任务状态	0.2.80 重开显示持久化状态。
+385	385-number-field-create.png	已对应	设置 → 全局默认设置 → 自定义字段 → 添加字段	创建数字字段，默认值可留空	0.2.79 Windows 桌面验证数字字段创建。
+386	386-number-field-created.png	已对应	设置 → 自定义字段 → 创建后添加到任务类型	打开选择所属空间和任务类型	0.2.79 Windows 桌面验证创建后打开。
+387	387-number-field-bind.png	已对应	设置 → 自定义字段 → 添加到任务类型	勾选类型并提交绑定	0.2.79 两个空间的已选类型可用，未选类型保持原样。
+388	388-number-field-bound.png	已对应	设置 → 自定义字段 → 查看字段	查看数字字段和类型关联	0.2.79 Windows 桌面验证字段关联结果。
+389	389-number-field-task-empty.png	已对应	空间 → 任务 → 打开任务	数字属性尚未填写	0.2.79 Windows 桌面验证空字段位于更多属性。
+390	390-number-field-more-properties.png	已对应	空间 → 任务 → 更多属性 → 数字字段	打开数字字段编辑	0.2.79 从更多属性定位到对应字段。
+391	391-number-field-input.png	已对应	空间 → 任务 → 编辑数字字段	输入数值并保存	0.2.79 Windows 桌面验证整数、零和小数。
+392	392-number-field-value.png	已对应	空间 → 任务 → 查看数字属性	显示保存后的数值	0.2.79 Windows 桌面验证写入与回显一致。
+393	393-number-field-reopened.png	已对应	空间 → 任务 → 重开同一任务	检查数值持久化	0.2.79 Windows 桌面验证重开后保留数值，并可清除。
+394	394-multiselect-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建多选字段	0.2.81 选择多选并填写字段名称。
+395	395-multiselect-field-options.png	缺口	设置 → 自定义字段 → 添加自定义字段	多选字段选项	0.2.81 可以为选项设定颜色、顺序和默认值，Windows 版已验证颜色和默认值落盘。
+396	396-multiselect-field-created.png	缺口	设置 → 自定义字段 → 选择任务类型	多选字段创建结果	0.2.81 创建后进入可选的绑定步骤。
+397	397-multiselect-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	多选字段绑定	0.2.81 Windows 版已验证选中的空间和任务类型实际绑定。
+398	398-multiselect-more-properties.png	缺口	空间 → 任务 → 任务详情 → 更多属性	更多属性中的多选	0.2.81 未填写的多选可以从更多属性打开。
+399	399-multiselect-picker.png	缺口	空间 → 任务 → 任务详情 → 多选字段	多选弹层	0.2.81 ReUI 复选框显示选项颜色及勾选状态。
+400	400-multiselect-first.png	缺口	空间 → 任务 → 任务详情 → 多选字段	勾选首个选项	0.2.81 勾选后自动保存，选项弹层保留。
+401	401-multiselect-both.png	缺口	空间 → 任务 → 任务详情 → 多选字段	勾选第二个选项	0.2.81 可以继续勾选第二个选项，两项均保留。
+402	402-multiselect-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对多选	0.2.81 Windows 版已验证重开显示持久化选项，取消全部可以清除。
+403	403-date-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建日期字段	0.2.81 可以设置日期类型和选填的默认日期。
+404	404-date-field-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	日期字段绑定	0.2.81 Windows 版已验证日期绑定至选中的任务类型。
+405	405-date-field-more-properties.png	缺口	空间 → 任务 → 任务详情 → 更多属性	更多属性中的日期	0.2.81 选择日期字段后直接显示日历。
+406	406-date-field-picker.png	缺口	空间 → 任务 → 任务详情 → 日期字段	日期日历	0.2.81 使用 ReUI 日历，740 px 窄屏实测位于视口内。
+407	407-date-field-selected.png	缺口	空间 → 任务 → 任务详情 → 日期字段	选择日期	0.2.81 选择自然日后立即保存，没有附加确认步骤。
+408	408-date-field-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对日期	0.2.81 Windows 版已验证重开显示实际自然日，也可通过日历清除。
+409	409-richtext-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建多行文本字段	0.2.81 以多行文本类型创建富文本字段。
+410	410-richtext-field-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	多行文本字段绑定	0.2.81 Windows 版已验证任务类型的实际绑定。
+411	411-richtext-more-properties.png	缺口	空间 → 任务 → 任务详情 → 更多属性	更多属性中的富文本	0.2.81 可添加尚未填写的富文本字段。
+412	412-richtext-editor.png	缺口	空间 → 任务 → 任务详情 → 更多属性	打开正文富文本编辑器	0.2.81 选中字段即展开正文编辑器，焦点进入编辑区。
+413	413-richtext-value-edit.png	缺口	空间 → 任务 → 任务详情 → 正文富文本	输入并保存富文本	0.2.81 可视化编辑内容，保存为 Markdown。
+414	414-richtext-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对富文本	0.2.81 任务重开时渲染持久化的正文富文本。
+415	415-richtext-selection.png	缺口	空间 → 任务 → 任务详情 → 编辑富文本	选择文字和格式	0.2.81 Windows 版实测选择正文文字并通过工具栏应用粗体。
+416	416-richtext-bold-result.png	缺口	空间 → 任务 → 任务详情 → 正文富文本	已保存的粗体	0.2.81 保存后的预览显示粗体。
+417	417-richtext-bold-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对粗体	0.2.81 Windows 版实测重打开任务时粗体格式仍保留。
+418	418-text-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建文本字段	0.2.82 选择文本类型、输入字段名称，可设置默认值和描述。
+419	419-text-field-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	绑定文本字段	0.2.82 Windows 版实测选择空间和任务类型并完成绑定。
+420	420-text-field-more-properties.png	缺口	空间 → 任务 → 详情 → 更多属性	更多属性中的文本	0.2.82 未填写的文本字段可以从更多属性显示。
+421	421-text-field-input.png	缺口	空间 → 任务 → 详情 → 文本字段	属性行文本输入	0.2.82 打开后焦点进入 ReUI 文本框，可以直接输入。
+422	422-text-field-value.png	缺口	空间 → 任务 → 详情 → 文本字段	显示已保存文本	0.2.82 Enter 或保存按钮提交，Escape 取消。展开与收起详情保留草稿。
+423	423-text-field-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对文本	0.2.82 Windows 版实测文本保存、重开回显和清除。
+424	424-url-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建链接字段	0.2.82 选择链接类型，可设置网页地址作为默认值。
+425	425-url-field-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	绑定链接字段	0.2.82 Windows 版实测链接字段绑定到选中的任务类型。
+426	426-url-field-more-properties.png	缺口	空间 → 任务 → 详情 → 更多属性	更多属性中的链接	0.2.82 未填写的链接字段可以从更多属性显示。
+427	427-url-field-input.png	缺口	空间 → 任务 → 详情 → 链接字段	属性行链接输入	0.2.82 直接输入无凭据的 HTTP 或 HTTPS 地址，非法值显示提示。
+428	428-url-field-value.png	缺口	空间 → 任务 → 详情 → 链接字段	显示已保存链接	0.2.82 地址保存后显示在属性行，并可通过专用按钮打开。
+429	429-url-field-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对链接	0.2.82 Windows 版实测链接保存、重开回显和清除。
+430	430-member-field-create.png	缺口	设置 → 自定义字段 → 添加自定义字段	创建人员字段	0.2.82 选择成员类型，可设置可选择的对象范围。
+431	431-member-field-scope.png	缺口	设置 → 自定义字段 → 可选择对象	人员字段范围	0.2.82 支持仅成员、仅 Agent、仅小队或全部。使用者只能选择有权访问的对象。
+432	432-member-field-bind.png	缺口	设置 → 自定义字段 → 添加到任务类型	绑定人员字段	0.2.82 Windows 版实测人员字段绑定及范围保存。
+433	433-member-field-more-properties.png	缺口	空间 → 任务 → 详情 → 更多属性	更多属性中的人员	0.2.82 选择空字段后直接打开 ReUI 分组搜索，无需二次打开。
+434	434-member-field-picker.png	缺口	空间 → 任务 → 详情 → 人员选择器	搜索成员、Agent 和小队	0.2.82 按范围分组，私有对象带标记。键盘筛选和选择可用。
+435	435-member-field-selected.png	缺口	空间 → 任务 → 详情 → 人员选择器	选择并保存人员	0.2.82 选择或清除立即保存。实测有权访问的未绑定 Agent 可用，任务处理人独立。
+436	436-member-field-reopened.png	缺口	空间 → 任务 → 重开同一任务	重开任务核对人员	0.2.82 Windows 版实测选值、并发重新载入、重开和清除。
+437	437-skill-upload-selected.png	缺口	空间 → 技能 → 添加技能 → 上传技能文件	上传前的文件队列	0.2.83 可选择、预览、取消勾选或移出本批文件。Windows 验证一次上传 64 项。
+438	438-skill-upload-result.png	缺口	空间 → 技能 → 上传技能文件 → 技能详情	上传后查看技能文件	0.2.83 单件成功后打开详情。批量结果可逐项查看并返回。
+439	439-skill-upload-list.png	已实测	空间 → 技能 → 添加技能 → 上传技能文件	上传后返回技能列表	0.2.194 Windows 实测上传 SKILL.md、自动打开详情、返回目录并搜索。未绑定时显示暂无可见绑定。output/playwright/skill-library-usage-0.2.194/02-uploaded-unbound.png
+440	440-url-task-link.png	缺口	空间 → 任务 → 详情 → 链接字段	任务链接属性显示	0.2.82 保存后在属性行显示地址及独立打开按钮。
+441	441-url-task-click.png	缺口	空间 → 任务 → 详情 → 链接字段	点击链接文本	0.2.82 点击地址进入属性行编辑，保存后更新回显。
+442	442-url-icon-click.png	缺口	空间 → 任务 → 详情 → 打开链接	使用链接图标打开地址	0.2.82 原生隔离验证按钮经 IPC 将正确地址交给系统打开接口。
+443	443-imported-skill-agent-picker.png	部分对应	空间 → Agents → Agent 详情 → 技能 → 从空间技能库添加	搜索可绑定技能	0.2.83 ReUI 搜索和复选框支持当前结果全选。
+444	444-imported-skill-selected.png	部分对应	空间 → Agents → Agent 详情 → 技能 → 添加技能	选中上传的技能	0.2.83 可单选、多选，当前结果复选框反映部分选中。
+445	445-imported-skill-agent-bound.png	部分对应	空间 → Agents → Agent 详情 → 保存修改	技能绑定保存并回显	0.2.83 Windows 验证绑定保存和重开，所选技能路径持久化。
+446	446-imported-skill-usage-list.png	已实测	空间 → 技能 → 选择已绑定技能	查看技能绑定和使用者	0.2.194 Windows 核对目录头像、详情名称、分身继承、本机绑定状态和普通成员可见性。output/playwright/skill-library-usage-0.2.194/05-shared-users.png
+447	447-imported-skill-conversation-prompt.png	部分对应	空间 → Agents → 选定 Agent → 新会话	输入并发送指令	0.2.83 Windows 隔离验收从上传并绑定到会话提交，确认技能指令进入 Codex App Server 协议。
+448	448-imported-skill-conversation-running.png	部分对应	Agent 会话 → 当前轮次	查看运行中状态	0.2.83 Windows 隔离验收在本地协议运行期间捕获运行状态。
+449	449-imported-skill-conversation-complete.png	部分对应	Agent 会话 → 已完成轮次	查看完成状态和回复	0.2.83 本地协议替身验证回复及历史保留。真实模型回复待独立授权环境联调。
+450	450-imported-skill-run-details.png	部分对应	Agent 会话 → 运行详情	展开执行状态、耗时和步骤	0.2.83 实际本机运行显示已记录的时间与可展开的真实工具事件。
+451	451-imported-skill-environment-details.png	部分对应	Agent 会话 → 运行详情 → 准备环境	展开环境准备和开始处理	0.2.83 以本机运行产生的准备与处理时间为依据，重启后仍可查看。
+452	452-bulk-priority-selected.png	已实测	空间 → 任务 → 勾选任务	已选任务操作栏	0.2.228 Windows 在列表和看板勾选两种任务类型，核对统一操作栏及选中数量。
+453	453-bulk-priority-picker.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 优先级	批量优先级	0.2.84 本机实测搜索；0.2.228 Windows 实测英文选项选择与团队服务回读。
+454	454-bulk-priority-applied.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 优先级	批量优先级回执	0.2.228 Windows 实测两条任务更新回执和真实存储值。
+455	455-bulk-priority-task-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第一条任务的优先级	0.2.228 Windows 在第一条任务详情确认优先级。
+456	456-bulk-priority-second-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第二条任务的优先级	0.2.228 Windows 在另一类型的任务详情确认优先级。
+457	457-bulk-due-date-picker.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 设置截止日期	批量截止日期日历	0.2.228 Windows 实测直接输入与点选日历，早于所选任务最晚开始日的日期禁选。
+458	458-bulk-due-date-applied.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 设置截止日期	截止日期回执与冲突恢复	0.2.228 Windows 实测服务器拒绝过期批次时保留日期、刷新最早日期、复核后整批保存。重复提交无写入，也可批量清空。
+459	459-bulk-due-date-first-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第一条任务的截止日期	0.2.228 Windows 查看截止日期，团队服务重载后可回读。
+460	460-bulk-due-date-second-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第二条任务的截止日期	0.2.228 Windows 查看另一类型任务的截止日期，确认批量结果一致。
+461	461-bulk-epic-picker.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 专项	批量关联专项	0.2.249 Windows 实测从两条选中任务搜索可用专项，应用、批量移除并恢复关联。
+462	462-bulk-epic-applied.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 专项	专项关联回执	0.2.249 Windows 实测所选两行显示专项及精确更新数量，无关行不变。离开任务页后回执消失。
+463	463-bulk-epic-task-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	任务详情中的专项	0.2.249 Windows 实测从原任务行打开详情，专项属性显示所选目标。
+464	464-bulk-epic-list-progress.png	已实测	空间 → 任务 → 更多 → 专项	专项列表的任务进度	0.2.249 Windows 实测两项加入后，含一项原有协作任务的专项进度显示 0/3。
+465	465-bulk-epic-task-list.png	已实测	空间 → 任务 → 更多 → 专项 → 打开专项 → 任务	专项任务看板和列表	0.2.249 Windows 实测看板和列表、折叠空列、从状态列打开预填创建表单、打开跨空间任务。服务回读验证非成员无法获取私有空间任务。
+466	466-bulk-status-picker.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 状态	可批量修改的共同状态	0.2.250 Windows 实测两种任务类型的状态交集，混合状态无勾选，相同状态标出当前值。管理员可进入状态管理。
+467	467-bulk-status-applied.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 状态	批量状态回执	0.2.250 Windows 实测关闭状态管理后恢复选区和操作焦点。应用后两条任务移入目标分组并返回准确计数。
+468	468-bulk-status-first-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第一条任务的状态	0.2.250 Windows 实测第一条任务详情显示进行中，动态显示从待开始到进行中。
+469	469-bulk-status-second-detail.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 打开任务详情	第二条任务的状态	0.2.250 Windows 实测第二条任务详情显示进行中，动态显示从待规划到进行中。
+470	470-bulk-assignee-selected.png	已实测	空间 → 任务 → 勾选任务 → 批量操作	批量指派入口	0.2.250 Windows 实测勾选两项后从列表底部打开批量操作。
+471	471-bulk-assignee-menu.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 指派处理人	处理人选项	0.2.250 Windows 实测能搜索本人、普通成员、Agent、小队和取消指派，实测保存本人、Agent、小队及取消指派。
+472	472-bulk-assignee-applied.png	已实测	空间 → 任务 → 勾选任务 → 批量操作 → 指派处理人	批量指派回执	0.2.250 Windows 实测仅更新两条选中任务，计数准确。再次应用当前处理人时无新增动态。
+473	473-bulk-assignee-first-detail.png	已实测	空间 → 任务 → 打开任务详情	第一条任务的处理人	0.2.250 Windows 实测打开第一条任务，处理人正确，动态显示新增指派。
+474	474-bulk-assignee-second-detail.png	已实测	空间 → 任务 → 打开任务详情	第二条任务的处理人	0.2.250 Windows 实测打开第二条任务，动态显示替换前后处理人。团队服务重载后回读核对。
+475	475-blocked-relation-picker.png	已实测	空间 → 任务 → 打开任务详情 → 关联任务 → 添加关联	阻塞关系选择	0.2.251 Windows 键盘实测按编号搜索、选择被阻塞于并保存。重复关系和无源任务编辑权限的候选项不可选择，私有任务不可见。
+476	476-blocked-relation-source.png	已实测	空间 → 任务 → 打开任务详情 → 关联任务	被阻塞任务的关联	0.2.251 Windows 实测被阻塞关系卡与保存回执。移除后显示新回执并将键盘焦点移回添加入口。
+477	477-blocked-relation-target.png	已实测	空间 → 任务 → 打开任务详情 → 关联任务	阻塞任务的反向关联	0.2.251 Windows 实测双方按阻塞方向显示并可跨空间往返。只读目标可移除来自可编辑源的关系，按 1040×720 验证最后一条移除后的回执与焦点。
+478	478-blocked-task-status-picker.png	已实测	空间 → 任务 → 打开任务详情 → 状态	被阻塞任务的状态菜单	0.2.251 Windows 实测被阻塞时状态菜单仍可用，仅显示任务类型允许的状态，可从进行中选为已完成。
+479	479-blocked-task-marked-complete.png	已实测	空间 → 任务 → 打开任务详情	手动完成被阻塞的任务	0.2.251 Windows 实测关联卡同步显示已完成，另一端任务状态保持。重载团队服务后确认关系和完成时间持久化。
+480	480-epic-progress-after-task-complete.png	已实测	空间 → 任务 → 更多 → 专项	专项列表完成进度	0.2.249 Windows 实测从专项任务完成一项后，专项列表进度从 0/3 同步至 1/3。
+481	481-epic-task-board-after-completion.png	已实测	空间 → 任务 → 更多 → 专项 → 打开专项 → 任务 → 看板	已完成任务的状态列	0.2.249 Windows 实测已完成任务进入完成列，进行中的任务保留所在列。
+482	482-epic-overview-after-completion.png	已实测	空间 → 任务 → 更多 → 专项 → 打开专项 → 概览	专项概览完成进度	0.2.249 Windows 实测概览进度同步显示 1/3。团队服务重载后任务归属和完成状态保留。
+483	483-epic-distribution-labels.png	已实测	空间 → 任务 → 更多 → 专项 → 概览 → 分布 → 标签	标签分布	0.2.249 Windows 实测标签分布打开对应的任务，可从筛选结果恢复完整任务范围。
+484	484-epic-distribution-iterations.png	已实测	空间 → 任务 → 更多 → 专项 → 概览 → 分布 → 迭代	迭代分布	0.2.249 Windows 实测跨空间同名迭代显示所属空间，分别显示 1/1 和 0/1，打开不同的任务范围。
+485	485-epic-distribution-iteration-click.png	已实测下钻路径	空间 → 任务 → 更多 → 专项 → 概览 → 分布 → 迭代	下钻分布与清除筛选	0.2.85 确认迭代名筛选。0.2.181 用英文未指派分组实测同一路径，进入任务页、清除筛选并切换列表和看板。证据 output/playwright/epic-language-0.2.181/05-distribution-filter.png。
+486	486-member-field-change-picker.png	已实测	空间 → 任务 → 打开任务详情 → 更多属性 / 已显示的人员字段	人员字段搜索	0.2.252 Windows 1040×720 实测从更多属性进入仅成员字段，全范围字段含成员、Agent 和小队，按空间与访问权限收敛。
+487	487-member-field-crew-selected.png	已实测	空间 → 任务 → 打开任务详情 → 更多属性 / 已显示的人员字段 → 小队	人员字段选择小队	0.2.252 Windows 实测按名称搜索保存小队、关闭任务后重开回显，清空字段后控件与键盘焦点留在详情。
+488	488-member-field-agent-attempt.png	已实测	空间 → 任务 → 打开任务详情 → 更多属性 / 已显示的人员字段 → Agent	人员字段选择 Agent	0.2.252 Windows 实测选择未绑定机器的可见 Agent。团队服务保存 Agent 标识，原任务处理人不受影响。
+489	489-member-field-agent-reopened.png	已实测	空间 → 任务 → 打开任务详情 → 更多属性 / 已显示的人员字段	重启后查看人员字段	0.2.252 Windows 退出并重启后重开任务，Agent 和成员名称及已选标记正确，服务重载后标识保留。
+490	490-richtext-italic-selection.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本	富文本选择文字	0.2.85 本机验收。核对非空选区和格式命令。
+491	491-richtext-italic-toolbar.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 斜体	富文本斜体	0.2.85 本机验收。对选中的文字应用斜体。
+492	492-richtext-block-style-menu.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 段落样式	ReUI 段落样式	0.2.85 本机验收。可选正文或一至六级标题。
+493	493-richtext-italic-saved.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 保存富文本	保存富文本	0.2.85 本机验收。验证持久化 Markdown 及预览斜体与标题。
+494	494-richtext-italic-reopened.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段	重开富文本	0.2.85 本机验收。关闭详情和重启后重开，验证格式与链接保存。
+495	495-richtext-link-popover.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 选中文字 → 链接	富文本链接编辑	0.2.85 本机验收。可视化地址及源码文字和地址使用 ReUI，输入、应用、取消均可用键盘并恢复焦点与选区。
+496	496-richtext-link-entered.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 链接	输入链接地址	0.2.86 本机验收。地址输入采用 ReUI，接收 HTTP 或 HTTPS 网址。
+497	497-richtext-link-applied.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 链接	应用链接	0.2.86 本机验收。按 Enter 应用链接并回到保留的文字选区。
+498	498-richtext-link-display.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段	显示已保存的链接	0.2.86 本机验收。保存后，预览显示链接文字与实际地址。
+499	499-richtext-link-click.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 点击链接	打开链接	0.2.86 本机验收。隔离桌面拦截系统调用，核对传递的网址。
+500	500-richtext-list-menu.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 列表格式	ReUI 列表格式菜单	0.2.86 本机验收。菜单聚合无序、有序和待办列表。键盘可选，Escape 返回触发器。
+501	501-richtext-bullet-applied.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 列表格式 → 无序列表	应用无序列表	0.2.86 本机验收。作用于选中文本，回到编辑器。
+502	502-richtext-bullet-saved.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 保存富文本	保存无序列表	0.2.86 本机验收。核对预览列表和实际保存的 Markdown。
+503	503-richtext-bullet-reopened.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段	重开无序列表	0.2.86 本机验收。关闭和重开任务后验证列表仍可渲染。
+504	504-richtext-numbered-applied.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 列表格式 → 有序列表	应用有序列表	0.2.86 本机验收。将当前段落转换为编号列表。
+505	505-richtext-numbered-reopened.png	缺口	空间 → 任务 → 打开任务详情 → 富文本字段	重开有序列表	0.2.86 本机验收。重启后核对实际编号列表。
+506	506-richtext-to-subtask-toolbar.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 选中文字	选文字创建任务引用	0.2.86 本机验收。选区可进入创建确认并核对初始标题。
+507	507-richtext-to-subtask-result.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 编辑富文本 → 创建子任务并替换引用	创建并替换引用	0.2.86 本机验收。在同一提交创建子任务、关联父任务并替换原选区。
+508	508-richtext-created-subtask-detail.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 子任务引用	打开子任务详情	0.2.86 本机验收。详情显示父级和状态，并提供返回父任务的工具栏入口。
+509	509-subtask-breadcrumb-parent.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 子任务引用 → 点击顶部父任务	父任务面包屑	0.2.86 本机验收。宽屏和 740 像素均可键盘返回，长标题截断。
+510	510-richtext-task-reference-click.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 子任务引用	再次打开任务引用	0.2.86 本机验收。引用指向同一子任务，显示当前状态。
+511	511-subtask-completed.png	已对应	空间 → 任务 → 打开任务详情 → 富文本字段 → 子任务引用 → 状态	完成子任务	0.2.86 本机验收。选择真实完成状态并返回父任务。
+512	512-parent-after-subtask-completion.png	已对应	空间 → 任务 → 打开任务详情	父任务进度和引用状态	0.2.86 本机验收。完成后显示 1/1，引用同步完成状态，应用重启后仍保留。
+513	513-second-space-product-template.png	缺口	设置导航 → 创建空间 → 选择任务配置	产品研发模板	0.2.86 本机验收。选择组织默认、复制现有空间或产品研发后进入空间信息。
+514	514-second-space-private-form.png	已有对应流程	设置导航 → 创建空间 → 填写空间信息	私有空间表单	0.2.86 本机验收。名称、标识符、简介、ReUI 权限卡片和返回保留草稿。
+515	515-second-space-created.png	缺口	设置导航 → 创建空间 → 保存	空间创建结果	0.2.86 本机验收。留在原设置页，侧边栏显示新空间，可从反馈打开空间设置。
+516	516-epic-second-space-picker.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 概览 → 添加空间	搜索关联空间	0.2.86 本机验收。可从有权限的空间选择目标。
+517	517-epic-two-spaces.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 概览	已关联空间	0.2.86 本机验收。核对原空间及新增空间和保存的关系。
+518	518-epic-second-space-click.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 概览 → 点击关联空间	打开关联空间专项列表	0.2.86 本机验收。从带空间名称和标识符的按钮直达目标专项列表。
+519	519-second-space-epic-list.png	缺口	空间 → 任务 → 更多 → 专项	目标空间专项列表	0.2.86 本机验收。目标列表显示与源空间共享的同一专项。
+520	520-cross-space-epic-create-task.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 新建任务	从专项新建任务	0.2.86 本机验收。表单默认当前空间与该专项。
+521	521-cross-space-task-space-picker.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 新建任务 → 任务空间	切换任务目标空间	0.2.86 本机验收。选择已关联且可写的空间，保留标题和描述。
+522	522-cross-space-task-epic-picker.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 新建任务	目标任务类型和专项	0.2.86 本机验收。重新加载目标空间类型和状态，并保留有效的专项预设。
+523	523-cross-space-task-ready.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 新建任务	跨空间提交前检查	0.2.86 本机验收。空间特有修改需确认后重新设置，取消时保存草稿。
+524	524-cross-space-task-created.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 新建任务 → 创建任务	跨空间保存并打开	0.2.86 本机验收。验证任务真实写入目标空间，具有专项归属，且能回到目标专项列表。
+525	525-cross-space-epic-progress.png	缺口	空间 → 任务 → 更多 → 专项 → 打开专项 → 概览	跨空间任务影响专项进度	0.2.86 本机验收。概览统计已关联目标空间任务和实际完成数量。
+526	526-cross-space-epic-board.png	缺口	空间 → 任务 → 更多 → 专项 → 任务	跨空间专项看板	0.2.87 本机验收。有权限的多个空间任务进入同一看板，按状态分组并可打开任务。
+527	527-cross-space-relation-picker.png	缺口	空间 → 任务 → 任务详情 → 关联任务 → 添加关联	跨空间关联选择器	0.2.87 本机验收。选择器显示有权访问的空间任务。
+528	528-cross-space-relation-search.png	缺口	空间 → 任务 → 任务详情 → 关联任务 → 搜索编号	按另一空间编号搜索	0.2.87 本机验收。按实际任务编号选择目标，无权限任务不会出现在搜索结果。
+529	529-cross-space-relation-source.png	缺口	空间 → 任务 → 任务详情 → 关联任务	关联源任务	0.2.87 本机验收。核对真实关系保存和另一空间目标卡片。
+530	530-cross-space-relation-target.png	缺口	空间 → 任务 → 任务详情 → 关联任务 → 打开目标 → 历史后退	关联目标与返回看板	0.2.87 本机验收。双方都有真实关系投影；后退或前进恢复原任务和专项页签。
+531	531-second-space-task-list.png	缺口	空间 → 任务	第二空间普通任务列表	0.2.87 本机验收。只显示第二空间任务。
+532	532-first-space-task-list.png	缺口	空间 → 任务	第一空间普通任务列表	0.2.87 本机验收。只显示第一空间任务。
+533	533-second-space-view-create.png	缺口	空间 → 任务 → 视图 → 新建视图	内联新建视图	0.2.87 本机验收。可输入名称和描述，在画布中预览筛选与显示设置。
+534	534-second-space-view-filter.png	缺口	空间 → 任务 → 视图 → 新建视图 → 筛选	新视图的筛选入口	0.2.87 本机验收。新视图使用任务筛选及画布状态。
+535	535-second-space-view-epic-filter.png	缺口	空间 → 任务 → 视图 → 筛选 → 专项	筛选另一个空间共享的专项	0.2.87 本机验收。可选择此空间有权访问的专项作为筛选条件。
+536	536-second-space-view-filtered.png	缺口	空间 → 任务 → 视图 → 筛选	已筛选视图画布	0.2.87 本机验收。显示匹配的实际任务及当前筛选。
+537	537-second-space-view-ready.png	缺口	空间 → 任务 → 视图 → 新建视图	视图名称、描述和可见性	0.2.87 本机验收。内联编辑保留预览筛选，支持保存。
+538	538-second-space-view-saved.png	缺口	空间 → 任务 → 视图 → 保存	新视图保存与打开	0.2.87 本机验收。保存后进入带真实 ID、筛选和排版的视图。
+539	539-second-space-view-list.png	缺口	空间 → 任务 → 视图	共享与仅我可见目录	0.2.87 本机验收。ReUI 表格显示名称、创建者、可用创建日期及授权行操作。
+540	540-second-space-view-reopened.png	缺口	空间 → 任务 → 视图 → 打开一行	重开保存视图	0.2.87 本机验收。恢复筛选值和视图元数据。
+541	541-saved-view-menu.png	缺口	空间 → 任务 → 视图 → 行操作	视图行菜单	0.2.87 本机验收。具有管理权限时可编辑或删除。
+542	542-saved-view-edit.png	缺口	空间 → 任务 → 视图 → 行操作 → 编辑	内联编辑已有视图	0.2.87 本机验收。编辑真实原视图并加载已保存的筛选。
+543	543-saved-view-renamed-edit.png	缺口	空间 → 任务 → 视图 → 编辑 → 名称	重命名视图	0.2.87 本机验收。更改名称与描述后可保存到同一视图。
+544	544-saved-view-renamed.png	缺口	空间 → 任务 → 视图	目录显示的新名称	0.2.87 本机验收。重开目录和视图时使用保存后的名称。
+545	545-view-visibility-edit.png	缺口	空间 → 任务 → 视图 → 编辑 → 可见性	编辑可见性	0.2.87 本机验收。视图创建人可在空间共享和仅我可见之间切换。
+546	546-view-private-selected.png	缺口	空间 → 任务 → 视图 → 编辑 → 仅我可见	保存为私有	0.2.87 本机验收。更新同一视图的可见性。
+547	547-view-private-list.png	缺口	空间 → 任务 → 视图	仅我可见分组	0.2.87 本机验收。私有视图出现在仅我分组，服务器按当前用户筛选。
+548	548-view-private-reopened.png	缺口	空间 → 任务 → 视图 → 打开私有视图	重开私有视图	0.2.87 本机验收。创建者可重开和恢复筛选。
+549	549-unbound-field-filter-options.png	缺口	空间 → 任务 → 视图 → 筛选 → 自定义字段	未绑定共享字段筛选	0.2.87 本机验收。可搜索并勾选多个值，保存视图同时校验字段和值。
+550	550-unbound-field-filter-empty.png	缺口	空间 → 任务 → 视图 → 筛选	未绑定时零匹配	0.2.87 本机验收。未绑定或已停用字段的任务不满足筛选条件。
+551	551-unbound-field-filter-removed.png	缺口	空间 → 任务 → 视图 → 移除筛选	移除未绑定字段筛选	0.2.87 本机验收。清除后恢复其他条件下的任务列表。
+552	552-second-space-add-field.png	缺口	设置 → 全局默认设置 → 自定义字段 → 添加到任务类型	绑定到第二空间	0.2.87 本机验收。选择实际有权管理的空间和任务类型。
+553	553-second-space-field-bound.png	缺口	设置 → 全局默认设置 → 自定义字段 → 添加到任务类型	绑定成功	0.2.87 本机验收。实际目标类型显示同一组织字段。
+554	554-second-space-task-more-fields.png	缺口	空间 → 任务 → 任务详情 → 更多属性	任务的更多属性	0.2.87 本机验收。已绑定且启用的字段可从详情添加。
+555	555-second-space-field-picker.png	缺口	空间 → 任务 → 任务详情 → 更多属性 → 字段选项	选择共享字段值	0.2.87 本机验收。使用 ReUI 选择器显示当前共享定义。
+556	556-second-space-field-set.png	缺口	空间 → 任务 → 任务详情 → 更多属性	保存的字段值	0.2.87 本机验收。选中后实际写入任务，重开可读。
+557	557-bound-field-filter-match.png	缺口	空间 → 任务 → 视图 → 筛选 → 自定义字段	绑定和填值后命中任务	0.2.87 本机验收。保存的多值条件按任一内容匹配启用的字段。
+558	558-field-library-two-types.png	缺口	设置 → 全局默认设置 → 自定义字段	跨类型字段使用情况	0.2.87 本机验收。字段使用范围显示已绑定的可见任务类型。
+559	559-field-library-actions.png	缺口	设置 → 全局默认设置 → 自定义字段 → 字段操作	组织字段行操作	0.2.87 本机验收。管理者可进入编辑并绑定到任务类型。
+560	560-field-library-edit-dialog.png	缺口	设置 → 全局默认设置 → 自定义字段 → 编辑	编辑共享字段	0.2.87 本机验收。打开已有值和选项。
+561	561-shared-field-new-option.png	缺口	设置 → 全局默认设置 → 自定义字段 → 编辑 → 添加选项	新增共享选项	0.2.87 本机验收。保留有效值并增加可选项。
+562	562-shared-field-option-saved.png	缺口	设置 → 全局默认设置 → 自定义字段 → 保存	保存共享定义	0.2.87 本机验收。字段定义同步到使用该字段的空间。
+563	563-uxb-shared-field-new-option.png	缺口	空间 → 任务 → 任务详情 → 更多属性	第二空间可选择新的值	0.2.87 本机验收。目标任务类型显示该共享字段新增选项。
+564	564-jtsl-shared-field-new-option.png	缺口	空间 → 任务 → 任务详情 → 更多属性	另一任务类型使用同一新值	0.2.87 本机验收。不同任务类型保存新增值且重启后仍保留。
+565	565-second-space-iteration-disabled.png	缺口	设置 → 空间 → 迭代	尚未启用迭代	0.2.87 本机验收。空间设置显示关闭状态。
+566	566-second-space-iteration-enable.png	缺口	设置 → 空间 → 迭代 → 启用迭代	启用时选择模式	0.2.87 本机验收。打开 ReUI 模式选择，取消保留原设置。
+567	567-second-space-iteration-manual.png	缺口	设置 → 空间 → 迭代 → 选择迭代模式	选择手动或自动周期	0.2.87 本机验收。ReUI 选择卡呈现两种模式与说明。
+568	568-second-space-iteration-enabled.png	缺口	设置 → 空间 → 迭代 → 确认启用	迭代启用和跳转	0.2.87 本机验收。启用后可打开列表，重启仍保留模式。
+569	569-second-space-iteration-menu.png	缺口	空间 → 任务 → 迭代	进入空间迭代	0.2.88 本机验收。从空间任务导航打开迭代列表和规划。
+570	570-second-space-iterations-empty.png	缺口	空间 → 任务 → 迭代 → 迭代列表	空迭代列表	0.2.88 本机验收。显示没有迭代的状态和可操作的创建入口。
+571	571-second-space-iteration-planning-empty.png	缺口	空间 → 任务 → 迭代 → 规划迭代	待规划与可规划迭代	0.2.88 本机验收。显示待规划任务和未完成迭代。支持搜索、状态筛选与新建任务。
+572	572-second-space-new-iteration.png	缺口	空间 → 任务 → 迭代 → 规划迭代 → 新建迭代	新建迭代表单	0.2.88 本机验收。填写名称、负责人和日期后保存。
+573	573-second-space-planned-iteration.png	缺口	空间 → 任务 → 迭代 → 规划迭代	新增的真实迭代	0.2.88 本机验收。从规划页创建后继续留在规划页，新迭代成为可分配目标。
+574	574-second-space-planning-drag-attempt.png	缺口	空间 → 任务 → 迭代 → 规划迭代 → 拖放	拖放规划任务	0.2.88 本机验收。拖入可用迭代时用实际任务 ID 与版本写入，失败保留任务当前位置。
+575	575-second-space-planning-task-selected.png	缺口	空间 → 任务 → 迭代 → 规划迭代 → 选择任务	规划任务的勾选	0.2.88 本机验收。支持逐项选择、全选当前结果及部分选择状态。
+576	576-second-space-planning-selected-actions.png	缺口	空间 → 任务 → 迭代 → 规划迭代 → 所选任务操作	已选择项操作栏	0.2.88 本机验收。保持搜索与状态筛选之间的选区，支持清空。
+577	577-second-space-planning-iteration-picker.png	缺口	空间 → 任务 → 迭代 → 规划迭代 → 目标迭代	选择目标迭代	0.2.88 本机验收。ReUI 下拉显示未完成迭代并检查目标是否仍可用。
+578	578-second-space-task-planned.png	缺口	空间 → 任务 → 迭代 → 规划迭代	已规划任务	0.2.88 本机验收。原子提交成功后，任务出现在真实目标迭代。
+579	579-second-space-iteration-list-planned.png	已实测列表	空间 → 任务 → 迭代 → 迭代列表	迭代目录表格	0.2.181 Windows 核对英文搜索、筛选入口、状态、负责人、起止日期及进度列，使用进行中的迭代实测。证据 output/playwright/iteration-language-0.2.181/01-list.png。
+580	580-second-space-iteration-detail.png	已实测跳转	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务	迭代详情的任务页	0.2.181 Windows 实测点击迭代行打开任务页、显示实际任务及返回全部迭代。证据 output/playwright/iteration-language-0.2.181/02-tasks.png。
+581	581-second-space-iteration-overview.png	已实测概览	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览	迭代概览和观察记录	0.2.181 Windows 实测从任务页打开英文概览，显示进行中迭代的记录和计划曲线。证据 output/playwright/iteration-language-0.2.181/03-overview.png。
+582	582-iteration-progress-label.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览 → 标签	按标签查看进度	0.2.88 本机验收。点击标签分组只显示实际匹配的任务。
+583	583-iteration-progress-priority.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览 → 优先级	按优先级查看进度	0.2.88 本机验收。点击优先级分组查看对应任务。
+584	584-iteration-progress-epic.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览 → 专项	按专项查看进度	0.2.88 本机验收。点击实际专项分组查看对应任务。
+585	585-iteration-progress-space.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览 → 空间	按空间查看进度	0.2.88 本机验收。分组和任务数依据实际空间归属。
+586	586-iteration-progress-space-click.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览 → 空间 → 点击分组	空间进度下钻	0.2.88 本机验收。打开迭代任务筛选，可清除或通过历史返回。
+587	587-iteration-task-open.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务 → 打开任务	迭代任务详情	0.2.88 本机验收。从任务分组打开实际任务及其属性。
+588	588-iteration-task-status-menu.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务 → 任务详情 → 状态	任务状态选择器	0.2.88 本机验收。ReUI 选择器显示该任务类型允许的状态。
+589	589-iteration-task-in-progress.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务 → 任务详情 → 进行中	保存进行中状态	0.2.88 本机验收。选择后任务及其已开始计数更新。
+590	590-iteration-task-progress-group.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务	进行中分组	0.2.88 本机验收。任务移入进行中组，重开仍为真实状态。
+591	591-iteration-overview-task-started.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览	计划期已开始进度	0.2.88 本机验收。概览显示实际已开始数和已有 UTC 日期观测。
+592	592-iteration-overview-task-started-settled.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览	查看计划期历史	0.2.88 本机验收。图表与数据表显示已观测日期和任务状态。
+593	593-iteration-task-completed.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务 → 任务详情 → 已完成	完成迭代任务	0.2.88 本机验收。通过状态选择实际保存为已完成。
+594	594-iteration-completed-task-group.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务	实际完成任务分组	0.2.88 本机验收。完成任务进入已完成组。
+595	595-iteration-overview-task-completed.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 概览	完成后的迭代进度	0.2.88 本机验收。概览实际完成计数与历史更新。
+596	596-iteration-task-restored.png	缺口	空间 → 任务 → 迭代 → 迭代列表 → 打开迭代 → 任务 → 任务详情 → 待开始	恢复待开始	0.2.88 本机验收。恢复后的任务分组、进度和历史在重启后均保留。
+597	597-variant-inherited-skills.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 技能	继承的技能列表	0.2.89 核查。原 Agent 的技能变化后分身读取新列表。
+598	598-variant-skill-inheritance.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 技能	分身的技能继承	0.2.89 核查。继承列表以只读方式呈现，运行协议单独核对技能注入。
+599	599-variant-tools-inheritance.png	部分对应	首页 → 空间 → Agents → 打开分身设置 → 工具与 MCP	继承来源和添加连接	0.2.89 核查。读取真实 Codex 的本机 MCP 配置和原 Agent 连接。打开当前空间的集成目录，离开前处理未保存草稿。
+600	600-variant-repository-settings.png	缺口	首页 → 空间 → Agents → 打开分身设置 → Git 仓库与设置	仓库与提交作者	0.2.89 核查。在隔离本机仓库中使用真实 Git 验证继承、覆盖和恢复的提交作者。
+601	601-variant-runtime-expanded.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 机器、Runtime 与工作目录	分身 Runtime 配置	0.2.200 Windows 实测 Runtime 与机器继承、自定义和恢复。默认模型继承独立显示。
+602	602-variant-runtime-details.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 机器、Runtime 与工作目录	分身运行详情	0.2.200 Windows 实测当前目标、离线状态和普通文字会话。会话经团队服务送达所选配对机并以只读 Codex 协议完成。
+603	603-variant-approval-mode-options.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 默认权限	Codex 权限选项	0.2.89 核查。隔离协议核对只读与审批请求参数；真实沙箱执行仍需联调。
+604	604-variant-collaboration-mode-options.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 协作模式	Codex 协作选项	0.2.89 核查。打开 Runtime 默认、默认执行和计划模式选择。
+605	605-variant-model-options.png	已对应	首页 → 空间 → Agents → 打开分身设置 → 默认模型	模型目录入口和搜索	0.2.89 核查。本机可打开模型选择和刷新。隔离环境的真实模型列表需要账号联调。
+606	606-variant-runtime-options.png	部分对应	空间 → Agents → 分身详情 → 机器、Runtime 与工作目录 → 选择 Runtime 机器	本机 Runtime 与配对设备菜单	0.2.200 Windows 实测 Codex 路径的实时继承和恢复。其他 Runtime 适配继续列为后续项。
+607	607-variant-more-runtime-list.png	部分对应	空间 → Agents → 分身详情 → 选择 Runtime 机器 → 更多 Runtime 或设置 → 机器 → 此电脑	本机服务控制与 Runtime 目录	0.2.167 Windows 实测不离开分身即可进入本机列表、设置 Pi 默认模型和验证 Antigravity CLI 路径。服务控制复用已验收的机器设置。
+608	608-machine-run-settings.png	已对应	设置 → 机器 → 此电脑 → 任务运行设置	并发、持久会话、资源和工作流设置	0.2.201 本机 Codex 新增两项彼此独立的进程时限，释放后沿用原对话与原 Codex 线程。
+609	609-runtime-copilot-details.png	可用代表适配覆盖范围	空间 → Agents → 机器、Runtime 与工作目录 → 查看 Copilot 设置；或设置 → 机器 → 此电脑 → GitHub Copilot	安装指南、连接状态及本机运行设置	0.2.166 Windows 实测入口、CLI 路径、连接反馈、模型、启动参数、环境变量、会话续接和 Agent 审批。真实账号和模型联调见集成验证表。
+610	610-runtime-copilot-install-alternatives.png	可用代表适配覆盖范围	空间 → Agents → 查看 Copilot 设置 → 安装指引 → 其他方式；或设置 → 机器 → 此电脑 → GitHub Copilot	WinGet 安装命令展开与复制	0.2.166 Windows 实测两个 Node.js 选项、npm 和 WinGet 命令复制、官方指南、设置保存及重检。真实账号和模型联调见集成验证表。
+611	611-machine-development-environments.png	已实现	设置 → 机器 → 此电脑 → 开发环境	本机开发环境	0.2.89 核查。当前环境检测 CLI 的状态、版本和路径。
+612	612-machine-supported-runtimes.png	可用代表适配覆盖范围	设置 → Agent 与资源 → 机器 → 此电脑 → 支持更多 Runtime	Runtime 目录与本机配置	0.2.161 Windows 实测目录和自定义配置入口。0.2.166 已验证目录可进入 Copilot 的本机配置。图中提供方逐项接入状态见核对表。
+613	613-custom-runtime-form.png	可用代表适配覆盖范围	成员 → 机器；或设置 → Agent 资源 → 机器	custom runtime form [613-custom-runtime-form]	0.2.161 Windows 实测图标、显示名称、兼容命令、描述、校验失败和创建。
+614	614-custom-runtime-protocol-options.png	可用代表适配覆盖范围	成员 → 机器；或设置 → Agent 资源 → 机器	custom runtime protocol options [614-custom-runtime-protocol-options]	0.2.161 Windows 实测键盘可搜索的协议选项、Codex 兼容代表适配和待适配状态。
+615	615-custom-runtime-acp-selected.png	按要求排除 ACP	设置 → Agent 与资源 → 机器 → 添加自定义 Runtime	选择 ACP 后的专用表单	确认此图下拉已收起。通用字段按图 613 核查，其他可选协议按图 614 核查。
+616	616-machine-codex-runtime-expanded.png	部分对应	设置 → 机器 → 此电脑 → Codex	Codex Runtime 展开与收起	0.2.89 核查。ReUI 卡片保留已加载草稿，显示真实检测状态、版本和 Agent 数。
+617	617-machine-runtime-default-model.png	已实现	设置 → 机器 → 此电脑 → Codex → 默认模型	默认模型选择	0.2.89 核查。自动选择和模型搜索入口可用，账号提供的真实模型目录待联调。
+618	618-machine-runtime-path-dialog.png	已实现	设置 → 机器 → 此电脑 → Codex → 配置 Codex CLI 路径	手动配置真实 CLI	0.2.89 核查。本机可执行文件经 --version 等检测，路径保存并可在重启后读取。
+619	619-machine-bound-agents.png	已实测绑定名单	设置 → 机器 → 本机或配对设备 → 查看绑定的 Agent	绑定在机器上的 Agent、状态、可见性、所有者和操作	0.2.199 Windows 实测进入名单、打开 Agent 设置、解绑和共享成员视图。证据 output/playwright/machine-inventory-0.2.199/。
+620	620-machine-agent-row-click.png	已实现	设置 → 机器 → 此电脑 → 绑定的 Agent → 打开一行	打开 Agent 设置	0.2.89 核查。点击进入实际 Agent 配置。
+621	621-machine-agent-actions.png	已对应	设置 → 机器 → 此电脑 → 绑定的 Agent → 行操作	Agent 行菜单	0.2.89 核查。已从便携版打开设置、归档和解除机器绑定入口。
+622	622-machine-daemon-start-options.png	已实现	设置 → 机器 → 此电脑 → 启动方式	连接服务启动方式、运行版本和交接	0.2.203 Windows 实测显示服务运行版本、等待现有任务完成、桌面退出后切换和排队任务续领。真实 Windows 登录会话仍需联调。
+623	623-machine-proxy-options.png	部分对应	设置 → 机器 → 此电脑 → 网络代理	代理模式	0.2.89 核查。从机器页打开实际代理选项，现场系统代理情况仍需联调。
+624	624-machine-storage-settings.png	部分对应	设置 → 机器 → 此电脑 → 存储	机器存储	0.2.89 核查。核对实际存储信息和管理入口。
+625	625-machine-manage-storage.png	已对应	设置 → 机器 → 此电脑 → 管理存储	机器存储管理	0.2.89 核查。打开存储策略弹窗。
+626	626-skill-read-request.png	部分对应	首页 → Agent 对话 → 发送	发送带技能的任务	0.2.89 核查。隔离协议替身确认技能内容进入运行指令。
+627	627-skill-read-running.png	部分对应	首页 → Agent 对话	查看运行阶段	0.2.89 核查。隔离协议替身验证运行状态和控制入口。
+628	628-skill-read-reply.png	部分对应	首页 → Agent 对话	查看回复	0.2.89 核查。隔离协议替身验证回复及重开后保留。真实模型回复待联调。
+629	629-skill-read-run-details.png	部分对应	首页 → Agent 对话 → 运行详情	查看运行详情	0.2.89 核查。隔离协议替身验证可展开的阶段和持久化记录。
+630	630-space-template-marketing.png	已实测	设置 → 空间 → 创建空间 → 市场营销 → 填写空间信息	市场营销 → 填写空间信息	0.2.210 Windows 实测推荐任务和用户故事、名称与标识符计数、图标选择和恢复默认、组织公开创建。见 03-630-marketing-details.png。 证据目录 output/playwright/space-templates-0.2.210/。
+631	631-space-template-design.png	已实测	设置 → 空间 → 创建空间 → 设计 → 填写空间信息	设计 → 填写空间信息	0.2.210 Windows 实测推荐任务和需求、私有权限、图标选择、重复标识符修正及往返保留草稿。见 04-631-design-icon-picker.png 和 05-631-design-details.png。 证据目录 output/playwright/space-templates-0.2.210/。
+632	632-space-template-software.png	已实测	设置 → 空间 → 创建空间 → 软件研发 → 配置任务类型和模块	软件研发 → 配置任务类型和模块	0.2.210 Windows 实测需求与缺陷默认启用、任务说明、复制来源入口、切回保留类型选择、功能模块及保存后配置。见 01-632-type-description.png 和 02-632-software-setup.png。 证据目录 output/playwright/space-templates-0.2.210/。
+633	633-space-copy-route-not-found.png	已对应	设置 → 创建空间 → 从其他空间复制	来源失效与重选	0.2.162 Windows 实测复制时来源归档，显示恢复提示并保留已填内容。
+634	634-space-copy-route-back.png	已对应	空间 → Agents → Agent 详情	找不到 Agent 后返回来路	0.2.162 Windows 实测撤回访问后的提示、返回原 Agent 详情和前进。
+635	635-space-copy-recheck.png	已实测	设置 → 创建空间 → 配置任务类型和模块 → 从其他空间复制	首次选中第一个可复制空间并显示预览	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/01-635-default-source-preview.png。
+636	636-space-copy-source-picker.png	已实测	设置 → 创建空间 → 配置任务类型和模块 → 来源空间	按名称或标识符搜索；已选来源带勾选标记；只显示有复制权限的来源	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/02-636-source-picker.png。
+637	637-space-copy-example-not-found.png	已对应	设置 → 创建空间 → 从其他空间复制	更换复制来源	0.2.162 Windows 实测移除归档来源、重选有效空间并完成创建。
+638	638-space-copy-second-source.png	已实测	设置 → 创建空间 → 配置任务类型和模块 → 更换来源空间	用键盘选中另一来源并显示其独立的类型与模块	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/03-638-second-source.png。
+639	639-space-copy-first-source-retry.png	已实测	设置 → 创建空间 → 配置任务类型和模块 → 切回原来源	找回原来源的类型和模块草稿	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/04-639-first-source-restored.png。
+640	640-space-copy-details-step.png	已实测	设置 → 创建空间 → 继续 → 填写空间信息	显示来源空间和标识符；名称栏获焦点	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/05-640-details.png。
+641	641-copy-source-before-create.png	已实测	设置 → 创建空间 → 填写空间信息 → 返回配置	保留所选来源及配置；自定义类型说明可用	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/06-641-source-before-create.png。
+642	642-copy-space-private-form.png	已实测	设置 → 创建空间 → 填写空间信息 → 选择私有权限	提交名称、标识符和私有权限；普通非成员不可见	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/07-642-private-form.png。
+643	643-copy-space-created.png	已实测	设置 → 创建空间 → 保存 → 新空间任务页	直接打开新空间的任务空态、配置后的任务类型、任务帮助和首个任务入口	0.2.211 Windows 桌面包已实测。证据 output/playwright/space-copy-0.2.211/08-643-new-space-tasks.png。
+644	644-copy-space-settings.png	已实测	设置 → 选择副本 → 常规	图标与名称、标识符、访问权限、用途、成员和任务配置摘要	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 01-644-copy-settings.png。
+645	645-copy-space-types.png	已实测	设置 → 选择副本 → 任务类型与状态	已复制类型、有效状态、字段和任务数量、类型启用开关、详情和推荐入口	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 02-645-copy-types.png。
+646	646-copy-custom-type-details.png	已实测	任务类型与状态 → 复制类型 → 基本信息	读回名称、描述、图标与 Git 提交类型	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 03-646-type-information.png。
+647	647-copy-custom-type-fields.png	已实测	任务类型与状态 → 复制类型 → 自定义字段	保留已有字段绑定；无绑定类型显示可直接添加字段的空态；在副本上编辑不改变来源	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 04-647-copied-fields.png 和 05-647-field-empty.png。
+648	648-copy-source-types-comparison.png	已实测	设置 → 选择来源 → 任务类型与状态	来源与副本分别显示各自的任务数量及工作流配置	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 06-648-source-types.png。
+649	649-copy-source-custom-fields.png	已实测	来源空间 → 任务类型与状态 → 类型 → 自定义字段	九种字段、绑定顺序和启用状态均可在来源核对	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 07-649-source-fields.png。
+650	650-copy-source-statuses.png	已实测	来源空间 → 任务类型与状态 → 类型 → 状态	核对按阶段分组的自定义状态、默认状态及实际任务数量，并打开添加状态入口	0.2.212 Windows 实测。证据 output/playwright/copy-workflow-0.2.212/ 中的 08-650-source-statuses.png。
+651	651-copy-space-iteration-settings.png	缺口	全部设置 → 你的空间 → 选择复制后的空间 → 迭代	复制后的空间自动迭代设置	0.2.120 复制后显示时长、冷却、起始日、下次开始及自动调度规则。显式选择自动会生成新空间的周期。 已用 Windows 实包复验。
+652	652-copy-source-iteration-settings.png	缺口	全部设置 → 你的空间 → 选择源空间 → 迭代	源空间手动迭代设置	0.2.120 手动模式保留自动周期参数，再次启用时恢复。 已用 Windows 实包复验。
+653	653-copy-space-switch-manual.png	缺口	全部设置 → 你的空间 → 选择空间 → 迭代 → 手动模式	切换至手动确认	0.2.120 可确认或取消切换。确认后暂停自动维护，已有迭代和参数保留。 已用 Windows 实包复验。
+654	654-copy-space-automatic-retained.png	缺口	全部设置 → 你的空间 → 选择复制后的空间 → 迭代 → 手动模式 → 取消	取消切换后保留自动模式	0.2.120 现有迭代和自动周期参数保持原值。 已用 Windows 实包复验。
+655	655-copy-space-iteration-automation.png	缺口	全部设置 → 你的空间 → 选择复制后的空间 → 迭代 → 迭代自动化	三条任务自动加入规则	0.2.120 周期参数下方可独立调整三条自动加入规则。 已用 Windows 实包复验。 单机后台可维护未打开组织内的周期。
+656	656-copy-space-manual-confirmed.png	缺口	全部设置 → 你的空间 → 选择复制后的空间 → 迭代 → 手动模式 → 切换模式	确认切换至手动	0.2.120 保留原有迭代和自动规则，手动模式期间暂停后台调度。 已用 Windows 实包复验。
+657	657-copy-space-iterations-after-switch.png	缺口	首页 → 复制后的空间 → 任务 → 迭代	切换后保留迭代列表	0.2.120 原有迭代可搜索及筛选，支持在空间中创建和启动迭代。 已用 Windows 实包复验。
+658	658-copy-space-planning-after-switch.png	缺口	首页 → 复制后的空间 → 任务 → 迭代 → 规划迭代	切换后可继续规划	0.2.120 现有迭代仍可展开、收起和添加待规划任务。 已用 Windows 实包复验。
+659	659-copy-space-task-create.png	已实测	首页 → 复制后的空间 → 任务 → 新建任务	普通新建任务	0.2.224 Windows 实测短窗口下常用属性、键盘焦点和连续提交，复制空间的创建、切换、重开与专项路线另见任务核查。
+660	660-copy-space-task-type-picker.png	已实测	首页 → 复制后的空间 → 任务 → 新建任务 → 任务类型	选择复制的任务类型	0.2.223 Windows 实测列表显示复制的自定义类型和管理任务类型入口，选择后回填。
+661	661-copy-type-task-form.png	已实测	首页 → 复制后的空间 → 任务 → 新建任务	填写复制类型的任务	0.2.223 Windows 填写标题、选择复制来的类型及专项，提交后回读所属空间。
+662	662-copy-type-task-created.png	已实测	首页 → 复制后的空间 → 任务	看板显示新任务	0.2.223 Windows 在对应状态列看到新任务，空列保留折叠条目。
+663	663-copy-type-task-details.png	已实测	首页 → 复制后的空间 → 任务 → 选择任务	任务详情	0.2.223 Windows 在详情核查自定义类型和保存的任务。
+664	664-copy-type-task-more-properties.png	已实测	首页 → 复制后的空间 → 任务 → 选择任务 → 更多属性	编辑开始日期	0.2.223 Windows 验证复制空间的日期保存。0.2.226 实测英文日历、日期约束、Escape 返回更多属性，以及保存后聚焦新日期。
+665	665-copy-task-board-revisited.png	已实测	首页 → 复制后的空间 → 任务	关闭详情回到看板	0.2.223 Windows 关闭详情后回到看板，核查所建任务仍在。
+666	666-copy-task-board-reopened.png	已实测	首页 → 复制后的空间 → 任务 → 迭代 → 返回任务	回到复制空间看板	0.2.223 Windows 切到迭代再返回同一空间的任务看板。
+667	667-copy-task-detail-reopened.png	已实测	首页 → 复制后的空间 → 任务 → 选择任务	再次打开详情	0.2.223 Windows 重新打开后保留类型和开始日期，团队服务重载后回读。
+668	668-copy-task-epic-picker.png	已实测	空间 → 任务 → 复制任务 → 副本属性 → 专项	复制后的专项选择与移除	0.2.173 Windows 实测保留适用的跨空间共享专项、按空间限制候选、清空专项并刷新验证。原任务保留其专项。
+669	669-epic-six-task-count.png	已实测	空间 → 任务 → 专项列表	列表显示有权访问的参与空间标识。复制任务后进度从 1/5 变为 1/6。	0.2.215 Windows 实测。证据 output/playwright/epic-participants-0.2.215/669-epic-count.png。
+670	670-epic-after-copy-task.png	已实测	空间 → 任务 → 专项 → 任务	原任务和副本同属该专项、显示于同一看板。废纸篓任务不计入。	0.2.215 Windows 实测。证据 output/playwright/epic-participants-0.2.215/670-copied-task-board.png。
+671	671-epic-overview-after-copy-task.png	缺口	首页 → 空间 → 任务 → 更多 → 专项 → 概览	epic overview after copy task [671-epic-overview-after-copy-task]	0.2.150 便携版实测跨空间专项完成 1/4，可按处理人、标签和迭代统计。同名空间标签独立计数，迭代分组可下钻至相关任务。证据 output/playwright/assistant-epic-0.2.150-final/671-assignees.png、671-labels.png 和 671-iteration-filter.png。
+672	672-epic-add-copy-space-picker.png	已实测	主空间 → 专项概览 → 添加空间	下拉只显示有权限且尚未参与的空间，可按名称或标识搜索，支持键盘确认。	0.2.215 Windows 实测。证据 output/playwright/epic-participants-0.2.215/672-add-space-picker.png。
+673	673-epic-three-spaces.png	已实测	主空间 → 专项概览 → 添加空间	概览显示三个参与空间。新增空间的已有任务经主动关联后加入专项。	0.2.215 Windows 实测。证据 output/playwright/epic-participants-0.2.215/673-three-spaces.png。
+674	674-epic-three-space-tasks.png	已实测	空间 → 任务 → 专项 → 任务 → 任务详情	看板显示来自三个空间的任务，从看板进入第三空间任务详情。受限账号仅看到获准参与的空间和任务。	0.2.215 Windows 实测。证据 output/playwright/epic-participants-0.2.215/674-three-space-board.png。
+675	675-copy-task-epic-now-visible.png	缺口	首页 → 空间 → 任务 → 专项 → 任务 → 关联任务 → 更多属性	任务详情 [675-copy-task-epic-now-visible]	0.2.150 便携版实测从跨空间专项看板进入任务详情，通过更多属性打开开始日期。证据 output/playwright/assistant-epic-0.2.150-final/675-start-date.png。
+676	676-space-board-new-task.png	已实测	首页 → 复制后的空间 → 任务 → 看板列 → 新建任务	从状态列创建	0.2.223 Windows 实测待开始列与唯一专项筛选会向表单预填状态及专项。
+677	677-space-create-prefilled-epic.png	已实测	首页 → 复制后的空间 → 任务 → 看板列 → 新建任务 → 专项	预选专项菜单	0.2.223 Windows 核对已选专项标记和「无专项」选项。
+678	678-space-create-cleared-epic.png	已实测	首页 → 复制后的空间 → 任务 → 看板列 → 新建任务 → 专项 → 无专项	清除预填专项	0.2.223 Windows 清除专项后成功在原状态创建，服务端确认。
+679	679-space-task-no-epic.png	已实测	首页 → 复制后的空间 → 任务 → 选择任务	查看无专项的对照任务	0.2.223 Windows 核对详情的专项为空。清除筛选后，同一状态列可见两条对照任务。
+680	680-space-create-after-cleared.png	缺口	首页 → 复制后的空间 → 任务 → 看板列 → 新建任务	space create after cleared [680-space-create-after-cleared]	0.2.150 便携版实测选择并清除专项后发布，再从原列打开创建表单，保留状态且恢复其他属性的初始值。证据 output/playwright/assistant-epic-0.2.150-final/680-new-form.png。
+681	681-space-create-after-cleared-settled.png	缺口	首页 → 复制后的空间 → 任务 → 看板列 → 再次新建任务	再次创建确认之前清空的专项不被误带入 [681-space-create-after-cleared-settled]	0.2.150 便携版实测后续表单加载后标题获焦、专项保持为空。再次创建的任务保留同一状态和目标空间。证据 output/playwright/assistant-epic-0.2.150-final/681-no-stale-preset.png。
+682	682-organization-invite-dialog.png	已有对应流程	全部设置 → 成员 → 邀请成员	组织邮箱或链接邀请	0.2.123 可选角色和空间。实际邮件投递待联调。
+683	683-invite-role-options.png	已有对应流程	全部设置 → 成员 → 邀请成员 → 组织角色	查看角色选项	0.2.123 所有者可选管理员，其他具备邀请权的角色可邀请成员或访客。
+684	684-invite-guest-role.png	已有对应流程	全部设置 → 成员 → 邀请成员 → 组织角色 → 访客	访客角色提示与空间范围	0.2.123 访客只能访问获准加入的空间。
+685	685-invite-space-picker.png	已有对应流程	全部设置 → 成员 → 邀请成员 → 选择邀请空间	邀请空间多选	0.2.123 可按名称与标识搜索具有邀请权限的空间。
+686	686-private-space-members.png	已有对应流程	全部设置 → 你的空间 → 选择空间 → 空间成员	私有空间的成员	0.2.123 名单、角色筛选及添加入口适用于私有空间。
+687	687-space-member-role-filter.png	缺口	全部设置 → 你的空间 → 选择空间 → 空间成员 → 筛选空间角色	筛选角色	0.2.123 可选管理员、成员或访客。
+688	688-space-member-filter-empty.png	缺口	全部设置 → 你的空间 → 选择空间 → 空间成员 → 筛选空间角色	筛选无结果	0.2.123 保留表头、筛选控件与添加入口，显示空态。
+689	689-space-add-member-picker.png	已有对应流程	全部设置 → 你的空间 → 选择空间 → 空间成员 → 添加成员	添加已有成员或邀请新成员	0.2.123 均已加入时仍可打开添加。具备组织邀请权时可继续邀请。
+690	690-space-invite-to-organization-members.png	缺口	全部设置 → 你的空间 → 选择空间 → 空间成员 → 添加成员 → 邀请新成员加入组织	复用组织邀请并预选起点空间	0.2.123 直接打开组织邀请表单。关闭后回到该空间的添加弹窗。
+691	691-owner-member-actions.png	已实测	全部设置 → 成员 → 成员操作	拥有权限的成员可更改角色、管理空间或确认移出组织。所有者本人的菜单保留管理空间入口。	0.2.216 Windows 实测。证据 output/playwright/organization-member-actions-0.2.216/691-owner-actions.png、output/playwright/organization-member-actions-0.2.216/691b-confirm-removal.png。
+692	692-owner-manage-spaces.png	已实测	全部设置 → 成员 → 成员操作 → 管理空间	按名称或标识符搜索可管理空间，跨搜索保留勾选。无法取消唯一空间管理员，保存或关闭后返回触发按钮。	0.2.216 Windows 实测。证据 output/playwright/organization-member-actions-0.2.216/692-owner-spaces.png。
+693	693-board-column-actions.png	已实测	空间 → 任务 → 看板列 → 更多	列菜单提供选中整列、按列新建与折叠。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/693-column-menu.png。
+694	694-board-select-column.png	已实测	空间 → 任务 → 看板列 → 选择本列	整列卡片选中并高亮，批量操作栏显示实测 2 项。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/694-select-column.png。
+695	695-board-column-collapsed.png	已实测	空间 → 任务 → 看板列 → 折叠此列	列进入折叠区并保留计数，焦点移至折叠项。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/695-column-folded.png。
+696	696-board-collapsed-column-menu.png	已实测	空间 → 任务 → 看板 → 折叠的列 → 更多	手动折叠列的操作菜单可取消折叠。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/696-folded-column-menu.png。
+697	697-board-column-restored.png	已实测	空间 → 任务 → 折叠列操作 → 取消折叠	原列、两张任务卡及其状态恢复，焦点回到列标题。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/697-column-restored.png。
+698	698-board-custom-type-filter.png	已实测	空间 → 任务 → 看板 → 自定义任务类型	切换自定义类型后只显示对应任务。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/698-custom-type.png。
+699	699-board-requirement-type-filter.png	已实测	空间 → 任务 → 看板 → 需求类型	切换需求类型后只显示需求。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/699-requirement-type.png。
+700	700-board-empty-defect-type.png	已实测	空间 → 任务 → 看板 → 缺陷类型	无缺陷时显示类型专属空态和创建入口。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/700-empty-defect.png。
+701	701-board-empty-defect-create.png	已实测	空间 → 任务 → 看板 → 缺陷空态 → 创建任务	快捷键 C 打开新建缺陷，预选缺陷类型。实测提交后在同一筛选中可见。	0.2.215 Windows 实测。证据 output/playwright/board-type-scope-0.2.215/701-create-defect.png。
+702	702-agent-create-task-mode.png	已实测	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建	用 Agent 创建	0.2.224 Windows 实测切换模式时保留手动标题，短窗口可直接访问常用属性。
+703	703-agent-create-task-picker.png	已实测	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建 → 生成 Agent	选择 Agent	0.2.224 Windows 实测本机默认值、同空间可用 Agent 和其它空间 Agent 的过滤。
+704	704-agent-create-task-selected.png	已实测	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建 → 生成 Agent	显示已选 Agent	0.2.224 Windows 选择生成 Agent 后，任务处理人保持原值。
+705	705-agent-create-reopened.png	已实测	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建	重开后恢复 Agent	0.2.224 Windows 关闭、重开并进入 Agent 模式后，恢复当前空间的上次选择。
+706	706-agent-create-runtime-picker.png	缺口	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建 → 本机 Codex · 只读	本机代表运行环境	0.2.122 可查看本机、临时目录和权限，选择本机模型。
+707	707-agent-create-type-picker.png	缺口	空间 → 任务 → 新建任务 → 用 Agent 创建 → 任务类型	类型 [707-agent-create-type-picker]	0.2.8 桌面验证从任务类型下拉进入管理，关闭后原任务需求保留。见 707-manage-type.png。
+708	708-agent-create-custom-type.png	缺口	空间 → 任务 → 新建任务 → 任务类型	自定义类型 [708-agent-create-custom-type]	0.2.8 桌面选中空间自定义类型并实际写入任务。见 708-custom-type.png。
+709	709-manual-create-retained-type.png	缺口	空间 → 任务 → 新建任务 → 手动创建	手动模式的类型 [709-manual-create-retained-type]	0.2.8 桌面在表单切回手动模式时保留所选类型。见 709-manual-type.png。
+710	710-agent-create-draft.png	缺口	空间 → 任务 → 新建任务 → 用 Agent 创建	Agent 草稿 [710-agent-create-draft]	0.2.8 桌面协议替身通过完整生成流程；表单支持需求、属性及图片。真实模型和图片内容理解待联调。见 05-agent-form.png。
+711	711-agent-draft-switch-manual.png	缺口	空间 → 任务 → 新建任务 → 手动创建	手动表单 [711-agent-draft-switch-manual]	0.2.8 桌面验证 Agent 模式切换手动后保留先前的手动标题和共用属性。
+712	712-agent-draft-switch-back.png	缺口	空间 → 任务 → 新建任务 → 用 Agent 创建	返回 Agent [712-agent-draft-switch-back]	0.2.8 桌面验证返回 Agent 模式时保留需求和所选任务类型。
+713	713-agent-create-assignee-picker.png	缺口	空间 → 任务 → 新建任务 → 处理人	处理人 [713-agent-create-assignee-picker]	0.2.8 下拉可搜索成员和 Agent，无可用 Agent 时可在当前空间创建并自动选中，保留任务草稿。见 713-assignee.png、713-assignee-created.png。
+714	714-agent-create-epic-picker.png	缺口	空间 → 任务 → 新建任务 → 专项	专项 [714-agent-create-epic-picker]	0.2.8 桌面选择专项，审核创建后仍保存在任务属性中。见 714-epic.png。
+715	715-agent-create-iteration-picker.png	缺口	空间 → 任务 → 新建任务 → 迭代	迭代 [715-agent-create-iteration-picker]	0.2.8 迭代下拉可搜索并显示日期范围，通过 Enter 选择，审核创建后保留。见 715-iteration.png。
+716	716-agent-create-conversation-working.png	缺口	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建 → 生成任务 → 会话	生成进度	0.2.122 显示原需求及已选任务属性，保留运行详情。
+717	717-agent-create-conversation-complete.png	缺口	首页 → 空间 → 任务 → 新建任务 → 用 Agent 创建 → 会话结果	生成结果及任务链接	0.2.122 审核通过或直接创建后可从任务编号和标题打开任务。真实模型输出待联调。
+718	718-agent-created-task-detail.png	缺口	起草会话 → 打开创建的任务	任务详情及起草来源	0.2.122 创建活动默认显示，详情可打开原起草记录。
+719	719-agent-created-task-no-conversations.png	缺口	任务详情 → 对话	仅有起草记录时对话列表为空	0.2.122 起草记录可从来源入口打开。继续对话后出现在任务的对话列表。
+720	720-agent-create-run-expanded.png	部分对应	草稿会话 → 查看运行活动	agent create run expanded [720-agent-create-run-expanded]	0.2.8 会话可展开原始结果和实际运行活动。模型产生的活动细节待联调。
+721	721-agent-create-environment-details.png	部分对应	草稿会话 → 运行环境	agent create environment details [721-agent-create-environment-details]	0.2.8 桌面替身验证展开运行信息，展示机器、模型、只读权限和临时目录。真实运行信息待联调。见 721-runtime-details.png。
+722	722-agent-created-task-board.png	缺口	草稿会话 → 回到空间任务	agent created task board [722-agent-created-task-board]	0.2.8 桌面从结果返回空间并在看板找到实际保存的任务。见 722-board.png。
+723	723-agent-created-task-from-board.png	缺口	空间 → 任务看板 → 打开创建的任务	从卡片打开详情 [723-agent-created-task-from-board]	0.2.8 桌面从看板任务卡再次打开详情。见 723-detail-from-board.png。
+724	724-task-summon-agent-menu.png	已对应	空间 → 任务 → 召唤 Agent	召唤菜单 [724-task-summon-agent-menu]	执行选项显示 Agent 的配对机器与可用性。远程路径保留原任务，并可在本机暂停时运行。
+725	725-task-summon-new-chat-no-agent.png	已对应	空间 → 任务 → 召唤 Agent → 选择 Agent 新开对话	当前空间没有可供新开对话的 Agent [725-task-summon-new-chat-no-agent]	0.2.12 桌面验证空状态和创建入口。选择可用 Agent 时首次发送才建立任务绑定。
+726	726-task-assign-agent-empty.png	已对应	空间 → 任务 → 召唤 Agent → 指派给 Agent 并执行	当前空间没有可供指派的 Agent [726-task-assign-agent-empty]	0.2.12 桌面验证空状态、同空间创建 Agent 后返回且保留所选 Agent。
+727	727-iteration-completion-ready.png	已实测	首页 → 空间 → 任务 → 迭代 → 任务 → 完成迭代	展示迭代编号、日期和未完成数；默认退回待规划；取消确认保留任务归属	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/01-727-completion-ready.png。
+728	728-iteration-completed-toast.png	已实测	首页 → 空间 → 任务 → 迭代详情 → 完成迭代 → 确认	完成回执和待规划入口；当前详情保留；默认侧栏隐藏已完成记录	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/02-728-completion-notice.png。
+729	729-iteration-list-after-completion.png	已实测	首页 → 空间 → 任务 → 迭代详情 → 全部迭代	默认列出进行中与待开始；没有匹配时保留表头	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/03-729-default-list.png。
+730	730-iteration-status-filter-default.png	已实测	首页 → 空间 → 任务 → 迭代列表 → 状态筛选	默认状态组合、已完成、已取消和我负责的	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/04-730-default-filter.png。
+731	731-iteration-completed-visible.png	已实测	首页 → 空间 → 任务 → 迭代列表 → 状态筛选 → 已完成	可叠加已完成状态，返回列表保持当前筛选	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/05-731-completed-visible.png。
+732	732-completed-iteration-empty-tasks.png	已实测	首页 → 空间 → 任务 → 迭代列表 → 已完成迭代 → 任务	所有未完成任务已转移时显示任务空态	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/06-732-completed-empty.png。
+733	733-iteration-backlog-after-completion.png	已实测	首页 → 空间 → 任务 → 迭代详情 → 待规划任务	侧栏切换到待规划任务分组列表，包含转出的任务及未排期的已关闭任务	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/07-733-unplanned-tasks.png。
+734	734-iteration-sidebar-filter.png	已实测	首页 → 空间 → 任务 → 迭代详情侧栏 → 状态筛选	侧栏单独搜索迭代名称和编号，可多选状态或筛选负责人	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/08-734-sidebar-filter.png。
+735	735-iteration-sidebar-completed-selected.png	已实测	首页 → 空间 → 任务 → 迭代详情侧栏 → 状态筛选 → 已完成	保留待规划视图，同时在侧栏显示已完成的迭代	0.2.213 Windows 实测。证据 output/playwright/iteration-close-0.2.213/09-735-sidebar-completed-selected.png。
+736	736-completed-iteration-selected.png	已实测	空间 → 任务 → 迭代 → 详情 → 任务	已完成迭代的任务空态、侧栏完成数与新建已完成任务预设	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/01-736-detail.png。
+737	737-completed-iteration-overview.png	已实测	空间 → 任务 → 迭代 → 详情 → 概览	范围、已开始、已完成、实测历史与任务分布	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/02-737-overview.png。
+738	738-completed-iteration-menu.png	已实测	空间 → 任务 → 迭代 → 详情 → 概览 → 更多操作	已完成迭代可编辑名称与说明并保留状态、日程和负责人；菜单提供收藏、复制链接、删除	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/03-738-menu.png。
+739	739-planned-iteration-actions.png	已实测	空间 → 任务 → 迭代 → 列表 → 待开始行 → 更多操作	待开始迭代菜单提供独立日期子菜单与启动；保存起止日期后留在列表	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/04-739-planned.png。
+740	740-second-space-start-confirm.png	已实测	空间 → 任务 → 迭代 → 列表 → 待开始行 → 启动迭代	在第二空间的列表上确认名称、编号和已设置日期	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/05-740-confirm-start.png。
+741	741-second-space-iteration-started.png	已实测	空间 → 任务 → 迭代 → 列表 → 启动迭代确认	启动后列表行更为进行中，日期与任务归属保持	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/06-741-started-list.png。
+742	742-active-iteration-actions.png	已实测	空间 → 任务 → 迭代 → 列表 → 进行中行 → 更多操作	可进入移动结束日期与完成操作	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/07-742-active-menu.png。
+743	743-active-iteration-task-retained.png	已实测	空间 → 任务 → 迭代 → 列表 → 进行中迭代 → 任务	原有任务保留在进行中的迭代，侧栏为 0/1	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/08-743-assigned-task.png。
+744	744-iteration-task-marked-complete.png	已实测	空间 → 任务 → 迭代 → 详情 → 任务 → 打开任务 → 状态	从任务详情将待开始任务标为完成	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/09-744-task-done.png。
+745	745-active-iteration-all-tasks-complete.png	已实测	空间 → 任务 → 迭代 → 详情 → 任务	完成后按已完成状态分组，侧栏完成数更为 1/1	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/10-745-all-tasks-done.png。
+746	746-active-iteration-complete-overview.png	已实测	空间 → 任务 → 迭代 → 详情 → 概览	完成迭代前，完成度为 100%，范围、启动与完成各 1	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/11-746-active-overview.png。
+747	747-complete-iteration-no-unfinished.png	已实测	空间 → 任务 → 迭代 → 详情 → 概览 → 完成迭代	全部任务已关闭时弹窗给出保留说明，无迁移选项	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/12-747-confirm-no-unfinished.png。
+748	748-completed-iteration-full-toast.png	已实测	空间 → 任务 → 迭代 → 详情 → 完成迭代 → 确认	确认后显示回执，仍在当前概览	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/13-748-completed-receipt.png。
+749	749-completed-iteration-retained-overview.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 概览	已完成迭代仍可打开，保留 1/1、历史图及当前统计	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/14-749-retained-overview.png。
+750	750-completed-iteration-retained-task.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 任务	已关闭任务仍关联到该迭代	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/15-750-retained-task.png。
+751	751-completed-iteration-by-label.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 概览 → 标签	按标签显示任务分布及完成数	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/16-751-label-group.png。
+752	752-completed-iteration-by-priority.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 概览 → 优先级	按优先级显示任务分布及完成数	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/17-752-priority-group.png。
+753	753-completed-iteration-by-epic.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 概览 → 专项	按专项显示任务分布及完成数	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/18-753-epic-group.png。
+754	754-completed-iteration-by-space.png	已实测	空间 → 任务 → 迭代 → 已完成迭代 → 概览 → 空间	按空间显示任务分布；下钻打开对应任务列表	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/19-754-space-group.png。
+755	755-unfinished-task-iteration-picker.png	已实测	空间 → 任务 → 未完成任务 → 迭代选择器	可搜索符合条件的迭代；历史已完成迭代无选项	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/20-755-open-task-picker.png。
+756	756-completed-task-past-iteration-picker.png	已实测	空间 → 任务 → 已完成任务 → 迭代选择器	已完成任务可按名称搜索历史迭代	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/21-756-closed-task-picker.png。
+757	757-completed-task-added-past-iteration.png	已实测	任务详情 → 迭代选择器 → 选择历史迭代	任务的迭代属性立即更新，并保存到服务	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/22-757-task-backfilled.png。
+758	758-past-iteration-backfilled-count.png	已实测	空间 → 任务 → 迭代列表 → 已完成状态	历史迭代回填后完成数更新为 1/1	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/23-758-backfilled-list-count.png。
+759	759-past-iteration-backfilled-task.png	已实测	已完成迭代 → 任务	在已完成分组找到回填任务	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/24-759-backfilled-task-list.png。
+760	760-reopened-task-in-completed-iteration.png	已实测	已完成迭代 → 任务详情 → 状态 → 进行中	任务重开后原迭代关联保留	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/25-760-reopened-task-detail.png。
+761	761-completed-iteration-reopened-task.png	已实测	已完成迭代 → 任务	重开的任务移动到进行中分组	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/26-761-reopened-task-list.png。
+762	762-completed-iteration-reopened-count.png	已实测	迭代详情 → 全部迭代	列表保留已完成筛选，历史迭代完成数更新为 0/1	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/27-762-reopened-list-count.png。
+763	763-reopened-task-restored-complete.png	已实测	已完成迭代 → 已重开任务 → 状态 → 已完成	恢复完成后原迭代关联保留，服务重启后回读一致	0.2.214 Windows 实测。证据 output/playwright/iteration-history-0.2.214/28-763-restored-task-detail.png。
+764	764-create-conversation-more-menu.png	已有对应流程	会话 → 更多会话操作 → 工作目录存储管理	对话菜单 [764-create-conversation-more-menu]	0.2.155 便携版实测菜单中的存储管理、路径复制和打开，以及单个目录的字节数和文件数。手动目录可统计大小。证据 output/playwright/conversation-storage-0.2.155/764-storage.png。0.2.2 已验证转为任务。
+765	765-conversation-bind-task-picker.png	已有对应流程	会话 → 更多会话操作 → 关联已有任务	选择任务 [765-conversation-bind-task-picker]	0.2.155 便携版实测按标题搜索、键盘确认并绑定。证据 output/playwright/conversation-storage-0.2.155/765-task-picker.png。
+766	766-conversation-bound-split-view.png	已有对应流程	绑定已有任务 → 任务详情和会话并排 → 动态	绑定已有任务 [766-conversation-bound-split-view]	0.2.155 便携版实测绑定后并排打开，任务动态显示包含请求与回复的可打开会话卡片。证据 output/playwright/conversation-storage-0.2.155/766-task-split.png。
+767	767-bound-task-conversation-history.png	已有对应流程	任务详情 → 对话记录	任务对话记录 [767-bound-task-conversation-history]	0.2.155 便携版实测对话数量、标题、状态、时间与请求和回复摘要。证据 output/playwright/conversation-storage-0.2.155/767-task-chat-history.png。
+768	768-bound-task-history-standalone.png	已有对应流程	关闭会话分栏 → 任务详情 → 对话记录	任务记录 [768-bound-task-history-standalone]	0.2.155 便携版实测关闭会话分栏后保留任务和对话记录。证据 output/playwright/conversation-storage-0.2.155/768-task-history-standalone.png。
+769	769-bound-history-opens-conversation.png	已有对应流程	任务详情 → 对话记录 → 对话卡片	重新打开 [769-bound-history-opens-conversation]	0.2.155 便携版实测点击卡片重新打开原会话并保留任务。证据 output/playwright/conversation-storage-0.2.155/769-task-history-opens-conversation.png。
+770	770-bound-task-conversation-menu.png	已有对应流程	任务会话分栏 → 更多会话操作 → 工作目录存储管理	绑定后菜单 [770-bound-task-conversation-menu]	0.2.155 便携版实测统计、迁移预览、源文件变动拒绝、保留备份、重启后续用新目录和从绑定菜单开始新对话。证据 output/playwright/conversation-storage-0.2.155/770-storage-move-preview.png。0.2.14 验证小队会话邀请。0.2.2 已验证转发来源。
+771	771-bound-conversation-forward-empty.png	已实测	任务关联会话 → 会话菜单 → 权限与重命名 → 转发到成员收件箱	转发成员选择空态	0.2.173 Windows 用户无可转发成员时打开下拉，核对空态与发送禁用。
+772	772-bound-conversation-invite-empty.png	已实测	任务关联会话 → 会话菜单 → 邀请成员	邀请成员下拉及空态	0.2.173 Windows 核对权限筛选、无候选、无匹配、可选成员和 Ctrl+Enter，隔离收件箱验证收取邀请。
+773	773-bound-conversation-transfer-empty.png	已实测	任务关联会话 → 会话菜单 → 转让会话	转让成员下拉及空态	0.2.173 Windows 核对无候选及禁用确认。0.2.3 Electron 已验证接收者成为所有者并收到留言。
+774	774-agent-create-cli-steps.png	已实测主体	会话输入区 → 允许本次创建一个任务 → Agent 运行活动	帮助和创建任务的运行步骤	0.2.174 Windows 使用隔离 Codex 协议替身和包内 CLI，验证同一轮列出两个工具步骤。真实 Codex 沙箱待联调。
+775	775-agent-create-cli-command.png	已实测主体	会话输入区 → 允许本次创建一个任务 → Agent 运行活动 → 展开创建命令	创建命令、输出与会话关联	0.2.174 Windows 实际 CLI 经单轮回环桥接创建测试任务并关联会话，运行详情可展开读取命令和输出。
+776	776-agent-create-cli-help-step.png	已实测主体	会话输入区 → 允许本次创建一个任务 → Agent 运行活动 → 展开帮助命令	帮助命令和输出	0.2.174 Windows 验证包内 CLI 实际帮助输出，通过隔离协议事件在记录中展开。真实 Codex 模型工具调用待联调。

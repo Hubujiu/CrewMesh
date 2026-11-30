@@ -1,0 +1,24 @@
+.transfer-directory { display: grid; gap: 32px; }
+.transfer-directory section > h2 { margin: 0 0 6px; font-size: 17px; }
+.transfer-directory section > p { margin: 0 0 14px; line-height: 1.55; }
+.transfer-source-list { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.transfer-source-list .transfer-source-row { display: flex; width: 100%; min-height: 56px; height: auto; align-items: center; justify-content: flex-start; gap: 14px; padding: 10px 17px; border: 0; border-radius: 0; text-align: left; }
+.transfer-source-row + .transfer-source-row { border-top: 1px solid var(--line); }
+.transfer-source-row > span:first-of-type { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.transfer-source-row strong { font-size: 14px; font-weight: 600; }
+.transfer-source-row small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.transfer-source-row:focus-visible { position: relative; z-index: 1; }
+.transfer-source-pending { color: var(--muted); }
+.transfer-preview-origin { display: grid; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--inset); overflow-wrap: anywhere; }
+.transfer-preview-origin small { color: var(--muted); }
+.transfer-status-table { max-height: 320px; }
+.transfer-status-table th { position: sticky; top: 0; z-index: 1; background: var(--inset); }
+.transfer-status-table td:first-child { overflow-wrap: anywhere; }
+.transfer-status-table td:last-child { width: 45%; min-width: 132px; }
+.transfer-status-table .reui-select-trigger { width: 100%; }
+
+.transfer-file-picker { display: grid; gap: 8px; }
+.transfer-file-picker > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.transfer-file-picker [role="status"] { color: var(--muted); overflow-wrap: anywhere; }
+.transfer-jira-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.transfer-assignee-tag { margin-inline-start: 8px; }

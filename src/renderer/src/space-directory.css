@@ -1,0 +1,19 @@
+.space-directory-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.space-directory-filters input { width: min(100%, 260px); }
+.space-directory-filters [role='combobox'] { min-width: 120px; }
+.space-directory-table-wrap [data-slot='table-wrapper']:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.space-directory-table { min-width: 600px; table-layout: fixed; }
+.space-directory-table th, .space-directory-table td { padding: 10px 12px; }
+.space-directory-table th:first-child { width: 28%; }
+.space-directory-table th:nth-child(2) { width: 13%; }
+.space-directory-table th:nth-child(3) { width: 8%; }
+.space-directory-table th:nth-child(4) { width: 11%; }
+.space-directory-table :is(th, td):is(:nth-child(3), :nth-child(4)) { padding-inline: 6px; }
+.space-directory-table th:nth-child(5) { width: 16%; }
+.space-directory-table th:last-child { width: 48px; }
+.space-directory-table td:nth-child(6) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.space-directory-name { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; padding: 4px 0; text-align: left; }
+.space-directory-name > svg { flex: none; }
+.space-directory-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.space-directory-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.space-directory-name-cell { display: flex; align-items: center; min-width: 0; gap: 4px; }

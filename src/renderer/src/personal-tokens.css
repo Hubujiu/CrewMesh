@@ -1,0 +1,21 @@
+.personal-tokens { min-width: 0; }
+.personal-tokens-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.personal-tokens-header > div { min-width: 0; }
+.personal-tokens-header h1 { margin: 0 0 6px; }
+.personal-tokens-header p { margin: 0; }
+.personal-tokens-header > button { flex-shrink: 0; }
+.personal-tokens-endpoint, .personal-tokens-create, .personal-tokens-secret { max-width: 620px; min-width: 0; }
+.personal-tokens-endpoint input, .personal-tokens-create input, .personal-tokens-secret input { min-width: 0; width: 100%; }
+.personal-tokens-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.personal-tokens-list { min-width: 0; }
+.personal-tokens-list .team-row > div { min-width: 0; overflow-wrap: anywhere; }
+.personal-tokens-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 220px; color: var(--muted-foreground, #858994); }
+@media (max-width: 600px) { .personal-tokens-header { flex-wrap: wrap; } }
+.personal-tokens-cli { display: grid; gap: 10px; max-width: 760px; min-width: 0; padding: 16px; border: 1px solid var(--border, #e4e4e7); border-radius: 8px; }
+.personal-tokens-cli p { margin: 6px 0 0; line-height: 1.5; }
+.personal-tokens-cli > p { margin: 0; }
+.personal-tokens-command { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.personal-tokens-command code { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sidebar); color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap; }
+.personal-tokens-command button { flex-shrink: 0; }
+.personal-tokens-create p { margin: 0; line-height: 1.5; }
+@media (max-width: 600px) { .personal-tokens-command { align-items: flex-start; flex-direction: column; } .personal-tokens-command code { box-sizing: border-box; width: 100%; } }

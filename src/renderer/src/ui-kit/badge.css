@@ -1,0 +1,24 @@
+.reui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  padding-inline: 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.reui-badge svg { width: 14px; height: 14px; flex: none; }
+.reui-badge-circle { border-radius: 999px; }
+.reui-badge-secondary { --badge-ink: var(--muted); --badge-surface: var(--inset); --badge-border: var(--line); }
+.reui-badge-warning {
+  --badge-ink: light-dark(#855807, #f0c46b);
+  --badge-surface: color-mix(in srgb, #e9a324 11%, var(--surface));
+  --badge-border: color-mix(in srgb, #e9a324 43%, var(--line));
+}
+.reui-badge-light, .reui-badge-outline { color: var(--badge-ink); background: var(--badge-surface); }
+.reui-badge-outline { border-color: var(--badge-border); }

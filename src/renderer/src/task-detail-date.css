@@ -1,0 +1,4 @@
+.task-detail-date-popover { width: min(300px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 24px), var(--radix-popover-content-available-height)); overflow: hidden; }
+.task-detail-date-popover .project-inline-date { display: flex; flex-direction: column; max-height: calc(min(560px, 100vh - 24px, var(--radix-popover-content-available-height)) - 2px); min-height: 0; gap: 0; }
+.task-detail-date-body { display: grid; gap: 6px; min-height: 0; overflow: auto; }
+.task-detail-date-footer { flex: none; flex-wrap: wrap; gap: 6px; padding-top: 6px; }

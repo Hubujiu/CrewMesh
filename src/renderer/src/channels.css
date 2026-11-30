@@ -1,0 +1,13 @@
+.channel-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.channel-controls > .channel-control-error { position: absolute; inset-inline-end: 10px; inset-block-start: 56px; z-index: 2; }
+.channel-directory .dm-directory-heading .reui-button { color: var(--muted); }
+.channel-member-field legend { padding: 0; font-size: 13px; font-weight: 600; }
+.channel-member-field legend span { margin-inline-start: 5px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.channel-member-field > p { margin: 0; }
+.channel-member-list { display: grid; gap: 3px; max-height: min(32vh, 240px); overflow: auto; overscroll-behavior: contain; list-style: none; padding: 0; margin: 0; }
+.channel-member-list .team-checkbox { padding: 7px 8px; gap: 8px; margin: 0; border-radius: 6px; min-width: 0; cursor: pointer; }
+.channel-member-list .team-checkbox:has(:enabled):is(:hover, :focus-within) { background: var(--accent-soft); }
+.channel-member-list .team-checkbox > span { min-width: 0; overflow-wrap: anywhere; }
+.channel-member-list .team-checkbox small { display: block; margin-top: 2px; color: var(--muted); }
+.channel-member-roster li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; overflow-wrap: anywhere; }
+.channel-member-roster small { flex-shrink: 0; }

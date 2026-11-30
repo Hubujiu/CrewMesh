@@ -1,0 +1,37 @@
+.notifications-page > * { max-width: 720px; }
+.notification-channels { padding: 4px 14px; }
+.notification-channel.reui-button { position: relative; display: flex; width: 100%; min-height: 63px; gap: 12px; padding: 9px 6px; border: 0; border-radius: 6px; text-align: start; white-space: normal; }
+.notification-channel + .notification-channel::before { content: ''; position: absolute; inset: 0 6px auto; border-top: 1px solid var(--line); }
+.notification-channel-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px; color: var(--muted); background: var(--inset); }
+.notification-channel-copy { flex: 1; display: grid; min-width: 0; gap: 4px; }
+.notification-channel-copy strong { font-size: 13px; font-weight: 600; }
+.notification-channel-copy small { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.notification-channel-copy small::before { content: ''; display: block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #a3a8ad; }
+.notification-channel-copy small[data-active]::before { background: #1a9169; }
+.notification-channel > svg { color: var(--muted); }
+.notification-dialog { width: min(468px, calc(100% - 32px)); }
+.notification-category-list { display: grid; margin: 14px 0 0; }
+.notification-category { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.notification-badge { min-height: 48px; }
+.notification-test { margin-top: 14px; }
+.notification-credential { display: grid; gap: 8px; margin-top: 12px; }
+.notification-credential p { margin: 0; }
+.notification-credential > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.notification-credential code { overflow-wrap: anywhere; }
+.notification-credential > button { justify-self: start; }
+.email-notification-panel { display: grid; gap: 12px; }
+.email-notification-panel p { margin: 0; }
+.email-notification-address { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--inset); }
+.email-notification-address > div { display: grid; min-width: 0; gap: 3px; }
+.email-notification-address strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.email-notification-address span { font-size: 12px; color: var(--muted); }
+.email-notification-address > span { white-space: nowrap; }
+.email-notification-address > span[data-verified] { color: var(--ink); }
+.email-verification, .email-verification form { display: grid; justify-items: start; gap: 8px; }
+.email-verification form { width: 100%; }
+.email-verification-fields { display: flex; width: 100%; align-items: center; gap: 8px; }
+.email-verification-fields input { min-width: 0; max-width: 15em; }
+.email-verification-fields button { flex: none; }
+.email-notification-panel .notification-category-list { margin: 0; }
+.email-notification-actions { display: grid; justify-items: start; gap: 8px; }
+.email-notification-panel + p { margin: 10px 0 0; }

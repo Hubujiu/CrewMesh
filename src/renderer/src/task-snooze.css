@@ -1,0 +1,14 @@
+.task-snooze-popover { width: min(315px, calc(100vw - 24px)); max-height: var(--radix-popover-content-available-height); overflow: auto; padding: 7px; }
+.task-snooze-query { display: grid; gap: 5px; padding: 2px 2px 7px; border-bottom: 1px solid var(--line); }
+.task-snooze-query > button, .task-snooze-choices > button { width: 100%; justify-content: flex-start; gap: 8px; text-align: start; }
+.task-snooze-query > button span, .task-snooze-choices > button span { display: inline-flex; align-items: center; margin-inline-start: auto; color: var(--muted); font-size: 11px; }
+.task-snooze-choices { display: grid; gap: 1px; padding-top: 4px; }
+.task-snooze-choices > button strong { font-weight: 550; }
+.task-snooze-choices > button svg { color: var(--muted); }
+.task-snooze-choices > .task-snooze-reset { border-top-color: var(--line); margin-top: 4px; }
+.task-snooze-help { padding: 4px 6px; font-size: 12px; }
+.task-snooze-choices + .task-snooze-help { margin-top: 6px; }
+.task-snooze-recovery { display: grid; justify-items: start; gap: 6px; padding: 7px 6px; color: var(--muted); font-size: 12px; }
+.task-snooze-recovery p { margin: 0; }
+.task-snooze-custom-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 12px; }
+@media (max-width: 460px) { .task-snooze-custom-fields { grid-template-columns: minmax(0, 1fr); } }

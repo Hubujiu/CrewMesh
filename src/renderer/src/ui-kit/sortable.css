@@ -1,0 +1,18 @@
+[data-slot='sortable-item'][data-dragging] {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 5px 14px #0002;
+}
+
+.reui-sortable-handle {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+  color: var(--muted);
+}
+
+[data-dragging] > .reui-sortable-handle,
+[data-dragging] > :first-child > .reui-sortable-handle {
+  cursor: grabbing;
+}

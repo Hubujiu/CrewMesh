@@ -1,0 +1,15 @@
+.task-type-icon-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; color: var(--task-type-tone); border-radius: 8px; background: color-mix(in srgb, var(--task-type-tone), var(--surface) 85%); font-size: 17px; }
+.task-type-icon-mark > img { width: 25px; height: 25px; object-fit: contain; }
+.task-type-icon-mark[data-compact='true'] { width: 20px; height: 20px; border-radius: 5px; font-size: 13px; }
+.task-type-icon-mark[data-compact='true'] > :is(img, svg) { width: 14px; height: 14px; }
+.task-type-icon-trigger[data-slot='button'] { width: 40px; min-height: 38px; }
+.task-type-icons { display: grid; gap: 9px; width: min(308px, calc(100vw - 26px)); max-height: var(--radix-popover-content-available-height); overflow: auto; padding: 9px; }
+.task-type-icon-tabs { display: flex; gap: 2px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+.task-type-icon-tabs button[aria-pressed='true'], .task-type-icon-grid button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); }
+.task-type-swatches { display: flex; flex-wrap: wrap; gap: 3px; }
+.task-type-swatches > button { width: 26px; min-height: 26px; }
+.task-type-swatches > button > span { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; color: white; }
+.task-type-icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(28px, 1fr)); gap: 3px; max-height: 160px; overflow: auto; padding: 2px; }
+.task-type-icon-grid > button { width: 100%; min-height: 29px; }
+.task-type-upload { display: flex; flex-wrap: wrap; gap: 8px; }
+.task-type-upload > input[hidden] { display: none; }

@@ -1,0 +1,24 @@
+.task-field-settings-dialog.modal { width: min(530px, calc(100vw - 32px)); }
+.task-field-settings-content { display: grid; gap: 13px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.task-field-settings-content fieldset { display: grid; align-items: start; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.task-field-settings-content legend { margin: 0 0 6px; padding: 0; font-size: 12px; }
+.task-field-settings-content .task-field-settings-share { display: flex; align-items: center; gap: 6px; }
+.task-field-option-row { display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; }
+.task-field-option-row > input { min-width: 0; flex: 1; }
+.task-field-option-row > button, .task-field-colors > button { width: 25px; min-height: 26px; flex: none; }
+.task-field-option-row > button:last-child { color: var(--error, #c8424c); }
+.task-field-options > button { justify-self: start; }
+.task-field-colors { display: grid; grid-template-columns: repeat(6, 26px); gap: 3px; padding: 6px; }
+.task-field-option-dot { display: inline-grid; place-items: center; flex: none; width: 13px; height: 13px; border-radius: 50%; color: white; }
+.task-field-option-label { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.task-field-kind-icon, .task-field-option-dot { margin-inline-end: 5px; vertical-align: -2px; }
+.task-field-option-label .task-field-option-dot, .task-field-colors .task-field-option-dot, .task-field-option-row > button .task-field-option-dot { margin-inline-end: 0; }
+.task-field-kind-icon { color: var(--muted); }
+.task-field-url-input { display: grid; min-width: 0; gap: 5px; }
+.task-field-url-input > .team-error { margin: 0; }
+
+.modal.task-field-settings-dialog[open] { display: flex; flex-direction: column; max-height: min(740px, calc(100dvh - 32px)); overflow: hidden; }
+.task-field-settings-dialog > .modal-heading { flex: none; }
+.task-field-settings-dialog > form.task-field-settings-form { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+.task-field-settings-dialog .task-field-settings-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 4px 4px 0; }
+.task-field-settings-actions { flex: none; }

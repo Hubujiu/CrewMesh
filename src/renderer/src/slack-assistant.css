@@ -1,0 +1,14 @@
+.slack-assistant-connection { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.slack-assistant-compact { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.slack-assistant-heading, .slack-assistant-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.slack-assistant-heading { color: var(--text); }
+.slack-assistant-heading h2 { margin: 0; font-size: 14px; }
+.slack-assistant-connection p { margin: 0; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.slack-assistant-connection .team-error { color: var(--error); }
+.slack-assistant-actions [data-slot='select-trigger'] { min-width: 132px; max-width: 100%; }
+.slack-assistant-endpoint { display: grid; gap: 4px; max-width: 100%; color: var(--muted); font-size: 12px; }
+.slack-assistant-endpoint code { overflow-wrap: anywhere; }
+.slack-assistant-history { width: 100%; margin: 0; padding: 0; list-style: none; }
+.slack-assistant-history li { display: grid; justify-items: start; gap: 4px; padding-block: 8px; border-top: 1px solid var(--line); }
+.slack-assistant-history li > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.slack-assistant-history time, .slack-assistant-history small { color: var(--muted); font-size: 12px; }

@@ -1,0 +1,42 @@
+.bugly-page { flex: 1; min-height: 0; min-width: 0; overflow: auto; padding: 22px clamp(18px, 3vw, 40px) 44px; }
+.bugly-back { color: var(--muted); margin-inline-start: -8px; }
+.bugly-content { width: min(100%, 804px); margin: 42px auto 0; }
+.bugly-heading { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
+.bugly-heading h1 { margin: 0 0 4px; font-size: 18px; font-weight: 650; }
+.bugly-heading p, .bugly-section p, .bugly-dialog p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+.bugly-icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--accent-ink); }
+.bugly-section { margin-top: 35px; }
+.bugly-section > h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.bugly-section > p + p { margin-top: 7px; }
+.bugly-section > :is(.bugly-actions, .bugly-form, .reui-button, .bugly-list, .bugly-empty) { margin-top: 11px; }
+.bugly-content .bugly-empty, .bugly-list, .bugly-table { border: 1px solid var(--line); border-radius: 10px; }
+.bugly-content .bugly-empty { padding: 10px 12px; }
+.bugly-section h3 { margin: 15px 0 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.bugly-section h3 + .bugly-empty { margin-top: 0; }
+.bugly-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bugly-binding { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; }
+.bugly-binding + .bugly-binding { border-top: 1px solid var(--line); }
+.bugly-binding strong { font-size: 14px; overflow-wrap: anywhere; }
+.bugly-binding .bugly-actions { flex: none; }
+.bugly-table small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.bugly-table :is(td, th) { white-space: normal; vertical-align: top; }
+.bugly-table td:first-child { overflow-wrap: anywhere; }
+.bugly-feedback:empty { display: none; }
+.bugly-feedback { display: grid; gap: 6px; margin-top: -20px; color: var(--ink); }
+.bugly-feedback p { margin: 0; font-size: 13px; }
+.bugly-form { display: grid; gap: 11px; align-items: start; justify-items: start; }
+.bugly-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; width: 100%; }
+.bugly-form label { display: grid; gap: 5px; font-size: 13px; width: 100%; min-width: 0; }
+.bugly-form :is(input, [data-slot='select-trigger']) { min-width: 0; width: 100%; }
+.bugly-dialog.modal { width: min(600px, calc(100vw - 34px)); }
+.bugly-dialog h3 { margin: 0; font-size: 14px; }
+.bugly-dialog-actions { justify-self: end; justify-content: flex-end; margin-top: 6px; }
+.bugly-dialog .team-error { color: var(--error); }
+.bugly-mappings { width: 100%; display: grid; gap: 7px; }
+.bugly-mappings label { grid-template-columns: minmax(80px, 1fr) minmax(170px, 1fr); align-items: center; }
+.bugly-priority { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 8px; width: 100%; }
+@media (max-width: 740px) {
+  .bugly-content { margin-top: 30px; }
+  .bugly-fields { grid-template-columns: minmax(0, 1fr); }
+  .bugly-binding { align-items: flex-start; flex-direction: column; }
+}

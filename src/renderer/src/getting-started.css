@@ -1,0 +1,26 @@
+.team-page > .getting-started { display: grid; grid-template-columns: minmax(165px, 3fr) minmax(0, 5fr); gap: clamp(16px, 4vw, 46px); max-width: 1000px; }
+.onboarding-overview { display: grid; align-content: start; justify-items: center; gap: 12px; padding: 20px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-subtle); text-align: center; }
+.onboarding-overview > p { margin: 0; }
+.onboarding-ring { width: min(166px, 100%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--accent) var(--points-angle), var(--line) 0); box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 26%, transparent); }
+.onboarding-ring > div { display: grid; justify-items: center; place-content: center; gap: 8px; width: calc(100% - 16px); aspect-ratio: 1; border-radius: 50%; background: var(--surface); color: var(--accent); }
+.onboarding-ring strong { color: var(--ink); font-size: 23px; font-variant-numeric: tabular-nums; }
+.onboarding-ring strong small { color: var(--muted); font-size: 15px; }
+.onboarding-ring .organization-mark { width: 36px; height: 36px; border-radius: 9px; }
+.onboarding-ring .organization-mark > svg { width: 20px; height: 20px; }
+.onboarding-organization { display: grid; gap: 3px; max-width: 100%; }
+.onboarding-organization h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.onboarding-organization p { margin: 0; }
+.onboarding-rank { display: grid; justify-items: center; gap: 5px; min-height: 45px; }
+.onboarding-rank small { color: var(--muted); font-size: 12px; }
+.onboarding-guide-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.onboarding-guide-heading > .reui-button { flex: none; }
+.onboarding-guide-heading h2 { margin: 0 0 4px; font-size: 16px; }
+.onboarding-guide-heading p { margin: 0; }
+.onboarding-group-progress { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.onboarding-items { margin: 0; padding: 0; list-style: none; }
+.onboarding-items > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 9px; padding: 5px 13px; min-height: 40px; border-top: 1px solid var(--line); }
+.onboarding-items > li > svg, .onboarding-items > li > small { color: var(--muted); }
+.onboarding-items > li[data-done] > svg { color: #17805d; }
+.onboarding-items > li[data-done] > span { color: var(--muted); }
+.onboarding-items > li .project-text-button { padding: 5px 4px; }
+@media (max-width: 960px) { .team-page > .getting-started { grid-template-columns: 1fr; } }

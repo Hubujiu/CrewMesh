@@ -1,0 +1,19 @@
+.development-environments { margin: 12px 0; }
+.development-environments .reui-accordion-item { border: 1px solid var(--line); border-radius: var(--radius-panel, 14px); background: var(--card); box-shadow: var(--shadow-card); }
+.development-environments .reui-accordion-trigger { background: var(--card); border: 0; border-radius: calc(var(--radius-panel, 14px) - 1px); padding: 14px 16px; text-align: left; }
+.development-environments-heading { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.development-environments-heading strong { font-size: 13px; }
+.development-environments-heading small, .development-environments-count { color: var(--muted); font-size: 12px; }
+.development-environments-count { margin-right: 10px; }
+.development-environments-content { border-top: 1px solid var(--line); padding: 4px 16px 12px; background: var(--card); }
+.development-environments-actions { display: flex; justify-content: flex-end; padding: 10px 0; }
+.development-environments table { width: 100%; table-layout: fixed; }
+.development-environments td { vertical-align: top; padding: 14px 0; }
+.development-environments-name { width: 42%; }
+.development-environments-name strong, .development-environments-name span { display: block; }
+.development-environments-name span { background: var(--inset); border-radius: 999px; color: var(--muted); font-size: 11px; margin-top: 6px; padding: 2px 7px; width: fit-content; }
+.development-environments dl { margin: 0; }
+.development-environments dl div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0; margin: 0 0 5px; }
+.development-environments dt { color: var(--muted); }
+.development-environments dd { margin: 0; }
+.development-environments-path { overflow-wrap: anywhere; }

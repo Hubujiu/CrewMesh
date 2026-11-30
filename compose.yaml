@@ -1,0 +1,90 @@
+x-postgres-image: &postgres-image pgvector/pgvector:0.8.7-pg17
+
+services:
+  db-credentials:
+    image: *postgres-image
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        if [ -s /credentials/password ]; then
+          if [ -n "$${CREWMESH_POSTGRES_PASSWORD:-}" ]; then
+            test "$$(cat /credentials/password)" = "$$CREWMESH_POSTGRES_PASSWORD"
+          fi
+        else
+          if [ -n "$${CREWMESH_POSTGRES_PASSWORD:-}" ]; then
+            printf '%s' "$$CREWMESH_POSTGRES_PASSWORD" > /credentials/password.tmp
+          else
+            od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > /credentials/password.tmp
+          fi
+          test -s /credentials/password.tmp
+          chmod 0444 /credentials/password.tmp
+          mv /credentials/password.tmp /credentials/password
+        fi
+    environment:
+      CREWMESH_POSTGRES_PASSWORD: ${CREWMESH_POSTGRES_PASSWORD:-}
+    volumes:
+      - db_credentials:/credentials
+  db:
+    image: *postgres-image
+    restart: unless-stopped
+    depends_on:
+      db-credentials:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: crewmesh
+      POSTGRES_USER: crewmesh
+      POSTGRES_PASSWORD_FILE: /run/crewmesh/password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crewmesh -d crewmesh"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - db_credentials:/run/crewmesh:ro
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: crewmesh
+      PGUSER: crewmesh
+      CREWMESH_POSTGRES_PASSWORD_FILE: /run/crewmesh/password
+      CREWMESH_TEAM_HOST: 0.0.0.0
+      CREWMESH_TEAM_PORT: 4718
+      CREWMESH_FILES_DIR: /data
+    ports:
+      - "127.0.0.1:${CREWMESH_TEAM_PORT:-4718}:4718"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4718/healthz').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+    volumes:
+      - workspace_files:/data
+      - db_credentials:/run/crewmesh:ro
+  https:
+    profiles: [https]
+    image: nginx:1.30.5
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${CREWMESH_HTTPS_BIND:-0.0.0.0}:${CREWMESH_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/https.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${CREWMESH_TLS_DIR:-./tls}:/etc/crewmesh/tls:ro
+volumes:
+  postgres_data:
+  workspace_files:
+  db_credentials:

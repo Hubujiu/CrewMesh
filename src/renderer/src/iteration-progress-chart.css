@@ -1,0 +1,25 @@
+.iteration-progress-chart { display:grid; gap:8px; min-width:0; padding:14px; border:1px solid var(--line); border-radius:8px; }
+.iteration-progress-chart h3,.iteration-progress-chart p { margin:0; }
+.iteration-progress-chart p,.iteration-chart-empty { color:var(--muted); font-size:12px; }
+.iteration-chart-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; }
+.iteration-chart-legend span { display:inline-flex; align-items:center; gap:5px; }
+.iteration-chart-legend i { width:9px; height:9px; border-radius:50%; background:var(--series-color); }
+.iteration-progress-chart [data-series="scope"] { --series-color:#64748b; }
+.iteration-progress-chart [data-series="started"] { --series-color:#bf7c00; }
+.iteration-progress-chart [data-series="done"] { --series-color:#3f62bd; }
+.iteration-progress-chart > svg { width:100%; height:auto; max-height:clamp(158px,32vh,290px); min-width:0; overflow:visible; }
+.iteration-progress-chart > svg text { fill:var(--muted); font-size:10px; }
+.iteration-chart-axis { stroke:var(--line); }
+.iteration-progress-chart polyline { fill:none; stroke:var(--series-color); stroke-width:2; stroke-dasharray:4 3; }
+.iteration-progress-chart circle { fill:var(--series-color); }
+.iteration-progress-chart details { overflow-x:auto; }
+.iteration-progress-chart table { width:100%; text-align:left; border-collapse:collapse; }
+.iteration-progress-chart th,.iteration-progress-chart td { padding:5px; border-bottom:1px solid var(--line); }
+.iteration-progress-chart [data-series="plan"] { --series-color:#8067be; }
+.iteration-progress-chart polyline[data-series="plan"] { stroke:var(--series-color); stroke-dasharray:6 4; }
+.iteration-progress-chart g[data-series] :is(circle,rect,path) { fill:var(--series-color); }
+.iteration-chart-legend [data-series="scope"] i { border-radius:0; }
+.iteration-chart-legend [data-series="started"] i { border-radius:0; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.iteration-chart-legend [data-series="plan"] i { width:16px; height:0; border-top:2px dashed var(--series-color); border-radius:0; }
+.iteration-chart-table { overflow-x:auto; }
+.iteration-progress-chart .reui-accordion-caret { margin-inline-start: auto; }

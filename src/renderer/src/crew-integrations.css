@@ -1,0 +1,42 @@
+.crew-integrations {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 36rem);
+}
+
+.crew-integrations h4 {
+  margin: 0 0 6px;
+}
+
+.crew-integrations .crew-integration-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.crew-integration-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.crew-integrations-approval,
+.crew-integrations-revision {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.crew-integrations-approval pre {
+  max-height: 14rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.crew-integrations-revision p,
+.crew-integrations-revision ul {
+  margin: 6px 0 0;
+}

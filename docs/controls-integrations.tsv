@@ -1,0 +1,329 @@
+screenshot_id	visible_control	status	evidence	notes
+07	技能/Agent 模板切换	implemented	src/renderer/src/Market.tsx	
+07	搜索	implemented	src/renderer/src/Market.tsx	
+07	分类筛选	implemented	src/renderer/src/Market.tsx	
+07	打开详情	implemented	src/renderer/src/Market.tsx	
+08	技能/Agent 模板切换	implemented	src/renderer/src/Market.tsx	
+08	搜索	implemented	Market.tsx; AgentTemplateMarket.tsx	名称、角色、介绍和标签。
+08	分类筛选	implemented	Market.tsx; src/shared/ecosystem.ts	为图 08 可见的十个类别提供原创内置模板，保留原有类别。
+08	打开详情	implemented	Market.tsx; AgentTemplateMarket.tsx	可读头像、角色、标签和技能数量。
+07	排序选项	implemented	Market.tsx; SkillHubMarket.tsx; src/main/skillhub-market.ts; test/skillhub-market.test.mjs	SkillHub 支持综合推荐、下载、收藏、安装和最近更新排序，内置目录支持名称及类别。
+07	热门推荐具体目录	implemented	SkillHubMarket.tsx; src/main/skillhub-market.ts; test/skillhub-market.test.mjs	接入 SkillHub 实时公共目录，支持分类探索、分页搜索及实际下载、收藏和安装数字。
+12	空间技能列表	implemented	src/renderer/src/Market.tsx	
+12	搜索	implemented	src/renderer/src/Market.tsx	
+12	打开详情	implemented	src/renderer/src/Market.tsx	
+110	空间技能列表	implemented	src/renderer/src/Market.tsx	
+110	搜索	implemented	src/renderer/src/Market.tsx	
+110	打开详情	implemented	src/renderer/src/Market.tsx	
+439	空间技能列表	implemented	src/renderer/src/Market.tsx	
+439	搜索	implemented	src/renderer/src/Market.tsx	
+439	打开详情	implemented	src/renderer/src/Market.tsx	
+446	空间技能列表	implemented	src/renderer/src/Market.tsx	
+446	搜索	implemented	src/renderer/src/Market.tsx	
+446	打开详情	implemented	src/renderer/src/Market.tsx	
+110	按使用量排序	implemented	output/playwright/skill-library-usage-0.2.194/04-shared-first-980.png	统一按当前账号可查看的绑定数排序，本机和共享技能一起参与。Windows 实测使用量、名称及无绑定筛选。
+110	按添加者筛选	implemented	Market.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	写入记录当前账号，旧记录显示未记录。桌面验证按真实作者筛选。
+439	按使用量排序	implemented	output/playwright/skill-library-usage-0.2.194/02-uploaded-unbound.png	Windows 实测从 SKILL.md 上传后出现在同一列表，未绑定时显示暂无可见绑定。
+439	按添加者筛选	implemented	Market.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	写入记录当前账号，旧记录显示未记录。桌面验证按真实作者筛选。
+446	按使用量排序	implemented	output/playwright/skill-library-usage-0.2.194/03-local-first.png	连续参考图 445–447 在 Agent 保存绑定后显示使用者。本机和共享绑定变化更新排序与名单。Windows 实测分身、归档和账号可见性。
+446	按添加者筛选	implemented	Market.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	写入记录当前账号，旧记录显示未记录。桌面验证按真实作者筛选。
+12	创建技能	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+12	市场添加	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+12	上传技能文件	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+107	创建技能	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+107	市场添加	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+107	上传技能文件	implemented	Market.tsx; SkillFilePreview.tsx; src/main/skill-archive.ts; src/main/ecosystem.ts; test/ecosystem.test.mjs	Windows 桌面验证 ZIP 文本和二进制预览、保存并重开。支持文件只读，二进制显示大小。
+107	通过 URL 导入	implemented	SkillAdd.tsx; SkillFilePreview.tsx; src/main/skill-url-import.ts; test/skill-url-import.test.mjs	Windows 桌面用 Skills.sh 真实 76 文件快照验证目录预览、保存、编辑主文件和支持文件保留。文件以快照为准。
+107	从 Runtime 导入	implemented	Market.tsx; src/main/codex-skill-import.ts; test/codex-skill-package.test.mjs	本机 Codex 技能包可批量预览正文、支持文件和二进制大小，并保存预览时的文件快照。
+122	通过 URL 导入	implemented	SkillAdd.tsx; AgentSettings.tsx; src/main/skill-url-import.ts; test/skill-url-import.test.mjs	Windows 打包版用 Skills.sh 多文件快照预览，先存空间库并另行保存 Agent 绑定，已核对保存前后绑定数据。
+122	从 Runtime 导入	implemented	AgentSettings.tsx; src/main/assistant.ts	Agent 可从本机 Codex 选择现有技能文件并将绑定保存在 Agent 配置中。
+108	名称	implemented	src/renderer/src/Market.tsx	
+108	描述	implemented	src/renderer/src/Market.tsx	
+108	指令正文	implemented	src/renderer/src/Market.tsx	
+108	取消	implemented	src/renderer/src/Market.tsx	
+108	保存	implemented	src/renderer/src/Market.tsx	
+12,108	向空间成员共享手写技能	implemented	src/renderer/src/SharedSpaceSkills.tsx; src/team/store.ts; src/main/assistant.ts	0.2.184 Windows 双账号实测共享存储、Agent 绑定、更新及解绑。隔离 Codex 协议回读确认实际指令。
+109	技能详情	implemented	src/renderer/src/Market.tsx	
+109	SKILL.md 内容	implemented	src/renderer/src/Market.tsx	
+109	编辑	implemented	src/renderer/src/Market.tsx	
+109	删除共享技能	implemented	src/renderer/src/Market.tsx; src/team/store.ts	0.2.184 Windows 在绑定时取消并保留技能，解绑后确认删除。团队服务测试覆盖删除与绑定清理的原子提交。
+438	技能详情	implemented	src/renderer/src/Market.tsx	
+438	SKILL.md 内容	implemented	src/renderer/src/Market.tsx	
+438	编辑	implemented	src/renderer/src/Market.tsx	
+111	技能/连接器切换	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+111	搜索连接器	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+111	连接器详情	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+112	技能/连接器切换	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+112	搜索连接器	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+112	连接器详情	implemented	src/renderer/src/Integrations.tsx	实测空间技能切换、添加连接器目录、分类/搜索与详情返回。
+112	Notion 等目录项目	partial	Integrations.tsx; src/shared/ecosystem.ts	目录提供真实实现的 GitHub 与 Notion；参考图中其他提供方待实现。
+112	Notion 连接	credential	Integrations.tsx; src/main/notion-bridge.ts; test/notion-connector.test.mjs	用模拟官方接口验证检测、绑定与本机 MCP 只读工具。真实 Notion 页面共享与 Codex 调用待联调。
+113	Notion 等目录项目	partial	Integrations.tsx; src/shared/ecosystem.ts	目录提供真实实现的 GitHub 与 Notion；参考图中其他提供方待实现。
+113	Notion 连接	credential	Integrations.tsx; src/main/notion-bridge.ts; test/notion-connector.test.mjs	用模拟官方接口验证检测、绑定与本机 MCP 只读工具。真实 Notion 页面共享与 Codex 调用待联调。
+113	连接器描述和示例	implemented	Integrations.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	按 Notion 只读能力展示示例并验证绑定持久化，不保存令牌值。
+113	连接器绑定	implemented	Integrations.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	按 Notion 只读能力展示示例并验证绑定持久化，不保存令牌值。
+113	Notion 写入和数据库查询	missing		当前代表适配提供对已共享内容的搜索及页面与块读取。
+122	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+122	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+122	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+123	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+123	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+123	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+124	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+124	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+124	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+443	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+443	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+443	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+444	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+444	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+444	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+445	选择空间技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+445	绑定到 Agent	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+445	显示已绑定技能	implemented	src/renderer/src/AgentSettings.tsx; test/ecosystem.test.mjs	
+123	搜索技能	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+123	全选多项	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+443	搜索技能	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+443	全选多项	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+444	搜索技能	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+444	全选多项	implemented	AgentSettings.tsx; output/playwright/market-skills/123-skill-picker.png	桌面实测搜索并全选当前匹配项，保存后回查绑定。
+125	详情内容	implemented	Market.tsx; SkillFilePreview.tsx; src/main/ecosystem.ts; test/ecosystem.test.mjs	详情显示内置发布者、内容版本、实际文件数及所选目标的安装状态。
+125	添加到 Agent	implemented	src/renderer/src/Market.tsx; test/ecosystem.test.mjs	
+125	多文件树	implemented	SkillFilePreview.tsx; src/shared/ecosystem.ts; src/main/ecosystem.ts; test/ecosystem.test.mjs	Windows 桌面验证市场代码审查的 references/checklist.md 预览、首次安装和空间库重开。
+125	下载量/版本统计	implemented	Market.tsx; src/main/skillhub-market.ts; test/skillhub-market.test.mjs	SkillHub 详情展示实际发布者、下载量、发行版本和预览文件数。内置技能继续显示内容版本。
+126	模板详情	implemented	Market.tsx; AgentTemplateMarket.tsx; src/shared/ecosystem.ts	详情可读真实模板版本、发布日期、技能及指令，窄窗可滚动。
+126	使用模板创建 Agent	implemented	Agents.tsx; src/main/assistant.ts; test/ecosystem.test.mjs	可编辑后创建，实际安装并绑定技能；带创建回执的服务支持幂等重试。
+17	外部集成目录条目	partial	src/shared/ecosystem.ts	仅 GitHub MCP，非截图中完整集成目录
+268	任务导入目录分类	implemented	src/renderer/src/Integrations.tsx; src/renderer/src/Transfer.tsx	按类别与搜索查找支持的导入来源，进入 Linear 或 Jira 专页并保留返回目录状态。
+275	代码仓库目录分类	implemented	src/renderer/src/Integrations.tsx	GitHub 入口打开真实任务同步和仓库配置，并提供 Agent 只读连接器。
+278	协作工具目录分类	implemented	src/renderer/src/Integrations.tsx	可进入 Notion 连接器或 Slack 已支持的真实设置入口，提供搜索和分类。
+80	导入和导出来源目录	implemented	src/renderer/src/Transfer.tsx	0.2.163 Windows 核对截图中的来源名称。可用入口、文件格式及待适配状态在同一目录。
+80	Jira CSV 导入	implemented	src/renderer/src/Transfer.tsx; test/ecosystem.test.mjs	
+80	Linear CSV 导入	implemented	src/shared/transfer.ts; src/team/project.ts; test/linear-import-identity.test.mjs	有效且完全相同的 Linear 工作项 URL 可识别 CSV 与 API 双来源重复；无链接或链接不一致时不推断跨来源同一性。
+80	选择空间	implemented	src/renderer/src/Transfer.tsx; test/ecosystem.test.mjs	
+80	JSON/CSV 导出	implemented	src/renderer/src/Transfer.tsx; test/ecosystem.test.mjs	
+80	TAPD 导入	implemented	output/playwright/tapd-0.2.171/02-xlsx-preview-wide.png; test/tapd-workbook.test.mjs	Windows 从目录进入 TAPD，选择目标空间，实测 XLSX 上传、中文预览和 19 位文本编号入库。CSV、日期与格式报错通过回归测试。
+80	禅道导入	implemented	Transfer.tsx; src/shared/zentao-import.ts; test/external-task-files.test.mjs	任务、缺陷、需求 CSV 可预览和选择任务类型。Windows 实测 GB18030 缺陷、优先级及按来源重试去重。
+80	云效导入	missing	Transfer.tsx	目录已显示来源。导入适配待实现。
+80	Teambition 导入	missing	Transfer.tsx	目录已显示来源。导入适配待实现。
+80	PingCode 导入	missing	Transfer.tsx	目录已显示来源。导入适配待实现。
+80	ONES 导入	missing	Transfer.tsx	目录已显示来源。导入适配待实现。
+80	Trello 导入	implemented	Transfer.tsx; src/shared/trello-import.ts; test/external-task-files.test.mjs	Windows 实测 205 张开放卡片、列表状态映射、日期、原链接及分批中断重试。归档卡片有略过提示。
+170	Jira Cloud API 预览与导入	credential	Transfer.tsx; src/main/jira-import.ts; test/jira-import.test.mjs; test/jira-import-identity.test.mjs	可预览分页并确认导入。0.2.158 Windows 包实测按 Jira 账号 ID 匹配本人处理人及主动关闭保留处理人。真实项目权限和取数待联调。
+170	Jira Cloud 集成目录入口	implemented	Integrations.tsx; App.tsx; Transfer.tsx	从组织外部应用集成打开 Jira Cloud 专用页，侧栏保持外部应用集成选中。可进入个人 Jira 绑定并返回。
+170	绑定 Jira	partial	JiraCloudConnection.tsx; src/main/assistant.ts	桌面可验证并按当前账号及组织加密保存 Jira Cloud 凭据。跨账号共享的组织实例绑定待实现。
+170	个人 Jira 账户关联	credential	PersonalAccountBindings.tsx; JiraCloudConnection.tsx; test/jira-connection.test.mjs	用站点凭据验证当前 Jira Cloud 账号并加密保存在本机。已验证的账号可用于导入时匹配本人处理人。真实授权与项目权限待联调。
+170	新建同步	missing		需要实现 Jira API 与授权流程；不仅是缺凭据
+170	导入 Jira Issue CSV	implemented	src/shared/transfer.ts; test/product.test.mjs	
+171	Jira Cloud/私有化版本选择	partial	JiraCloudConnection.tsx	已实现 Jira Cloud 站点通用 API 令牌接入。私有化部署与 Cloud 带范围令牌待实现。
+171	域名输入	implemented	JiraCloudConnection.tsx; src/main/jira-import.ts	验证 HTTPS Atlassian Cloud 站点。
+171	邮箱输入	implemented	JiraCloudConnection.tsx; src/main/jira-import.ts	该邮箱与令牌用于 Jira 身份验证。
+171	API 令牌输入	implemented	JiraCloudConnection.tsx; jira-connection.test.mjs	令牌输入遮罩，保存后不通过快照回传。系统加密不可用时拒绝保存。
+171	取消/绑定	implemented	JiraCloudConnection.tsx; jira-connection.test.mjs	保存前验证活动账户，失败保留现有绑定，可更换或解除本机凭据。
+248	绑定 GitHub 组织	implemented	GitHubTaskSettings.tsx; src/team/github-app.ts; src/team/store.ts	部署管理员绑定组织后，支持打开 GitHub App 安装页面并验证指定仓库。访问令牌按仓库和操作权限签发。
+248	关联个人 GitHub 账户	implemented	src/renderer/src/Integrations.tsx; src/main/assistant.ts	GitHub 详情可关联、更新或移除个人账号令牌。验证账号身份后按本机账号加密保存，供仓库发现、克隆及 Issue 导入。
+248	新建 Issue 同步	implemented	GitHubTaskSettings.tsx; src/team/github-job-state.ts; src/team/github-outbox.ts; test/github-issue-sync.test.mjs	配置仓库与空间，双向同步标题、描述及打开/关闭状态。支持历史分页导入、暂停及公开仓库写入授权。
+248	私有/公开 Issue 回链开关	implemented	GitHubTaskSettings.tsx; src/team/github-outbox.ts; test/github-issue-sync.test.mjs	应用开关和仓库当前可见性，向已同步 Issue 发送有访问权限的用户可打开的任务链接。
+248	回链设置前置条件	implemented	GitHubTaskSettings.tsx	按 GitHub App 配置、仓库验证及公网 HTTPS 地址展示依赖提示。
+248	GitHub App 安装及 API 权限联调	credential	src/team/github-app.ts; test/github-app.test.mjs; test/github-issue-sync.test.mjs	本地签名与 API 替身已验证；真实 App 安装、仓库权限、写回、评论、Windows 跳转待部署联调。
+248	本人署名创建 Issue 与评论	implemented	GitHubIdentity.tsx; src/team/github-user-auth.ts; src/team/github-outbox.ts; test/github-personal-sync.test.mjs	成员可通过 GitHub App 设备码授权。对已关联成员，创建 Issue 以本人身份写入，评论需要规则单独授权。撤销后不会降级为安装身份发送。
+248	处理人双向同步	implemented	GitHubIdentity.tsx; src/team/github-user-auth.ts; src/team/github-outbox.ts; test/github-personal-sync.test.mjs	通过 GitHub 数字账号 ID 与活跃空间成员映射处理人。写回只增减受同步管理的处理人，保留其他 GitHub 处理人。
+248	GitHub 个人设备码授权和处理人联调	credential	src/team/github-user-auth.ts; test/github-personal-sync.test.mjs	本机 HTTP 与模拟 GitHub REST 已验证。真实设备码、权限交叉、签名处理人事件和平台署名仍待测试。
+248	GitHub MCP 连接凭据与验证	credential	src/main/ecosystem.ts; test/ecosystem.test.mjs	测试使用模拟响应；真实 GitHub 凭据和网络未验证，且不是截图的组织绑定
+249	配置 Webhook	implemented	GitHubTaskSettings.tsx; src/team/github-task-webhook.ts; test/github-task-links.test.mjs	支持一次性复制、轮换、断开与已接收状态。团队 HTTP 本地签名测试通过。
+249	关联 Pull Request 开关	implemented	GitHubTaskSettings.tsx; src/team/github-task-links.ts; TaskCodeLinks.tsx	应用签名事件将任务编号匹配到授权仓库及空间内的任务详情。
+249	关联 Git Commit 开关	implemented	GitHubTaskSettings.tsx; src/team/github-task-links.ts; TaskCodeLinks.tsx	应用签名事件将任务编号匹配到授权仓库及空间内的任务详情。
+249	任务编号与代理提交规则示例	implemented	GitHubTaskSettings.tsx	说明在 PR 和提交中使用任务编号，提供 AGENTS.md 或 CLAUDE.md 规则示例。
+249	私有/公开 Pull Request 回链开关	implemented	GitHubTaskSettings.tsx; src/team/github-outbox.ts; test/github-issue-sync.test.mjs	应用开关和仓库当前可见性，为关联的 PR 留一条具有任务入口的评论。
+249	部署后实际 GitHub Webhook 投递	external	src/team/github-task-webhook.ts; test/github-task-links.test.mjs	已验证本地真实 HTTP 签名处理。部署后从获授权 GitHub 组织或仓库验证公网 HTTPS 和实际投递。
+250	配置 Webhook	implemented	GitHubTaskSettings.tsx; src/team/github-task-webhook.ts; test/github-task-links.test.mjs	支持一次性复制、轮换、断开与已接收状态。团队 HTTP 本地签名测试通过。
+250	关联 Pull Request 开关	implemented	GitHubTaskSettings.tsx; src/team/github-task-links.ts; TaskCodeLinks.tsx	应用签名事件将任务编号匹配到授权仓库及空间内的任务详情。
+250	关联 Git Commit 开关	implemented	GitHubTaskSettings.tsx; src/team/github-task-links.ts; TaskCodeLinks.tsx	应用签名事件将任务编号匹配到授权仓库及空间内的任务详情。
+250	私有/公开 Pull Request 回链开关	implemented	GitHubTaskSettings.tsx; src/team/github-outbox.ts; test/github-issue-sync.test.mjs	应用开关和仓库当前可见性，为关联的 PR 留一条具有任务入口的评论。
+250	分支命名格式选择	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	分支命名格式选择	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	username/identifier-title	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	username/identifier	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	username-identifier-title	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	username-identifier	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	identifier-title	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	title-identifier	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	identifier	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	feature/identifier-title	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+251	feature/identifier	implemented	GitHubTaskSettings.tsx; TaskDetails.tsx; src/shared/git-branch.ts	可保存组织格式；任务详情按格式复制由 git check-ref-format 验证的分支名。
+252	绑定 TAPD 实例	implemented	output/playwright/tapd-0.2.171/04-bind-dialog.png; output/playwright/tapd-0.2.171/07b-pat-binding.png; test/tapd-integration.test.mjs	Windows 实测企业 API 账号和个人访问令牌两种实例。回环验证角色权限、凭据加密、项目目录和断开。
+252	TAPD 同步链路	implemented	output/playwright/tapd-0.2.171/06-two-way-rule.png; output/playwright/tapd-0.2.171/07c-pat-outbound.png; test/tapd-integration.test.mjs	Windows 核对新建禁用条件、项目与空间、双向和单向切换，以及个人令牌仅写入。回环验证轮询、Webhook、增量保留本地修改、写回和重启去重。
+252	从 TAPD 导入	implemented	output/playwright/tapd-0.2.171/05-api-import.png; output/playwright/tapd-0.2.171/02b-imported-task-list.png; test/tapd-integration.test.mjs	Windows 实测未绑定时文件入口可用，绑定后可一次性导入需求和缺陷或同时开启同步。回环验证长编号分页、补导、断点重试和文件同源去重。
+252	TAPD 真实项目联调	credential	docs/integration-verification.md	使用真实企业 API 账号、个人令牌、目标项目和 HTTPS 事件投递验证供应商权限和工作流。核对真实导出文件的字段与 ID 表示。
+253	绑定 禅道 实例	missing		实时提供商连接和同步未实现
+253	禅道 同步链路	missing		实时提供商连接和同步未实现
+253	从 禅道 导入	missing		实时提供商连接和同步未实现
+255	绑定 Linear 实例	missing	Transfer.tsx	个人导入凭据归当前账号。组织实例配置需要独立授权和同步范围。
+255	第三方账号绑定	partial	LinearConnection.tsx; src/main/assistant.ts; test/linear-connection.test.mjs	已支持验证、加密保存、更换和解除当前账号的 API 密钥。截图中的第三方账号目录和 OAuth 绑定有独立范围。
+255	Linear 同步链路	missing	src/main/linear.ts	持续增量同步、变更回写及冲突处理尚缺。
+255	从 Linear 导入	implemented	Transfer.tsx; src/main/linear.ts; test/linear.test.mjs	从目录进入，查找可访问项目，选择项目和目标空间，预览后确认分页导入。
+255	Linear API 对真实工作区授权	credential	src/main/linear.ts; test/linear.test.mjs	项目发现和项目筛选已有本地测试；真实权限、项目和状态类型待联调。
+268	进入 Linear 导入	implemented	src/renderer/src/Integrations.tsx; src/renderer/src/Transfer.tsx	目录提供 Linear 一次性导入卡片，支持进入专页及返回。
+256	绑定 云效 实例	missing		实时提供商连接和同步未实现
+256	云效 同步链路	missing		实时提供商连接和同步未实现
+256	从 云效 导入	missing		实时提供商连接和同步未实现
+257	绑定 Teambition 实例	missing		实时提供商连接和同步未实现
+257	Teambition 同步链路	missing		实时提供商连接和同步未实现
+257	从 Teambition 导入	missing		实时提供商连接和同步未实现
+258	绑定 PingCode 实例	missing		实时提供商连接和同步未实现
+258	PingCode 同步链路	missing		实时提供商连接和同步未实现
+258	从 PingCode 导入	missing		实时提供商连接和同步未实现
+259	绑定 ONES 实例	missing		实时提供商连接和同步未实现
+259	ONES 同步链路	missing		实时提供商连接和同步未实现
+259	从 ONES 导入	missing		实时提供商连接和同步未实现
+260	绑定 Trello 实例	missing		实时提供商连接和同步未实现
+260	Trello 同步链路	missing		实时提供商连接和同步未实现
+260	从 Trello 导入	missing		实时提供商连接和同步未实现
+261	绑定 Asana 实例	missing		实时提供商连接和同步未实现
+261	Asana 同步链路	missing		实时提供商连接和同步未实现
+261	从 Asana 导入	missing		实时提供商连接和同步未实现
+262	绑定 ClickUp 实例	missing		实时提供商连接和同步未实现
+262	ClickUp 同步链路	missing		实时提供商连接和同步未实现
+262	从 ClickUp 导入	missing		实时提供商连接和同步未实现
+271	绑定 Shortcut 实例	missing		实时提供商连接和同步未实现
+271	Shortcut 同步链路	missing		实时提供商连接和同步未实现
+271	从 Shortcut 导入	missing		实时提供商连接和同步未实现
+272	绑定 Zoho BugTracker 实例	missing		实时提供商连接和同步未实现
+272	Zoho BugTracker 同步链路	missing		实时提供商连接和同步未实现
+272	从 Zoho BugTracker 导入	missing		实时提供商连接和同步未实现
+253	关联个人账户	missing		提供商账户关联未实现
+257	关联个人账户	missing		提供商账户关联未实现
+255	导入 Linear CSV	implemented	src/shared/transfer.ts; test/ecosystem.test.mjs	文件导入，不是实时连接
+254	启用 Bugly 提单 Webhook	implemented	output/playwright/bugly-0.2.164/02-bugly-initial.png; test/bugly-integration.test.mjs	Windows 0.2.164 测试启用、复制、轮换、旧地址失效和断开。回环 HTTP 验证鉴权、格式校验和并发去重。
+254	产品绑定	implemented	output/playwright/bugly-0.2.164/03-product-binding.png; output/playwright/bugly-0.2.164/04-organization-mappings.png	桌面端选择 ProductID、项目、空间和任务类型，保存产品密钥及两级映射。回环事件验证空间、类型、分拣与优先级。
+254	apiID	implemented	output/bugly-native-0.2.164.mjs; src/renderer/src/BuglyIntegration.tsx	桌面保存后保留公司 API ID，回环请求核对签名使用该 ID。
+254	apiKey	implemented	output/bugly-native-0.2.164.mjs; test/bugly-integration.test.mjs	桌面输入遮罩，保存后清空输入。组织快照只返回配置状态，回写使用已保存的密钥。
+254	保存凭据	implemented	output/playwright/bugly-0.2.164/06-successful-writeback.png; test/bugly-integration.test.mjs	验证保存、重启持久化、替换凭据、按最新凭据重试和断开时清除。
+254	最近提单和回写	implemented	output/playwright/bugly-0.2.164/05-failed-writeback.png; output/playwright/bugly-0.2.164/06-successful-writeback.png	桌面从提单记录跳到实际任务并返回，检查回写失败、重试和成功状态。
+254	Bugly 公网投递和真实状态回写	credential	docs/integration-verification.md	生产协议经回环测试。真实 Bugly 产品、可访问的团队 HTTPS、公司级接口权限和 ProductKey 待联调。
+263	绑定 极狐 GitLab 应用	implemented	output/playwright/gitlab-0.2.165/02-jihu-initial.png; output/playwright/gitlab-0.2.165/08-jihu-public-backlinks.png	Windows 实测从目录进入详情、使用 API 访问令牌绑定极狐 SaaS、显示到期日和断开。回环服务检查固定 SaaS 地址及断开后旧 Webhook 失效。
+263	关联个人 极狐 GitLab 账户	implemented	output/playwright/gitlab-0.2.165/08-jihu-public-backlinks.png; test/gitlab-integration.test.mjs	Windows 实测个人账号关联、解除关联。组织和个人凭据独立加密保存。
+263	新建 Issue 同步	implemented	output/playwright/gitlab-0.2.165/08-jihu-public-backlinks.png; test/gitlab-integration.test.mjs	Windows 实测创建同步链路及极狐事件进入所选空间。共享协议测试覆盖历史分页、Issue 和评论同步、断点恢复、提交及合并请求关联。
+263	私有/公开 Issue 回链开关	implemented	output/playwright/gitlab-0.2.165/08-jihu-public-backlinks.png; test/gitlab-integration.test.mjs	Windows 实测保存两个开关，通过回环 API 验证启用公开回链后写入任务链接。公开项目默认关闭回链。
+264	绑定 自部署 GitLab 应用	implemented	output/playwright/gitlab-0.2.165/03-self-hosted-initial.png; output/playwright/gitlab-0.2.165/04-self-hosted-token.png	Windows 实测下拉框选择配置实例、验证错误令牌、保存令牌和显示账号及有效期。
+264	关联个人 自部署 GitLab 账户	implemented	output/playwright/gitlab-0.2.165/06-self-hosted-connected.png; test/gitlab-integration.test.mjs	Windows 实测个人绑定。回环验证 Issue 与评论归属、处理人映射、个人和组织凭据之间的作用域。
+264	新建 Issue 同步	implemented	output/playwright/gitlab-0.2.165/05-self-hosted-sync-configuration.png; output/playwright/gitlab-0.2.165/07-task-gitlab-links.png	Windows 实测指定项目与空间、导入历史 Issue 和评论、展示提交与合并请求，合并后更新本地及远端状态。
+264	私有/公开 Issue 回链开关	implemented	output/playwright/gitlab-0.2.165/06-self-hosted-connected.png; test/gitlab-integration.test.mjs	Windows 保存私有回链设置，回环验证私有项目的任务链接、重放去重和公开项目的独立设置。
+264	通过内网代理访问实例	partial	output/gitlab-proxy-0.2.165.mjs; src/team/gitlab-proxy.ts	团队服务配置的 HTTP CONNECT 代理已通过回环 TLS 验证。参考文档中的桌面选择在线代理机器仍待实现。
+263,264	真实 GitLab 授权、事件及回写	credential	docs/integration-verification.md	Windows 和回环 HTTP 已验证，真实极狐 SaaS、自部署实例、维护者令牌权限及公网 Webhook 待联调。
+265	绑定 Gitee 应用	implemented	output/playwright/repository-v5-0.2.168/gitee-02-token.png; output/playwright/repository-v5-0.2.168/gitee-04-connected-wide.png	Windows 从集成目录进入专页并保存组织令牌，回环 API 校验身份和令牌状态。
+265	关联个人 Gitee 账户	implemented	output/playwright/repository-v5-0.2.168/gitee-04-connected-wide.png; test/repository-v5-integration.test.mjs	Windows 实测先关联个人再绑定组织。回环验证身份归属、解除关联和令牌加密。
+265	新建 Issue 同步	implemented	output/playwright/repository-v5-0.2.168/gitee-03-sync.png; test/repository-v5-integration.test.mjs	Windows 实测选择目标空间，导入历史 Issue 和评论。回环验证字母数字编号、双向写入、提交与 PR 事件和隐私过滤。
+265	私有/公开 Issue 回链开关	implemented	output/playwright/repository-v5-0.2.168/gitee-04-connected-wide.png; test/repository-v5-integration.test.mjs	Windows 实测切换后返回再进入仍保留设置。回环核对公开回链默认关闭及主动开启后的写入。
+266	绑定 GitCode 应用	implemented	output/playwright/repository-v5-0.2.168/gitcode-02-token.png; output/playwright/repository-v5-0.2.168/gitcode-04-connected-wide.png	Windows 从集成目录进入 GitCode（AtomGit）同一专页并保存组织令牌，回环 API 校验身份和令牌状态。
+266	关联个人 GitCode 账户	implemented	output/playwright/repository-v5-0.2.168/gitcode-04-connected-wide.png; test/repository-v5-integration.test.mjs	Windows 实测先关联个人再绑定组织。回环验证身份归属、解除关联和令牌加密。
+266	新建 Issue 同步	implemented	output/playwright/repository-v5-0.2.168/gitcode-03-sync.png; test/repository-v5-integration.test.mjs	Windows 实测选择目标空间，导入历史 Issue 和评论。回环验证双向写入、提交与 PR 事件、Issue 可见性和机密内容过滤。
+266	私有/公开 Issue 回链开关	implemented	output/playwright/repository-v5-0.2.168/gitcode-04-connected-wide.png; test/repository-v5-integration.test.mjs	Windows 实测切换后返回再进入仍保留设置。回环核对公开回链默认关闭及主动开启后的写入。
+265,266	正式 API 授权、事件及回写	credential	docs/integration-verification.md	Windows 与回环 API 已验证。真实仓库令牌权限、正式服务的 Webhook 投递与真实仓库写入待联调。
+267	绑定 腾讯工蜂 应用	implemented	output/playwright/gongfeng-0.2.169/02-token.png; test/repository-gongfeng-integration.test.mjs	Windows 从目录进入专页并保存组织令牌。回环验证工蜂合作伙伴版 v3 协议与身份校验。
+267	关联个人 腾讯工蜂 账户	implemented	output/playwright/gongfeng-0.2.169/04-connected-wide.png; output/playwright/gongfeng-0.2.169/06-task-code-links.png	Windows 实测先关联个人再绑定组织。回环验证 Issue、评论和合并请求的账号归属及令牌加密。
+267	新建 Issue 同步	implemented	output/playwright/gongfeng-0.2.169/03-sync.png; test/repository-gongfeng-integration.test.mjs	Windows 实测选择空间并导入历史 Issue 和评论。回环验证项目 ID 和完整路径、状态写回、议题及评论事件和隐私过滤。
+267	私有/公开 Issue 回链开关	implemented	output/playwright/gongfeng-0.2.169/04-connected-wide.png; test/repository-gongfeng-integration.test.mjs	Windows 实测开关和返回后持久化。回环验证公开回链默认关闭与主动开启后的写入。
+267	正式工蜂授权、事件及回写	credential	docs/integration-verification.md	Windows 与回环 API 已验证。真实合作伙伴版令牌、项目角色、HTTPS Webhook、回链和评论删除结果待联调。
+268	Redmine 催一催	missing		参考画面标为即将推出；本地无该交互
+268	Bugzilla 催一催	missing		参考画面标为即将推出；本地无该交互
+268	YouTrack 催一催	missing		参考画面标为即将推出；本地无该交互
+269	Azure Repos 应用绑定	implemented	output/playwright/azure-0.2.170/04-connected-upper-wide.png; test/azure-devops-integration.test.mjs	Windows 从外部应用集成进入专页，回环服务主体校验组织、项目及可用仓库。
+269	连接个人账户	implemented	output/playwright/azure-0.2.170/04-connected-upper-wide.png; test/azure-devops-integration.test.mjs	Windows 实测先连接个人，再绑定组织。回环验证 Entra 授权码与 PKCE、账号映射、不可重放及令牌加密。
+269	启用代码库	implemented	output/playwright/azure-0.2.170/04-connected-upper-wide.png; test/azure-devops-integration.test.mjs	选择仓库和空间后创建项目级 Service Hook；HTTP 测试验证启用范围、错误令牌与停用清理。
+269	新建 Azure Boards 同步	implemented	output/playwright/azure-0.2.170/03-boards-rule.png; test/azure-devops-integration.test.mjs	Windows 通过 ReUI 下拉选项目和空间并导入历史。回环验证实时更新和私有项目的可选写回。
+270	启用代码库	implemented	output/playwright/azure-0.2.170/04-connected-upper-wide.png; output/playwright/azure-0.2.170/05-connected-lower-wide.png	同一 Azure Repos 页顶部列出代码库与刷新入口。Windows 实测选择空间和持久化开关。
+270	新建 Azure Boards 同步	implemented	output/playwright/azure-0.2.170/05-connected-lower-wide.png; test/azure-devops-integration.test.mjs	Windows 在同页配置、保存并导入历史工作项。回环验证分页、去重、写回的修订校验及重试恢复。
+270	关联 Pull Request	implemented	output/playwright/azure-0.2.170/08-task-code-links.png; test/azure-devops-integration.test.mjs	Windows 实测按任务编号关联 PR，在任务详情显示已绑定作者；开关重开仍保留。
+270	关联 Git Commit	implemented	output/playwright/azure-0.2.170/08-task-code-links.png; test/azure-devops-integration.test.mjs	Windows 实测开关及范围限定，按服务返回的 push 和提交关联任务。
+270	Pull Request 回链	implemented	output/playwright/azure-0.2.170/05-connected-lower-wide.png; test/azure-devops-integration.test.mjs	Windows 实测私有和公开开关及私有回链，回环验证公开默认关闭、开启后发送线程、重复事件去重。
+269,270	真实 Microsoft Entra 凭据、Azure 权限、事件及回写	credential	docs/integration-verification.md	已用 Windows 和回环服务验收。真实租户同意、服务主体权限、公网投递、项目流程字段限制及真实写入待联调。
+273	粘贴云效令牌	missing		Codeup 集成未实现
+273	配置 Webhook	missing		Codeup 集成未实现
+273	关联合并请求	missing		Codeup 集成未实现
+273	关联 Git Commit	missing		Codeup 集成未实现
+274	绑定 CNB 组织	missing		CNB 集成未实现
+274	配置流水线步骤	missing		CNB 集成未实现
+274	Pull Request 回链开关	missing		CNB 集成未实现
+274	Issue 回链开关	missing		CNB 集成未实现
+276	绑定 Bitbucket 应用	missing		Bitbucket 集成未实现
+276	关联个人账户	missing		Bitbucket 集成未实现
+276	配置 Webhook	missing		Bitbucket 集成未实现
+276	关联 Pull Request	missing		Bitbucket 集成未实现
+277	粘贴 AWS IAM 凭据	missing		CodeCommit 集成未实现
+277	启用代码库	missing		CodeCommit 集成未实现
+277	配置事件通知	missing		CodeCommit 集成未实现
+279	绑定 飞书 应用/工作区	missing		外部协作平台接入未实现
+279	绑定个人 飞书 账号	missing		外部协作平台接入未实现
+279	按空间绑定 飞书 任务助手	missing		外部协作平台接入未实现
+282	绑定 钉钉 应用/工作区	missing		外部协作平台接入未实现
+282	绑定个人 钉钉 账号	missing		外部协作平台接入未实现
+282	按空间绑定 钉钉 任务助手	missing		外部协作平台接入未实现
+287	绑定 Slack 应用/工作区	credential	SlackWorkspaceConnection.tsx; src/team/slack-workspace-oauth.ts; test/slack-workspace-oauth-http.test.mjs	组织管理员可通过 OAuth 安装应用、查看并解除工作区绑定。Slack 应用分发、真实授权及 HTTPS 回调待联调。
+287	绑定个人 Slack 账号	credential	SlackIdentityConnection.tsx; src/team/slack-identity.ts; test/slack-identity-http.test.mjs	可验证并绑定组织已连接工作区内的个人 Slack 身份。成员失权和组织解绑会清理绑定。真实 Slack OpenID 授权待联调。
+287,288	在 Slack 创建、查询和修改任务	credential	SlackTaskAssistant.tsx; src/team/slack-task-http.ts; test/slack-task-command-http.test.mjs	可通过签名斜杠命令创建和查询任务、修改标题或状态，按发起人的 CrewMesh 权限执行并私下回复。真实 Slack 命令投递待联调。
+287,288	从 Slack 频道上下文整理需求并创建任务	credential	SlackAgentConnections.tsx; SlackTaskAssistant.tsx; test/slack-agent-history-store.test.mjs; test/slack-agent-automation.test.mjs	可分页选择频道和线程内容并手动审核，也可为授权的 Slack 提及开启自动规则，按需使用近期同线程消息，在线桌面生成并创建任务。真实 Slack 投递、频道权限和 Codex 运行待联调。
+287	在 Slack 预览任务链接	credential	SlackTaskAssistant.tsx; TaskMoreMenu.tsx; src/team/slack-link-preview.ts; test/slack-link-preview-http.test.mjs	可从任务更多操作复制 Slack 可识别链接。输入时按任务权限展示通用卡，发送后发布者可收到标题和状态的个人预览。真实 Slack 事件、卡片展示和临时消息投递待联调。
+287	按空间绑定 Slack 任务助手	credential	SlackTaskAssistant.tsx; WebhookIntakeSettings.tsx; test/task-webhook.test.mjs	Slack 详情逐空间显示连接和分拣入口，可返回详情页。已验证签名入站和消息分拣。真实 Slack 工作区授权和投递待联调。
+291	绑定 Lark 应用/工作区	missing		外部协作平台接入未实现
+291	绑定个人 Lark 账号	missing		外部协作平台接入未实现
+291	按空间绑定 Lark 任务助手	missing		外部协作平台接入未实现
+280	绑定个人协作账号	supported	SlackIdentityConnection.tsx; SlackAssistantConnection.tsx; test/slack-assistant-dms.test.mjs	以 Slack 为代表。真实签名 HTTP 验证授权状态和账号隔离，Windows 桌面验证个人账号状态和绑定空间的小助手私信。真实 Slack 授权待联调。
+280	按空间绑定外部任务助手	supported	SlackTaskAssistant.tsx; WebhookIntakeSettings.tsx; test/task-webhook.test.mjs; test/slack-task-command-http.test.mjs	以 Slack 为代表。空间入口设置分拣接入；签名斜杠命令按个人空间权限创建、查询或修改任务。真实 Slack 工作区授权与消息投递待联调。
+280	绑定 Agent 到外部协作平台	supported	SlackAgentConnections.tsx; src/team/slack-agent-app.ts; test/slack-agent-app-http.test.mjs	以 Slack 为代表。Agent 绑定可配置自己的应用、事件和频道，回环 HTTP 验证应用授权流程。真实应用配置令牌和频道投递待联调。
+281	按空间绑定 企业微信 任务助手	missing		外部机器人/Agent 通道未实现
+281	绑定 Agent 到 企业微信	missing		外部机器人/Agent 通道未实现
+283	按空间绑定 钉钉 任务助手	missing		外部机器人/Agent 通道未实现
+283	绑定 Agent 到 钉钉	missing		外部机器人/Agent 通道未实现
+284	按空间绑定 Discord 任务助手	missing		外部机器人/Agent 通道未实现
+284	绑定 Agent 到 Discord	missing		外部机器人/Agent 通道未实现
+288	按空间绑定 Slack 任务助手	credential	SlackTaskAssistant.tsx; WebhookIntakeSettings.tsx; test/task-webhook.test.mjs	Slack 详情逐空间显示连接和分拣入口，可返回详情页。已验证签名入站和消息分拣。真实 Slack 工作区授权和投递待联调。
+288	绑定 Agent 到 Slack	credential	SlackAgentConnections.tsx; src/team/slack-agent-app.ts; test/slack-agent-app-http.test.mjs	可为 Agent 创建独立应用并配置签名事件，验证后发起安装授权。真实 Slack 应用配置令牌、验证、授权与频道投递待联调。
+288	在原 Slack 线程回复	credential	SlackAgentConnections.tsx; src/team/slack-agent-replies.ts; test/slack-agent-thread-reply.test.mjs	审核人可编辑首轮运行结果，预览并确认发回原线程，查看持久回执。真实 Slack Bot 工作区与 chat:write 频道投递待联调。
+289	按空间绑定 Teams 任务助手	missing		外部机器人/Agent 通道未实现
+289	绑定 Agent 到 Teams	missing		外部机器人/Agent 通道未实现
+290	按空间绑定 Telegram 任务助手	missing		外部机器人/Agent 通道未实现
+290	绑定 Agent 到 Telegram	missing		外部机器人/Agent 通道未实现
+292	按空间绑定 Lark 任务助手	missing		外部机器人/Agent 通道未实现
+292	绑定 Agent 到 Lark	missing		外部机器人/Agent 通道未实现
+285	绑定 Agent 到 微信	missing		外部机器人通道未实现
+286	绑定 Agent 到 QQ	missing		外部机器人通道未实现
+370	选择 Runtime	partial	src/renderer/src/Market.tsx	当前代表来源为本机 Codex，多个 Runtime 之间的切换未实现。
+370	搜索技能	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	Windows 便携版用实际 Codex 搜索隔离技能目录。
+370	全选	implemented	src/renderer/src/Market.tsx	每批最多 20 个，选择当前搜索结果时保留其他结果的选择。
+370	单项勾选	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	Windows 便携版验证单项勾选和预览。
+370	导入所选	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	Windows 便携版确认所选 SKILL.md 正文保存在目标空间。
+371	Codex Runtime	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	使用实际 Codex 在隔离环境发现技能。
+371	GitHub Copilot Runtime	implemented	Market.tsx; src/main/runtime-skill-discovery.ts; test/runtime-skill-discovery.test.mjs	0.2.167 Windows 选择 GitHub Copilot 后从本机技能目录预览并保存包，支持 COPILOT_HOME。
+371	Pi Runtime	implemented	Market.tsx; src/main/runtime-skill-discovery.ts; test/runtime-skill-discovery.test.mjs	0.2.167 Windows 从 Pi 技能目录预览并保存，支持 PI_CODING_AGENT_DIR。
+371	Antigravity Runtime	implemented	Market.tsx; src/main/runtime-skill-discovery.ts	0.2.167 Windows 从 Antigravity 本机技能目录复制正文和支持文件。技能复制独立于 Antigravity 的会话执行适配。
+371	切换来源后预览并导入	implemented	Market.tsx; src/main/assistant.ts; src/main/codex-skill-import.ts	0.2.167 Windows 验证切换来源清空勾选，预览显示正文和支持文件，确认后写入当前空间。
+372	空 Runtime 提示	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	显示当前 Codex 没有可发现技能或当前搜索无匹配的对应提示。
+372	导入按钮禁用	implemented	src/renderer/src/Market.tsx; output/runtime-skill-import-ipc-0.2.77.log	未选择技能时禁止预览与确认。
+373	技能 URL 输入	implemented	src/renderer/src/Market.tsx; output/space-skill-live-ipc-0.2.77.log	接受代表来源 Skills.sh 的公开技能页面，真机验证。
+373	取消	implemented	src/renderer/src/Market.tsx	预览后可以取消，确认保存后才写入空间。
+373	安装	implemented	src/main/skill-url-import.ts; output/space-skill-live-ipc-0.2.77.log	实际 HTTPS 预览并保存公开 find-skills，未执行导入的内容。
+374	选择技能文件夹、SKILL.md、.skill 或 ZIP	implemented	src/renderer/src/SkillBatchImportDialog.tsx; src/main/index.ts; src/main/skill-archive.ts	0.2.196 Windows 实测文件多选及受控原生目录对话框返回值。支持在同一批次添加文件和文件夹。
+374	读取并预览	implemented	src/renderer/src/SkillFilePreview.tsx; src/main/codex-skill-import.ts	0.2.196 Windows 实测浏览目录文件，读取真实内容并保留二进制辅助文件。
+374	取消	implemented	src/renderer/src/SkillBatchImportDialog.tsx	0.2.196 Windows 实测取消系统选择和取消已预览批次均无写入。
+374	保存	implemented	src/renderer/src/SkillBatchImportDialog.tsx; src/main/ecosystem.ts	0.2.196 Windows 按所选项保存到本机空间技能库，复核辅助文件字节。证据 output/playwright/skill-batch-upload-0.2.196/。
+374	技能包供组织成员共享	implemented	src/renderer/src/SkillBatchImportDialog.tsx; src/renderer/src/Market.tsx; src/team/store.ts; src/shared/skill-runtime-files.ts	0.2.197 Windows 实测所有者共享、普通成员预览、Agent 绑定和本机读取辅助文件。配对设备经回环领取及执行。真实 Codex 与部署网络见联调清单。
+437	选择 ZIP 或 SKILL.md	implemented	SkillBatchImportDialog.tsx	统一上传入口支持单个或多个文件。
+437	读取并预览	implemented	SkillBatchImportDialog.tsx; src/main/skill-archive.ts	确认前逐项展开指令与附加文件数量，坏 ZIP 有错误提示。
+437	取消上传	implemented	SkillBatchImportDialog.tsx	确认前可关闭弹窗或取消选择。
+437	保存	implemented	SkillBatchImportDialog.tsx; src/main/ecosystem.ts	逐件落盘，失败项同一请求重试，成功项不重复。
+437	移出已选择上传文件	implemented	SkillBatchImportDialog.tsx	行内按钮从当前上传队列移出文件。
+437	每批最多 64 个	implemented	SkillBatchImportDialog.tsx	Windows 独立配置确认 64 项全部持久化。
+440	任务链接属性显示	implemented	src/renderer/src/TaskInlineField.tsx	保存后在属性行显示地址及独立打开按钮。
+441	点击链接文本	implemented	src/renderer/src/TaskInlineField.tsx	点击地址进入属性行编辑，保存后更新回显。
+442	使用链接图标打开地址	implemented	src/renderer/src/TaskInlineField.tsx	原生隔离验证按钮经 IPC 将正确地址交给系统打开接口。
+447	输入并发送消息	implemented	App.tsx; src/main/assistant.ts	通过桌面实际 IPC 提交 Agent 会话，原生协议收到已绑定的技能指令。
+448	显示运行状态	implemented	App.tsx; src/main/assistant.ts	Windows 通过本地 Codex 协议替身确认运行中的状态。
+449	显示完成状态及回复	implemented	App.tsx; test/turn-execution.test.mjs	真实桌面、本机服务和协议替身验证回复及重启后的记录。
+449	真实 Codex 模型回复	credential	docs/integration-verification.md	在独立配置中使用已授权账号核对真实模型响应和技能遵循。
+450	展开运行详情	implemented	App.tsx; src/main/assistant.ts	ReUI 概览显示真实状态、已记录耗时及工具事件。
+450	准备环境入口	implemented	App.tsx	本机有运行记录时在运行详情中提供独立折叠。
+451	展开环境准备详情	implemented	App.tsx; test/turn-execution.test.mjs	界面可查真实运行开始、环境就绪与处理开始。
+451	开始处理的实际事件	implemented	src/main/assistant.ts; test/turn-execution.test.mjs	收到顶层运行事件才记录。失败未发生的步骤不显示。
+248	按账号发现 GitHub 仓库并导入 Issue	credential	Transfer.tsx; src/main/github-import.ts; test/github-import.test.mjs	仓库列表及 Issue 预览可使用本机当前账号保存的连接。已验证协议和账号隔离，需真实账号权限联调。
+80	Linear API 导入	credential	src/main/linear.ts; src/team/project.ts; test/linear-import-identity.test.mjs	可分页预览导入，并在工作项 URL 完全相同时与 CSV 双向去重；真实工作区授权待联调。

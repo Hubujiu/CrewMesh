@@ -1,0 +1,442 @@
+/* Slash command palette and active command chip in the composer */
+.composer {
+  position: relative;
+}
+
+.composer-slash-chip-wrap {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 10px 0;
+}
+
+.composer-slash-chip-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.composer-mcp-args {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--inset) 65%, var(--surface));
+}
+
+.composer-mcp-args[data-columns='multi'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+
+.composer-mcp-arg-field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.composer-mcp-arg-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.composer-mcp-arg-label code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.composer-mcp-arg-label em {
+  font-style: normal;
+  color: var(--error, #dc2626);
+}
+
+.composer-mcp-arg-field .reui-input {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.composer-slash-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px 3px 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.composer-slash-chip[data-origin='skill'] {
+  border-color: color-mix(in srgb, #7c3aed 26%, var(--line));
+  background: color-mix(in srgb, #7c3aed 10%, var(--surface));
+  color: color-mix(in srgb, #6d28d9 85%, var(--ink));
+}
+
+.composer-slash-chip[data-origin='mcp'] {
+  border-color: color-mix(in srgb, #0f766e 26%, var(--line));
+  background: color-mix(in srgb, #0f766e 10%, var(--surface));
+  color: color-mix(in srgb, #0f766e 88%, var(--ink));
+}
+
+.composer-slash-chip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.composer-slash-chip-clear.reui-button {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 5px;
+  color: inherit;
+  opacity: 0.72;
+}
+
+.composer-slash-chip-clear.reui-button:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.composer-slash-chip-hint {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slash-command-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: 40;
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover, 0 14px 36px rgba(15, 23, 42, 0.14));
+  overflow: hidden;
+  transform-origin: bottom left;
+  will-change: transform, opacity;
+  animation: slashPopoverIn 260ms var(--spring-easing, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@keyframes slashPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slash-command-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px 6px;
+  background: var(--surface);
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.slash-command-header[data-sticky-stuck='true'],
+.slash-command-list[data-scrolled-top='true'] > .slash-command-header {
+  box-shadow:
+    inset 0 -0.5px 0 var(--divider-subtle),
+    var(--sticky-shadow, 0 8px 18px -10px rgba(15, 23, 42, 0.16), 0 2px 5px -2px rgba(15, 23, 42, 0.06));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slash-command-header {
+    transition: none;
+  }
+}
+
+.slash-command-tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slash-command-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.slash-command-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.slash-command-tab.reui-button {
+  flex: none;
+  height: 24px;
+  min-height: 0;
+  padding: 0 8px;
+  gap: 4px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.slash-command-tab.reui-button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.slash-command-tab.reui-button.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 620;
+}
+
+.slash-command-tab small {
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+
+.slash-command-refresh.reui-button {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  border-radius: 7px;
+  color: var(--muted);
+}
+
+.slash-command-list {
+  max-height: min(360px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 42px;
+}
+
+.slash-command-body {
+  padding: 4px 6px 6px;
+  display: grid;
+  gap: 8px;
+}
+
+.slash-command-section {
+  display: grid;
+  gap: 3px;
+}
+
+.slash-command-section-label {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.slash-command-items {
+  display: grid;
+  gap: 2px;
+}
+
+.slash-command-item.reui-button {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  text-align: start;
+  color: var(--ink);
+  font-weight: 400;
+  transition: background-color 100ms ease;
+}
+
+.slash-command-item.reui-button:hover,
+.slash-command-item.reui-button[data-active='true'] {
+  background: var(--hover);
+}
+
+.slash-command-item.reui-button[data-active='true'] {
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--hover));
+}
+
+.slash-command-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--inset);
+  color: var(--muted);
+}
+
+.slash-command-icon[data-origin='crewmesh'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.slash-command-icon[data-origin='skill'] {
+  background: color-mix(in srgb, #7c3aed 12%, var(--surface));
+  color: #7c3aed;
+}
+
+.slash-command-icon[data-origin='mcp'] {
+  background: color-mix(in srgb, #0f766e 12%, var(--surface));
+  color: #0f766e;
+}
+
+.slash-command-icon[data-origin='harness'] {
+  background: color-mix(in srgb, #2563eb 12%, var(--surface));
+  color: #2563eb;
+}
+
+.slash-command-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.slash-command-primary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.slash-command-primary code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.slash-command-arg {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slash-command-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slash-command-meta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slash-command-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 0.5px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.slash-command-enter {
+  display: inline-block;
+  width: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.slash-command-item.reui-button[data-active='true'] .slash-command-enter {
+  opacity: 1;
+}
+
+.slash-command-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.slash-command-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 0.5px solid var(--divider-subtle);
+  background: color-mix(in srgb, var(--inset) 55%, var(--surface));
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.slash-command-hints {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.slash-command-hints kbd {
+  padding: 0 4px;
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.slash-command-status {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+}

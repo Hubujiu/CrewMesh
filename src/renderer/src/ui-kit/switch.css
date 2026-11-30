@@ -1,0 +1,9 @@
+.reui-switch { --track: 38px; --thumb: 17px; position: relative; display: inline-flex; align-items: center; flex: none; width: var(--track); height: calc(var(--thumb) + 4px); padding: 2px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 18%, var(--inset)); cursor: pointer; transition: background 150ms ease; }
+.reui-switch-sm { --track: 32px; --thumb: 15px; }
+.reui-switch[data-state='checked'] { background: var(--accent); }
+.reui-switch:disabled { cursor: not-allowed; opacity: .52; }
+.reui-switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.reui-switch-thumb { pointer-events: none; display: block; width: var(--thumb); height: var(--thumb); border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22); transition: transform var(--spring-duration, 480ms) var(--spring-easing, ease); will-change: transform; }
+.reui-switch-thumb[data-state='checked'] { transform: translateX(calc(var(--track) - var(--thumb) - 4px)); }
+.reui-switch:dir(rtl) .reui-switch-thumb[data-state='checked'] { transform: translateX(calc(var(--thumb) + 4px - var(--track))); }
+@media (prefers-reduced-motion: reduce) { .reui-switch, .reui-switch-thumb { transition: none; } }

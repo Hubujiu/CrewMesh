@@ -1,0 +1,36 @@
+.github-task-page { padding: 24px 32px 64px; }
+.github-task-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); padding: 0; cursor: pointer; }
+.github-task-content { max-width: 804px; margin: 36px auto 0; }
+.github-task-heading { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
+.github-task-heading h1 { font-size: 18px; margin: 0 0 6px; }
+.github-task-heading p, .github-task-card p { color: var(--muted); margin: 4px 0 0; line-height: 1.55; }
+.github-task-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.github-task-section-title { font-size: 13px; font-weight: 650; margin: 32px 0 14px; }
+.github-task-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; padding: 18px; }
+.github-task-card h3 { font-size: 14px; margin: 0; font-weight: 600; }
+.github-task-form { display: grid; gap: 14px; }
+.github-task-form label:not(.github-task-space) { display: grid; gap: 7px; }
+.github-task-form fieldset { border: 0; padding: 0; margin: 0; }
+.github-task-form legend { font-weight: 600; }
+.github-task-space { display: inline-flex; align-items: center; gap: 6px; margin: 10px 18px 0 0; }
+.github-task-actions, .github-task-copy, .github-task-card-head, .github-task-branch { display: flex; align-items: center; gap: 12px; }
+.github-task-copy input { flex: 1; min-width: 0; }
+.github-task-card-head > div, .github-task-branch > div { flex: 1; }
+.github-task-tip { padding: 12px; background: var(--accent-soft); border-radius: 8px; color: var(--accent-ink); }
+.github-task-toggle { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.github-branch-select { width: min(100%, 268px); }
+.github-task-note { color: var(--muted); }
+.github-task-feedback { position: sticky; top: 8px; z-index: 2; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 4px 14px #0001; }
+.github-task-feedback p { margin: 0; }
+.github-task-card .connector-setup { margin: 0; padding: 0; border: 0; }
+@media (max-width: 700px) { .github-task-page { padding: 20px; } .github-task-content { margin-top: 36px; } .github-task-branch { align-items: stretch; flex-direction: column; } }
+.github-issue-rule { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.github-issue-rule .github-task-actions { flex-wrap: wrap; justify-content: flex-end; }
+.github-issue-editor { margin-top: 16px; }
+.github-issue-editor .github-task-space { margin: 0; }
+@media (max-width: 700px) { .github-issue-rule { align-items: stretch; flex-direction: column; } .github-issue-rule .github-task-actions { justify-content: flex-start; } }
+.github-identity-code { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.github-identity-code code { font-size: 18px; font-weight: 700; letter-spacing: .1em; }
+.github-identity-feedback, .github-identity-instruction { block-size: 3em; overflow: auto; overflow-wrap: anywhere; margin: 0; }
+.github-identity-dialog { width: min(520px, calc(100vw - 32px)); }
+.github-identity-dialog .github-task-actions > :last-child { min-inline-size: 86px; }

@@ -1,0 +1,18 @@
+.personal-account-bindings { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.personal-account-bindings header h1 { margin: 0; font-size: 22px; }
+.personal-account-bindings header p { margin: 8px 0 0; }
+.personal-account-bindings header button { margin-bottom: 10px; }
+.personal-account-bindings-list { display: grid; gap: 12px; }
+.personal-account-binding-card, .personal-account-bindings .github-task-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0; min-width: 0; }
+.personal-account-bindings-list h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.personal-account-bindings .github-task-card-head, .personal-account-bindings .github-task-actions { flex-wrap: wrap; }
+.personal-account-bindings .github-task-card-head > div { flex-basis: 220px; }
+.personal-account-bindings .slack-identity-connection { display: grid; justify-items: start; gap: 8px; }
+.personal-account-bindings .slack-identity-connection p { margin: 0; }
+.personal-account-bindings .slack-identity-connection p:not(.team-error) { color: var(--muted); }
+.personal-account-bindings .slack-workspace-heading { width: 100%; justify-content: space-between; }
+.personal-account-binding-card > .team-row { border: 0; min-height: 0; padding: 8px 0 0; }
+.personal-jira-card-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.personal-jira-card-heading p { margin: 4px 0 0; }
+.personal-jira-card > .team-row { margin-top: 4px; }
+@media (max-width: 740px) { .personal-account-binding-card, .personal-account-bindings .github-task-card { padding: 14px; } }

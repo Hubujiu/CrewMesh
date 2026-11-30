@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrewMesh · AI Agent 与团队协作工作台</title>
+  <meta name="description" content="在自己的机器上运行 AI Agent，把对话、任务和文档带进同一个团队工作区。CrewMesh 是可自托管的开源桌面应用。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CrewMesh · AI Agent 与团队协作工作台">
+  <meta property="og:description" content="在自己的机器上运行 AI Agent，把对话、任务和文档带进同一个团队工作区。">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="container masthead">
+    <a class="brand" href="./"><img src="icon.png" width="36" height="36" alt="">CrewMesh</a>
+    <nav aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#start">快速开始</a>
+      <a href="https://github.com/Hubujiu/CrewMesh/blob/main/docs/README.en.md" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="container hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">让 AI Agent<br>参与团队工作。</h1>
+        <p>在自己的机器上运行 Codex、GitHub Copilot 或 Pi，把 Agent 对话、项目任务和团队文档集中到一个桌面工作区。</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Hubujiu/CrewMesh/releases/latest">下载 Windows 版 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://github.com/Hubujiu/CrewMesh">查看源码 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="platform">Windows x64 · MIT 许可证 · 支持自托管</p>
+      </div>
+      <div class="workspace-map" aria-label="CrewMesh 连接团队工作区、桌面和 CLI，以及执行机器">
+        <div class="map-track">
+          <div class="map-node">
+            <span class="node-heading">团队工作区</span>
+            <span>任务 · 文档 · 自动化</span>
+          </div>
+          <div class="map-node hub">
+            <img src="icon.png" width="46" height="46" alt="">
+            <div><span class="node-heading">CrewMesh</span><span>桌面应用与 CLI</span></div>
+          </div>
+          <div class="map-node">
+            <span class="node-heading">执行机器</span>
+            <span>Codex · Copilot · Pi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container features" aria-labelledby="features-heading">
+      <h2 id="features-heading">从个人对话到团队项目</h2>
+      <div class="feature-grid">
+        <article><h3>按自己的方式运行 Agent</h3><p>为 Agent 配置指令、技能和默认目录。在会话中选择模型和权限，并查看流式回复和工具活动。</p></article>
+        <article><h3>把对话留在项目上下文里</h3><p>在空间里维护任务、迭代和文档。由 Agent 起草的任务可以回到原会话，团队成员可以继续跟进。</p></article>
+        <article><h3>用另一台机器执行</h3><p>配对执行机器，让下一轮对话或自动化使用目标机器上的 Runtime。可以按计划或通过 Webhook 触发自动化。</p></article>
+      </div>
+    </section>
+
+    <section id="start" class="container start" aria-labelledby="start-heading">
+      <div>
+        <h2 id="start-heading">启动自己的工作区</h2>
+        <p>使用 Docker Compose 启动后端，在桌面登录页连接 <code>http://127.0.0.1:4718</code>。团队也可以部署自己的 HTTPS 服务。</p>
+        <a href="https://github.com/Hubujiu/CrewMesh/blob/main/docs/guide.md#部署个人或团队后端">阅读部署指南 <span aria-hidden="true">↗</span></a>
+      </div>
+      <pre><code>git clone https://github.com/Hubujiu/CrewMesh.git
+cd CrewMesh
+docker compose up -d --build --wait</code></pre>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>CrewMesh</span>
+    <div>
+      <a href="https://github.com/Hubujiu/CrewMesh/issues">反馈问题</a>
+      <a href="https://github.com/Hubujiu/CrewMesh/blob/main/CONTRIBUTING.md">参与开发</a>
+      <a href="https://github.com/Hubujiu/CrewMesh/blob/main/LICENSE">MIT 许可证</a>
+    </div>
+  </footer>
+</body>
+</html>

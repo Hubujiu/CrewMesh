@@ -1,0 +1,212 @@
+.workspace-connection-landing {
+  padding: 64px 20px 32px;
+  overflow: auto;
+}
+
+.workspace-connection-landing > section.auth-card {
+  width: min(492px, 100%);
+}
+
+.workspace-connection-dialog {
+  width: min(492px, calc(100vw - 32px));
+}
+
+.workspace-connection-picker {
+  display: grid;
+  gap: 16px;
+}
+
+.workspace-connection-picker p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-connection-option.reui-button {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border-color: var(--line);
+  background: var(--surface-subtle);
+  box-shadow: none;
+}
+
+.workspace-connection-option.reui-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line-strong));
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.workspace-connection-option[data-current='true'].reui-button {
+  border-color: color-mix(in srgb, #10b981 36%, var(--line));
+  background: color-mix(in srgb, #10b981 6%, var(--surface));
+  opacity: 1;
+}
+
+.workspace-connection-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.workspace-connection-option[data-current='true'] .workspace-connection-icon {
+  background: color-mix(in srgb, #10b981 14%, var(--surface));
+  color: #059669;
+}
+
+.workspace-connection-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  text-align: start;
+}
+
+.workspace-connection-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-connection-copy small {
+  font-size: 11.5px;
+  font-weight: 420;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-connection-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #10b981 14%, var(--surface));
+  color: #059669;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:root[data-theme]:not([data-theme='light']) .workspace-connection-option[data-current='true'] .workspace-connection-icon,
+:root[data-theme]:not([data-theme='light']) .workspace-connection-badge {
+  color: #34d399;
+}
+
+.workspace-connection-arrow {
+  flex: none;
+  color: var(--muted-soft, var(--muted));
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.workspace-connection-option:hover:not(:disabled) .workspace-connection-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.workspace-connection-form {
+  display: grid;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.workspace-connection-form label {
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink);
+}
+
+.workspace-connection-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.workspace-connection-input .reui-input {
+  min-width: 0;
+  min-height: 38px;
+  border-radius: 10px;
+}
+
+.workspace-connection-input .reui-button {
+  min-height: 38px;
+  padding-inline: 14px;
+  border-radius: 10px;
+}
+
+.workspace-connection-recent {
+  display: grid;
+  gap: 7px;
+}
+
+.workspace-connection-recent h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-connection-recent ul {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  block-size: 120px;
+  align-content: start;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+}
+
+.workspace-connection-recent-status { padding: 9px; overflow-wrap: anywhere; color: var(--muted); }
+
+.workspace-connection-recent .workspace-connection-option.reui-button {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  gap: 9px;
+}
+
+.workspace-connection-recent .workspace-connection-option.reui-button:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.workspace-connection-recent .workspace-connection-option > span:not(.workspace-connection-badge) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.workspace-connection-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.workspace-connection-feedback { block-size: 3em; overflow: auto; }
