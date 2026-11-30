@@ -2,6 +2,11 @@ import type { AgentTemplate, SpaceSkillInput } from './ecosystem.js'
 
 export type { GrokTemplateSource, GrokUpdateMode } from './assistant.js'
 
+export interface GrokAvatar {
+  shape: string
+  color: string
+}
+
 export interface GrokListing {
   slug: string
   name: string
@@ -9,6 +14,7 @@ export interface GrokListing {
   creator: string
   categories: string[]
   updatedAt: string
+  avatar?: GrokAvatar
 }
 
 export interface GrokCatalog {

@@ -1,22 +1,43 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
-import { grokListingSlug, grokListingUrl } from '../../shared/grok-market'
-import type { GrokCatalog, GrokListing, GrokTemplatePreview, GrokUpdateMode } from '../../shared/grok-market'
-import { MarketIdentity } from './MarketIdentity'
-import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
+import { grokListingUrl } from '../../shared/grok-market'
+import type { GrokAvatar, GrokCatalog, GrokListing, GrokTemplatePreview, GrokUpdateMode } from '../../shared/grok-market'
+import avatarShapes from './grok-bot-avatar-shapes.json'
 import { CreateAgentDialog } from './Agents'
 import { Modal } from './Modal'
 import { Button } from './ui-kit/Button'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui-kit/Accordion'
-import { Input } from './ui-kit/Input'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import { Select } from './ui-kit/Select'
-import { ArrowUpRight, Link2, RefreshCw } from './ui-kit/icons'
+import { ArrowUpRight } from './ui-kit/icons'
 import { formatError } from './workspace-ui'
 import './agent-template-market.css'
 
-const marketUrl = 'https://x.ai/bot/marketplace'
+// Public marketplace avatar colors and silhouettes, keyed by the catalog's defaultAvatar fields.
+const avatarColors = {
+  black: ['#000000', '#FFFFFF'],
+  blue: ['#2A92FE', '#0E74E0'],
+  brown: ['#A27952', '#855C36'],
+  cyan: ['#1CC3B0', '#00A592'],
+  gray: ['#959595', '#777777'],
+  green: ['#00C972', '#009957'],
+  magenta: ['#FF5EB1', '#E02A88'],
+  orange: ['#FF781C', '#FF6700'],
+  red: ['#FF3E51', '#E02135'],
+  violet: ['#A97EFE', '#804EE0'],
+  yellow: ['#FFAF38', '#FF9800'],
+}
+
+function GrokBotAvatar({ avatar }: { avatar?: GrokAvatar }) {
+  if (!avatar || !Object.hasOwn(avatarShapes, avatar.shape) || !Object.hasOwn(avatarColors, avatar.color)) return null
+  const paths = avatarShapes[avatar.shape as keyof typeof avatarShapes]
+  const [light, dark] = avatarColors[avatar.color as keyof typeof avatarColors]
+  const style = { '--grok-avatar-light': light, '--grok-avatar-dark': dark } as CSSProperties
+  return <svg className="grok-bot-avatar" viewBox="-2 -2 104 104" style={style} aria-hidden="true">
+    <path d={paths.join(' ')} fillRule="evenodd" />
+  </svg>
+}
 
 function TemplateDisclosure({ title, children }: { title: string; children: ReactNode }) {
   return <Accordion type="single" collapsible className="grok-template-disclosure"><AccordionItem value="content">
@@ -30,11 +51,7 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
   const [catalog, setCatalog] = useState<GrokCatalog>()
   const [category, setCategory] = useState('')
   const [catalogError, setCatalogError] = useState('')
-  const [reload, setReload] = useState(0)
   const [loading, setLoading] = useState(true)
-  const [link, setLink] = useState('')
-  const [linkOpen, setLinkOpen] = useState(false)
-  const [linkError, setLinkError] = useState('')
   const [notice, setNotice] = useState('')
   const [slug, setSlug] = useState<string>()
 
@@ -55,52 +72,21 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
     void refresh()
     const timer = window.setInterval(() => { void refresh() }, 5 * 60_000)
     return () => { active = false; window.clearInterval(timer) }
-  }, [api, reload])
+  }, [api])
 
   const imported = snapshot.agents.filter(agent => agent.grokTemplate && agent.authorization.permission === 'manage' && !agent.authorization.archived)
   const query = search.trim().toLocaleLowerCase()
   const selectedCategory = catalog?.categories.includes(category) ? category : ''
   const entries = catalog?.listings.filter(item => (!selectedCategory || item.categories.includes(selectedCategory)) &&
     [item.name, item.creator, item.description, ...item.categories].some(value => value.toLocaleLowerCase().includes(query))) ?? []
-  const openSource = (url: string) => { void api.openLink(url).catch(error => setNotice(formatError(error))) }
-
-  function openLink(event: FormEvent) {
-    event.preventDefault()
-    const selected = grokListingSlug(link)
-    if (!selected) { setLinkError('请粘贴 Grok Bot 官方市场的模板详情链接。'); return }
-    setLinkOpen(false)
-    setNotice('')
-    setSlug(selected)
-  }
 
   function updated(item: GrokListing) {
     return !!item.updatedAt && imported.some(agent => agent.grokTemplate?.slug === item.slug && agent.grokTemplate.updatedAt !== item.updatedAt)
   }
 
   return <>
-    <div className="grok-market-toolbar">
-      <Popover open={linkOpen} onOpenChange={value => { setLinkOpen(value); setLinkError('') }}>
-        <PopoverTrigger asChild><Button type="button" variant="outline" size="sm"><Link2 size={14} />通过链接打开</Button></PopoverTrigger>
-        <PopoverContent align="start" className="grok-link-popover">
-          <form className="grok-market-link" onSubmit={openLink}>
-            <label>Grok Bot 模板链接<Input type="url" required placeholder="https://x.ai/bot/marketplace/bots/…" value={link} maxLength={400}
-              onChange={event => { setLink(event.target.value); setLinkError('') }} /></label>
-            {linkError && <p className="team-error" role="alert">{linkError}</p>}
-            <Button type="submit" variant="primary" size="sm" disabled={!link.trim()}>打开模板</Button>
-          </form>
-        </PopoverContent>
-      </Popover>
-      <Button type="button" variant="ghost" size="sm" onClick={() => setReload(value => value + 1)} disabled={loading}><RefreshCw size={14} />刷新市场</Button>
-      <Button type="button" variant="ghost" size="sm" onClick={() => openSource(marketUrl)}>官方市场 <ArrowUpRight size={14} /></Button>
-    </div>
     {notice && <p role="status" className="ecosystem-note">{notice}</p>}
     {catalogError && <p role="alert" className="team-error">{catalogError}</p>}
-    {!!imported.length && <div className="grok-market-imported">
-      {imported.map(agent => <Button key={agent.id} type="button" variant="outline" onClick={() => setSlug(agent.grokTemplate!.slug)} title="检查模板更新">
-        {agent.name} · {agent.grokTemplateUpdateError ? '更新待处理' : agent.grokTemplate?.updateMode === 'automatic' ? '自动更新' :
-          catalog?.listings.some(item => item.slug === agent.grokTemplate?.slug && item.updatedAt && item.updatedAt !== agent.grokTemplate.updatedAt) ? '有更新' : '手动更新'}
-      </Button>)}
-    </div>}
     {catalog ? <>
       <div className="grok-market-results">
         <p className="market-result-count" role="status">{entries.length} 个 Grok Bot 模板</p>
@@ -111,7 +97,7 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
       </div>
       <div className="ecosystem-grid" data-catalog="templates" aria-busy={loading}>
         {entries.map(item => <Button key={item.slug} type="button" variant="outline" className="agent-template-card" aria-label={`查看模板 ${item.name}`} onClick={() => { setNotice(''); setSlug(item.slug) }}>
-          <span className="agent-template-card-heading"><MarketIdentity category={item.categories.find(group => group !== 'From Grok Bot Team') ?? 'ai-agent'} /><span><strong>{item.name}</strong>{item.creator && <small>{item.creator}</small>}</span></span>
+          <span className="agent-template-card-heading"><GrokBotAvatar avatar={item.avatar} /><span><strong>{item.name}</strong>{item.creator && <small>{item.creator}</small>}</span></span>
           <span className="agent-template-description">{item.description}</span>
           <span className="agent-template-tags">{item.categories.map(group => <span key={group}>{group}</span>)}{updated(item) && <span>有更新</span>}</span>
         </Button>)}
@@ -192,7 +178,7 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
   const { listing, template, skills, routines, plugins, omittedSkills } = preview
   return <Modal title={template.name} onClose={closeWhenIdle} className="agent-template-dialog">
     <div className="agent-template-dialog-layout"><div className="agent-template-dialog-body">
-      <div className="agent-template-detail-heading"><MarketIdentity category={listing.categories.find(group => group !== 'From Grok Bot Team') ?? 'ai-agent'} /><div><strong>{listing.creator}</strong><p>{listing.description}</p></div></div>
+      <div className="agent-template-detail-heading"><GrokBotAvatar avatar={listing.avatar} /><div><strong>{listing.creator}</strong><p>{listing.description}</p></div></div>
       {installedAgents}
       <section><h3>Agent 指令</h3><p className="agent-template-instructions">{template.instructions || '该模板未附带人设指令。'}</p></section>
       <section><h3>技能 · {skills.length}</h3>{skills.length ? <ul className="agent-template-skills">{skills.map((skill, index) => <li key={index}>

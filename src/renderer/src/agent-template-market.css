@@ -25,15 +25,10 @@
 @media (max-width: 740px) { .agent-template-footer { flex-wrap: wrap; } }
 .agent-template-card:focus-visible { outline: 2px solid var(--accent, #3978df); outline-offset: 2px; }
 .agent-template-card-heading strong { overflow-wrap: anywhere; }
-.grok-market-toolbar, .grok-market-imported, .grok-market-results { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.grok-market-toolbar { margin-bottom: 12px; }
-.grok-link-popover { width: min(360px, calc(100vw - 30px)); padding: 14px; }
-.grok-market-link, .grok-market-link label { display: grid; gap: 8px; min-width: 0; }
-.grok-market-link label { font-size: 12px; font-weight: 600; }
-.grok-market-link > button { justify-self: end; }
-.grok-market-toolbar > button:last-child { margin-inline-start: auto; }
-.grok-market-imported { margin-bottom: 12px; }
-.grok-market-results { justify-content: space-between; margin-bottom: 8px; }
+.grok-bot-avatar { display: block; flex: none; width: 36px; height: 36px; fill: var(--grok-avatar-light); }
+:root[data-theme]:not([data-theme='light']) .grok-bot-avatar { fill: var(--grok-avatar-dark); }
+.agent-template-detail-heading .grok-bot-avatar { width: 44px; height: 44px; }
+.grok-market-results { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-bottom: 8px; }
 .grok-template-disclosure { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .grok-template-disclosure p + p { margin-top: 8px; }
 .grok-template-update { display: grid; gap: 8px; justify-items: start; min-width: 0; }

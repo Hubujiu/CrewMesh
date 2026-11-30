@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { maxAgentRoleTitleLength, maxAgentSkills } from '../shared/assistant'
 import { maxSkillBytes, parseSkillMarkdown } from '../shared/ecosystem'
 import type { SpaceSkillInput } from '../shared/ecosystem'
-import type { GrokCatalog, GrokListing, GrokTemplatePreview } from '../shared/grok-market'
+import type { GrokAvatar, GrokCatalog, GrokListing, GrokTemplatePreview } from '../shared/grok-market'
 import { grokListingUrl } from '../shared/grok-market'
 import { formatSkillMarkdown } from '../shared/skill-package'
 
@@ -23,6 +23,15 @@ function singleLine(value: unknown, limit: number): string {
   return plain(value, limit).replace(/\s+/g, ' ')
 }
 
+function listingAvatar(value: unknown): GrokAvatar | undefined {
+  if (!value || typeof value !== 'object') return
+  const { shape, color } = value as Partial<GrokAvatar>
+  const validKey = /^[a-z][a-z-]{0,31}$/
+  if (typeof shape === 'string' && validKey.test(shape) && typeof color === 'string' && validKey.test(color)) {
+    return { shape, color }
+  }
+}
+
 function listing(raw: unknown): GrokListing {
   const item = object(raw)
   if (typeof item.slug !== 'string' || !slugPattern.test(item.slug)) throw new Error('Grok Bot 模板标识无效。')
@@ -30,7 +39,8 @@ function listing(raw: unknown): GrokListing {
   const category = singleLine(item.category, 80)
   return { slug: item.slug, name: singleLine(item.name, 160) || item.slug, description: plain(item.description, 6000),
     creator: item.creator ? singleLine(object(item.creator).name, 120) : '', categories: categories.length ? categories : category ? [category] : [],
-    updatedAt: /^\d{1,16}$/.test(String(item.updatedAtMs)) ? String(item.updatedAtMs) : '' }
+    updatedAt: /^\d{1,16}$/.test(String(item.updatedAtMs)) ? String(item.updatedAtMs) : '',
+    avatar: listingAvatar(item.defaultAvatar) }
 }
 
 async function responseJson(request: typeof fetch, url: string, init: RequestInit): Promise<unknown> {

@@ -122,7 +122,8 @@ test('Grok market lists both pages and imports, updates, and preserves local Age
   const { start, spaceId, store, owner, organizationId } = await fixture(t)
   let release = 1
   let previewRequests = 0
-  const listing = (slug = 'fixture') => ({ slug, name: 'Grok fixture', description: 'Description', creator: { name: 'Publisher' }, categories: ['Product'], updatedAtMs: String(release) })
+  const listing = (slug = 'fixture') => ({ slug, name: 'Grok fixture', description: 'Description', creator: { name: 'Publisher' }, categories: ['Product'], updatedAtMs: String(release),
+    defaultAvatar: slug === 'fixture' ? { shape: 'teardrop', color: 'red' } : undefined })
   const assetUrl = 'https://grok-bot-marketplace-public-assets.s3.us-east-1.amazonaws.com/fixture.json'
   const transport = async (url, init) => {
     if (url.endsWith('/ListPublicGrokBotMarketplaceListings')) {
@@ -144,7 +145,9 @@ test('Grok market lists both pages and imports, updates, and preserves local Age
   const { assistant } = start(owner, organizationId, { sharedStore: store, transport })
   const catalog = await assistant.listGrokMarket()
   assert.deepEqual(catalog.listings.map(item => item.slug), ['fixture', 'second'])
+  assert.deepEqual(catalog.listings.map(item => item.avatar), [{ shape: 'teardrop', color: 'red' }, undefined])
   const initial = await assistant.previewGrokTemplate('fixture')
+  assert.deepEqual(initial.listing.avatar, { shape: 'teardrop', color: 'red' })
   assert.equal(initial.routines[0].content, 'Collect material')
   assert.deepEqual(initial.plugins, ['Grok-only tool'])
   const draft = { ...initial.template, roleTitle: initial.template.role, spaceId, visibility: 'private',
