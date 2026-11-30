@@ -5,7 +5,7 @@ import type { AcpAvailableCommand, McpServer } from '../shared/codex-acp'
 import { maxSkillBytes, parseSkillMarkdown } from '../shared/ecosystem'
 import { dedupeSlashCommands } from '../shared/slash-commands'
 import type { SlashCommandArgument, SlashCommandItem } from '../shared/slash-commands'
-import { isAgentSkillFile } from './agents'
+import { isAgentSkillFile } from '../runtime/agent-skill-instructions'
 import { McpPromptRegistry } from './mcp-prompts'
 import { discoverLocalSkills } from './runtime-skill-discovery'
 

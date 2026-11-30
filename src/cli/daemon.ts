@@ -13,7 +13,7 @@ import { daemonIsRunning, inheritMachineVariable } from '../shared/machine-daemo
 import type { MachineDaemonProcessStatus } from '../shared/machine-daemon.js'
 import { isNewerRelease, releaseVersionParts } from '../shared/release-version.js'
 import { executeRun, MachineConversationError, machineConversationCatalogs, machineRuntimeCapabilities } from './runner.js'
-import { pairedWorkspaceDefault } from './paired-workspace.js'
+import { preparePairedConversationJob } from './paired-workspace.js'
 import { publishPairedRunProgress } from './paired-run-progress.js'
 import { pairedRunProgressPath } from '../shared/paired-run-progress.js'
 import { crewWorkspaceMaxFiles, machineCrewFileReadPath, validCrewWorkspaceFile } from '../shared/crew-workspace.js'
@@ -603,11 +603,7 @@ async function runWorker(instance: string, runningVersion: string, cred: Credent
                 { id: claimed.id, lease: claimed.lease, ...fields }, cred.token, true, controller.signal)
               const progress = claimed.conversationFiles && publishPairedRunProgress(update => send(pairedRunProgressPath, { progress: update }), controller.signal)
               try {
-                const directory = claimed.conversationWorkspace && !claimed.conversationOptions?.directory
-                  ? await pairedWorkspaceDefault(new URL(cred.server), claimed.conversationWorkspace).catch(() => {
-                    throw new MachineConversationError('无法读取执行机器上的 Agent 默认工作目录。')
-                  }) : undefined
-                const configured = directory ? { ...claimed, conversationOptions: { access: 'read-only' as const, ...claimed.conversationOptions, directory } } : claimed
+                const configured = await preparePairedConversationJob(new URL(cred.server), claimed)
                 output = await executeRun(configured, controller.signal,
                   ({ id: skillId, revision }) => send(machineSkillReadPath, { skillId, revision }),
                   fileId => send(machineCrewFileReadPath, { fileId }), claimed.managedCrew ? async (method, args) => {

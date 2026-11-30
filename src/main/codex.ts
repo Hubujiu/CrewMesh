@@ -11,7 +11,7 @@ import type { CodexInstallation as AvailableInstallation } from '../shared/codex
 import { codexNativeArgument, codexNativeValue, isAdvancedCodexParameter } from '../shared/codex-launch'
 import type { CodexRuntimeLaunch } from '../shared/codex-launch'
 import type { AccessMode, AgentSkill, CodexStatus, ConversationContext, McpConnection, RuntimeCatalog, RuntimeSettings } from '../shared/assistant'
-import { isAgentSkillFile } from './agents'
+import { isAgentSkillFile } from '../runtime/agent-skill-instructions'
 import { validateCodexExecutable } from './codex-executable'
 
 function childEnvironment(launch?: CodexRuntimeLaunch, overrides?: Record<string, string | null>): NodeJS.ProcessEnv {

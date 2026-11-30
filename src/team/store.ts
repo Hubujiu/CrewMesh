@@ -3381,7 +3381,7 @@ export class TeamStore {
           const parent = agent && skillSource(state, agent, run.ownerId)
           return { agentName: run.agentName, runtimeId: run.runtimeId, modelId,
             ...(options ? { conversationOptions: options } : {}),
-            ...(!options?.directory ? { conversationWorkspace: { accountId: run.ownerId, organizationId: run.organizationId,
+            ...(agent || !options?.directory ? { conversationWorkspace: { accountId: run.ownerId, organizationId: run.organizationId,
               agentId: agent?.id, parentAgentId: parent?.id, assistantSpaceId: chat.builtInAssistantSpaceId } } : {}),
             instructions: [agent ? translatedInstruction(state, agent) ?? config?.instructions : chat.instructions, ...inline].filter(Boolean).join('\n\n'),
             ...(packages.length ? { sharedSkillPackages: packages } : {}),

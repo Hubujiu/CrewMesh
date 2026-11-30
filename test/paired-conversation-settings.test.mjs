@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import test from 'node:test'
 import { executeRun, machineConversationCatalogs } from '../out/team-server/cli/runner.js'
-import { pairedWorkspaceDefault } from '../out/team-server/cli/paired-workspace.js'
+import { preparePairedConversationJob } from '../out/team-server/cli/paired-workspace.js'
 import { teamStorageDirectory } from '../out/team-server/main/storage-location.js'
 import { TeamStore } from './fixtures/team-store.mjs'
 import { writeMachineRuntimeCli } from './fixtures/machine-runtime-cli.mjs'
@@ -153,14 +153,31 @@ test('a paired conversation applies the selected directory, permission and model
   assert.equal(scope.organizationId, org)
   assert.ok(scope.accountId)
   const context = scope.accountId + ':' + org
+  const skillDirectory = join(root, 'local-skill')
+  await mkdir(skillDirectory)
+  const skillPath = join(skillDirectory, 'SKILL.md')
+  await writeFile(skillPath, 'Local skill fixture.')
   await writeFile(join(storage, 'execution-cache.json'), JSON.stringify({
     builtInAssistantRuntime: { [context]: { workspaceOverride: nextDirectory } },
     agents: [
-      { id: 'agent', accountId: 'other', runtime: { workspaceOverride: 'other-account' } },
-      { id: 'agent', accountId: scope.accountId, runtime: { workspaceOverride: directory } },
+      { id: 'agent', accountId: 'other', runtime: { workspaceOverride: 'other-account' }, skills: [{ name: 'Other', path: 'wrong-account' }] },
+      { id: 'agent', accountId: scope.accountId, runtime: { workspaceOverride: directory }, skills: [{ name: 'Local', path: skillPath }] },
+      { id: 'inherit', accountId: scope.accountId, skills: [] },
+      { id: 'override', accountId: scope.accountId, skills: [], localVariantSkills: true },
     ],
     runtimeWorkspaces: { [scope.accountId]: root },
   }))
-  assert.equal(await pairedWorkspaceDefault(server, scope, root), nextDirectory)
-  assert.equal(await pairedWorkspaceDefault(server, { ...scope, agentId: 'agent' }, root), directory)
+  const prepare = (fields, data = defaultJob) =>
+    preparePairedConversationJob(server, { ...data, conversationWorkspace: { ...scope, ...fields } }, root)
+  assert.equal((await prepare({})).conversationOptions.directory, nextDirectory)
+  const own = await prepare({ agentId: 'agent' })
+  assert.equal(own.conversationOptions.directory, directory)
+  assert.match(own.instructions, /Local skill fixture\./)
+  const inherited = await prepare({ agentId: 'inherit', parentAgentId: 'agent' }, { ...defaultJob, conversationOptions: switched })
+  assert.match(inherited.instructions, /Local skill fixture\./)
+  assert.deepEqual(inherited.conversationOptions, switched)
+  assert.equal((await prepare({ agentId: 'override', parentAgentId: 'agent' })).instructions, defaultJob.instructions)
+  assert.equal((await prepare({ agentId: 'inherit' })).instructions, defaultJob.instructions)
+  await rm(skillPath)
+  await assert.rejects(prepare({ agentId: 'agent' }), /无法读取执行机器上的 Agent 本机技能/)
 })

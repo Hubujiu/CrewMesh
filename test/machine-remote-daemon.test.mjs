@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import test from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createTeamServer } from '../out/team-server/team/server.js'
+import { teamStorageDirectory } from '../out/team-server/main/storage-location.js'
 import { TeamStore } from './fixtures/team-store.mjs'
 import { defaultLocalRunPolicy } from '../src/shared/local-run-policy.ts'
 import { ManagedStorageCleanup } from '../src/main/managed-storage.ts'
@@ -134,6 +135,14 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
   const pair = command({ type: 'machine.pair' }).machinePair
   const serverUrl = `http://127.0.0.1:${server.address().port}`
   const pairing = JSON.parse(await run(['machine', 'pair', '--server', serverUrl, '--name', 'Remote run fixture'], pair.code))
+  const storage = teamStorageDirectory(join(env.USERPROFILE, '.crewmesh', 'data'), serverUrl)
+  const skillDirectory = join(storage, 'skills', 'local-daemon-skill')
+  const skillPath = join(skillDirectory, 'SKILL.md')
+  await mkdir(skillDirectory, { recursive: true })
+  await writeFile(skillPath, 'Machine-local skill body with a unique marker.')
+  await writeFile(join(storage, 'execution-cache.json'), JSON.stringify({
+    agents: [{ id: agentId, accountId: account.account.id, skills: [{ name: 'Local Daemon Skill', path: skillPath }] }],
+  }))
   const machineId = pairing.machineId
   const enqueue = prompt => command({ type: 'machine.run.create', machineId, agentId, prompt }).id
   const status = id => view().machineRuns.find(run => run.id === id)?.status
@@ -190,7 +199,7 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
   assert.equal(readConversation().turns[0].reply, 'Result from the paired daemon')
   assert.equal(readConversation().sharing.remoteRun, undefined)
 
-  const pairedConversation = command({ type: 'chat.runOnMachine', conversationId: null, machineId, runtimeId: 'codex',
+  const pairedConversation = command({ type: 'chat.runOnMachine', conversationId: null, agentId, machineId, runtimeId: 'codex',
     prompt: 'stream a paired conversation', requestId: randomUUID() }).id
   const readPairedTurn = () => view().conversations.find(chat => chat.id === pairedConversation).turns[0]
   const beforeProgress = store.executionEvent(account.token, organizationId).value.revision
@@ -222,6 +231,22 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
   assert.equal(readPairedTurn().activity[0].state, 'completed')
   assert.equal(readPairedTurn().reasoning[0].parts[0], 'Inspect the workspace')
   assert.equal(readPairedTurn().streamPhase, undefined)
+
+  await writeFile(skillPath, 'Updated machine-local skill body.')
+  command({ type: 'chat.runOnMachine', conversationId: pairedConversation, machineId, runtimeId: 'codex',
+    prompt: 'confirm the earlier reply and local skill', requestId: randomUUID(), options: { access: 'read-only', directory: root } })
+  const latest = () => view().conversations.find(chat => chat.id === pairedConversation).turns.at(-1)
+  await until(() => latest().state === 'completed' || latest().state === 'failed', 'paired continuation did not finish')
+  assert.equal(latest().state, 'completed', latest().reply)
+  const pairedCalls = await calls()
+  const openings = pairedCalls.filter(call => call.method === 'thread/start').slice(-2)
+  assert.match(openings[0].params.developerInstructions, /Use the portable Agent instructions\./)
+  assert.match(openings[0].params.developerInstructions, /Machine-local skill body with a unique marker\./)
+  assert.match(openings[1].params.developerInstructions, /Updated machine-local skill body\./)
+  assert.doesNotMatch(openings[1].params.developerInstructions, /unique marker/)
+  const continuation = pairedCalls.findLast(call => call.method === 'turn/start').params.input[0].text
+  assert.match(continuation, /The workspace is clean\./)
+  assert.match(continuation, /confirm the earlier reply and local skill/)
 
   const taskId = command({ type: 'task.create', spaceId, input: { title: 'Daemon automation fixture', description: '' } }).id
   const automationId = command({ type: 'automation.save', spaceId, settings: { name: 'Review new comments', prompt: 'Summarize the new comment.',

@@ -88,7 +88,8 @@ import type {
   AccountCommand, AgentConfig, RunTicket, WorkspaceAgent, WorkspaceCommand, WorkspaceResult, WorkspaceView,
 } from '../shared/workspace'
 import { portableRuntime } from '../shared/portable-runtime'
-import { keepAgentMcp, parseAgentMcp, prepareAgent, prepareSkillInstructions, publicAgent, readAgentSkill, resolveAgentMcp, setCatalogMcp } from './agents'
+import { keepAgentMcp, parseAgentMcp, prepareAgent, publicAgent, resolveAgentMcp, setCatalogMcp } from './agents'
+import { prepareSkillInstructions, readAgentSkill } from '../runtime/agent-skill-instructions'
 import { canRetainCodexSession, catalogCodex, codexRetentionConfig, detectCodex, openCodex, readCodexAutoCompactionLimit, readCodexMcp, readCodexMcpServers, readCodexSkills, readSavedCodexContext, verifyCodexAppServer } from './codex'
 import type { CodexInteractions, CodexOpenOptions } from './codex'
 import { CodexSessionPool } from './codex-session-pool'
