@@ -37,6 +37,7 @@ import { localRuntime } from './local-runtimes'
 import { AgentLocalRuntimeSettings } from './AgentLocalRuntimeSettings'
 import { AgentInstructionEditor } from './AgentInstructionEditor'
 import { Modal } from './Modal'
+import { AgentTemplateDialog } from './AgentTemplateDialog'
 import { SlackAgentConnections } from './SlackAgentConnections'
 import { GitHubAccount } from './GitHubAccount'
 import { TeamError } from './TeamPage'
@@ -172,7 +173,7 @@ export function cleanWork(work: AgentWork): AgentWork { return work.mode === 're
 
 export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created, grok, fixedSpace = false }: {
   api: AssistantApi; snapshot: Snapshot; selectedSpace: string | null; close: () => void; created: (agent: AgentProfile, spaceId: string) => void
-  grok?: Pick<GrokTemplatePreview, 'template' | 'skills'>; fixedSpace?: boolean
+  grok?: GrokTemplatePreview; fixedSpace?: boolean
 }) {
   const template = grok?.template
   const spaces = snapshot.workspace.spaces.filter(space => !space.archived && space.role && space.role !== 'guest' && (!fixedSpace || space.id === selectedSpace))
@@ -193,6 +194,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
   const [runtime, setRuntime] = useState(defaultRuntimeOptions)
   const [templateRequestId] = useState(() => template ? crypto.randomUUID() : '')
   const [failure, setFailure] = useState<Extract<TemplateAgentResult, { status: 'failed' }>>()
+  const formId = useId()
   const submitting = useRef(false)
   const failureNotice = useRef<HTMLDivElement>(null)
   const targetAvailable = spaces.some(space => space.id === spaceId)
@@ -240,9 +242,11 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     }
   }
 
-  return <Modal title={grok ? '从 Grok Bot 导入 Agent' : '创建 Agent'} className="agent-create-dialog" onClose={closeWhenIdle}>
-    <form onSubmit={create}>
-      <div className="agent-create-body"><fieldset className="agent-fields" disabled={pending || lockDraft}>
+  const instructionField = <label className="agent-field">Agent 指令<Textarea rows={4} maxLength={24_000} value={instructions}
+    onChange={event => setInstructions(event.target.value)} /></label>
+  const fields = <>
+    <fieldset className="agent-fields" disabled={pending || lockDraft}>
+        {grok && instructionField}
         <SegmentedToggle
           className="agent-purpose"
           ariaLabel="Agent 用途"
@@ -255,24 +259,20 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
           ]}
         />
         {workPreserved && <p className="agent-purpose-note">已保留你选择的工作方式；可在下方修改。</p>}
-        <AgentProfileFields supportsRoleTitle={snapshot.workspace.supportsAgentRoleTitle === true} initialFocus values={profile} change={fields => setProfile(previous => ({ ...previous, ...fields }))} />
+        <AgentProfileFields supportsRoleTitle={snapshot.workspace.supportsAgentRoleTitle === true} initialFocus={!grok} values={profile} change={fields => setProfile(previous => ({ ...previous, ...fields }))} />
         <label className="agent-field">所属空间<Select value={spaceId} disabled={fixedSpace} onChange={event => setSpaceId(event.target.value)}>
           {!spaces.length && <option value="">没有可创建 Agent 的空间</option>}{spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}
           {!!spaceId && !targetAvailable && <option value={spaceId} disabled>所选空间当前不可写</option>}
         </Select></label>
-        <label className="agent-field">可见性<Select value={visibility} disabled={!!grok} onChange={event => setVisibility(event.target.value as Visibility)}>
+        {!grok && <label className="agent-field">可见性<Select value={visibility} onChange={event => setVisibility(event.target.value as Visibility)}>
           <option value="private">私有 · 仅授权成员</option><option value="public">公开 · 所有空间成员可用</option>
-        </Select></label>
+        </Select></label>}
         {grok && <label className="agent-field">模板更新方式<Select value={grokUpdateMode} onChange={event => setGrokUpdateMode(event.target.value === 'automatic' ? 'automatic' : 'manual')}>
           <option value="manual">手动更新</option><option value="automatic">自动更新</option>
         </Select></label>}
-        <label className="agent-field">Agent 指令<Textarea rows={4} maxLength={24_000} value={instructions} onChange={event => setInstructions(event.target.value)} /></label>
+        {!grok && instructionField}
         <div className="agent-field"><span>Runtime</span><p>{snapshot.runtime.label} · {snapshot.runtime.machine}</p></div>
         <WorkEditor api={api} snapshot={snapshot} spaceId={spaceId} work={work} runtime={runtime} change={(next, options) => { setWorkCustomized(true); setWorkPreserved(false); setWork(next); setRuntime(options) }} setError={setError} />
-        {!!grok?.skills.length && <div className="agent-field">
-          <span>随模板安装的本机技能</span>
-          <p>{grok.skills.map(skill => skill.name).join('、')}</p>
-        </div>}
       </fieldset>
       {error && <p className="agent-form-error" role="alert">{error}</p>}
       {failure && <div ref={failureNotice} className="agent-form-error agent-template-create-status" role="alert">
@@ -281,13 +281,24 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
         {failure.next === 'retry' && <p>点击重试保存继续同一次创建。</p>}
         {failure.next === 'check-agents' && <p>团队服务尚未确认创建结果。请先到 Agent 列表查看，再决定是否新建。</p>}
       </div>}
-      </div>
-      <footer className="agent-dialog-actions">
-        <Button type="button" className="secondary-button" disabled={pending} onClick={closeWhenIdle}>取消</Button>
-        <Button type="submit" className="agent-primary" disabled={pending || !profile.name.trim() || !targetAvailable || failure?.next === 'check-agents'}>
-          {pending ? '正在创建…' : failure?.next === 'retry' ? '重试保存' : '创建'}
-        </Button>
-      </footer>
+  </>
+  const actions = <>
+    <Button type="button" variant={grok ? 'ghost' : 'outline'} size="sm" className={grok ? undefined : 'secondary-button'}
+      disabled={pending} onClick={closeWhenIdle}>{grok ? '返回模板' : '取消'}</Button>
+    <Button type="submit" form={formId} variant={grok ? 'mono' : undefined} className={grok ? undefined : 'agent-primary'}
+      disabled={pending || !profile.name.trim() || !targetAvailable || failure?.next === 'check-agents'}>
+      {pending ? '正在创建…' : failure?.next === 'retry' ? '重试保存' : '创建'}
+    </Button>
+  </>
+
+  if (grok) return <AgentTemplateDialog title={grok.listing.name} preview={grok} onClose={closeWhenIdle} footer={actions}>
+    <form id={formId} onSubmit={create}>{fields}</form>
+  </AgentTemplateDialog>
+
+  return <Modal title="创建 Agent" className="agent-create-dialog" onClose={closeWhenIdle}>
+    <form id={formId} onSubmit={create}>
+      <div className="agent-create-body">{fields}</div>
+      <footer className="agent-dialog-actions">{actions}</footer>
     </form>
   </Modal>
 }
@@ -376,6 +387,39 @@ function AgentEntryControl({ api, agentId, option, enabled, blocked, channelMent
     <Switch aria-label={option.label} aria-describedby={descriptionId} aria-busy={busy} aria-disabled={busy || (blocked && !checked)}
       checked={checked} onCheckedChange={value => void change(value)} />
   </div>
+}
+
+function GrokTemplateSettings({ api, agent, pending, perform }: {
+  api: AssistantApi; agent: AgentProfile; pending: boolean; perform: (action: () => Promise<void>) => Promise<void>
+}) {
+  const [notice, setNotice] = useState('')
+  const source = agent.grokTemplate
+  if (!source) return null
+
+  return <AgentSection icon={<FileText size={17} />} title="Grok Bot 模板" summary="更新指令与技能">
+    <label className="agent-field">模板更新方式<Select value={source.updateMode ?? 'manual'} disabled={pending}
+      onChange={event => {
+        const mode = event.target.value === 'automatic' ? 'automatic' : 'manual'
+        setNotice('')
+        void perform(() => api.setGrokTemplateUpdateMode(agent.id, mode))
+      }}>
+      <option value="manual">手动更新</option>
+      <option value="automatic">自动更新</option>
+    </Select></label>
+    {source.updateMode === 'automatic' && <p className="team-muted">运行 CrewMesh 时自动检查并应用指令和技能更新。</p>}
+    {agent.grokTemplateUpdateError && <p className="team-error" role="status">自动更新待处理。{agent.grokTemplateUpdateError}</p>}
+    <Button type="button" variant="outline" disabled={pending} onClick={() => void perform(async () => {
+      setNotice('')
+      const preview = await api.previewGrokTemplate(source.slug)
+      if (preview.version === source.version) {
+        setNotice('已是最新版本')
+        return
+      }
+      await api.updateGrokTemplate(agent.id, preview.template.id, source.version)
+      setNotice('已更新到最新模板')
+    })}>{pending ? '处理中…' : '更新模板指令和技能'}</Button>
+    {notice && <p role="status">{notice}</p>}
+  </AgentSection>
 }
 
 export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpanded, openPermissions, cloneAgent, createVariant, openConversation, openTask, openAutomation, createAutomation, openConnections, favorite, toggleFavorite, startChat, chatDisabled }: {
@@ -858,6 +902,8 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
               } : undefined}
               load={value => void perform(async () => { applyCurrentInstruction(await currentAgent(), value); setInstructionSaved(false) })} />
           </AgentSection>
+
+          {agent.grokTemplate && <GrokTemplateSettings key={agent.id} api={api} agent={agent} pending={pending} perform={perform} />}
 
           {snapshot.workspace.supportsAgentEntryControls && <AgentSection icon={<MessageCircle size={17} />} title="触发器与消息" summary="管理此 Agent 的触发方式和消息平台">
             <div className="agent-entry-controls">{agentEntryOptions.filter(option => (option.id !== 'mention' || snapshot.workspace.supportsAgentMentions || snapshot.workspace.supportsChannelAgentMentions) && (option.id !== 'autoAssignment' || snapshot.workspace.supportsAgentAssignmentRuns)).map(option => <AgentEntryControl key={option.id} api={api} agentId={agent.id}
