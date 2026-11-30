@@ -40,7 +40,9 @@ export function HorizontalScrollControls() {
           onPointerEnter={() => setHorizontalArrowHover(true)}
           onPointerLeave={() => setHorizontalArrowHover(false)}
           onClick={() => scrollHorizontalContainer(state.element, -1)}
-        />
+        >
+          <span className="scroll-x-arrow-shape" aria-hidden="true" />
+        </Button>
       )}
       {state.canScrollRight && (
         <Button
@@ -57,7 +59,9 @@ export function HorizontalScrollControls() {
           onPointerEnter={() => setHorizontalArrowHover(true)}
           onPointerLeave={() => setHorizontalArrowHover(false)}
           onClick={() => scrollHorizontalContainer(state.element, 1)}
-        />
+        >
+          <span className="scroll-x-arrow-shape" aria-hidden="true" />
+        </Button>
       )}
     </>,
     target,
