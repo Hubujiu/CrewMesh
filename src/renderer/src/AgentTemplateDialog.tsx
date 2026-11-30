@@ -5,7 +5,8 @@ import avatarShapes from './grok-bot-avatar-shapes.json'
 import { AgentIcon } from './AgentIdentity'
 import { Button } from './ui-kit/Button'
 import { Dialog, DialogTitle } from './ui-kit/Dialog'
-import { ArrowLeft, Check, X } from './ui-kit/icons'
+import { ArrowLeft, X } from './ui-kit/icons'
+import { Checkbox } from './ui-kit/Checkbox'
 import { useUiLanguage } from './ui-language'
 import './agent-template-market.css'
 
@@ -34,14 +35,17 @@ export function GrokBotAvatar({ avatar, fallback = null }: { avatar?: GrokAvatar
   </svg>
 }
 
-export function AgentTemplateSkills({ skills, included = false }: {
-  skills: GrokTemplatePreview['skills']; included?: boolean
+export function AgentTemplateSkills({ skills, selection }: {
+  skills: GrokTemplatePreview['skills']
+  selection?: { indices: ReadonlySet<number>; toggle: (index: number, checked: boolean) => void; disabled: boolean }
 }) {
   return <section aria-label="内置技能">
-    <h3>内置技能 {!included && <span>{skills.length}</span>}</h3>
-    {skills.length ? <ul className="agent-template-skills" data-included={included || undefined}>
+    <h3>内置技能 {!selection && <span>{skills.length}</span>}</h3>
+    {skills.length ? <ul className="agent-template-skills" data-selectable={!!selection || undefined}>
       {skills.map((skill, index) => <li key={index}>
-        {included && <span className="agent-template-skill-included" role="img" aria-label="随模板安装"><Check size={12} /></span>}
+        {selection && <Checkbox type="button" size="sm" className="agent-template-skill-checkbox" aria-label={`安装 ${skill.name}`}
+          checked={selection.indices.has(index)} disabled={selection.disabled}
+          onCheckedChange={checked => selection.toggle(index, checked === true)} />}
         <div><div>{skill.name}</div>{skill.description && <p>{skill.description}</p>}</div>
       </li>)}
     </ul> : <p className="team-muted">该模板没有可导入的技能。</p>}

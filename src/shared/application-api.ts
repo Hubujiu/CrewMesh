@@ -127,7 +127,7 @@ export type AgentInput = Omit<
 export type TemplateAgentDraft = Pick<
   AgentInput,
   'name' | 'roleTitle' | 'description' | 'avatar' | 'instructions' | 'runtime' | 'work'
-> & { spaceId: string; visibility: Visibility; grokUpdateMode?: import('./grok-market.js').GrokUpdateMode }
+> & { spaceId: string; visibility: Visibility; grokUpdateMode?: import('./grok-market.js').GrokUpdateMode; selectedSkillIndices?: number[] }
 
 export type TemplateAgentResult =
   | { status: 'created'; agent: AgentProfile }

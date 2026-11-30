@@ -230,6 +230,54 @@ test('Grok market lists both pages and imports, updates, and preserves local Age
   assert.equal(persisted.instructions, 'My local rules')
 })
 
+test('template creation installs and binds only selected skills, including an empty selection', async t => {
+  const { start, spaceId, store, owner, organizationId } = await fixture(t)
+  const assetUrl = 'https://grok-bot-marketplace-public-assets.s3.us-east-1.amazonaws.com/selection.json'
+  const transport = async url => {
+    if (url.endsWith('/GetPublicGrokBotMarketplaceListing')) {
+      return Response.json({ listing: { slug: 'selection', name: 'Skill selection fixture' }, templateGetUrl: assetUrl })
+    }
+    assert.equal(url, assetUrl)
+    return Response.json({ profile: { name: 'Skill selection fixture' }, skills: [
+      { name: 'Skipped skill', content: 'Skip this skill' },
+      { name: 'Selected skill', content: 'Install this skill' },
+    ] })
+  }
+  const { assistant } = start(owner, organizationId, { sharedStore: store, transport })
+  const { template } = await assistant.previewGrokTemplate('selection')
+  const draft = { ...template, spaceId, visibility: 'private',
+    runtime: { runtimeId: 'codex', access: 'read-only' }, work: { mode: 'none' } }
+
+  const requestId = randomUUID()
+  const invalid = await assistant.createTemplateAgent(template.id, requestId, { ...draft, selectedSkillIndices: [1, 2] })
+  assert.equal(invalid.next, 'edit')
+  assert.deepEqual(invalid.preparedSkills, [])
+  assert.deepEqual(await assistant.listSpaceSkills(spaceId), [])
+
+  const empty = await assistant.createTemplateAgent(template.id, randomUUID(), { ...draft, name: 'No skills', selectedSkillIndices: [] })
+  assert.equal(empty.status, 'created', empty.message)
+  assert.deepEqual(empty.agent.skills, [])
+  assert.deepEqual(await assistant.listSpaceSkills(spaceId), [])
+
+  const selectedDraft = { ...draft, selectedSkillIndices: [1] }
+  const selected = await assistant.createTemplateAgent(template.id, requestId, selectedDraft)
+  assert.equal(selected.status, 'created', selected.message)
+  assert.deepEqual(selected.agent.skills.map(skill => skill.name), ['Selected skill'])
+  assert.deepEqual((await assistant.listSpaceSkills(spaceId)).map(skill => skill.name), ['Selected skill'])
+
+  await assistant.close()
+  const { assistant: reopened } = start(owner, organizationId, { sharedStore: store, transport })
+  await reopened.previewGrokTemplate('selection')
+  const replay = await reopened.createTemplateAgent(template.id, requestId, selectedDraft)
+  assert.equal(replay.status, 'created', replay.message)
+  assert.equal(replay.agent.id, selected.agent.id)
+  assert.deepEqual(replay.agent.skills.map(skill => skill.name), ['Selected skill'])
+  const changedSelection = await reopened.createTemplateAgent(template.id, requestId, { ...draft, selectedSkillIndices: [] })
+  assert.equal(changedSelection.status, 'failed')
+  assert.match(changedSelection.message, /其他配置/)
+  assert.deepEqual((await reopened.listSpaceSkills(spaceId)).map(skill => skill.name), ['Selected skill'])
+})
+
 test('template creation reports partial skills and resumes the same Agent after local persistence fails', async t => {
   const { start, spaceId, store, owner, organizationId } = await fixture(t)
   const second = store.command(owner.token, organizationId, { type: 'space.create', name: 'Template destination', key: 'TMD', description: '', visibility: 'private' }).id

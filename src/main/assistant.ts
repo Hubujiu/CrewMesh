@@ -3103,7 +3103,17 @@ export class Assistant {
     if (updateMode !== undefined && updateMode !== 'manual' && updateMode !== 'automatic') {
       return { status: 'failed', message: 'Grok Bot 模板更新方式无效。', preparedSkills: [], next: 'edit' }
     }
-    const attempt = { grok, updateMode, requestId, preparedSkills: [] as string[], submitting: false }
+    const selection = draft.selectedSkillIndices
+    if (selection !== undefined && (!Array.isArray(selection) || selection.length > grok.skills.length ||
+        [...selection].some(index => !Number.isInteger(index) || index < 0 || index >= grok.skills.length))) {
+      return { status: 'failed', message: '所选模板技能无效，请重新选择。', preparedSkills: [], next: 'edit' }
+    }
+    const orderedSelection = selection && [...new Set(selection)].sort((a, b) => a - b)
+    const selectedSkillIndices = orderedSelection?.length === grok.skills.length ? undefined : orderedSelection
+    const attempt = {
+      grok: selectedSkillIndices ? { ...grok, skills: selectedSkillIndices.map(index => grok.skills[index]) } : grok,
+      selectedSkillIndices, updateMode, requestId, preparedSkills: [] as string[], submitting: false,
+    }
     const recoverableSave = this.workspace.view.supportsAgentTemplateCreateReceipts === true
     try {
       const { name, roleTitle, description, avatar, instructions, runtime, work, spaceId, visibility } = draft
@@ -3126,7 +3136,7 @@ export class Assistant {
   }
 
   private async saveConfiguredAgent(id: string | null, input: AgentInput,
-    attempt?: { grok: GrokTemplatePreview; updateMode?: GrokUpdateMode; authorize?: () => void; requestId: string; preparedSkills: string[]; submitting: boolean },
+    attempt?: { grok: GrokTemplatePreview; selectedSkillIndices?: number[]; updateMode?: GrokUpdateMode; authorize?: () => void; requestId: string; preparedSkills: string[]; submitting: boolean },
     recoverableSave = false): Promise<AgentProfile> {
     this.requireContext()
     const context = this.context()
@@ -3199,7 +3209,10 @@ export class Assistant {
       const grokSkillPaths: string[] = []
       const receipt = attempt && recoverableSave ? {
         requestId: attempt.requestId,
-        fingerprint: createHash('sha256').update(JSON.stringify([attempt.grok.template.id, runtime, work, attempt.updateMode ?? 'manual'])).digest('hex'),
+        fingerprint: createHash('sha256').update(JSON.stringify([
+          attempt.grok.template.id, runtime, work, attempt.updateMode ?? 'manual',
+          ...(attempt.selectedSkillIndices ? [attempt.selectedSkillIndices] : []),
+        ])).digest('hex'),
       } : undefined
       if (attempt && grok) {
         const spaceId = selectedSpace!

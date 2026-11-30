@@ -185,6 +185,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
   const [spaceId, setSpaceId] = useState(spaces.find(space => space.id === selectedSpace)?.id ?? spaces[0]?.id ?? '')
   const [visibility, setVisibility] = useState<Visibility>('private')
   const [creating, setCreating] = useState(false)
+  const [selectedSkills, setSelectedSkills] = useState(() => new Set(grok?.skills.map((_, index) => index)))
   const [instructionsOpen, setInstructionsOpen] = useState(false)
   const [instructions, setInstructions] = useState(template?.instructions ?? '')
   const [pending, setPending] = useState(false)
@@ -226,7 +227,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     try {
       const draft = { ...profile, spaceId, visibility, instructions, runtime, work: cleanWork(work) }
       if (template) {
-        const result = await api.createTemplateAgent(template.id, templateRequestId, draft)
+        const result = await api.createTemplateAgent(template.id, templateRequestId, { ...draft, selectedSkillIndices: [...selectedSkills] })
         if (result.status === 'created') created(result.agent, spaceId)
         else setFailure(result)
       } else {
@@ -321,7 +322,15 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
             {instructionsOpen && <Textarea aria-label="Agent 指令" rows={6} maxLength={24_000} value={instructions}
               onChange={event => setInstructions(event.target.value)} />}
           </div>
-          <AgentTemplateSkills skills={grok.skills} included />
+          <AgentTemplateSkills skills={grok.skills} selection={{
+            indices: selectedSkills, disabled: pending || lockDraft,
+            toggle: (index, checked) => setSelectedSkills(previous => {
+              const next = new Set(previous)
+              if (checked) next.add(index)
+              else next.delete(index)
+              return next
+            }),
+          }} />
         </fieldset>
         {creationStatus}
       </form> : <>

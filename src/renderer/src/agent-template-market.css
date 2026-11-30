@@ -131,17 +131,17 @@
 }
 .agent-template-instruction-toggle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .agent-template-create-form h3 { color: var(--ink); font-size: 13px; }
-.agent-template-skills[data-included] { background: var(--surface-subtle); }
-.agent-template-skills[data-included] li { display: flex; align-items: start; gap: 12px; padding: 10px 14px; }
-.agent-template-skill-included {
-  display: grid;
-  place-items: center;
-  flex: none;
+.agent-template-skills[data-selectable] { background: var(--surface-subtle); }
+.agent-template-skills[data-selectable] li { display: flex; align-items: start; gap: 12px; padding: 10px 14px; }
+.agent-template-skills .agent-template-skill-checkbox {
   width: 16px;
   height: 16px;
   margin-top: 2px;
   border-radius: 4px;
-  background: var(--success);
+}
+.agent-template-skills .agent-template-skill-checkbox[data-state='checked'] {
+  background-color: var(--success);
+  border-color: var(--success);
   color: white;
 }
 
