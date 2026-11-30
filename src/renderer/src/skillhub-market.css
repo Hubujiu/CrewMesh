@@ -5,6 +5,7 @@
 .skillhub-market-controls > label { min-width: 96px; }
 .skillhub-feedback, .skillhub-pagination { display: flex; align-items: center; gap: 8px; }
 .skillhub-feedback { min-height: 26px; justify-content: space-between; }
+.skillhub-feedback[hidden] { display: none; }
 .skillhub-feedback .skillhub-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .skillhub-feedback .skillhub-note[role='alert'] { color: var(--error); }
 .skillhub-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 11px; align-content: start; min-width: 0; }

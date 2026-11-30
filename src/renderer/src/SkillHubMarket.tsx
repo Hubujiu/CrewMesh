@@ -41,6 +41,8 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
     return () => { active = false }
   }, [api, key])
   const current = result?.key === key ? result : undefined
+  const directoryError = current?.error
+  const hasError = !!directoryError || categoryError
   const page = current?.page
   const pages = page ? Math.max(1, Math.ceil(page.total / Math.max(1, page.pageSize))) : 1
   const categoryName = (id: string) => categories?.find(item => item.id === id)?.name
@@ -56,14 +58,12 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
         {sorts.map(sort => <option key={sort.value} value={sort.value}>{sort.label}</option>)}
       </Select></label>
     </form>
-    <div className="skillhub-feedback">
-      <p className="skillhub-note" role={current?.error ? 'alert' : 'status'}>
-        {current?.error ? `无法读取 SkillHub 目录：${current.error}` : !current ? '正在读取 SkillHub 目录…'
-          : page ? `SkillHub 共 ${number(page.total)} 项 · 第 ${number(page.page)} / ${number(pages)} 页` : ''}
-        {categoryError && ' · 分类暂不可用。'}
+    <div className="skillhub-feedback" hidden={!hasError}>
+      <p className="skillhub-note" role={directoryError ? 'alert' : 'status'}>
+        {directoryError && `无法读取 SkillHub 目录：${directoryError}`}
+        {categoryError && (directoryError ? ' · 分类暂不可用。' : '分类暂不可用。')}
       </p>
-      <Button type="button" variant="outline" size="sm" disabled={!current?.error && !categoryError}
-        data-layout-hidden={!current?.error && !categoryError || undefined} onClick={() => setRefresh(value => value + 1)}><RefreshCw size={14} />重试</Button>
+      <Button type="button" variant="outline" size="sm" disabled={!hasError} onClick={() => setRefresh(value => value + 1)}><RefreshCw size={14} />重试</Button>
     </div>
     <div className="skillhub-results" aria-label="SkillHub 搜索结果" aria-busy={!current}>
       {!current && <LoadingSkeleton label="正在读取 SkillHub 目录…" />}
