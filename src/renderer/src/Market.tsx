@@ -9,7 +9,6 @@ import { SkillAddMenu, SkillUrlImportDialog } from './SkillAdd'
 import { SharedSkillEditor } from './SharedSpaceSkills'
 import type { SharedSpaceSkillDetail } from '../../shared/space-skills'
 import { SkillHubMarket } from './SkillHubMarket'
-import './market-browse.css'
 import './market-skill-detail.css'
 import { Select } from './ui-kit/Select'
 import { Button } from './ui-kit/Button'
@@ -189,7 +188,6 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
   openAgent?: (spaceId: string, agentId: string) => void; openSkillLibrary?: (spaceId: string, libraryId: string) => void
 }) {
   const [tab, setTab] = useState<'skills' | 'templates'>('skills')
-  const [search, setSearch] = useState('')
   const [remote, setRemote] = useState<{ entry: SkillHubEntry; categoryLabel?: string }>()
   const [directoryRevision, setDirectoryRevision] = useState(0)
   const [message, setMessage] = useState('')
@@ -197,7 +195,6 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
   function changeTab(value: typeof tab) {
     setTab(value)
     setMessage('')
-    setSearch('')
   }
 
   return <section className="ecosystem-page market-page" aria-label="市场">
@@ -210,11 +207,8 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
         ]}
       />
     </header>
-    {tab === 'templates' && <label className="ecosystem-search market-directory-search"><Search size={15} aria-hidden="true" /><Input type="search"
-        aria-label="搜索 Grok Bot 模板" placeholder="搜索 Grok Bot 模板"
-        value={search} onChange={event => setSearch(event.target.value)} /></label>}
     {message && <p className="ecosystem-success" role="status">{message}</p>}
-    {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} search={search} openAgent={openAgent} />
+    {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} openAgent={openAgent} />
       : <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} />}
     {remote && <SkillHubDetail key={JSON.stringify([remote.entry.slug, remote.entry.version, remote.entry.publisherHandle])} {...remote} api={api} snapshot={snapshot} spaceId={spaceId}
       refreshDirectory={() => { setRemote(undefined); setDirectoryRevision(value => value + 1) }}

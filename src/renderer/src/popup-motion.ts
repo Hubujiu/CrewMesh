@@ -88,7 +88,7 @@ function captureSharedParts(root: HTMLElement): Map<string, PartSnapshot> {
 
 function isSurfaceCard(element: HTMLElement, rect: DOMRect): boolean {
   if (element.hasAttribute('data-shared-source')) return true
-  if (element.matches('.search-button, .agent-template-card, .quick-card, .ecosystem-card, .market-skill-card, .agent-card, .project-task-card')) {
+  if (element.matches('.search-button, .market-listing-card, .quick-card, .ecosystem-card, .market-skill-card, .agent-card, .project-task-card')) {
     return true
   }
   return rect.width >= 140 && rect.height >= 44
@@ -97,7 +97,7 @@ function isSurfaceCard(element: HTMLElement, rect: DOMRect): boolean {
 function resolveTriggerElement(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null
   const matched = target.closest<HTMLElement>(
-    '[data-shared-source], .agent-template-card, .market-skill-card, .ecosystem-card, .quick-card, .search-button, button, a, [role="button"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [data-slot="button"], [data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="command-item"]',
+    '[data-shared-source], .market-listing-card, .market-skill-card, .ecosystem-card, .quick-card, .search-button, button, a, [role="button"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [data-slot="button"], [data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="command-item"]',
   )
   return matched ?? (target instanceof HTMLElement ? target : null)
 }

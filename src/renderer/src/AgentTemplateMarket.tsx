@@ -5,6 +5,7 @@ import { grokListingUrl } from '../../shared/grok-market'
 import type { GrokAvatar, GrokCatalog, GrokListing, GrokTemplatePreview, GrokUpdateMode } from '../../shared/grok-market'
 import avatarShapes from './grok-bot-avatar-shapes.json'
 import { CreateAgentDialog } from './Agents'
+import { MarketDirectoryCard, MarketDirectoryToolbar } from './MarketDirectory'
 import { Modal } from './Modal'
 import { Button } from './ui-kit/Button'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui-kit/Accordion'
@@ -45,11 +46,14 @@ function TemplateDisclosure({ title, children }: { title: string; children: Reac
   </AccordionItem></Accordion>
 }
 
-export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }: {
-  api: AssistantApi; snapshot: Snapshot; spaceId?: string | null; search: string; openAgent?: (spaceId: string, agentId: string) => void
+export function GrokTemplateMarket({ api, snapshot, spaceId, openAgent }: {
+  api: AssistantApi; snapshot: Snapshot; spaceId?: string | null; openAgent?: (spaceId: string, agentId: string) => void
 }) {
   const [catalog, setCatalog] = useState<GrokCatalog>()
+  const [search, setSearch] = useState('')
+  const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
+  const [sort, setSort] = useState('recommended')
   const [catalogError, setCatalogError] = useState('')
   const [loading, setLoading] = useState(true)
   const [notice, setNotice] = useState('')
@@ -75,42 +79,47 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
   }, [api])
 
   const imported = snapshot.agents.filter(agent => agent.grokTemplate && agent.authorization.permission === 'manage' && !agent.authorization.archived)
-  const query = search.trim().toLocaleLowerCase()
   const selectedCategory = catalog?.categories.includes(category) ? category : ''
   const entries = catalog?.listings.filter(item => (!selectedCategory || item.categories.includes(selectedCategory)) &&
     [item.name, item.creator, item.description, ...item.categories].some(value => value.toLocaleLowerCase().includes(query))) ?? []
+  if (sort === 'updated') entries.sort((a, b) => Number(b.updatedAt) - Number(a.updatedAt))
+  if (sort === 'name') entries.sort((a, b) => a.name.localeCompare(b.name))
 
   function updated(item: GrokListing) {
     return !!item.updatedAt && imported.some(agent => agent.grokTemplate?.slug === item.slug && agent.grokTemplate.updatedAt !== item.updatedAt)
   }
 
-  return <>
+  return <section className="market-directory" aria-label="Grok Bot 模板目录">
+    <MarketDirectoryToolbar search={search} searchLabel="搜索 Grok Bot 模板" placeholder="搜索 Grok Bot 模板" onSearchChange={setSearch}
+      onSearch={() => setQuery(search.trim().toLocaleLowerCase())}>
+      <label><Select value={selectedCategory} aria-label="Grok Bot 模板分类" disabled={!catalog} onChange={event => setCategory(event.target.value)}>
+        <option value="">全部分类</option>
+        {catalog?.categories.map(item => <option key={item} value={item}>{item}</option>)}
+      </Select></label>
+      <label><Select value={sort} aria-label="Grok Bot 模板排序" disabled={!catalog} onChange={event => setSort(event.target.value)}>
+        <option value="recommended">综合推荐</option>
+        <option value="updated">最近更新</option>
+        <option value="name">按名称</option>
+      </Select></label>
+    </MarketDirectoryToolbar>
     {notice && <p role="status" className="ecosystem-note">{notice}</p>}
     {catalogError && <p role="alert" className="team-error">{catalogError}</p>}
-    {catalog ? <>
-      <div className="grok-market-results">
-        <p className="market-result-count" role="status">{entries.length} 个 Grok Bot 模板</p>
-        <Select value={selectedCategory} aria-label="Grok Bot 模板分类" onChange={event => setCategory(event.target.value)}>
-          <option value="">全部分类</option>
-          {catalog.categories.map(item => <option key={item} value={item}>{item}</option>)}
-        </Select>
-      </div>
-      <div className="ecosystem-grid" data-catalog="templates" aria-busy={loading}>
-        {entries.map(item => <Button key={item.slug} type="button" variant="outline" className="agent-template-card" aria-label={`查看模板 ${item.name}`} onClick={() => { setNotice(''); setSlug(item.slug) }}>
-          <span className="agent-template-card-heading"><GrokBotAvatar avatar={item.avatar} /><span><strong>{item.name}</strong>{item.creator && <small>{item.creator}</small>}</span></span>
-          <span className="agent-template-description">{item.description}</span>
-          <span className="agent-template-tags">{item.categories.map(group => <span key={group}>{group}</span>)}{updated(item) && <span>有更新</span>}</span>
-        </Button>)}
-      </div>
-      {!entries.length && <p className="ecosystem-empty">没有找到匹配的 Grok Bot 模板。</p>}
-    </> : loading && <LoadingSkeleton label="正在加载 Grok Bot 市场…" />}
+    <div className="market-directory-grid" aria-label="Grok Bot 模板搜索结果" aria-busy={loading}>
+      {!catalog && loading && <LoadingSkeleton label="正在加载 Grok Bot 市场…" />}
+      {entries.map(item => <MarketDirectoryCard key={item.slug} name={item.name} subtitle={item.creator} description={item.description}
+        icon={<GrokBotAvatar avatar={item.avatar} />} ariaLabel={`查看模板 ${item.name}`} onOpen={() => { setNotice(''); setSlug(item.slug) }}>
+        {item.categories.map(group => <span className="ecosystem-tag" key={group}>{group}</span>)}
+        {updated(item) && <span className="ecosystem-tag">有更新</span>}
+      </MarketDirectoryCard>)}
+      {catalog && !entries.length && <p className="market-directory-empty">没有找到匹配的 Grok Bot 模板。</p>}
+    </div>
     {slug && <GrokTemplateDialog key={slug} api={api} snapshot={snapshot} spaceId={spaceId} slug={slug} close={() => setSlug(undefined)}
       completed={(name, createdSpaceId, id, updated) => {
         setSlug(undefined)
         setNotice(updated ? `「${name}」已更新到最新模板。` : `「${name}」已导入。`)
         if (!updated) openAgent?.(createdSpaceId, id)
       }} />}
-  </>
+  </section>
 }
 
 function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: {

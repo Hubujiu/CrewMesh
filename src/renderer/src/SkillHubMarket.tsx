@@ -2,12 +2,12 @@ import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AssistantApi } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, Download, RefreshCw, Search, Star } from './ui-kit/icons'
+import { ArrowLeft, ArrowRight, Download, RefreshCw, Star } from './ui-kit/icons'
 import type { SkillHubCategory, SkillHubEntry, SkillHubPage, SkillHubQuery, SkillHubSort } from '../../shared/ecosystem'
 import { Button } from './ui-kit/Button'
-import { Input } from './ui-kit/Input'
 import { Select } from './ui-kit/Select'
 import { MarketIdentity } from './MarketIdentity'
+import { MarketDirectoryCard, MarketDirectoryToolbar } from './MarketDirectory'
 import './skillhub-market.css'
 
 const sorts: { value: SkillHubSort; label: string }[] = [
@@ -47,17 +47,16 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
   const pages = page ? Math.max(1, Math.ceil(page.total / Math.max(1, page.pageSize))) : 1
   const categoryName = (id: string) => categories?.find(item => item.id === id)?.name
   function update(patch: Partial<SkillHubQuery>) { setQuery(previous => ({ ...previous, ...patch, page: patch.page ?? 1 })) }
-  return <section className="skillhub-market" aria-label="SkillHub 技能目录">
-    <form className="skillhub-market-controls" onSubmit={event => { event.preventDefault(); update({ search: search.trim() }) }}>
-      <div className="skillhub-query"><label className="ecosystem-search skillhub-search"><Search size={15} aria-hidden="true" /><Input type="search" aria-label="搜索 SkillHub 技能" maxLength={200} placeholder="搜索技能" value={search} onChange={event => setSearch(event.target.value)} /></label>
-      <Button type="submit" variant="outline" size="sm">搜索</Button></div>
+  return <section className="market-directory" aria-label="SkillHub 技能目录">
+    <MarketDirectoryToolbar search={search} searchLabel="搜索 SkillHub 技能" placeholder="搜索技能" onSearchChange={setSearch}
+      onSearch={() => update({ search: search.trim() })}>
       <label><Select aria-label="SkillHub 分类" value={query.category} onChange={event => update({ category: event.target.value })}>
         <option value="">全部分类</option>{categories?.map(category => <option value={category.id} key={category.id}>{category.name}</option>)}
       </Select></label>
       <label><Select aria-label="SkillHub 排序" value={query.sort} onChange={event => update({ sort: event.target.value as SkillHubSort })}>
         {sorts.map(sort => <option key={sort.value} value={sort.value}>{sort.label}</option>)}
       </Select></label>
-    </form>
+    </MarketDirectoryToolbar>
     <div className="skillhub-feedback" hidden={!hasError}>
       <p className="skillhub-note" role={directoryError ? 'alert' : 'status'}>
         {directoryError && `无法读取 SkillHub 目录：${directoryError}`}
@@ -65,20 +64,16 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
       </p>
       <Button type="button" variant="outline" size="sm" disabled={!hasError} onClick={() => setRefresh(value => value + 1)}><RefreshCw size={14} />重试</Button>
     </div>
-    <div className="skillhub-results" aria-label="SkillHub 搜索结果" aria-busy={!current}>
+    <div className="market-directory-grid" aria-label="SkillHub 搜索结果" aria-busy={!current}>
       {!current && <LoadingSkeleton label="正在读取 SkillHub 目录…" />}
-      {page?.entries.map(entry => <Button type="button" variant="outline" className="skillhub-card" key={entryKey(entry)} onClick={() => onOpen(entry, categoryName(entry.category))}>
-        <span className="skillhub-card-title"><MarketIdentity entry={entry} category={entry.category} />
-          <span><strong title={entry.name}>{entry.name}</strong><small title={entry.publisher ?? entry.slug}>{entry.publisher ?? entry.slug} · v{entry.version}</small></span>
-        </span>
-        <span className="skillhub-description">{entry.description || '暂无描述'}</span>
-        <span className="skillhub-meta">
-          {entry.category && <span className="ecosystem-tag">{categoryName(entry.category) ?? entry.category}</span>}
-          {entry.downloads !== undefined && <span title={`下载 ${number(entry.downloads)}`} aria-label={`下载 ${number(entry.downloads)}`}><Download size={12} />{compactNumber(entry.downloads)}</span>}
-          {entry.stars !== undefined && <span title={`收藏 ${number(entry.stars)}`} aria-label={`收藏 ${number(entry.stars)}`}><Star size={12} />{compactNumber(entry.stars)}</span>}
-        </span>
-      </Button>)}
-      {page && !page.entries.length && <div className="skillhub-message">没有符合条件的技能。</div>}
+      {page?.entries.map(entry => <MarketDirectoryCard key={entryKey(entry)} name={entry.name} subtitle={`${entry.publisher ?? entry.slug} · v${entry.version}`}
+        description={entry.description} icon={<MarketIdentity entry={entry} category={entry.category} />}
+        onOpen={() => onOpen(entry, categoryName(entry.category))}>
+        {entry.category && <span className="ecosystem-tag">{categoryName(entry.category) ?? entry.category}</span>}
+        {entry.downloads !== undefined && <span className="market-card-stat" title={`下载 ${number(entry.downloads)}`} aria-label={`下载 ${number(entry.downloads)}`}><Download size={12} />{compactNumber(entry.downloads)}</span>}
+        {entry.stars !== undefined && <span className="market-card-stat" title={`收藏 ${number(entry.stars)}`} aria-label={`收藏 ${number(entry.stars)}`}><Star size={12} />{compactNumber(entry.stars)}</span>}
+      </MarketDirectoryCard>)}
+      {page && !page.entries.length && <p className="market-directory-empty">没有符合条件的技能。</p>}
     </div>
     <nav className="skillhub-pagination" aria-label="SkillHub 分页">
       <Button type="button" variant="outline" disabled={!page || page.page <= 1} onClick={() => { if (page) update({ page: page.page - 1 }) }}><ArrowLeft size={14} />上一页</Button>
