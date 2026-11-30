@@ -60,8 +60,7 @@ import type {
   GitAuthors, GitHubConnection, GitRepositorySource, LocalInheritance, RuntimeCatalog, RuntimeId,
   RuntimeOptions, RuntimeWorkspace, Turn, VariantLocalField, ChatAuthorization, ConversationAttachment,
 } from '../shared/assistant'
-import { agentTemplates, findConnector, isSkillHubSourceUrl, maxSkillBytes, skillHubSourceUrl } from '../shared/ecosystem'
-import type { AgentTemplate } from '../shared/ecosystem'
+import { findConnector, isSkillHubSourceUrl, maxSkillBytes, skillHubSourceUrl } from '../shared/ecosystem'
 import type { MarketSkillReference, SkillHubPreview, SkillHubQuery, SpaceSkillDetail, SpaceSkillInput } from '../shared/ecosystem'
 import { sharedSkillInstructions, sharedSkillRunKey } from '../shared/space-skills'
 import type { SharedRunSkill, SharedSpaceSkill } from '../shared/space-skills'
@@ -100,7 +99,7 @@ import { detectAntigravity } from './antigravity'
 import { catalogPi, detectPi, openPi } from './pi'
 import type { PiInstallation } from './pi'
 import type { AdditionalRuntimeId } from '../shared/assistant'
-import { accountCredentialVariable, checkConnector, connectorCredential, connectorIsConfigured, connectorTokenVariable, marketPackage, type MarketPackage, type SkillLibrary } from './ecosystem'
+import { accountCredentialVariable, checkConnector, connectorCredential, connectorIsConfigured, connectorTokenVariable, type MarketPackage, type SkillLibrary } from './ecosystem'
 import { formatSkillMarkdown } from '../shared/skill-package'
 import { stageSharedSkill } from '../shared/skill-runtime-files'
 import type { CrewTaskDirectoryScope, History, StoredAgent, StoredConversation, StoredJiraConnection } from './history'
@@ -2847,7 +2846,7 @@ export class Assistant {
       instructions: preview.template.instructions, expectedInstructionRevision: target.authorization.instructionRevision,
       expectedLocalSkillPaths: previous.skills.map(skill => skill.path), runtime: previous.runtime, machineId: previous.machineId,
       skillPaths: retained.map(skill => skill.path), mcpConnectionNames: publicAgent(previous).mcpConnections.map(connection => connection.name),
-    }, { template: preview.template, grok: preview, authorize, requestId: '', preparedSkills: [], submitting: false })
+    }, { grok: preview, authorize, requestId: '', preparedSkills: [], submitting: false })
   }
 
   async skillHubCategories() {
@@ -2876,7 +2875,6 @@ export class Assistant {
   }
 
   private resolveMarketPackage(reference: MarketSkillReference): MarketPackage {
-    if (typeof reference === 'string') return marketPackage(reference)
     const item = reference?.provider === 'skillhub' && this.marketPreviews.get(reference.previewId)
     if (!item) throw new Error('SkillHub 预览已失效，请重新打开详情。')
     return item
@@ -3096,17 +3094,16 @@ export class Assistant {
 
   async createTemplateAgent(templateId: string, requestId: string, draft: TemplateAgentDraft): Promise<TemplateAgentResult> {
     const grok = this.grokPreviews.get(templateId)
-    const template = grok?.template ?? agentTemplates.find(item => item.id === templateId)
-    if (!template || typeof requestId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(requestId) ||
+    if (!grok || typeof requestId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(requestId) ||
         !draft || typeof draft.spaceId !== 'string' || (draft.visibility !== 'private' && draft.visibility !== 'public')) {
       return { status: 'failed', message: '模板创建请求无效。', preparedSkills: [], next: 'edit' }
     }
-    if (grok && draft.visibility !== 'private') return { status: 'failed', message: '从 Grok Bot 导入的 Agent 需要使用私有可见性。', preparedSkills: [], next: 'edit' }
+    if (draft.visibility !== 'private') return { status: 'failed', message: '从 Grok Bot 导入的 Agent 需要使用私有可见性。', preparedSkills: [], next: 'edit' }
     const updateMode = draft.grokUpdateMode
-    if (updateMode !== undefined && (!grok || (updateMode !== 'manual' && updateMode !== 'automatic'))) {
+    if (updateMode !== undefined && updateMode !== 'manual' && updateMode !== 'automatic') {
       return { status: 'failed', message: 'Grok Bot 模板更新方式无效。', preparedSkills: [], next: 'edit' }
     }
-    const attempt = { template, grok, updateMode, requestId, preparedSkills: [] as string[], submitting: false }
+    const attempt = { grok, updateMode, requestId, preparedSkills: [] as string[], submitting: false }
     const recoverableSave = this.workspace.view.supportsAgentTemplateCreateReceipts === true
     try {
       const { name, roleTitle, description, avatar, instructions, runtime, work, spaceId, visibility } = draft
@@ -3129,7 +3126,7 @@ export class Assistant {
   }
 
   private async saveConfiguredAgent(id: string | null, input: AgentInput,
-    attempt?: { template: AgentTemplate; grok?: GrokTemplatePreview; updateMode?: GrokUpdateMode; authorize?: () => void; requestId: string; preparedSkills: string[]; submitting: boolean },
+    attempt?: { grok: GrokTemplatePreview; updateMode?: GrokUpdateMode; authorize?: () => void; requestId: string; preparedSkills: string[]; submitting: boolean },
     recoverableSave = false): Promise<AgentProfile> {
     this.requireContext()
     const context = this.context()
@@ -3202,7 +3199,7 @@ export class Assistant {
       const grokSkillPaths: string[] = []
       const receipt = attempt && recoverableSave ? {
         requestId: attempt.requestId,
-        fingerprint: createHash('sha256').update(JSON.stringify([attempt.template.id, runtime, work, ...(grok ? [attempt.updateMode ?? 'manual'] : [])])).digest('hex'),
+        fingerprint: createHash('sha256').update(JSON.stringify([attempt.grok.template.id, runtime, work, attempt.updateMode ?? 'manual'])).digest('hex'),
       } : undefined
       if (attempt && grok) {
         const spaceId = selectedSpace!
@@ -3220,27 +3217,6 @@ export class Assistant {
           const skill = this.rememberLibrarySkill(installed, spaceId)
           skills.push(skill)
           grokSkillPaths.push(skill.path)
-          attempt.preparedSkills.push(skill.name)
-        }
-        attempt.submitting = true
-      } else if (attempt) {
-        this.requireSkillSpace(input.spaceId!, true, context)
-        if (attempt.template.skillIds.length > maxAgentSkills || new Set(attempt.template.skillIds).size !== attempt.template.skillIds.length) {
-          throw new Error('模板的技能配置超出限制。')
-        }
-        for (const skillId of attempt.template.skillIds) {
-          let skill: AgentSkill
-          try {
-            skill = await this.installSpaceSkill(input.spaceId!, skillId)
-          } catch (error) {
-            const code = (error as NodeJS.ErrnoException | null)?.code
-            if (typeof code !== 'string') throw error
-            const { input: { name } } = marketPackage(skillId)
-            if (code === 'ENOENT') throw new Error(`「${name}」的已有技能文件缺失。请恢复该空间的技能文件，或选择其他空间后重试。`)
-            if (code === 'ENOSPC') throw new Error(`空间不足，无法保存「${name}」。请释放磁盘空间后重试。`)
-            throw new Error(`无法读取或保存「${name}」。请检查技能库的磁盘权限后重试。`)
-          }
-          skills.push(skill)
           attempt.preparedSkills.push(skill.name)
         }
         attempt.submitting = true

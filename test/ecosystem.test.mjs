@@ -15,7 +15,7 @@ const { prepareAgent, resolveAgentMcp } = await vite.ssrLoadModule('/src/main/ag
 const { History } = await vite.ssrLoadModule('/src/main/history.ts')
 const { SkillLibrary, checkConnector, connectorIsConfigured, connectorTokenVariable, loadConnectorCredentials } = await vite.ssrLoadModule('/src/main/ecosystem.ts')
 const { TeamStore } = await vite.ssrLoadModule('/test/fixtures/source-team-store.mjs')
-const { agentTemplates, connectorCatalog, maxSkillBytes, skillCatalog } = await vite.ssrLoadModule('/src/shared/ecosystem.ts')
+const { connectorCatalog, maxSkillBytes } = await vite.ssrLoadModule('/src/shared/ecosystem.ts')
 const { defaultLocalRunPolicy } = await vite.ssrLoadModule('/src/shared/local-run-policy.ts')
 const { ManagedStorageCleanup } = await vite.ssrLoadModule('/src/main/managed-storage.ts')
 
@@ -63,10 +63,24 @@ async function fixture(t) {
   return { store, owner, organizationId, spaceId, start, historyFile, directory }
 }
 
-test('SkillHub installs exactly the saved preview and retains source and Agent bindings after restart', async t => {
-  const { start, spaceId, store, owner, organizationId } = await fixture(t)
-  const second = store.command(owner.token, organizationId, { type: 'space.create', name: 'Second', key: 'SHB', description: '', visibility: 'private' }).id
-  const archive = await readFile(new URL('./fixtures/crewmesh-import-example.zip', import.meta.url))
+function zip(entries) {
+  const local = [], central = []; let offset = 0
+  for (const [name, content, attrs = 0] of entries) {
+    const filename = Buffer.from(name), raw = Buffer.from(content)
+    // Stored entries avoid CRC validation being necessary in this fixture.
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50); h.writeUInt16LE(20, 4); h.writeUInt32LE(raw.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(filename.length, 26)
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50); c.writeUInt16LE(0x0314, 4); c.writeUInt16LE(20, 6); c.writeUInt32LE(raw.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(filename.length, 28); c.writeUInt32LE(attrs >>> 0, 38); c.writeUInt32LE(offset, 42)
+    local.push(h, filename, raw); central.push(c, filename); offset += h.length + filename.length + raw.length
+  }
+  const directory = Buffer.concat(central), end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10); end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16)
+  return Buffer.concat([...local, directory, end])
+}
+
+function skillHubFixture() {
+  const archive = zip([
+    ['SKILL.md', '---\nname: Example\ndescription: Example skill\n---\n\nExample instructions.'],
+    ['references/guide.md', 'Example guide.'],
+  ])
   const requests = []
   let version = '1.2.3'
   const transport = async input => {
@@ -82,8 +96,16 @@ test('SkillHub installs exactly the saved preview and retains source and Agent b
     if (url.hostname === 'skillhub-1388575217.cos.accelerate.myqcloud.com') return new Response(archive)
     throw new Error(`Unexpected request to ${url.hostname}`)
   }
+  return { transport, requests, setVersion: next => { version = next } }
+}
+
+test('SkillHub installs exactly the saved preview and retains source and Agent bindings after restart', async t => {
+  const { start, spaceId, store, owner, organizationId } = await fixture(t)
+  const second = store.command(owner.token, organizationId, { type: 'space.create', name: 'Second', key: 'SHB', description: '', visibility: 'private' }).id
+  const { transport, requests, setVersion } = skillHubFixture()
+  const initialVersion = '1.2.3'
   const { assistant } = start(owner, organizationId, { sharedStore: store, transport })
-  const preview = await assistant.previewSkillHub('example', version)
+  const preview = await assistant.previewSkillHub('example', initialVersion)
   const reference = { provider: 'skillhub', previewId: preview.previewId }
   const originalBody = preview.input.body
   preview.input.body = 'modified renderer value'
@@ -96,7 +118,7 @@ test('SkillHub installs exactly the saved preview and retains source and Agent b
   const detail = await assistant.readSpaceSkill(second, installed.libraryId)
   assert.equal(detail.body, originalBody)
   assert.equal(detail.sourceUrl, 'https://skillhub.cn/skills/example')
-  assert.equal(detail.sourceVersion, version)
+  assert.equal(detail.sourceVersion, initialVersion)
   assert.equal(requests.length, 3)
   const state = await assistant.getMarketSkillState(second, reference)
   assert.equal(state.catalog.revision, state.installed.revision)
@@ -110,8 +132,9 @@ test('SkillHub installs exactly the saved preview and retains source and Agent b
   assert.equal(reopened.snapshot().agents.find(item => item.id === agent.id).skills[0].path, installed.path)
   assert.equal((await reopened.readSpaceSkill(second, installed.libraryId)).sourceVersion, '1.2.3')
   await assert.rejects(reopened.getMarketSkillState(second, reference), /预览已失效/)
-  version = '1.2.4'
-  const latest = await reopened.previewSkillHub('example', version)
+  const latestVersion = '1.2.4'
+  setVersion(latestVersion)
+  const latest = await reopened.previewSkillHub('example', latestVersion)
   const latestRef = { provider: 'skillhub', previewId: latest.previewId }
   assert.equal((await reopened.installSpaceSkill(second, latestRef)).sourceVersion, '1.2.3')
   assert.equal((await reopened.getMarketSkillState(second, latestRef)).installed.libraryId, installed.libraryId)
@@ -210,24 +233,33 @@ test('Grok market lists both pages and imports, updates, and preserves local Age
 test('template creation reports partial skills and resumes the same Agent after local persistence fails', async t => {
   const { start, spaceId, store, owner, organizationId } = await fixture(t)
   const second = store.command(owner.token, organizationId, { type: 'space.create', name: 'Template destination', key: 'TMD', description: '', visibility: 'private' }).id
-  const { assistant, history } = start(owner, organizationId, { sharedStore: store })
-  const template = agentTemplates.find(item => item.id === 'automation-testing-expert')
-  assert.equal(template.skillIds.length, 6)
-  const damagedId = template.skillIds[1]
-  const damaged = await assistant.installSpaceSkill(second, damagedId)
-  const savedMarkdown = await readFile(damaged.path)
-  await rm(damaged.path)
+  const assetUrl = 'https://grok-bot-marketplace-public-assets.s3.us-east-1.amazonaws.com/retry.json'
+  const transport = async url => {
+    if (url.endsWith('/GetPublicGrokBotMarketplaceListing')) {
+      return Response.json({ listing: { slug: 'retry', name: 'Automation fixture', updatedAtMs: '1' }, templateGetUrl: assetUrl })
+    }
+    assert.equal(url, assetUrl)
+    return Response.json({ profile: { name: 'Automation fixture' }, skills: [
+      { name: 'Test outline', description: '', content: 'Outline fixture' },
+      { name: 'Test cases', description: '', content: 'Cases fixture' },
+    ] })
+  }
+  const { assistant, history } = start(owner, organizationId, { sharedStore: store, transport })
+  const { template, skills } = await assistant.previewGrokTemplate('retry')
   const draft = { name: 'Automation fixture', avatar: template.avatar, description: 'Edited profile', instructions: 'Edited instructions', spaceId: second, visibility: 'private',
     runtime: { runtimeId: 'codex', access: 'read-only' }, work: { mode: 'space' } }
   const requestId = randomUUID()
+  const seed = await assistant.createTemplateAgent(template.id, randomUUID(), { ...draft, name: 'Seed template skills' })
+  assert.equal(seed.status, 'created', seed.message)
+  const damaged = seed.agent.skills[1]
+  const savedMarkdown = await readFile(damaged.path)
+  await rm(damaged.path)
   const invalid = await assistant.createTemplateAgent(template.id, requestId, { ...draft, name: '' })
   assert.equal(invalid.next, 'edit')
   assert.deepEqual(invalid.preparedSkills, [])
   const partial = await assistant.createTemplateAgent(template.id, requestId, draft)
   assert.equal(partial.next, 'edit')
-  assert.deepEqual(partial.preparedSkills, [skillCatalog.find(skill => skill.id === template.skillIds[0]).name])
-  assert.match(partial.message, /已有技能文件缺失/)
-  assert.ok(!partial.message.includes(damaged.path))
+  assert.deepEqual(partial.preparedSkills, [skills[0].name])
   assert.ok(!assistant.snapshot().agents.some(item => item.name === draft.name))
   await writeFile(damaged.path, savedMarkdown)
 
@@ -235,13 +267,14 @@ test('template creation reports partial skills and resumes the same Agent after 
   history.save = () => { throw new Error('fixture local persistence stopped') }
   const uncertain = await assistant.createTemplateAgent(template.id, requestId, draft)
   assert.equal(uncertain.next, 'retry')
-  assert.equal(uncertain.preparedSkills.length, 6)
+  assert.deepEqual(uncertain.preparedSkills, skills.map(skill => skill.name))
   const [created] = assistant.snapshot().agents.filter(item => item.name === draft.name)
   assert.ok(created && !created.skills.length)
   history.save = originalSave
   await assistant.close()
 
-  const { assistant: reopened, history: recoveredHistory } = start()
+  const { assistant: reopened, history: recoveredHistory } = start(owner, organizationId, { sharedStore: store, transport })
+  await reopened.previewGrokTemplate('retry')
   const [replayed, duplicate] = await Promise.all([
     reopened.createTemplateAgent(template.id, requestId, draft),
     reopened.createTemplateAgent(template.id, requestId, draft),
@@ -250,9 +283,9 @@ test('template creation reports partial skills and resumes the same Agent after 
   assert.equal(replayed.agent.id, created.id)
   assert.equal(duplicate.agent.id, created.id)
   assert.equal(replayed.agent.instructions, draft.instructions)
-  assert.deepEqual(replayed.agent.skills.map(item => item.libraryId), template.skillIds.map(id => `market-${id}`))
+  assert.deepEqual(replayed.agent.skills.map(item => item.libraryId), seed.agent.skills.map(skill => skill.libraryId))
   assert.deepEqual(await reopened.listSpaceSkills(spaceId), [])
-  assert.equal((await reopened.listSpaceSkills(second)).length, 6)
+  assert.equal((await reopened.listSpaceSkills(second)).length, skills.length)
   const preparedRun = await prepareAgent(recoveredHistory.data.agents.find(item => item.id === created.id))
   for (const skill of replayed.agent.skills) {
     const installed = await reopened.readSpaceSkill(second, skill.libraryId)
@@ -383,33 +416,39 @@ test('a saved GitHub connection is account-scoped, survives restart and invalida
   assert.equal(start(owner, organizationId, options).assistant.snapshot().githubConnection.source, baseline)
 })
 
-test('installing a template persists its Agent and bundled skill content across restart', async t => {
-  const { start, spaceId } = await fixture(t)
+test('removed built-in skills cannot be newly installed and existing copies still work after restart', async t => {
+  const { start, spaceId, owner, organizationId, directory } = await fixture(t)
   const { assistant } = start()
-  const template = agentTemplates[0]
-  const skills = await Promise.all(template.skillIds.map(id => assistant.installSpaceSkill(spaceId, id)))
+  await assert.rejects(assistant.getMarketSkillState(spaceId, 'code-review'), /SkillHub 预览已失效/)
+  await assert.rejects(assistant.installSpaceSkill(spaceId, 'code-review'), /SkillHub 预览已失效/)
+  assert.deepEqual(await assistant.listSpaceSkills(spaceId), [])
+  const library = new SkillLibrary(join(directory, 'skills'))
+  const skill = await library.install(`${owner.account.id}:${organizationId}`, spaceId, {
+    id: 'market-code-review',
+    input: { name: 'Pre-existing review skill', description: '', body: 'Review instructions from an older install.' },
+  }, owner.account.id)
+  await assistant.listSpaceSkills(spaceId)
+  const instructions = 'Existing Agent instructions'
   const agent = await assistant.saveAgent(null, {
-    name: template.name, description: template.description, avatar: template.avatar, instructions: template.instructions, spaceId,
+    name: 'Existing Agent', description: '', avatar: 'bot', instructions, spaceId,
     visibility: 'private', machineId: 'local', runtime: { runtimeId: 'codex', access: 'runtime' },
-    skillPaths: skills.map(skill => skill.path), mcpConnectionNames: [],
+    skillPaths: [skill.path], mcpConnectionNames: [],
   })
+  await assert.rejects(assistant.attachMarketSkill(agent.id, 'test-plan'), /SkillHub 预览已失效/)
+  const obsoleteTemplate = await assistant.createTemplateAgent('quality-engineer', randomUUID(), {
+    name: 'Removed template', description: '', avatar: 'bot', instructions: '', spaceId, visibility: 'private',
+    runtime: { runtimeId: 'codex', access: 'read-only' }, work: { mode: 'none' },
+  })
+  assert.equal(obsoleteTemplate.status, 'failed')
   const { assistant: restarted, history } = start()
   const recovered = restarted.snapshot().agents.find(item => item.id === agent.id)
-  assert.equal(recovered.instructions, template.instructions)
-  assert.deepEqual(recovered.skills, skills)
-  const installed = await restarted.listSpaceSkills(spaceId)
-  assert.equal(installed.length, skills.length)
+  assert.equal(recovered.instructions, instructions)
+  assert.deepEqual(recovered.skills.map(item => item.path), [skill.path])
+  assert.deepEqual((await restarted.listSpaceSkills(spaceId)).map(item => item.libraryId), [skill.libraryId])
   const run = await prepareAgent(history.data.agents.find(item => item.id === agent.id))
-  assert.ok(run.agentInstructions.includes(template.instructions))
-  for (const item of skills) {
-    const loaded = await restarted.readSpaceSkill(spaceId, item.libraryId)
-    assert.ok(run.agentInstructions.includes(loaded.body))
-    assert.ok(loaded.path.endsWith('SKILL.md'))
-  }
-  const catalogId = skillCatalog.find(item => !template.skillIds.includes(item.id)).id
-  await restarted.attachMarketSkill(agent.id, catalogId)
-  await restarted.attachMarketSkill(agent.id, catalogId)
-  assert.equal(start().assistant.snapshot().agents.find(item => item.id === agent.id).skills.length, skills.length + 1)
+  assert.ok(run.agentInstructions.includes(instructions))
+  const loaded = await restarted.readSpaceSkill(spaceId, skill.libraryId)
+  assert.ok(run.agentInstructions.includes(loaded.body))
 })
 
 test('library edits are scoped to the account, space, and owned SKILL.md files', async t => {
@@ -420,7 +459,8 @@ test('library edits are scoped to the account, space, and owned SKILL.md files',
   const guest = await store.authenticate({ type: 'register', name: 'Guest', email: 'guest@example.test', password: 'temporary-test-password' })
   const { code } = store.command(owner.token, organizationId, { type: 'organization.invite', role: 'guest', spaces: [spaceId] })
   store.command(guest.token, organizationId, { type: 'organization.join', code })
-  const { assistant } = start()
+  const { transport } = skillHubFixture()
+  const { assistant } = start(owner, organizationId, { transport })
   const { assistant: guestApp } = start(guest)
   const draft = { name: '计划 "B"', description: '包含 \\ 的简介', body: '# 指令\n检查第二步。' }
   const created = await assistant.saveSpaceSkill(spaceId, draft)
@@ -441,7 +481,8 @@ test('library edits are scoped to the account, space, and owned SKILL.md files',
   const { assistant: restarted } = start()
   assert.equal((await restarted.readSpaceSkill(spaceId, created.libraryId)).body, '# 更新')
   assert.equal(restarted.snapshot().agents.find(item => item.id === agent.id).skills[0].name, '计划更新')
-  const market = await assistant.installSpaceSkill(spaceId, skillCatalog[0].id)
+  const preview = await assistant.previewSkillHub('example', '1.2.3')
+  const market = await assistant.installSpaceSkill(spaceId, { provider: 'skillhub', previewId: preview.previewId })
   await assert.rejects(assistant.saveSpaceSkill(spaceId, { ...draft, id: market.libraryId }), /只能编辑/)
   await assert.rejects(assistant.saveAgent(null, {
     name: 'Wrong space', description: '', avatar: 'bot', instructions: '', spaceId: anotherSpace, machineId: 'local',
@@ -544,18 +585,6 @@ test('Linear CSV previews stable identifiers and rejects unsafe links', async ()
 
 test('ZIP skill import reads the reference archive and rejects unsafe or ambiguous files', async () => {
   const { parseSkillArchive, maxSkillArchiveBytes } = await vite.ssrLoadModule('/src/main/skill-archive.ts')
-  function zip(entries) {
-    const local = [], central = []; let offset = 0
-    for (const [name, content, attrs = 0] of entries) {
-      const filename = Buffer.from(name), raw = Buffer.from(content)
-      // Stored entries avoid CRC validation being necessary in this fixture.
-      const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50); h.writeUInt16LE(20, 4); h.writeUInt32LE(raw.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(filename.length, 26)
-      const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50); c.writeUInt16LE(0x0314, 4); c.writeUInt16LE(20, 6); c.writeUInt32LE(raw.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(filename.length, 28); c.writeUInt32LE(attrs >>> 0, 38); c.writeUInt32LE(offset, 42)
-      local.push(h, filename, raw); central.push(c, filename); offset += h.length + filename.length + raw.length
-    }
-    const directory = Buffer.concat(central), end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10); end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16)
-    return Buffer.concat([...local, directory, end])
-  }
   const bomPreview = await parseSkillArchive(zip([['SKILL.md', '---\nname: bom\n---\n# Body'], ['bom.txt', Buffer.from([0xef, 0xbb, 0xbf, 0x41])]]))
   assert.equal(bomPreview.supportFiles[0].content, '\ufeffA')
   assert.equal(bomPreview.supportFiles[0].size, 4)
@@ -1253,17 +1282,6 @@ test('batch skill saves serialize name conflicts and do not commit after access 
   assert.deepEqual((await library.list('account:org', 'space')).map(item => item.name), ['Shared name'])
 })
 
-test('built-in review skill installs its real supporting file without changing the bound path', async t => {
-  const directory = await mkdtemp(join(tmpdir(), 'crewmesh-catalog-package-'))
-  t.after(() => rm(directory, { recursive: true, force: true }))
-  const library = new SkillLibrary(directory)
-  const installed = await library.install('account:org', 'space', 'code-review', 'actor')
-  assert.equal(installed.fileCount, 2)
-  assert.equal(installed.supportFiles[0].path, 'references/checklist.md')
-  assert.match(await readFile(join(installed.path, '..', 'references', 'checklist.md'), 'utf8'), /检查权限/)
-  assert.equal((await library.install('account:org', 'space', 'code-review', 'actor')).path, installed.path)
-})
-
 test('UTF-8 BOM in supporting files is saved byte-for-byte', async t => {
   const { encodeSupportFile, validateSupportFiles } = await vite.ssrLoadModule('/src/shared/skill-package.ts')
   const bytes = Buffer.from([0xef, 0xbb, 0xbf, 0x41])
@@ -1936,22 +1954,83 @@ test('concurrent initial writable crew task runs cannot use separate directories
 
 
 test('market skill state reflects actual packages, scoped reads and atomic concurrent installation', async t => {
-  const { store,owner,organizationId,spaceId,start,directory }=await fixture(t)
-  const otherSpace=store.command(owner.token,organizationId,{type:'space.create',name:'Other market',key:'OMKT',visibility:'private',description:''}).id
-  const guest=await store.authenticate({type:'register',name:'Market guest',email:'market-guest@example.test',password:'temporary-test-password'})
-  const invite=store.command(owner.token,organizationId,{type:'organization.invite',role:'guest',spaces:[spaceId]});store.command(guest.token,organizationId,{type:'organization.join',code:invite.code})
-  const {assistant}=start(owner,organizationId,{sharedStore:store});const guestApp=start(guest,organizationId,{sharedStore:store}).assistant
-  const catalog=skillCatalog.find(item=>item.supportFiles?.length);assert.ok(catalog)
-  const original=await assistant.getMarketSkillState(spaceId,catalog.id);assert.equal(original.catalog.fileCount,1+catalog.supportFiles.length);assert.match(original.catalog.revision,/^[a-f0-9]{64}$/);assert.equal(original.installed,undefined)
-  assert.deepEqual((await assistant.getMarketSkillState(otherSpace,catalog.id)).catalog,original.catalog);await assert.rejects(guestApp.getMarketSkillState(otherSpace,catalog.id),/权限|空间/)
-  const library=new SkillLibrary(join(directory,'market-library'));const context='fixture-organization:fixture-account'
-  assert.deepEqual(await library.marketSkillState(context,null,catalog.id),{catalog:original.catalog});const [first,second]=await Promise.all([library.install(context,'one',catalog.id,'first'),library.install(context,'one',catalog.id,'second')]);assert.equal(first.path,second.path);assert.equal(first.libraryId,second.libraryId)
-  const installed=await library.marketSkillState(context,'one',catalog.id);assert.deepEqual(installed.catalog,original.catalog);assert.equal(installed.installed.fileCount,original.catalog.fileCount);assert.equal(installed.installed.revision,original.catalog.revision);assert.equal(installed.installed.path,first.path);assert.equal(installed.installed.libraryId,first.libraryId)
-  const reopened=new SkillLibrary(join(directory,'market-library'));assert.deepEqual(await reopened.marketSkillState(context,'one',catalog.id),installed);await reopened.install(context,'two',catalog.id,'different-user');assert.equal((await reopened.marketSkillState(context,'two',catalog.id)).installed.revision,installed.installed.revision);assert.equal((await reopened.marketSkillState(context,'three',catalog.id)).installed,undefined)
-  const supportPath=join(first.path,'..',...catalog.supportFiles[0].path.split('/'));const before=await readFile(supportPath,'utf8');await writeFile(supportPath,before+'\nLocal changes retained.\n');const modified=await reopened.marketSkillState(context,'one',catalog.id);assert.notEqual(modified.installed.revision,modified.catalog.revision);assert.equal(modified.installed.fileCount,original.catalog.fileCount);await reopened.install(context,'one',catalog.id,'third');assert.equal(await readFile(supportPath,'utf8'),before+'\nLocal changes retained.\n')
-  let calls=0;await assert.rejects(reopened.install(context,'four',catalog.id,'user',()=>{if(++calls>=2)throw new Error('authorization changed')}),/authorization changed/);assert.ok(calls>=2);assert.equal((await reopened.marketSkillState(context,'four',catalog.id)).installed,undefined);assert.equal(await readFile(supportPath,'utf8'),before+'\nLocal changes retained.\n')
-  const actual=await assistant.installSpaceSkill(spaceId,catalog.id);assert.equal((await assistant.getMarketSkillState(spaceId,catalog.id)).installed.revision,original.catalog.revision);assert.equal((await assistant.getMarketSkillState(otherSpace,catalog.id)).installed,undefined)
-  const editedManifest=(await readFile(actual.path,'utf8'))+'\nUser-authored instruction retained.\n';await writeFile(actual.path,editedManifest);const editedState=await assistant.getMarketSkillState(spaceId,catalog.id);assert.notEqual(editedState.installed.revision,editedState.catalog.revision);const repeat=await assistant.installSpaceSkill(spaceId,catalog.id);assert.equal(repeat.path,actual.path);assert.equal(await readFile(actual.path,'utf8'),editedManifest);assert.equal((await assistant.getMarketSkillState(spaceId,catalog.id)).installed.revision,editedState.installed.revision)
-  const agent=await assistant.saveAgent(null,{name:'Market attachment',description:'',avatar:'bot',instructions:'',spaceId,machineId:'local',runtime:{runtimeId:'codex',access:'read-only'},skillPaths:[],mcpConnectionNames:[]});await assistant.attachMarketSkill(agent.id,catalog.id);assert.equal(assistant.snapshot().agents.find(x=>x.id===agent.id).skills[0].path,actual.path);assert.equal(await readFile(actual.path,'utf8'),editedManifest);assert.equal((await assistant.getMarketSkillState(spaceId,catalog.id)).installed.revision,editedState.installed.revision)
-  const damaged=await reopened.install(context,'damaged',catalog.id,'user');await rm(damaged.path);await assert.rejects(reopened.marketSkillState(context,'damaged',catalog.id));await assert.rejects(reopened.install(context,'damaged',catalog.id,'user'))
+  const { store, owner, organizationId, spaceId, start, directory } = await fixture(t)
+  const otherSpace = store.command(owner.token, organizationId, {
+    type: 'space.create', name: 'Other market', key: 'OMKT', visibility: 'private', description: '',
+  }).id
+  const guest = await store.authenticate({ type: 'register', name: 'Market guest', email: 'market-guest@example.test', password: 'temporary-test-password' })
+  const invite = store.command(owner.token, organizationId, { type: 'organization.invite', role: 'guest', spaces: [spaceId] })
+  store.command(guest.token, organizationId, { type: 'organization.join', code: invite.code })
+  const { transport } = skillHubFixture()
+  const { assistant } = start(owner, organizationId, { sharedStore: store, transport })
+  const { assistant: guestApp } = start(guest, organizationId, { sharedStore: store, transport })
+  const preview = await assistant.previewSkillHub('example', '1.2.3')
+  const reference = { provider: 'skillhub', previewId: preview.previewId }
+  const marketPackage = { id: 'market-skillhub-example', input: preview.input, sourceVersion: preview.entry.version }
+  const supportFile = preview.input.supportFiles.find(file => file.encoding === 'utf8')
+  assert.ok(supportFile)
+  const original = await assistant.getMarketSkillState(spaceId, reference)
+  assert.equal(original.catalog.fileCount, 1 + preview.input.supportFiles.length)
+  assert.match(original.catalog.revision, /^[a-f0-9]{64}$/)
+  assert.equal(original.installed, undefined)
+  assert.deepEqual((await assistant.getMarketSkillState(otherSpace, reference)).catalog, original.catalog)
+  await assert.rejects(guestApp.getMarketSkillState(otherSpace, reference), /权限|空间/)
+
+  const library = new SkillLibrary(join(directory, 'market-library'))
+  const context = 'fixture-organization:fixture-account'
+  assert.deepEqual(await library.marketSkillState(context, null, marketPackage), { catalog: original.catalog })
+  const [first, second] = await Promise.all([
+    library.install(context, 'one', marketPackage, 'first'),
+    library.install(context, 'one', marketPackage, 'second'),
+  ])
+  assert.equal(first.path, second.path)
+  assert.equal(first.libraryId, second.libraryId)
+  const installed = await library.marketSkillState(context, 'one', marketPackage)
+  assert.deepEqual(installed.catalog, original.catalog)
+  assert.deepEqual(installed.installed, { ...original.catalog, path: first.path, libraryId: first.libraryId, sourceVersion: preview.entry.version })
+  const reopened = new SkillLibrary(join(directory, 'market-library'))
+  assert.deepEqual(await reopened.marketSkillState(context, 'one', marketPackage), installed)
+  await reopened.install(context, 'two', marketPackage, 'different-user')
+  assert.equal((await reopened.marketSkillState(context, 'two', marketPackage)).installed.revision, installed.installed.revision)
+  assert.equal((await reopened.marketSkillState(context, 'three', marketPackage)).installed, undefined)
+
+  const supportPath = join(first.path, '..', ...supportFile.path.split('/'))
+  const editedSupport = (await readFile(supportPath, 'utf8')) + '\nLocal changes retained.\n'
+  await writeFile(supportPath, editedSupport)
+  const modified = await reopened.marketSkillState(context, 'one', marketPackage)
+  assert.notEqual(modified.installed.revision, modified.catalog.revision)
+  assert.equal(modified.installed.fileCount, original.catalog.fileCount)
+  await reopened.install(context, 'one', marketPackage, 'third')
+  assert.equal(await readFile(supportPath, 'utf8'), editedSupport)
+  let calls = 0
+  await assert.rejects(reopened.install(context, 'four', marketPackage, 'user', () => {
+    if (++calls >= 2) throw new Error('authorization changed')
+  }), /authorization changed/)
+  assert.ok(calls >= 2)
+  assert.equal((await reopened.marketSkillState(context, 'four', marketPackage)).installed, undefined)
+  assert.equal(await readFile(supportPath, 'utf8'), editedSupport)
+
+  const actual = await assistant.installSpaceSkill(spaceId, reference)
+  assert.equal((await assistant.getMarketSkillState(spaceId, reference)).installed.revision, original.catalog.revision)
+  assert.equal((await assistant.getMarketSkillState(otherSpace, reference)).installed, undefined)
+  const editedManifest = (await readFile(actual.path, 'utf8')) + '\nUser-authored instruction retained.\n'
+  await writeFile(actual.path, editedManifest)
+  const editedState = await assistant.getMarketSkillState(spaceId, reference)
+  assert.notEqual(editedState.installed.revision, editedState.catalog.revision)
+  assert.equal((await assistant.installSpaceSkill(spaceId, reference)).path, actual.path)
+  assert.equal(await readFile(actual.path, 'utf8'), editedManifest)
+  assert.equal((await assistant.getMarketSkillState(spaceId, reference)).installed.revision, editedState.installed.revision)
+  const agent = await assistant.saveAgent(null, {
+    name: 'Market attachment', description: '', avatar: 'bot', instructions: '', spaceId, machineId: 'local',
+    runtime: { runtimeId: 'codex', access: 'read-only' }, skillPaths: [], mcpConnectionNames: [],
+  })
+  await assistant.attachMarketSkill(agent.id, reference)
+  assert.equal(assistant.snapshot().agents.find(item => item.id === agent.id).skills[0].path, actual.path)
+  assert.equal(await readFile(actual.path, 'utf8'), editedManifest)
+  assert.equal((await assistant.getMarketSkillState(spaceId, reference)).installed.revision, editedState.installed.revision)
+
+  const damaged = await reopened.install(context, 'damaged', marketPackage, 'user')
+  await rm(damaged.path)
+  await assert.rejects(reopened.marketSkillState(context, 'damaged', marketPackage))
+  await assert.rejects(reopened.install(context, 'damaged', marketPackage, 'user'))
 })

@@ -149,6 +149,6 @@ export async function previewGrokMarket(slug: string, accountId: string, request
   const plugins = (Array.isArray(recipe.plugins) ? recipe.plugins : []).map(value => singleLine(object(value).name, 120)).filter(Boolean)
   const description = plain(profile.description || entry.description, 240)
   const template = { id: `grok-${slug}-${version}`, name: singleLine(profile.name || entry.name, 48), role: singleLine(profile.title, maxAgentRoleTitleLength),
-    description, category: entry.categories[0] || 'Grok Bot', avatar: 'bot' as const, instructions, skillIds: [] }
+    description, avatar: 'bot' as const, instructions }
   return { listing: entry, template, version, skills, routines, plugins, omittedSkills }
 }

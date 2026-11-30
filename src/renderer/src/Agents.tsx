@@ -26,8 +26,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { Archive, BookOpen, Bot, ClipboardList, ChevronDown, ChevronRight, CodeXml, Copy, Ellipsis, FileText, GitFork, FolderGit2, Maximize2, MessageCircle, Minimize2, Monitor, Plug, Plus, Shield, Sparkles, Star, UserRound, X, Zap } from './ui-kit/icons'
 import { agentNameLimit, defaultRuntimeOptions, maxAgentSkills, maxAgentRoleTitleLength } from '../../shared/assistant'
 import type { AgentProfile, AgentSkill, AgentWork, RuntimeOptions } from '../../shared/assistant'
-import { skillCatalog, type AgentTemplate } from '../../shared/ecosystem'
-import type { GrokUpdateMode } from '../../shared/grok-market'
+import type { GrokTemplatePreview, GrokUpdateMode } from '../../shared/grok-market'
 import type { AgentDuplicationReceipt, AgentEntry } from '../../shared/workspace'
 import type { Automation } from '../../shared/operations'
 import { AutomationStateDialog, AutomationTriggerSummary } from './AutomationControls'
@@ -171,14 +170,15 @@ export function validWork(work: AgentWork, runtime: RuntimeOptions): string {
 
 export function cleanWork(work: AgentWork): AgentWork { return work.mode === 'repository' && work.repository.kind === 'url' ? { mode: 'repository', repository: { kind: 'url', url: work.repository.url.trim() } } : work }
 
-export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created, template, grokSkills, fixedSpace = false }: {
+export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created, grok, fixedSpace = false }: {
   api: AssistantApi; snapshot: Snapshot; selectedSpace: string | null; close: () => void; created: (agent: AgentProfile, spaceId: string) => void
-  template?: AgentTemplate; grokSkills?: string[]; fixedSpace?: boolean
+  grok?: Pick<GrokTemplatePreview, 'template' | 'skills'>; fixedSpace?: boolean
 }) {
+  const template = grok?.template
   const spaces = snapshot.workspace.spaces.filter(space => !space.archived && space.role && space.role !== 'guest' && (!fixedSpace || space.id === selectedSpace))
   const [profile, setProfile] = useState<ProfileFields>(template
     ? { name: template.name, description: template.description, avatar: template.avatar,
-      ...(grokSkills && snapshot.workspace.supportsAgentRoleTitle && template.role ? { roleTitle: template.role } : {}) }
+      ...(snapshot.workspace.supportsAgentRoleTitle && template.role ? { roleTitle: template.role } : {}) }
     : { name: '', description: '', avatar: 'bot' })
   const [spaceId, setSpaceId] = useState(spaces.find(space => space.id === selectedSpace)?.id ?? spaces[0]?.id ?? '')
   const [visibility, setVisibility] = useState<Visibility>('private')
@@ -222,7 +222,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     try {
       const draft = { ...profile, spaceId, visibility, instructions, runtime, work: cleanWork(work) }
       if (template) {
-        const result = await api.createTemplateAgent(template.id, templateRequestId, { ...draft, ...(grokSkills ? { grokUpdateMode } : {}) })
+        const result = await api.createTemplateAgent(template.id, templateRequestId, { ...draft, grokUpdateMode })
         if (result.status === 'created') created(result.agent, spaceId)
         else setFailure(result)
       } else {
@@ -240,7 +240,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
     }
   }
 
-  return <Modal title={grokSkills ? '从 Grok Bot 导入 Agent' : template ? '从模板创建 Agent' : '创建 Agent'} className="agent-create-dialog" onClose={closeWhenIdle}>
+  return <Modal title={grok ? '从 Grok Bot 导入 Agent' : '创建 Agent'} className="agent-create-dialog" onClose={closeWhenIdle}>
     <form onSubmit={create}>
       <div className="agent-create-body"><fieldset className="agent-fields" disabled={pending || lockDraft}>
         <SegmentedToggle
@@ -260,18 +260,18 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
           {!spaces.length && <option value="">没有可创建 Agent 的空间</option>}{spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}
           {!!spaceId && !targetAvailable && <option value={spaceId} disabled>所选空间当前不可写</option>}
         </Select></label>
-        <label className="agent-field">可见性<Select value={visibility} disabled={!!grokSkills} onChange={event => setVisibility(event.target.value as Visibility)}>
+        <label className="agent-field">可见性<Select value={visibility} disabled={!!grok} onChange={event => setVisibility(event.target.value as Visibility)}>
           <option value="private">私有 · 仅授权成员</option><option value="public">公开 · 所有空间成员可用</option>
         </Select></label>
-        {grokSkills && <label className="agent-field">模板更新方式<Select value={grokUpdateMode} onChange={event => setGrokUpdateMode(event.target.value === 'automatic' ? 'automatic' : 'manual')}>
+        {grok && <label className="agent-field">模板更新方式<Select value={grokUpdateMode} onChange={event => setGrokUpdateMode(event.target.value === 'automatic' ? 'automatic' : 'manual')}>
           <option value="manual">手动更新</option><option value="automatic">自动更新</option>
         </Select></label>}
         <label className="agent-field">Agent 指令<Textarea rows={4} maxLength={24_000} value={instructions} onChange={event => setInstructions(event.target.value)} /></label>
         <div className="agent-field"><span>Runtime</span><p>{snapshot.runtime.label} · {snapshot.runtime.machine}</p></div>
         <WorkEditor api={api} snapshot={snapshot} spaceId={spaceId} work={work} runtime={runtime} change={(next, options) => { setWorkCustomized(true); setWorkPreserved(false); setWork(next); setRuntime(options) }} setError={setError} />
-        {template && (!grokSkills || grokSkills.length > 0) && <div className="agent-field">
+        {!!grok?.skills.length && <div className="agent-field">
           <span>随模板安装的本机技能</span>
-          <p>{(grokSkills ?? template.skillIds.map(id => skillCatalog.find(skill => skill.id === id)?.name).filter(Boolean)).join('、')}</p>
+          <p>{grok.skills.map(skill => skill.name).join('、')}</p>
         </div>}
       </fieldset>
       {error && <p className="agent-form-error" role="alert">{error}</p>}

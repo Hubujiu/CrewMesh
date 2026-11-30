@@ -1,5 +1,4 @@
-.market-skill-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); border-radius: 8px; }
-.market-skill-facts[data-remote] { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.market-skill-facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: 1px solid var(--line); border-radius: 8px; }
 .market-skill-source { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; }
 .market-skill-source > .ecosystem-tag { min-width: 0; overflow-wrap: anywhere; }
 .market-skill-source-stats { display: flex; gap: 5px 12px; flex-wrap: wrap; margin-inline-start: auto; }

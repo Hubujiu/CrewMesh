@@ -42,10 +42,6 @@
 .ecosystem-search > .reui-input { min-height: 24px; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
 .ecosystem-search:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
 .ecosystem-search input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
-.ecosystem-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.ecosystem-tags button { border-radius: 999px; padding: 5px 11px; background: transparent; color: var(--muted); font-size: 12px; }
-.ecosystem-tags button:hover { background: var(--hover); }
-.ecosystem-tags button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); }
 .ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; align-items: stretch; }
 .ecosystem-card {
   position: relative;

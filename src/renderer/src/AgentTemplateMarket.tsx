@@ -172,8 +172,8 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
     {error && <p className="team-error" role="alert">{error}</p>}
     {loadError ? <><p className="team-error" role="alert">{loadError}</p><Button type="button" onClick={() => { setLoadError(''); setAttempt(value => value + 1) }}>重试</Button></> : <LoadingSkeleton label="正在读取模板…" />}
   </Modal>
-  if (creating) return <CreateAgentDialog api={api} snapshot={snapshot} template={preview.template} selectedSpace={spaceId ?? null}
-    grokSkills={preview.skills.map(skill => skill.name)} close={() => setCreating(false)} created={(agent, createdSpaceId) => completed(agent.name, createdSpaceId, agent.id)} />
+  if (creating) return <CreateAgentDialog api={api} snapshot={snapshot} grok={preview} selectedSpace={spaceId ?? null}
+    close={() => setCreating(false)} created={(agent, createdSpaceId) => completed(agent.name, createdSpaceId, agent.id)} />
 
   const { listing, template, skills, routines, plugins, omittedSkills } = preview
   return <Modal title={template.name} onClose={closeWhenIdle} className="agent-template-dialog">

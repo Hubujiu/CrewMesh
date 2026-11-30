@@ -1,4 +1,5 @@
-import type { AgentTemplate, SpaceSkillInput } from './ecosystem.js'
+import type { AgentAvatar } from './assistant.js'
+import type { SpaceSkillInput } from './ecosystem.js'
 
 export type { GrokTemplateSource, GrokUpdateMode } from './assistant.js'
 
@@ -24,7 +25,14 @@ export interface GrokCatalog {
 
 export interface GrokTemplatePreview {
   listing: GrokListing
-  template: AgentTemplate
+  template: {
+    id: string
+    name: string
+    description: string
+    avatar: AgentAvatar
+    instructions: string
+    role: string
+  }
   version: string
   skills: SpaceSkillInput[]
   routines: { name: string; content: string }[]

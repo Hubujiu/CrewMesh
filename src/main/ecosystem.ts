@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { constants, renameSync } from 'node:fs'
 import { lstat, mkdir, open, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { connectorCatalog, findConnector, isSkillHubSourceUrl, isValidSkillSourceUrl, maxSkillBytes, skillCatalog, spaceSkillNameKey } from '../shared/ecosystem'
+import { connectorCatalog, findConnector, isSkillHubSourceUrl, isValidSkillSourceUrl, maxSkillBytes, spaceSkillNameKey } from '../shared/ecosystem'
 import type { MarketSkillState, SkillPackageRevision, SpaceSkillDetail, SpaceSkillInput } from '../shared/ecosystem'
 import { encodeSupportFile, formatSkillMarkdown, maxPackageBytes, maxPackageFiles, maxSupportFileBytes, validatePackagePath, validateSupportFiles } from '../shared/skill-package'
 import { grokListingSlug } from '../shared/grok-market'
@@ -15,13 +15,6 @@ export interface MarketPackage {
   id: string
   input: Omit<SpaceSkillInput, 'id'>
   sourceVersion?: string
-}
-
-export function marketPackage(reference: string | MarketPackage): MarketPackage {
-  if (typeof reference !== 'string') return reference
-  const input = skillCatalog.find(skill => skill.id === reference)
-  if (!input) throw new Error('找不到所选市场技能。')
-  return { id: `market-${input.id}`, input }
 }
 
 async function readSkillFile(path: string, maximum: number): Promise<Buffer> {
@@ -197,8 +190,7 @@ export class SkillLibrary {
     }
   }
 
-  async marketSkillState(context: string, spaceId: string | null, reference: string | MarketPackage): Promise<MarketSkillState> {
-    const { id, input } = marketPackage(reference)
+  async marketSkillState(context: string, spaceId: string | null, { id, input }: MarketPackage): Promise<MarketSkillState> {
     const catalog = packageRevision(input)
     const installed = spaceId === null ? undefined : await this.installedMarketSkill(context, spaceId, id)
     return installed ? { catalog, installed: {
@@ -220,8 +212,7 @@ export class SkillLibrary {
     return this.read(context, spaceId, id)
   }
 
-  async install(context: string, spaceId: string, reference: string | MarketPackage, addedById?: string, authorize?: () => void): Promise<SpaceSkillDetail> {
-    const { id, input, sourceVersion } = marketPackage(reference)
+  async install(context: string, spaceId: string, { id, input, sourceVersion }: MarketPackage, addedById?: string, authorize?: () => void): Promise<SpaceSkillDetail> {
     const key = JSON.stringify([context, spaceId, id])
     const previousLock = this.marketLocks.get(key) ?? Promise.resolve()
     let release!: () => void

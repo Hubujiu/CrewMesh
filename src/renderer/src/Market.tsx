@@ -9,8 +9,6 @@ import { SkillAddMenu, SkillUrlImportDialog } from './SkillAdd'
 import { SharedSkillEditor } from './SharedSpaceSkills'
 import type { SharedSpaceSkillDetail } from '../../shared/space-skills'
 import { SkillHubMarket } from './SkillHubMarket'
-import { sortMarketEntries } from './market-browse'
-import type { MarketSort } from './market-browse'
 import './market-browse.css'
 import './market-skill-detail.css'
 import { Select } from './ui-kit/Select'
@@ -22,11 +20,11 @@ import { Input } from './ui-kit/Input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui-kit/DropdownMenu'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { ArrowUpRight, BookOpen, Bot, Box, ChevronDown, Download, Globe2, Laptop, Link2, Plug, Plus, Search, Upload } from './ui-kit/icons'
+import { ArrowUpRight, BookOpen, Bot, ChevronDown, Download, Globe2, Laptop, Link2, Plug, Plus, Search, Upload } from './ui-kit/icons'
 import { maxAgentSkills } from '../../shared/assistant'
 import type { AgentIdentity, SkillSourceRuntime } from '../../shared/assistant'
-import { isSkillHubSourceUrl, maxSkillBytes, parseSkillMarkdown, skillCatalog, skillHubSourceUrl } from '../../shared/ecosystem'
-import type { CatalogSkill, MarketSkillReference, SkillHubEntry, SkillHubPreview, SpaceSkill, SpaceSkillDetail, SpaceSkillInput } from '../../shared/ecosystem'
+import { isSkillHubSourceUrl, maxSkillBytes, parseSkillMarkdown, skillHubSourceUrl } from '../../shared/ecosystem'
+import type { MarketSkillReference, SkillHubEntry, SkillHubPreview, SpaceSkill, SpaceSkillDetail, SpaceSkillInput } from '../../shared/ecosystem'
 import { grokListingSlug } from '../../shared/grok-market'
 import { MarketIdentity } from './MarketIdentity'
 import { AgentIcon } from './AgentIdentity'
@@ -47,10 +45,10 @@ function SkillBody({ body, files }: { body: string; files?: readonly SkillPrevie
 type SkillDialogActions = { close: () => void; installed: (message: string) => void; openSkillLibrary?: (spaceId: string, libraryId: string) => void; openAgent?: (spaceId: string, agentId: string) => void }
 const formatNumber = new Intl.NumberFormat('zh-CN')
 
-function InstallSkillDialog({ api, snapshot, spaceId, skill, remote, categoryLabel, close, installed, openSkillLibrary, openAgent }: EcosystemProps & SkillDialogActions & {
-  skill: Pick<CatalogSkill, 'id' | 'name' | 'description' | 'body' | 'supportFiles'>; remote?: SkillHubEntry; categoryLabel?: string
+function InstallSkillDialog({ api, snapshot, spaceId, previewId, skill, remote, categoryLabel, close, installed, openSkillLibrary, openAgent }: EcosystemProps & SkillDialogActions & {
+  previewId: string; skill: SpaceSkillInput; remote: SkillHubEntry; categoryLabel?: string
 }) {
-  const reference = useMemo<MarketSkillReference>(() => remote ? { provider: 'skillhub', previewId: skill.id } : skill.id, [remote, skill.id])
+  const reference = useMemo<MarketSkillReference>(() => ({ provider: 'skillhub', previewId }), [previewId])
   const spaces = spacesForInstall(snapshot)
   const agents = snapshot.agents.filter(agent => agent.authorization.permission === 'manage' && !agent.authorization.archived &&
     (agent.skillInheritance !== 'parent' && agent.skillInheritance !== 'unavailable') && spaces.some(space => space.id === agent.authorization.spaceId))
@@ -63,7 +61,7 @@ function InstallSkillDialog({ api, snapshot, spaceId, skill, remote, categoryLab
   const selectedSpace = spaces.find(item => `space:${item.id}` === target)
   const selectedAgent = agents.find(item => `agent:${item.id}` === target)
   const targetSpaceId = selectedSpace?.id ?? selectedAgent?.authorization.spaceId
-  const stateKey = JSON.stringify([snapshot.account.current?.id, snapshot.workspace.organizationId, targetSpaceId, skill.id, refresh])
+  const stateKey = JSON.stringify([snapshot.account.current?.id, snapshot.workspace.organizationId, targetSpaceId, previewId, refresh])
   useEffect(() => {
     let active = true
     void api.getMarketSkillState(targetSpaceId ?? null, reference).then(value => { if (active) setSkillState({key:stateKey,value}) }, reason => { if (active) setSkillState({key:stateKey,error:formatError(reason)}) })
@@ -93,24 +91,24 @@ function InstallSkillDialog({ api, snapshot, spaceId, skill, remote, categoryLab
     }
   }
 
-  return <Modal title={skill.name} onClose={() => { if (!pending) close() }} className="ecosystem-dialog skill-url-dialog market-skill-dialog" sharedId={`market-skill:${skill.id}`}>
+  return <Modal title={skill.name} onClose={() => { if (!pending) close() }} className="ecosystem-dialog skill-url-dialog market-skill-dialog" sharedId={`market-skill:${previewId}`}>
     <form onSubmit={install} className="ecosystem-form skill-url-form"><div className="agent-fields skill-url-body">
-      {remote && <div className="market-skill-source"><span className="ecosystem-tag">SkillHub</span>{categoryLabel && <span className="ecosystem-tag">{categoryLabel}</span>}
+      <div className="market-skill-source"><span className="ecosystem-tag">SkillHub</span>{categoryLabel && <span className="ecosystem-tag">{categoryLabel}</span>}
         <Button type="button" variant="ghost" size="sm" onClick={() => { void api.openLink(skillHubSourceUrl(remote.slug)).catch(reason => setError(formatError(reason))) }}>查看来源<ArrowUpRight size={14} /></Button>
         {(remote.stars !== undefined || remote.installs !== undefined) && <div className="market-skill-source-stats ecosystem-note" aria-label="SkillHub 统计">
           {remote.stars !== undefined && <span>收藏 {formatNumber.format(remote.stars)}</span>}{remote.installs !== undefined && <span>安装 {formatNumber.format(remote.installs)}</span>}
         </div>}
-      </div>}
+      </div>
       <div className="market-skill-description">
-        <p data-clamped={remote && skill.description.length > 160 && !expandedDescription ? 'true' : undefined}>{skill.description}</p>
-        {remote && skill.description.length > 160 && <Button type="button" variant="ghost" size="sm" aria-expanded={expandedDescription}
+        <p data-clamped={skill.description.length > 160 && !expandedDescription ? 'true' : undefined}>{skill.description}</p>
+        {skill.description.length > 160 && <Button type="button" variant="ghost" size="sm" aria-expanded={expandedDescription}
           onClick={() => setExpandedDescription(value => !value)}>{expandedDescription ? '收起简介' : '展开简介'}</Button>}
       </div>
-      <div className="market-skill-facts" data-remote={remote ? 'true' : undefined} aria-label="技能详情">
-        <div><strong>{remote ? remote.publisher ?? '—' : 'CrewMesh'}</strong><small>发布者</small></div>
-        {remote && <div><strong>{remote.downloads === undefined ? '—' : formatNumber.format(remote.downloads)}</strong><small>SkillHub 下载量</small></div>}
-        <div><strong>{(skill.supportFiles?.length ?? 0) + 1}</strong><small>{remote ? '预览文件数' : '内置文件数'}</small></div>
-        <div><strong>{remote?.version ?? current?.value?.catalog.revision.slice(0, 12) ?? '—'}</strong><small>{remote ? '发行版本' : '内置版本'}</small></div>
+      <div className="market-skill-facts" aria-label="技能详情">
+        <div><strong>{remote.publisher ?? '—'}</strong><small>发布者</small></div>
+        <div><strong>{remote.downloads === undefined ? '—' : formatNumber.format(remote.downloads)}</strong><small>SkillHub 下载量</small></div>
+        <div><strong>{(skill.supportFiles?.length ?? 0) + 1}</strong><small>预览文件数</small></div>
+        <div><strong>{remote.version}</strong><small>发行版本</small></div>
       </div>
       <SkillBody body={skill.body} files={skill.supportFiles} />
       </div><div className="market-skill-target">
@@ -126,7 +124,7 @@ function InstallSkillDialog({ api, snapshot, spaceId, skill, remote, categoryLab
           {current?.error ? <span className="team-error">无法读取安装状态。{current.error}</span>
             : !current ? <LoadingSkeleton label="正在读取技能信息…" />
             : targetSpaceId && current.value ? <>
-              {installedSkill ? <><strong>已安装到空间技能库</strong><span>{installedSkill.fileCount} 个文件 · 版本 {installedSkill.sourceVersion ?? installedSkill.revision.slice(0, 12)}</span>{(installedSkill.revision !== current.value.catalog.revision || (remote && installedSkill.sourceVersion !== remote.version)) && <span>已安装内容与预览不同，本地内容会保留。</span>}{selectedAgent && <span>{bound ? '此 Agent 已绑定' : '此 Agent 尚未绑定'}</span>}</> : <strong>目标空间尚未安装</strong>}
+              {installedSkill ? <><strong>已安装到空间技能库</strong><span>{installedSkill.fileCount} 个文件 · 版本 {installedSkill.sourceVersion ?? installedSkill.revision.slice(0, 12)}</span>{(installedSkill.revision !== current.value.catalog.revision || installedSkill.sourceVersion !== remote.version) && <span>已安装内容与预览不同，本地内容会保留。</span>}{selectedAgent && <span>{bound ? '此 Agent 已绑定' : '此 Agent 尚未绑定'}</span>}</> : <strong>目标空间尚未安装</strong>}
               {atQuota && <span>此 Agent 已达到技能数量上限。</span>}
             </> : <span>没有可选的安装目标。</span>}
         </div>
@@ -166,7 +164,8 @@ function SkillHubDetail({ api, entry, categoryLabel, refreshDirectory, ...props 
   const current = state?.attempt === retry ? state : undefined
   if (current?.preview) {
     const { entry: remote, input, previewId } = current.preview
-    return <InstallSkillDialog {...props} api={api} remote={{ ...remote, publisher: entry.publisher ?? remote.publisher }} categoryLabel={categoryLabel} skill={{ ...input, id: previewId, name: remote.name, description: remote.description || input.description }} />
+    return <InstallSkillDialog {...props} api={api} previewId={previewId} remote={{ ...remote, publisher: entry.publisher ?? remote.publisher }} categoryLabel={categoryLabel}
+      skill={{ ...input, name: remote.name, description: remote.description || input.description }} />
   }
   return <Modal title={entry.name} onClose={props.close} className="ecosystem-dialog skill-url-dialog market-skill-dialog">
     <div className="skill-url-form">
@@ -189,24 +188,16 @@ function SkillHubDetail({ api, entry, categoryLabel, refreshDirectory, ...props 
 export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary }: EcosystemProps & {
   openAgent?: (spaceId: string, agentId: string) => void; openSkillLibrary?: (spaceId: string, libraryId: string) => void
 }) {
-  const [tab, setTab] = useState<'skills' | 'templates' | 'local'>('skills')
+  const [tab, setTab] = useState<'skills' | 'templates'>('skills')
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
-  const [sort, setSort] = useState<MarketSort>('catalog')
-  const [skill, setSkill] = useState<CatalogSkill>()
   const [remote, setRemote] = useState<{ entry: SkillHubEntry; categoryLabel?: string }>()
   const [directoryRevision, setDirectoryRevision] = useState(0)
   const [message, setMessage] = useState('')
-  const categories = [...new Set(skillCatalog.map(item => item.category))]
-  const query = search.trim().toLocaleLowerCase()
-  const visible = sortMarketEntries(skillCatalog.filter(item => (!category || item.category === category) && [item.name, item.description, item.id, item.category].some(text => text.toLocaleLowerCase().includes(query))), sort)
 
   function changeTab(value: typeof tab) {
     setTab(value)
     setMessage('')
-    setCategory('')
     setSearch('')
-    setSort('catalog')
   }
 
   return <section className="ecosystem-page market-page" aria-label="市场">
@@ -216,48 +207,15 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
         options={[
           { value: 'skills', label: 'SkillHub 技能', icon: <Globe2 size={15} /> },
           { value: 'templates', label: 'Grok Bot 模板', icon: <Bot size={15} /> },
-          { value: 'local', label: '内置技能', icon: <Box size={15} /> },
         ]}
       />
     </header>
-    {tab !== 'skills' && <label className="ecosystem-search market-directory-search"><Search size={15} aria-hidden="true" /><Input type="search"
-        aria-label={tab === 'local' ? '搜索市场技能' : '搜索 Grok Bot 模板'} placeholder={tab === 'local' ? '搜索内置技能' : '搜索 Grok Bot 模板'}
+    {tab === 'templates' && <label className="ecosystem-search market-directory-search"><Search size={15} aria-hidden="true" /><Input type="search"
+        aria-label="搜索 Grok Bot 模板" placeholder="搜索 Grok Bot 模板"
         value={search} onChange={event => setSearch(event.target.value)} /></label>}
     {message && <p className="ecosystem-success" role="status">{message}</p>}
     {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} search={search} openAgent={openAgent} />
-      : tab === 'skills' ? <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} />
-      : <>
-    <div className="market-filter-row">
-      <SegmentedToggle
-        size="sm"
-        className="ecosystem-tags"
-        ariaLabel="按类别筛选"
-        value={category}
-        onValueChange={setCategory}
-        options={[
-          { value: '', label: '全部' },
-          ...categories.map(item => ({ value: item, label: item })),
-        ]}
-      />
-      <label className="market-sort">排序<Select aria-label="市场排序" value={sort} onChange={event => setSort(event.target.value as MarketSort)}>
-        <option value="catalog">目录顺序</option><option value="name-asc">名称升序</option><option value="name-desc">名称降序</option><option value="category">类别</option>
-      </Select></label>
-    </div>
-    <p className="market-result-count" role="status">{query || category ? '符合条件的' : '目录中'}技能：{visible.length} 项</p>
-    <div className="ecosystem-grid" data-catalog={tab}>
-      {visible.map(item => <Button key={item.id} type="button" className="ecosystem-card" data-shared-source={`market-skill:${item.id}`} onClick={() => {
-        setMessage('')
-        setSkill(item)
-      }}>
-        <MarketIdentity category={item.category} />
-        <strong>{item.name}</strong><span className="ecosystem-tag">{item.category}</span>
-        <p>{item.description}</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
-      </Button>)}
-    </div>
-    {!visible.length && <p className="ecosystem-empty">没有找到匹配的技能。</p>}
-    </>}
-    {skill && <InstallSkillDialog key={skill.id} api={api} snapshot={snapshot} spaceId={spaceId} skill={skill} close={() => setSkill(undefined)}
-      installed={setMessage} openSkillLibrary={openSkillLibrary} openAgent={openAgent} />}
+      : <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} />}
     {remote && <SkillHubDetail key={JSON.stringify([remote.entry.slug, remote.entry.version, remote.entry.publisherHandle])} {...remote} api={api} snapshot={snapshot} spaceId={spaceId}
       refreshDirectory={() => { setRemote(undefined); setDirectoryRevision(value => value + 1) }}
       close={() => setRemote(undefined)} installed={setMessage} openSkillLibrary={openSkillLibrary} openAgent={openAgent} />}
@@ -606,7 +564,7 @@ function SkillLibraryPage({ api, snapshot, spaceId, canEdit, openMarket, openInt
         {!canEdit && openMarket && <Button type="button" className="secondary-button" onClick={openMarket}>浏览市场</Button>}
         {canEdit && <SkillAddMenu options={[
           ...(canEditShared ? [{ id: 'shared', label: '创建空间共享技能', description: '为此空间编写共享 SKILL.md', icon: <Plus size={17} />, action: createShared, transfersFocus: true }] : []),
-          ...(openMarket ? [{ id: 'market', label: '从技能市场添加', description: '浏览内置技能与 Agent 模板', icon: <BookOpen size={17} />, action: openMarket }] : []),
+          ...(openMarket ? [{ id: 'market', label: '从技能市场添加', description: '浏览 SkillHub 技能与 Grok Bot 模板', icon: <BookOpen size={17} />, action: openMarket }] : []),
           { id: 'manual', label: snapshot.workspace.supportsSharedSpaceSkills ? '创建本机技能' : '手动创建', description: '编写并保存到此电脑的 SKILL.md', icon: <Plus size={17} />, action: () => { setInitialFile(false); setOpened(undefined); setEditor(true) }, transfersFocus: true },
           { id: 'file', label: '上传技能文件', description: api.saveSpaceSkillBatchItem ? '从文件或技能文件夹预览并批量上传' : '从本地 SKILL.md 或 ZIP 读取', icon: <Upload size={17} />, action: () => { if (api.saveSpaceSkillBatchItem) setBatchImport(true); else { setInitialFile(true); setOpened(undefined); setEditor(true) } }, transfersFocus: true },
           { id: 'url', label: '通过 URL 导入', description: '预览 Skills.sh 技能后保存', icon: <Link2 size={17} />, action: () => setUrlImport(true), transfersFocus: true },
