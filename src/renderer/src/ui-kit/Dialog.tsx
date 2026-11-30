@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
-import { animateDialogExit, animateDialogOpen, animateDialogResize } from '../popup-motion'
+import { animateDialogExit, animateDialogOpen, animateDialogResize, observeDialogContentSize } from '../popup-motion'
 
 // Adapted from ReUI Dialog's Radix Root / Portal / Content / Title / Close composition:
 // https://reui.io/components/dialog
@@ -12,6 +12,7 @@ export function Dialog({ title, onClose, children, className, sharedId }: {
   title: string; onClose: () => void; children: ReactNode; className: string; sharedId?: string
 }) {
   const previous = useRef<HTMLDialogElement | null>(null)
+  const stopObservingSize = useRef<() => void>(undefined)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
   const sharedIdRef = useRef(sharedId)
@@ -40,11 +41,15 @@ export function Dialog({ title, onClose, children, className, sharedId }: {
         animateDialogExit(closing)
         closing.close()
       }
+      stopObservingSize.current?.()
+      stopObservingSize.current = undefined
     }
     previous.current = node
     if (node && !node.open) {
       closeDialog.set(node, () => onCloseRef.current())
       node.showModal()
+      const content = node.querySelector<HTMLElement>(':scope > [data-dialog-size-content]')
+      if (content) stopObservingSize.current = observeDialogContentSize(node, content)
       animateDialogOpen(node, sharedIdRef.current)
       node.querySelector<HTMLElement>('[data-initial-focus]')?.focus()
     }

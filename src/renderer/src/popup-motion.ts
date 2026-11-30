@@ -630,6 +630,48 @@ export function animateDialogResize(dialog: HTMLDialogElement, previousRect: DOM
   anim.addEventListener('cancel', restore, { once: true })
 }
 
+export function observeDialogContentSize(dialog: HTMLDialogElement, content: HTMLElement) {
+  const borderWidth = dialog.offsetWidth - dialog.clientWidth
+  const borderHeight = dialog.offsetHeight - dialog.clientHeight
+  const measure = () => ({ width: content.offsetWidth + borderWidth, height: content.offsetHeight + borderHeight })
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const previousWidth = dialog.style.width
+  const previousHeight = dialog.style.height
+  let target = measure()
+  let animation: Animation | undefined
+  const cancelAnimation = () => { animation?.cancel(); animation = undefined }
+  const dimensions = ({ width, height }: typeof target) => ({ width: `${width}px`, height: `${height}px` })
+  const setTargetSize = () => Object.assign(dialog.style, dimensions(target))
+
+  // Keep the previous size in place until the observer has measured the next layout.
+  setTargetSize()
+  const observer = new ResizeObserver(() => {
+    const next = measure()
+    if (next.width === target.width && next.height === target.height) return
+
+    // The content is laid out at its destination size. Follow it without measuring our own tween.
+    const from = { width: dialog.offsetWidth, height: dialog.offsetHeight }
+    target = next
+    cancelAnimation()
+    setTargetSize()
+    if (reducedMotion.matches || (from.width === next.width && from.height === next.height)) return
+    animation = dialog.animate(
+      [dimensions(from), dimensions(next)],
+      { duration: SHARED_MORPH_DURATION, easing: SHARED_MORPH_EASING },
+    )
+  })
+
+  observer.observe(content, { box: 'border-box' })
+  reducedMotion.addEventListener('change', cancelAnimation)
+  return () => {
+    observer.disconnect()
+    reducedMotion.removeEventListener('change', cancelAnimation)
+    cancelAnimation()
+    dialog.style.width = previousWidth
+    dialog.style.height = previousHeight
+  }
+}
+
 export function animateSharedContainerResize(container: HTMLElement, previousRect: { width: number; height: number }) {
   if (prefersReducedMotion() || typeof container.animate !== 'function') return
   const nextRect = container.getBoundingClientRect()

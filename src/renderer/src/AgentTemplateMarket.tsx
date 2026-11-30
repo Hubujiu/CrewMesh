@@ -92,8 +92,6 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
   const [preview, setPreview] = useState<GrokTemplatePreview>()
   const [loadError, setLoadError] = useState('')
   const [attempt, setAttempt] = useState(0)
-  const [creating, setCreating] = useState(false)
-  const canCreate = snapshot.workspace.spaces.some(space => space.role && space.role !== 'guest' && !space.archived)
 
   useEffect(() => {
     let active = true
@@ -104,16 +102,6 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
   if (!preview) return <AgentTemplateDialog title="Grok Bot 模板" onClose={close}>
     {loadError ? <><p className="team-error" role="alert">{loadError}</p><Button type="button" onClick={() => { setLoadError(''); setAttempt(value => value + 1) }}>重试</Button></> : <LoadingSkeleton label="正在读取模板…" />}
   </AgentTemplateDialog>
-  if (creating) return <CreateAgentDialog api={api} snapshot={snapshot} grok={preview} selectedSpace={spaceId ?? null}
-    close={() => setCreating(false)} created={(agent, createdSpaceId) => completed(agent.name, createdSpaceId, agent.id)} />
-
-  return <AgentTemplateDialog title={preview.listing.name} preview={preview} onClose={close}
-    footer={<Button type="button" variant="mono" disabled={!canCreate} onClick={() => setCreating(true)}>使用该模板创建 Agent</Button>}>
-    <section>
-      <h3>Agent 指令</h3>
-      <p className="agent-template-instructions">{preview.template.instructions || '该模板未附带人设指令。'}</p>
-    </section>
-    {!!preview.omittedSkills.length && <p className="ecosystem-note">以下技能无法导入：{preview.omittedSkills.join('、')}</p>}
-    {!canCreate && <p className="team-muted">当前组织没有你可创建 Agent 的空间。</p>}
-  </AgentTemplateDialog>
+  return <CreateAgentDialog api={api} snapshot={snapshot} grok={preview} selectedSpace={spaceId ?? null}
+    close={close} created={(agent, createdSpaceId) => completed(agent.name, createdSpaceId, agent.id)} />
 }
