@@ -13,39 +13,39 @@
   position: absolute;
   inset: 0;
   background: rgba(15, 23, 42, 0.14);
-  backdrop-filter: blur(1.5px);
-  animation: assistant-scrim-enter 220ms ease-out;
+  animation: assistant-scrim-enter 180ms ease-out;
 }
 .assistant-drawer-layer[data-closing='true'] .assistant-drawer-scrim {
-  animation: assistant-scrim-exit 220ms ease-in forwards;
+  animation: assistant-scrim-exit 150ms ease-in forwards;
 }
 
 .assistant-drawer-layer > .assistant-profile-panel {
-  --drawer-overshoot-buffer: 24px;
   position: absolute;
-  inset: 0 calc(-1 * var(--drawer-overshoot-buffer)) 0 auto;
+  inset: 0 0 0 auto;
   display: flex;
   flex-direction: column;
-  width: min(calc(560px + var(--drawer-overshoot-buffer)), calc(100% + var(--drawer-overshoot-buffer)));
-  padding: 16px calc(16px + var(--drawer-overshoot-buffer)) 16px 16px;
+  width: min(560px, 100%);
+  padding: 16px;
   overflow: hidden;
   background: var(--surface);
   border: 0;
   border-inline-start: 1px solid var(--line);
   border-radius: var(--radius-card) 0 0 var(--radius-card);
   box-shadow: -16px 0 42px -8px rgba(15, 23, 42, 0.14), -2px 0 8px rgba(15, 23, 42, 0.05);
-  transition: width var(--spring-duration, 480ms) var(--spring-easing);
-  animation: assistant-drawer-enter var(--spring-duration, 480ms) var(--spring-easing);
-  will-change: transform, width;
+  transition: width 200ms cubic-bezier(.2,.8,.2,1);
+  animation: assistant-drawer-enter 215ms cubic-bezier(.2,.8,.2,1);
+}
+.assistant-drawer-layer > .assistant-profile-panel:focus {
+  outline: none;
 }
 
 .assistant-drawer-layer > .assistant-profile-panel.machine-drawer-panel {
-  width: min(calc(660px + var(--drawer-overshoot-buffer)), calc(100% + var(--drawer-overshoot-buffer)));
+  width: min(660px, 100%);
 }
 
 .assistant-drawer-layer > .assistant-profile-expanded,
 .assistant-drawer-layer > .assistant-profile-panel.machine-drawer-panel.assistant-profile-expanded {
-  width: calc(100% + var(--drawer-overshoot-buffer));
+  width: 100%;
   border-inline-start: 0;
   border-radius: 0;
   box-shadow: none;
@@ -55,11 +55,11 @@
   margin-inline: auto;
 }
 .assistant-drawer-layer > .assistant-profile-panel[data-frameless='true'] {
-  padding: 0 var(--drawer-overshoot-buffer) 0 0;
+  padding: 0;
 }
 .assistant-drawer-layer > .assistant-profile-panel[data-frameless='true'] > .agent-editor { flex: 1; border-inline-start: 0; }
 .assistant-drawer-layer > .assistant-profile-panel[data-closing='true'] {
-  animation: assistant-drawer-exit var(--spring-duration, 480ms) var(--spring-easing) forwards;
+  animation: assistant-drawer-exit 150ms ease-in forwards;
 }
 
 @keyframes assistant-drawer-enter {

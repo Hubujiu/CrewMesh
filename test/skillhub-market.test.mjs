@@ -21,9 +21,10 @@ function zip(entries) {
 
 test('search and categories use documented public endpoints and preserve real metrics', async () => {
   const calls = []
-  const request = async (url, options) => { calls.push([url, options]); return url.endsWith('/categories') ? reply({items:[{key:'ai-agent',name:'AI Agent'}]}) : reply({code:0,data:{total:1,skills:[{slug:'sample',name:'Sample',description_zh:'第一行\n第二行',category:'ai-agent',version:'1.0.2',ownerName:'Publisher',downloads:9,stars:2,installs:1}]}}) }
+  const request = async (url, options) => { calls.push([url, options]); return url.endsWith('/categories') ? reply({items:[{key:'ai-agent',name:'AI Agent'}]}) : reply({code:0,data:{total:1,skills:[{slug:'sample',name:'Sample',publisher:{name:'Publisher Studio'},description_zh:'第一行\n第二行',category:'ai-agent',version:'1.0.2',ownerName:'Publisher',downloads:9,stars:2,installs:1}]}}) }
   const page = await listSkillHub({search:'find skill',category:'ai-agent',sort:'downloads',page:2}, request)
   assert.equal(page.entries[0].downloads, 9); assert.equal(page.page, 2); assert.equal(page.pageSize, 20)
+  assert.equal(page.entries[0].publisher, 'Publisher Studio')
   assert.equal(page.entries[0].publisherHandle, 'Publisher')
   assert.equal(calls[0][1].credentials, 'omit')
   assert.match(calls[0][0], /keyword=find\+skill/); assert.match(calls[0][0], /sortBy=downloads/); assert.equal(calls[0][1].redirect, 'error')
@@ -37,6 +38,21 @@ test('search and categories use documented public endpoints and preserve real me
   const unusual = await listSkillHub({search:'',category:'',sort:'score',page:1}, async()=>reply({code:0,data:{total:2,skills:[{slug:'sample',name:'A\nB',version:'v1',category:'ai-agent'}, {slug:'valid',name:'Good',version:'1.0.2',category:'ai-agent'}]}}))
   assert.equal(unusual.entries.length, 2); assert.equal(unusual.entries[0].name, 'A B'); assert.equal(unusual.entries[0].version, 'v1')
   await assert.rejects(previewSkillHub('sample','v1', request), /版本无效/)
+})
+
+test('listing keeps skills with unsupported icons and accepts the two publisher image directories', async () => {
+  const cloud = 'https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/'
+  const storage = 'https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/'
+  const urls = [
+    cloud + 'logo.png', storage + 'logo.webp', 'https://example.org/logo.png',
+    'https://cloudcache.tencent-cloud.com/private/logo.jpg', storage + 'logo.png?key=token',
+    'https://someone@cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/logo.png',
+    storage + 'logo.svg',
+  ]
+  const skills = urls.map((iconUrl, i) => ({ slug: 'skill-' + i, version: '1.0.0', iconUrl }))
+  const page = await listSkillHub({ search: '', category: '', sort: 'score', page: 1 },
+    async () => reply({ code: 0, data: { total: skills.length, skills } }))
+  assert.deepEqual(page.entries.map(item => item.iconUrl), [urls[0], urls[1], ...Array(5).fill(undefined)])
 })
 
 test('preview pins the selected version and accepts only its trusted archive redirect', async () => {

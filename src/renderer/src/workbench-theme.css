@@ -2,7 +2,7 @@
 
 @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
   :root[data-window-backdrop='acrylic'] { background: transparent; }
-  :root[data-window-backdrop='acrylic'] .app { background: color-mix(in srgb, var(--chrome) 34%, transparent); }
+  :root[data-window-backdrop='acrylic'] .app { background: color-mix(in srgb, var(--chrome) 88%, transparent); }
   :root[data-window-backdrop='acrylic'][data-theme]:not([data-theme='light']) .app {
     background: color-mix(in srgb, var(--chrome) 70%, transparent);
   }
@@ -46,7 +46,7 @@
   background: rgba(4, 7, 15, 0.62);
   backdrop-filter: blur(8px);
 }
-:root[data-theme]:not([data-theme='light']) .agent-icon { --avatar-background: rgba(96, 165, 250, 0.16); --avatar-ink: #93c5fd; }
+:root[data-theme]:not([data-theme='light']) .agent-icon:not([data-tinted]) { --avatar-background: rgba(96, 165, 250, 0.16); --avatar-ink: #93c5fd; }
 :root[data-theme]:not([data-theme='light']) .agent-icon[data-avatar='code'] { --avatar-background: rgba(52, 211, 153, 0.16); --avatar-ink: #6ee7b7; }
 :root[data-theme]:not([data-theme='light']) .agent-icon[data-avatar='compass'] { --avatar-background: rgba(251, 191, 36, 0.16); --avatar-ink: #fcd34d; }
 :root[data-theme]:not([data-theme='light']) .agent-icon[data-avatar='sparkles'] { --avatar-background: rgba(167, 139, 250, 0.18); --avatar-ink: #c4b5fd; }

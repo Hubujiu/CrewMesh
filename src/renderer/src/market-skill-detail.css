@@ -24,3 +24,8 @@
 @media (max-height: 700px) { .modal.market-skill-dialog[open] { max-height: calc(100dvh - 28px); } }
 .market-skill-install-feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px; }
 .market-skill-install-button.reui-button { min-inline-size: 104px; }
+
+.market-skill-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.market-skill-identity > div { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.market-skill-identity small, .market-preview-summary { color: var(--muted); }
+.market-preview-summary { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }

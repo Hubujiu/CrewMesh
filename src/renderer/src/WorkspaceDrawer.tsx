@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Maximize2, Minimize2, X } from './ui-kit/icons'
 import { Button } from './ui-kit/Button'
@@ -31,6 +31,7 @@ export function WorkspaceDrawer({
   const { t } = useUiLanguage()
   const [expanded, setExpanded] = useState(false)
   const [closing, setClosing] = useState(false)
+  const panelRef = useRef<HTMLElement>(null)
   const closeTimerRef = useRef<number | null>(null)
   const expandLabel = expanded ? t('恢复默认宽度', 'Restore default width') : t('扩大面板', 'Expand panel')
 
@@ -41,10 +42,22 @@ export function WorkspaceDrawer({
       return
     }
     setClosing(true)
-    closeTimerRef.current = window.setTimeout(() => onClose(), 560)
+    closeTimerRef.current = window.setTimeout(() => onClose(), 230)
   }, [disabled, closing, onClose])
 
   const toggleExpanded = useCallback(() => setExpanded(value => !value), [])
+
+  useLayoutEffect(() => {
+    const launcher = document.activeElement
+    const panel = panelRef.current
+    panel?.focus({ preventScroll: true })
+    return () => {
+      if (launcher instanceof HTMLElement && launcher.isConnected &&
+          (panel?.contains(document.activeElement) || document.activeElement === document.body)) {
+        launcher.focus({ preventScroll: true })
+      }
+    }
+  }, [])
 
   useEffect(() => () => {
     if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current)
@@ -70,6 +83,8 @@ export function WorkspaceDrawer({
     <div className="assistant-drawer-layer" data-closing={closing ? 'true' : undefined}>
       <div className="assistant-drawer-scrim" aria-hidden="true" onClick={requestClose} />
       <aside
+        ref={panelRef}
+        tabIndex={-1}
         aria-label={title}
         className={`assistant-profile-panel${panelClassName ? ` ${panelClassName}` : ''}${expanded ? ' assistant-profile-expanded' : ''}`}
         data-frameless={frameless ? 'true' : undefined}

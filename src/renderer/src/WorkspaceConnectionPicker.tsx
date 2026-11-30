@@ -126,7 +126,6 @@ export function WorkspaceConnectionPicker({ api, children, close, invitation, do
       <header className="auth-titlebar">
         <CrewMeshLogo size={24} />
         <span className="auth-brand-name">CrewMesh</span>
-        <span className="auth-brand-badge">Desktop</span>
       </header>
       <section className="auth-card" aria-labelledby="workspace-connection-heading">
         <div className="auth-hero">

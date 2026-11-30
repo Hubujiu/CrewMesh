@@ -70,6 +70,11 @@ export function GlobalSearchDialog({ entries, spaces, space, kind, query, onSpac
     </CommandList>
     {!groups.length && <div className="global-search-empty"><p role="status">{t('没有找到匹配的结果。', 'No matching results.')}</p>
       {query.trim() && onDocumentSearch && <Button type="button" variant="outline" onClick={() => onDocumentSearch(validSpace || undefined)}>{t('在文档中搜索', 'Search documents')}</Button>}</div>}
+    <footer className="global-search-shortcuts" aria-label={t('键盘快捷键', 'Keyboard shortcuts')}>
+      <span><kbd>↑</kbd><kbd>↓</kbd>{t('选择结果', 'Select result')}</span>
+      <span><kbd>Enter</kbd>{t('打开', 'Open')}</span>
+      <span><kbd>Esc</kbd>{t('关闭', 'Close')}</span>
+    </footer>
     </SearchCommand>
   </Modal>
 }

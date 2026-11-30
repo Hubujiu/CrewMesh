@@ -39,15 +39,20 @@
 .machine-daemon-card small { display: block; color: var(--muted); margin-top: 3px; }
 .machine-daemon-card [data-slot="select-trigger"] { min-width: 180px; }
 .machine-daemon-log { max-height: 50vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--inset); border-radius: 6px; font-size: 12px; }
-.machine-local-row { display: flex; align-items: center; }
-.machine-local-row > .team-row { flex: 1; min-width: 0; }
-.machine-local-row > .machine-daemon-actions { padding: 8px 12px; }
+.machine-local-row { display: flex; flex-wrap: wrap; align-items: center; container: machine-row / inline-size; }
+.machine-local-row > .team-row { flex: 1 1 205px; min-width: 0; }
+.machine-local-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; padding: 8px 12px; }
+.machine-local-actions .machine-daemon-actions { flex-wrap: wrap; }
 .machine-heading > .machine-daemon-actions { flex: 0 0 auto; }
 .machine-daemon-actions > .reui-button { min-inline-size: 106px; }
 .machine-connect-action.reui-button { min-inline-size: 106px; }
 .machine-connect-action[data-unavailable] { visibility: hidden; }
 .machine-daemon-stop.reui-button { color: var(--error); }
-@media (max-width: 600px) { .machine-local-row { flex-wrap: wrap; } .machine-local-row > .team-row { flex-basis: 100%; } }
+@container machine-row (max-width: 580px) {
+  .machine-local-row > .team-row { flex-basis: 100%; }
+  .machine-local-actions { width: 100%; padding-top: 0; }
+  .machine-local-actions .machine-connect-action[data-unavailable] { display: none; }
+}
 .machine-daemon-log-action { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: 12px; }
 @media (max-width: 760px) {
   .machine-heading { flex-wrap: wrap; }

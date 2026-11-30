@@ -1,21 +1,11 @@
-/* Scoped market discovery; contents and counts are derived from the bundled catalog. */
-.market-discovery { margin: 0 0 20px; }
-.market-discovery-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
-.market-discovery-heading h2 { margin: 0; font-size: 14px; }
-.market-discovery-heading p { margin: 0; color: var(--muted); font-size: 12px; }
-.market-discovery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
-.market-discovery-group { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel, 14px); padding: 14px; background: var(--surface); box-shadow: var(--shadow-card); }
-.market-discovery-group-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.market-discovery-group-header h3 { margin: 0; font-size: 13px; }
-.market-discovery-group-header button { color: var(--accent-ink); font-size: 12px; }
-.market-discovery-group > ul { list-style: none; padding: 0; margin: 0; }
-.market-discovery-group > ul > li + li { margin-top: 4px; }
-.market-discovery-group > ul button { display: flex; justify-content: flex-start; width: 100%; min-width: 0; padding: 6px; text-align: start; font-size: 12px; }
-.market-discovery-group > ul button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.market-discovery-group > ul button svg { flex: none; color: var(--accent); }
+.market-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 16px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
+.market-toolbar h1 { margin: 0; font-size: var(--page-title-size); font-weight: 620; letter-spacing: -.025em; }
+.market-toolbar .reui-segmented-toggle { max-width: 100%; --seg-item-height: 29px; }
+.market-directory-search { margin-bottom: 14px; }
+.ecosystem-card > .market-identity { grid-area: 1 / 1 / 3 / 2; }
 .market-filter-row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px; }
 .market-filter-row .ecosystem-tags { flex: 1; min-width: 0; }
 .market-sort { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .market-sort .reui-select-trigger { min-width: 120px; }
 .market-result-count { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
-@media (max-width: 600px) { .market-discovery-heading { display: block; } .market-discovery-heading p { margin-top: 4px; } .market-filter-row { align-items: center; } }
+@media (max-width: 600px) { .market-filter-row { align-items: center; } }

@@ -223,7 +223,7 @@ export function IntegrationsPage({ api, snapshot, spaceId, openSkills, openLinea
   </section>
   if (githubDetails) return <><GitHubTaskSettings key={`${snapshot.account.current?.id}:${snapshot.account.server}:${snapshot.workspace.organizationId}`} api={api} snapshot={snapshot} back={() => setGithubDetails(false)} openConnector={() => setSelected(connectorCatalog.find(item => item.id === 'crewmesh-github'))} />
     {selected && <ConnectorDialog key={selected.id} api={api} snapshot={snapshot} connector={selected} close={() => setSelected(undefined)} />}</>
-  return <section className="ecosystem-page" aria-label={heading}>
+  return <section className="ecosystem-page integration-directory" aria-label={heading}>
     <header className="ecosystem-heading"><h1>{heading}</h1>
       <p>{spaceId ? '为 Agent 添加在本机运行时使用的外部工具。' : '连接外部应用、导入任务或为 Agent 添加工具。'}</p>
     </header>
@@ -271,27 +271,28 @@ export function IntegrationsPage({ api, snapshot, spaceId, openSkills, openLinea
     )}
     {spaceCatalog ? <ConnectorCards items={items} counts={counts} select={setSelected} /> : <div className="integration-category-sections">
       {(showLinear || showJira || showTapd) && <section aria-label="任务导入"><h2>任务导入</h2><ConnectorCards items={[]} counts={counts} select={setSelected}>
-      {showTapd && <Button ref={tapdCard} type="button" className="ecosystem-card" onClick={openTapd} aria-label="TAPD"><span className="ecosystem-icon" aria-hidden="true"><FileText size={22} /></span><strong>TAPD</strong><span className="ecosystem-tag">导入与同步</span><p>绑定 TAPD 实例，导入需求和缺陷并配置同步。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
+      {showTapd && <Button ref={tapdCard} type="button" className="ecosystem-card" onClick={openTapd} aria-label="TAPD"><span className="ecosystem-icon integration-symbol" data-provider="tapd" aria-hidden="true"><FileText size={22} /></span><strong>TAPD</strong><span className="ecosystem-tag">导入与同步</span><p>绑定 TAPD 实例，导入需求和缺陷并配置同步。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
       {showLinear && <Button type="button" className="ecosystem-card" onClick={() => setLinearDetails(true)} aria-label="Linear 一次性导入">
-        <span className="ecosystem-icon" aria-hidden="true"><FileText size={22} /></span><strong>Linear</strong><span className="ecosystem-tag">一次性导入</span>
+        <IntegrationLogo name="linear" /><strong>Linear</strong><span className="ecosystem-tag">一次性导入</span>
         <p>使用本机配置的 Linear API 密钥预览并导入任务。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
       </Button>}
       {showJira && <Button type="button" className="ecosystem-card" onClick={openJira} aria-label="Jira Cloud 一次性导入">
-        <span className="ecosystem-icon" aria-hidden="true"><FileText size={22} /></span><strong>Jira Cloud</strong><span className="ecosystem-tag">一次性导入</span>
+        <IntegrationLogo name="jira" /><strong>Jira Cloud</strong><span className="ecosystem-tag">一次性导入</span>
         <p>使用本机保存的凭据或启动环境配置预览并导入 Jira Cloud 任务。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
       </Button>}
       </ConnectorCards></section>}
       {!!(showAzure || gitLabItems.length || categorizedItems.some(item => item.category === '代码仓库')) && <section aria-label="代码仓库"><h2>代码仓库</h2><ConnectorCards items={categorizedItems.filter(item => item.category === '代码仓库')} organization counts={counts} select={item => { if (!spaceId && item.id === 'crewmesh-github') setGithubDetails(true); else setSelected(item) }}>
-        {showAzure && <Button ref={azureCard} type="button" className="ecosystem-card" aria-label="Azure Repos" onClick={openAzure}><span className="ecosystem-icon" aria-hidden="true"><GitFork size={22} /></span><strong>Azure Repos</strong><span className="ecosystem-tag">代码与任务</span><p>连接 Azure DevOps 代码库并同步 Azure Boards 工作项。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
+        {showAzure && <Button ref={azureCard} type="button" className="ecosystem-card" aria-label="Azure Repos" onClick={openAzure}><IntegrationLogo name="azuredevops" /><strong>Azure Repos</strong><span className="ecosystem-tag">代码与任务</span><p>连接 Azure DevOps 代码库并同步 Azure Boards 工作项。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
         {gitLabItems.map(([kind, name]) => <Button key={kind} ref={element => { gitLabCards.current[kind] = element }} type="button" className="ecosystem-card" aria-label={name} onClick={() => openGitLab?.(kind)}>
-          <span className="ecosystem-icon" aria-hidden="true"><GitFork size={22} /></span><strong>{name}</strong><span className="ecosystem-tag">{snapshot.workspace.gitlab?.[kind]?.connection ? '已绑定' : '代码与任务'}</span>
+          {kind === 'jihu' || kind === 'selfHosted' ? <IntegrationLogo name="gitlab" /> : kind === 'gitee' ? <IntegrationLogo name="gitee" />
+            : <span className="ecosystem-icon integration-symbol" data-provider={kind} aria-hidden="true"><GitFork size={20} /></span>}<strong>{name}</strong><span className="ecosystem-tag">{snapshot.workspace.gitlab?.[kind]?.connection ? '已绑定' : '代码与任务'}</span>
           <p>{kind === 'jihu' ? '同步极狐项目的 Issue，并关联提交和合并请求。' : kind === 'selfHosted' ? '连接自部署 GitLab，双向同步 Issue 并配置回链。' : kind === 'gongfeng' ? '连接腾讯工蜂项目，同步 Issue 并关联合并请求和提交。' : `连接 ${name} 仓库，同步 Issue 并关联 Pull Request 和提交。`}</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
         </Button>)}
       </ConnectorCards></section>}
       {(showSlack || showBugly || categorizedItems.some(item => item.category !== '代码仓库')) && <section aria-label="协作工具"><h2>协作工具</h2><ConnectorCards items={categorizedItems.filter(item => item.category !== '代码仓库')} counts={counts} select={setSelected}>
-      {showSlack && <Button ref={slackCard} type="button" className="ecosystem-card" aria-label="Slack 集成" onClick={openSlack}><span className="ecosystem-icon" aria-hidden="true"><Plug size={22}/></span><strong>Slack</strong><span className="ecosystem-tag">{slackLabel}</span>
+      {showSlack && <Button ref={slackCard} type="button" className="ecosystem-card" aria-label="Slack 集成" onClick={openSlack}><IntegrationLogo name="slack" /><strong>Slack</strong><span className="ecosystem-tag">{slackLabel}</span>
         <p>{openSlackIntake ? '连接 Slack 工作区，配置任务助手及 Agent。' : '在 Slack 频道接收本机通知。'}</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
-      {showBugly && <Button ref={buglyCard} type="button" className="ecosystem-card" aria-label="Bugly 集成" onClick={openBugly}><span className="ecosystem-icon" aria-hidden="true"><Bug size={22} /></span><strong>Bugly</strong><span className="ecosystem-tag">{snapshot.workspace.bugly?.enabled ? '已启用' : '缺陷管理'}</span>
+      {showBugly && <Button ref={buglyCard} type="button" className="ecosystem-card" aria-label="Bugly 集成" onClick={openBugly}><span className="ecosystem-icon integration-symbol" data-provider="bugly" aria-hidden="true"><Bug size={22} /></span><strong>Bugly</strong><span className="ecosystem-tag">{snapshot.workspace.bugly?.enabled ? '已启用' : '缺陷管理'}</span>
         <p>从 Bugly 缺陷提单创建任务，可配置状态回写。</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" /></Button>}
       </ConnectorCards></section>}
     </div>}
@@ -320,10 +321,14 @@ export function IntegrationsPage({ api, snapshot, spaceId, openSkills, openLinea
   </section>
 }
 
+function IntegrationLogo({ name }: { name: 'azuredevops' | 'gitee' | 'github' | 'gitlab' | 'jira' | 'linear' | 'notion' | 'slack' }) {
+  return <span className="ecosystem-icon integration-logo" data-logo={name} aria-hidden="true"><img src={`./integrations/${name}.svg`} alt="" /></span>
+}
+
 function ConnectorCards({ items, counts, select, children, organization = false }: { items: ConnectorDefinition[]; counts: ReadonlyMap<string, number>; select: (connector: ConnectorDefinition) => void; children?: ReactNode; organization?: boolean }) {
   return <div className="ecosystem-grid">
     {items.map(item => <Button key={item.id} type="button" className="ecosystem-card" onClick={() => select(item)}>
-      <span className="ecosystem-icon" aria-hidden="true">{item.id === 'crewmesh-notion' ? <FileText size={22} /> : <GitFork size={22} />}</span>
+      <IntegrationLogo name={item.id === 'crewmesh-notion' ? 'notion' : 'github'} />
       <strong>{item.name}</strong><span className="ecosystem-tag">{organization && item.id === 'crewmesh-github' ? '任务同步 · MCP' : 'MCP · 只读'}</span>
       <p>{organization && item.id === 'crewmesh-github' ? '配置 GitHub 任务同步，或为 Agent 绑定只读仓库工具。' : item.description}</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
       {!!counts.get(item.id) && <small className="ecosystem-note">已绑定 {counts.get(item.id)} 个 Agent</small>}

@@ -121,10 +121,10 @@ export function MachinesPage({ api, snapshot, selected, select, openAgent }: {
             <small>{teamConnection && daemon?.available ? '团队机器连接 · ' + machineDaemonLabels[daemon.status] : snapshot.codex.state === 'ready' ? 'Codex 可用' : '本机设备'}</small></div>
           <ArrowRight size={15} />
         </Button>
-        {teamConnection && <>
+        {teamConnection && <div className="machine-local-actions">
           <ConnectMachineAction model={daemonModel} snapshot={current} registered={!!registered && registered.status !== 'disconnected'} />
           <MachineDaemonActions model={daemonModel} />
-        </>}
+        </div>}
       </div>
       {teamConnection && daemonError && <p className="team-inline-error" role="alert">{daemonError}</p>}
     </section>

@@ -30,7 +30,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import type { FormEvent } from 'react'
 import { version } from '../../../package.json'
 import {
-  ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookOpen, Bot, BotMessageSquare, ChevronDown, Check, CircleAlert, CircleCheck, ClipboardList, Copy,
+  ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookOpen, Bot, Sparkles, ChevronDown, Check, CircleAlert, CircleCheck, ClipboardList, Copy,
   Download, Ellipsis, FilePlus2, FolderInput, Forward, GitFork, Grip, HardDrive, Hash, House, Image, Inbox, KeyRound, Link2, ListTodo, Lock, LogOut, MessageCircle, MessageSquarePlus, MessagesSquare, Monitor,
   Pencil, Plug, Plus, Quote, Search, Settings, Share2, SlidersHorizontal, Square, SquareTerminal, Star, Store, Upload, UserPlus, UserRound, UsersRound, Wrench, X, Zap,
 } from './ui-kit/icons'
@@ -149,8 +149,8 @@ const railAreas = [
   { id: 'members', label: ['成员', 'Members'], icon: UsersRound },
   { id: 'settings', label: ['设置', 'Settings'], icon: Settings },
 ] as const
-const assistantPage = { id: 'assistant', label: ['小助手', 'Assistant'], icon: Bot } as const
-const agentsPage = { id: 'agents', label: ['全部 Agent', 'All agents'], icon: BotMessageSquare } as const
+const assistantPage = { id: 'assistant', label: ['小助手', 'Assistant'], icon: Sparkles } as const
+const agentsPage = { id: 'agents', label: ['全部 Agent', 'All agents'], icon: Bot } as const
 const crewsPage = { id: 'crews', label: ['小队', 'Crews'], icon: UsersRound } as const
 const tasksPage = { id: 'tasks', label: ['我的任务', 'My tasks'], icon: ListTodo } as const
 const marketPage = { id: 'market', label: ['市场', 'Marketplace'], icon: Store } as const
@@ -635,7 +635,6 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
     <header className="auth-titlebar">
       <CrewMeshLogo size={24} />
       <span className="auth-brand-name">CrewMesh</span>
-      <span className="auth-brand-badge">Desktop</span>
     </header>
     <section className="auth-card">
       <Suspense fallback={<LoadingSkeleton variant="editor" />}><AccountForm
@@ -3199,22 +3198,6 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   }}
                 />
               ) : <>
-              {!chat && !readOnly && !taskChatContext && (assistantDraft ? builtInDraftAllowed && <div className="quick-actions" aria-label={t('小助手快捷入口', 'Assistant shortcuts')}>
-                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" disabled={sending} onClick={() => openAgents(builtInSpaceId ?? null)}>
-                  <span className="quick-icon"><Bot size={19} aria-hidden="true" /></span><span><strong>{t('Agent', 'Agents')}</strong><small>{t('查看、创建或调整 Agent', 'View, create, or edit agents')}</small></span>
-                </Button>
-                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" disabled={sending} onClick={() => {
-                    setDraft(value => [value.trimEnd(), t('我是第一次使用 CrewMesh，可以带我了解主要功能和入门步骤吗？', 'I’m new to CrewMesh. Can you walk me through the main features and how to get started?')].filter(Boolean).join('\n\n').slice(0, 32_000))
-                    requestAnimationFrame(() => input.current?.focus())
-                  }}>
-                  <span className="quick-icon"><BookOpen size={19} aria-hidden="true" /></span><span><strong>{t('使用指南', 'Getting started')}</strong><small>{t('了解 CrewMesh 的主要功能', 'Explore the main CrewMesh features')}</small></span>
-                </Button>
-              </div> : <div className="quick-actions" aria-label={t('快捷提示', 'Quick prompts')}>
-                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" onClick={insertTaskPlanningPrompt}>
-                  <span className="quick-icon"><ClipboardList size={19} aria-hidden="true" /></span><span><strong>{t('任务', 'Tasks')}</strong><small>{t('把需求拆成可执行步骤', 'Break a request into actionable steps')}</small></span>
-                </Button>
-              </div>)}
-
               {!readOnly && <ChatQueuedMessages key={chat?.id} messages={queuedFollowUps} cancel={api.cancelLocalRun ? id => action(api.cancelLocalRun!(id)) : undefined} />}
               {failure || snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id]) ? <div className="composer-status error" role="alert"><CircleAlert size={15} />{failure || snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id])}</div> : !readOnly && <div className="composer-status">
                 {taskRemoteTargetChanged ? <><span role="status">请确认本轮执行机器。</span>{splitTask && profile &&
@@ -3413,6 +3396,21 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   {!followUpAction && (runningHere && chat ? <Button type="button" className="send-button" aria-label={stopRunLabel} title={stopRunLabel} disabled={chat.turns.at(-1)?.state === 'stopping'} onClick={() => action(api.stop(chat.id))}><Square size={14} /></Button> : <Button type="submit" className="send-button" aria-label={t('发送消息', 'Send message')} title={t('发送消息', 'Send message')} disabled={!canSend && !activeSlashCommand}><ArrowUp size={19} /></Button>)}
                 </div>
               </form>}
+              {!chat && !readOnly && !taskChatContext && (assistantDraft ? builtInDraftAllowed && <div className="quick-actions" aria-label={t('小助手快捷入口', 'Assistant shortcuts')}>
+                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" disabled={sending} onClick={() => openAgents(builtInSpaceId ?? null)}>
+                  <span className="quick-icon"><Bot size={19} aria-hidden="true" /></span><span><strong>{t('Agent', 'Agents')}</strong><small>{t('查看、创建或调整 Agent', 'View, create, or edit agents')}</small></span>
+                </Button>
+                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" disabled={sending} onClick={() => {
+                    setDraft(value => [value.trimEnd(), t('我是第一次使用 CrewMesh，可以带我了解主要功能和入门步骤吗？', 'I’m new to CrewMesh. Can you walk me through the main features and how to get started?')].filter(Boolean).join('\n\n').slice(0, 32_000))
+                    requestAnimationFrame(() => input.current?.focus())
+                  }}>
+                  <span className="quick-icon"><BookOpen size={19} aria-hidden="true" /></span><span><strong>{t('使用指南', 'Getting started')}</strong><small>{t('了解 CrewMesh 的主要功能', 'Explore the main CrewMesh features')}</small></span>
+                </Button>
+              </div> : <div className="quick-actions" aria-label={t('快捷提示', 'Quick prompts')}>
+                <Button type="button" variant="outline" size="content" autoHeight className="quick-card" onClick={insertTaskPlanningPrompt}>
+                  <span className="quick-icon"><ClipboardList size={19} aria-hidden="true" /></span><span><strong>{t('任务', 'Tasks')}</strong><small>{t('把需求拆成可执行步骤', 'Break a request into actionable steps')}</small></span>
+                </Button>
+              </div>)}
               </>}
             </div>
           </div>})()}

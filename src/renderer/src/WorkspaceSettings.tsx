@@ -73,7 +73,7 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [slackAvailable, setSlackAvailable] = useState(false)
+  const [slackAvailable, setSlackAvailable] = useState<boolean>()
   const [slackPending, setSlackPending] = useState(false)
   const [slackError, setSlackError] = useState('')
   const slackAttempt = useRef(false)
@@ -81,8 +81,11 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
   const formBusy = pending || slackPending
   useEffect(() => {
     let current = true
-    setSlackAvailable(false)
-    if (snapshot.account.server) void api.slackSignInAvailable?.().then(available => { if (current) setSlackAvailable(available) }).catch(() => undefined)
+    setSlackAvailable(undefined)
+    if (snapshot.account.server && api.slackSignInAvailable) {
+      void api.slackSignInAvailable().then(available => { if (current) setSlackAvailable(available) })
+        .catch(() => { if (current) setSlackAvailable(false) })
+    } else setSlackAvailable(false)
     return () => { current = false }
   }, [api, snapshot.account.server])
   useEffect(() => () => {
@@ -124,7 +127,6 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
   const localServer = server ? isLoopbackServer(server) : false
   const serverBadge = server && (
     <div className="auth-server-pill" title={server}>
-      <span className="auth-server-dot" aria-hidden="true" />
       {localServer ? <Monitor size={13} aria-hidden="true" /> : <Globe2 size={13} aria-hidden="true" />}
       <span>{server}</span>
     </div>
@@ -282,21 +284,18 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
 
     {!register && snapshot.account.server && api.startSlackSignIn && (
       <div className="account-slack-signin">
-        <div className="auth-divider" data-layout-hidden={!slackAvailable || undefined}><span>{t('或', 'or')}</span></div>
-        <div className="account-slack-signin-actions">
-          <div className="account-slack-signin-progress" data-layout-hidden={!slackPending || undefined} inert={!slackPending}>
+        {slackPending ? <div className="account-slack-signin-progress">
             <p className="team-muted" role="status">{t('请在此电脑的浏览器完成 Slack 授权。', 'Complete Slack authorization in a browser on this computer.')}</p>
             <Button type="button" size="sm" variant="outline" onClick={() => void api.cancelSlackSignIn?.().catch(reason => setSlackError(formatError(reason)))}>{t('取消登录', 'Cancel sign-in')}</Button>
-          </div>
-          <Button type="button" variant="outline" disabled={pending || !slackAvailable || slackPending}
-            data-layout-hidden={!slackAvailable || slackPending || undefined} onClick={() => void signInWithSlack()}>
-            {t('使用 Slack 登录', 'Sign in with Slack')}
-          </Button>
-        </div>
-        <div className="auth-alert account-slack-signin-error" role="alert" data-layout-hidden={!slackError || undefined}>
-            <CircleAlert size={15} aria-hidden="true" />
-            <span>{slackError}</span>
-        </div>
+          </div> : <Button type="button" variant="outline" className="auth-slack-button" disabled={pending || !slackAvailable}
+            onClick={() => void signInWithSlack()}>
+            <img src="./integrations/slack.svg" width="16" height="16" alt="" />
+            {slackAvailable === false ? t('此工作区未启用 Slack 登录', 'Slack sign-in is disabled for this workspace') : t('使用 Slack 登录', 'Sign in with Slack')}
+          </Button>}
+        {slackError && <div className="auth-alert" role="alert">
+          <CircleAlert size={15} aria-hidden="true" />
+          <span>{slackError}</span>
+        </div>}
       </div>
     )}
   </div>

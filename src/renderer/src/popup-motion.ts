@@ -1,19 +1,19 @@
 // Origin-scaling and shared-element transition engine for dialogs, popovers, and dynamic containers.
 // Shares the same damped harmonic spring language as spring-motion.ts.
 
-export const POPUP_SPRING_DURATION = 340
+export const POPUP_SPRING_DURATION = 190
 export const POPUP_SPRING_EASING =
   'linear(0, 0.035, 0.1194, 0.2313, 0.3546, 0.4778, 0.5929, 0.6956, 0.7833, 0.8556, 0.913, 0.9568, 0.9888, 1.0108, 1.0249, 1.0327, 1.0358, 1.0357, 1.0333, 1.0296, 1.0253, 1.0208, 1.0165, 1.0126, 1.0092, 1.0063, 1.004, 1.0022, 1)'
 
-export const DIALOG_SPRING_DURATION = 380
+export const DIALOG_SPRING_DURATION = 235
 export const DIALOG_SPRING_EASING =
   'linear(0, 0.0321, 0.1097, 0.213, 0.3273, 0.4423, 0.5512, 0.6496, 0.7353, 0.8077, 0.8669, 0.914, 0.9503, 0.9774, 0.9966, 1.0096, 1.0177, 1.022, 1.0236, 1.0233, 1.0218, 1.0195, 1.0168, 1.0141, 1.0114, 1.009, 1.0069, 1.0051, 1.0036, 1.0024, 1)'
 
-export const SHARED_MORPH_DURATION = 400
+export const SHARED_MORPH_DURATION = 260
 export const SHARED_MORPH_EASING =
   'linear(0, 0.0336, 0.1135, 0.2184, 0.3329, 0.4467, 0.5531, 0.6484, 0.7308, 0.8, 0.8564, 0.9013, 0.9361, 0.9623, 0.9814, 0.9947, 1.0036, 1.0091, 1.0121, 1.0133, 1.0132, 1.0124, 1.0111, 1.0096, 1.0081, 1.0066, 1.0053, 1.0041, 1.0031, 1.0022, 1)'
 
-export const DIALOG_EXIT_DURATION = 175
+export const DIALOG_EXIT_DURATION = 140
 export const DIALOG_EXIT_EASING = 'cubic-bezier(0.32, 0, 0.67, 0)'
 
 const ORIGIN_TTL_MS = 850

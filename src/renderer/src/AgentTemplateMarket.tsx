@@ -3,7 +3,8 @@ import type { FormEvent, ReactNode } from 'react'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { grokListingSlug, grokListingUrl } from '../../shared/grok-market'
 import type { GrokCatalog, GrokListing, GrokTemplatePreview, GrokUpdateMode } from '../../shared/grok-market'
-import { AgentIcon } from './AgentIdentity'
+import { MarketIdentity } from './MarketIdentity'
+import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
 import { CreateAgentDialog } from './Agents'
 import { Modal } from './Modal'
 import { Button } from './ui-kit/Button'
@@ -11,7 +12,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './
 import { Input } from './ui-kit/Input'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import { Select } from './ui-kit/Select'
-import { ArrowUpRight } from './ui-kit/icons'
+import { ArrowUpRight, Link2, RefreshCw } from './ui-kit/icons'
 import { formatError } from './workspace-ui'
 import './agent-template-market.css'
 
@@ -32,6 +33,8 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
   const [reload, setReload] = useState(0)
   const [loading, setLoading] = useState(true)
   const [link, setLink] = useState('')
+  const [linkOpen, setLinkOpen] = useState(false)
+  const [linkError, setLinkError] = useState('')
   const [notice, setNotice] = useState('')
   const [slug, setSlug] = useState<string>()
 
@@ -64,7 +67,8 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
   function openLink(event: FormEvent) {
     event.preventDefault()
     const selected = grokListingSlug(link)
-    if (!selected) { setNotice('请粘贴 Grok Bot 官方市场的模板详情链接。'); return }
+    if (!selected) { setLinkError('请粘贴 Grok Bot 官方市场的模板详情链接。'); return }
+    setLinkOpen(false)
     setNotice('')
     setSlug(selected)
   }
@@ -75,12 +79,19 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
 
   return <>
     <div className="grok-market-toolbar">
-      <form className="grok-market-link" onSubmit={openLink}>
-        <Input aria-label="Grok Bot 模板链接" placeholder="粘贴 Grok Bot 模板详情链接" value={link} maxLength={400} onChange={event => setLink(event.target.value)} />
-        <Button type="submit" variant="outline" disabled={!link.trim()}>打开模板</Button>
-      </form>
-      <Button type="button" variant="outline" onClick={() => setReload(value => value + 1)} disabled={loading}>刷新市场</Button>
-      <Button type="button" variant="ghost" onClick={() => openSource(marketUrl)}>官方市场 <ArrowUpRight size={14} /></Button>
+      <Popover open={linkOpen} onOpenChange={value => { setLinkOpen(value); setLinkError('') }}>
+        <PopoverTrigger asChild><Button type="button" variant="outline" size="sm"><Link2 size={14} />通过链接打开</Button></PopoverTrigger>
+        <PopoverContent align="start" className="grok-link-popover">
+          <form className="grok-market-link" onSubmit={openLink}>
+            <label>Grok Bot 模板链接<Input type="url" required placeholder="https://x.ai/bot/marketplace/bots/…" value={link} maxLength={400}
+              onChange={event => { setLink(event.target.value); setLinkError('') }} /></label>
+            {linkError && <p className="team-error" role="alert">{linkError}</p>}
+            <Button type="submit" variant="primary" size="sm" disabled={!link.trim()}>打开模板</Button>
+          </form>
+        </PopoverContent>
+      </Popover>
+      <Button type="button" variant="ghost" size="sm" onClick={() => setReload(value => value + 1)} disabled={loading}><RefreshCw size={14} />刷新市场</Button>
+      <Button type="button" variant="ghost" size="sm" onClick={() => openSource(marketUrl)}>官方市场 <ArrowUpRight size={14} /></Button>
     </div>
     {notice && <p role="status" className="ecosystem-note">{notice}</p>}
     {catalogError && <p role="alert" className="team-error">{catalogError}</p>}
@@ -100,7 +111,7 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, search, openAgent }
       </div>
       <div className="ecosystem-grid" data-catalog="templates" aria-busy={loading}>
         {entries.map(item => <Button key={item.slug} type="button" variant="outline" className="agent-template-card" aria-label={`查看模板 ${item.name}`} onClick={() => { setNotice(''); setSlug(item.slug) }}>
-          <span className="agent-template-card-heading"><AgentIcon agent={{ id: item.slug, name: item.name, avatar: 'bot' }} /><span><strong>{item.name}</strong>{item.creator && <small>{item.creator}</small>}</span></span>
+          <span className="agent-template-card-heading"><MarketIdentity category={item.categories.find(group => group !== 'From Grok Bot Team') ?? 'ai-agent'} /><span><strong>{item.name}</strong>{item.creator && <small>{item.creator}</small>}</span></span>
           <span className="agent-template-description">{item.description}</span>
           <span className="agent-template-tags">{item.categories.map(group => <span key={group}>{group}</span>)}{updated(item) && <span>有更新</span>}</span>
         </Button>)}
@@ -181,7 +192,7 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
   const { listing, template, skills, routines, plugins, omittedSkills } = preview
   return <Modal title={template.name} onClose={closeWhenIdle} className="agent-template-dialog">
     <div className="agent-template-dialog-layout"><div className="agent-template-dialog-body">
-      <div className="agent-template-detail-heading"><AgentIcon agent={template} /><div><strong>{listing.creator}</strong><p>{listing.description}</p></div></div>
+      <div className="agent-template-detail-heading"><MarketIdentity category={listing.categories.find(group => group !== 'From Grok Bot Team') ?? 'ai-agent'} /><div><strong>{listing.creator}</strong><p>{listing.description}</p></div></div>
       {installedAgents}
       <section><h3>Agent 指令</h3><p className="agent-template-instructions">{template.instructions || '该模板未附带人设指令。'}</p></section>
       <section><h3>技能 · {skills.length}</h3>{skills.length ? <ul className="agent-template-skills">{skills.map((skill, index) => <li key={index}>

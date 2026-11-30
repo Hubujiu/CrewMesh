@@ -1,7 +1,7 @@
 .modal.global-search-dialog[open] {
-  width: min(980px, calc(100vw - 32px));
+  width: min(810px, calc(100vw - 32px));
   max-width: none;
-  height: min(740px, 84dvh);
+  height: min(650px, 84dvh);
   max-height: none;
   display: flex;
   flex-direction: column;
@@ -28,6 +28,9 @@
   color: var(--accent-ink);
   font-weight: 560;
 }
+.global-search-shortcuts { display: flex; flex-wrap: wrap; flex: none; gap: 15px; padding: 10px 2px 0; margin-top: auto; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.global-search-shortcuts span { display: inline-flex; align-items: center; gap: 4px; }
+.global-search-shortcuts kbd { min-width: 17px; text-align: center; padding: 1px 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--inset); font: 10px/1.4 var(--font-mono); }
 .global-search-results { min-height: 0; overflow: auto; padding: 6px 2px 2px; }
 .global-search-result {
   position: relative;

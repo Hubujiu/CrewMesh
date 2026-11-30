@@ -28,6 +28,7 @@ import type { AgentIdentity, SkillSourceRuntime } from '../../shared/assistant'
 import { isSkillHubSourceUrl, maxSkillBytes, parseSkillMarkdown, skillCatalog, skillHubSourceUrl } from '../../shared/ecosystem'
 import type { CatalogSkill, MarketSkillReference, SkillHubEntry, SkillHubPreview, SpaceSkill, SpaceSkillDetail, SpaceSkillInput } from '../../shared/ecosystem'
 import { grokListingSlug } from '../../shared/grok-market'
+import { MarketIdentity } from './MarketIdentity'
 import { AgentIcon } from './AgentIdentity'
 import { Modal } from './Modal'
 import { localRuntime, localRuntimeIds } from './local-runtimes'
@@ -165,11 +166,17 @@ function SkillHubDetail({ api, entry, categoryLabel, refreshDirectory, ...props 
   const current = state?.attempt === retry ? state : undefined
   if (current?.preview) {
     const { entry: remote, input, previewId } = current.preview
-    return <InstallSkillDialog {...props} api={api} remote={remote} categoryLabel={categoryLabel} skill={{ ...input, id: previewId, name: remote.name, description: remote.description || input.description }} />
+    return <InstallSkillDialog {...props} api={api} remote={{ ...remote, publisher: entry.publisher ?? remote.publisher }} categoryLabel={categoryLabel} skill={{ ...input, id: previewId, name: remote.name, description: remote.description || input.description }} />
   }
   return <Modal title={entry.name} onClose={props.close} className="ecosystem-dialog skill-url-dialog market-skill-dialog">
     <div className="skill-url-form">
-      <div className="agent-fields skill-url-body">{current?.error ? <p role="alert" className="team-error">{current.error}</p> : <LoadingSkeleton label="正在读取 SkillHub 技能包…" />}</div>
+      <div className="agent-fields skill-url-body">
+        <div className="market-skill-identity"><MarketIdentity entry={entry} category={entry.category} />
+          <div><strong>{entry.publisher ?? entry.slug}</strong><small>SkillHub · v{entry.version}{categoryLabel && ` · ${categoryLabel}`}</small></div>
+        </div>
+        {entry.description && <p className="market-preview-summary">{entry.description}</p>}
+        {current?.error ? <p role="alert" className="team-error">{current.error}</p> : <LoadingSkeleton label="正在读取 SkillHub 技能包…" />}
+      </div>
       <footer className="agent-dialog-actions skill-url-footer">
         <Button type="button" variant="outline" disabled={!current?.error} data-layout-hidden={!current?.error || undefined} onClick={refreshDirectory}>返回并刷新目录</Button>
         <Button type="button" className="secondary-button" onClick={props.close}>关闭</Button>
@@ -182,8 +189,7 @@ function SkillHubDetail({ api, entry, categoryLabel, refreshDirectory, ...props 
 export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary }: EcosystemProps & {
   openAgent?: (spaceId: string, agentId: string) => void; openSkillLibrary?: (spaceId: string, libraryId: string) => void
 }) {
-  const [tab, setTab] = useState<'skills' | 'templates'>('skills')
-  const [source, setSource] = useState<'local' | 'skillhub'>('local')
+  const [tab, setTab] = useState<'skills' | 'templates' | 'local'>('skills')
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
   const [sort, setSort] = useState<MarketSort>('catalog')
@@ -193,55 +199,34 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
   const [message, setMessage] = useState('')
   const categories = [...new Set(skillCatalog.map(item => item.category))]
   const query = search.trim().toLocaleLowerCase()
-  const browsingSkillHub = tab === 'skills' && source === 'skillhub'
   const visible = sortMarketEntries(skillCatalog.filter(item => (!category || item.category === category) && [item.name, item.description, item.id, item.category].some(text => text.toLocaleLowerCase().includes(query))), sort)
 
   function changeTab(value: typeof tab) {
     setTab(value)
+    setMessage('')
     setCategory('')
     setSearch('')
     setSort('catalog')
   }
 
-  return <section className="ecosystem-page" aria-label="市场">
-    <header className="ecosystem-heading"><h1>市场</h1><p>为 Agent 添加可复用的技能和角色指令。</p></header>
-    <div className="ecosystem-toolbar">
-      <SegmentedToggle
-        ariaLabel="目录类型"
-        value={tab}
-        onValueChange={changeTab}
+  return <section className="ecosystem-page market-page" aria-label="市场">
+    <header className="market-toolbar">
+      <h1>市场</h1>
+      <SegmentedToggle ariaLabel="目录类型" value={tab} onValueChange={changeTab} iconVisibility="always"
         options={[
-          { value: 'skills', label: '技能', icon: <BookOpen size={16} /> },
-          { value: 'templates', label: 'Grok Bot 模板', icon: <Bot size={16} /> },
+          { value: 'skills', label: 'SkillHub 技能', icon: <Globe2 size={15} /> },
+          { value: 'templates', label: 'Grok Bot 模板', icon: <Bot size={15} /> },
+          { value: 'local', label: '内置技能', icon: <Box size={15} /> },
         ]}
       />
-      {tab === 'skills' && (
-        <SegmentedToggle
-          className="market-sources"
-          ariaLabel="技能来源"
-          value={source}
-          onValueChange={next => { setSource(next); setMessage('') }}
-          options={[
-            { value: 'local', label: '内置技能', icon: <Box size={16} /> },
-            { value: 'skillhub', label: 'SkillHub', icon: <Globe2 size={16} /> },
-          ]}
-        />
-      )}
-      {!browsingSkillHub && <label className="ecosystem-search"><Search size={16} /><Input type="search" aria-label={tab === 'skills' ? '搜索市场技能' : '搜索 Grok Bot 模板'}
-        placeholder={tab === 'skills' ? '搜索技能' : '搜索 Grok Bot 模板'} value={search} onChange={event => setSearch(event.target.value)} /></label>}
-    </div>
+    </header>
+    {tab !== 'skills' && <label className="ecosystem-search market-directory-search"><Search size={15} aria-hidden="true" /><Input type="search"
+        aria-label={tab === 'local' ? '搜索市场技能' : '搜索 Grok Bot 模板'} placeholder={tab === 'local' ? '搜索内置技能' : '搜索 Grok Bot 模板'}
+        value={search} onChange={event => setSearch(event.target.value)} /></label>}
     {message && <p className="ecosystem-success" role="status">{message}</p>}
-    {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} search={search} openAgent={openAgent} /> : browsingSkillHub ? <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} /> : <>
-    {!query && !category && <section className="market-discovery" aria-label="按类别浏览技能">
-      <div className="market-discovery-heading"><h2>探索技能</h2><p>从本机内置目录按类别浏览</p></div>
-      <div className="market-discovery-grid">{categories.map(group => {
-        const groupItems = skillCatalog.filter(item => item.category === group)
-        return <section key={group} className="market-discovery-group">
-          <div className="market-discovery-group-header"><h3>{group}</h3><Button type="button" className="project-text-button" onClick={() => setCategory(group)}>查看全部 {groupItems.length} 项</Button></div>
-          <ul>{groupItems.slice(0, 4).map(item => <li key={item.id}><Button type="button" variant="ghost" onClick={() => { setMessage(''); setSkill(item) }}><BookOpen size={15} /><span>{item.name}</span></Button></li>)}</ul>
-        </section>
-      })}</div>
-    </section>}
+    {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} search={search} openAgent={openAgent} />
+      : tab === 'skills' ? <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} />
+      : <>
     <div className="market-filter-row">
       <SegmentedToggle
         size="sm"
@@ -264,7 +249,7 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
         setMessage('')
         setSkill(item)
       }}>
-        <span className="ecosystem-icon" aria-hidden="true"><BookOpen size={21} /></span>
+        <MarketIdentity category={item.category} />
         <strong>{item.name}</strong><span className="ecosystem-tag">{item.category}</span>
         <p>{item.description}</p><ArrowUpRight size={15} className="ecosystem-card-arrow" aria-hidden="true" />
       </Button>)}

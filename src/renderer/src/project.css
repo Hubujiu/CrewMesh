@@ -13,9 +13,9 @@
   flex-wrap: wrap;
   gap: 10px;
 }
-.project-header { padding: 16px 24px 12px; }
+.project-header { padding: 21px 24px 14px; }
 .project-header > div { display: flex; align-items: center; gap: 9px; }
-.project-header h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.project-header h1 { font-size: var(--page-title-size); font-weight: 600; letter-spacing: -0.015em; }
 .project-header svg { flex: none; }
 .project-header > div:first-child > svg { color: var(--muted); }
 .project-triage-star[aria-pressed="true"] { color: var(--accent-strong); }
@@ -115,7 +115,7 @@
   font-weight: 600;
   line-height: 1;
 }
-.project-column { flex: 0 0 clamp(176px, 22cqw, 240px); display: flex; flex-direction: column; overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--sidebar); padding: 0 9px 10px; }
+.project-column { flex: 0 0 clamp(218px, 25cqw, 286px); display: flex; flex-direction: column; overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--sidebar); padding: 0 9px 10px; }
 .project-column[data-drop='true']:hover { border-color: var(--focus); background: var(--accent-soft); }
 .project-column-collapsed { flex-basis: 100px; }
 .project-column > header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; min-height: 42px; background: var(--sidebar); padding: 0 2px; z-index: 1; }
@@ -131,8 +131,8 @@
 .project-status i { width: 9px; height: 9px; flex: none; border: 1.5px solid var(--status-tone); border-radius: 50%; background: var(--status-tone); }
 .project-status[data-group='todo'] i, .project-status[data-group='backlog'] i { background: transparent; }
 .project-status small { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-.project-task-card { flex: none; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease, background-color 140ms ease; }
-.project-task-card:hover { border-color: color-mix(in srgb, var(--accent) 34%, var(--line-strong)); box-shadow: var(--shadow-card-hover); transform: translateY(-1px); }
+.project-task-card { flex: none; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+.project-task-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-card-hover); }
 .project-task-card + .project-task-card { margin-top: 8px; }
 .project-task-card[data-active='true'], .project-list li[data-active='true'] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 36%, var(--line)); }
 .project-task-card > div { display: flex; align-items: start; gap: 6px; }
@@ -140,8 +140,8 @@
 .project-task-card footer { display: flex; justify-content: space-between; gap: 5px; margin-block-start: 8px; color: var(--muted); }
 .project-task-card footer small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .project-task-title { display: flex; align-items: baseline; text-align: left; background: transparent; gap: 8px; padding: 3px; min-width: 0; max-width: 100%; border-radius: 4px; }
-.project-task-title span { flex: none; font-size: 11px; font-family: var(--font-mono); font-weight: normal; color: var(--muted); white-space: nowrap; }
-.project-task-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.project-task-title > span:not(.task-card-title-line) { flex: none; font-size: 11px; font-family: var(--font-mono); font-weight: normal; color: var(--muted); white-space: nowrap; }
+.project-task-title strong { color: var(--ink); line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
 .project-task-card .project-task-title { flex-direction: column; gap: 3px; padding: 0; }
 .project-task-card .project-task-title strong { max-width: 100%; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .project-task-title:hover { color: var(--accent-strong); }

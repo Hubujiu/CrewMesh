@@ -26,15 +26,25 @@ function identity(slug: unknown, version?: unknown) {
   if (typeof slug !== 'string' || !slugPattern.test(slug) || slug === '.' || slug === '..') throw new Error('SkillHub 技能标识无效。')
   if (version !== undefined && (typeof version !== 'string' || version.length > 80 || !versionPattern.test(version))) throw new Error('SkillHub 版本无效。')
 }
+function skillIcon(value: unknown): string | undefined {
+  if (typeof value !== 'string' || value.length > 1024 || !URL.canParse(value)) return
+  const url = new URL(value)
+  if (url.protocol !== 'https:' || url.port || url.username || url.password || url.search || url.hash) return
+  const directory = url.hostname === objectHost ? '/skill-icons/' : url.hostname === 'cloudcache.tencent-cloud.com'
+    ? '/qcloud/ui/static/other_external_resource/' : undefined
+  if (directory && url.pathname.startsWith(directory) && /\.(png|jpe?g|webp)$/i.test(url.pathname)) return url.href
+}
 function entry(value: unknown): SkillHubEntry {
   const item = record(value); identity(item.slug)
   const version = field(item.version, 80)
-  const publisher = typeof item.ownerName === 'string' ? item.ownerName.replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, 160) || undefined : undefined
+  const publisherHandle = typeof item.ownerName === 'string' ? item.ownerName.replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, 160) || undefined : undefined
+  const publisherName = item.publisher && typeof item.publisher === 'object' && 'name' in item.publisher ? item.publisher.name : undefined
+  const publisher = typeof publisherName === 'string' ? publisherName.replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, 160) || publisherHandle : publisherHandle
   const description = item.description_zh || item.description || ''
   if (typeof description !== 'string') throw new Error('SkillHub 简介无效。')
   const name = typeof item.name === 'string' ? item.name.replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, 200) : ''
   return { slug: item.slug as string, name: name || item.slug as string, description: description.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '').slice(0, 12000),
-    category: field(item.category || '', 120, true), version, ...(publisher ? { publisher, publisherHandle: publisher } : {}),
+    iconUrl: skillIcon(item.iconUrl), category: field(item.category || '', 120, true), version, publisher, publisherHandle,
     downloads: count(item.downloads), stars: count(item.stars), installs: count(item.installs) }
 }
 async function bytes(response: Response, limit: number): Promise<Uint8Array> {

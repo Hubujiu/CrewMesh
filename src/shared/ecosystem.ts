@@ -279,6 +279,7 @@ export type SkillHubSort = 'score' | 'downloads' | 'stars' | 'installs' | 'updat
 export interface SkillHubQuery { search: string; category: string; sort: SkillHubSort; page: number }
 export interface SkillHubCategory { id: string; name: string }
 export interface SkillHubEntry {
+  iconUrl?: string
   slug: string
   name: string
   description: string

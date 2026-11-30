@@ -41,7 +41,7 @@
   .task-list-group li .task-display-property-values { flex: 0 0 100%; max-width: none; }
 }
 
-.task-board-folded { flex: 0 0 clamp(165px, 22cqw, 225px); display: grid; align-content: start; gap: 6px; min-width: 0; margin-inline-start: auto; }
+.task-board-folded { flex: 0 0 clamp(165px, 22cqw, 225px); display: grid; align-content: start; gap: 6px; min-width: 0; margin-inline-start: 2px; }
 .task-board-folded h3 { margin: 4px 2px; color: var(--muted); font-size: 12px; font-weight: 500; }
 .task-board-folded-row { display: flex; align-items: center; min-width: 0; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius-control, 10px); background: var(--surface); box-shadow: var(--shadow-card); }
 .task-board-folded-row > .task-board-folded-item { flex: 1; min-width: 0; justify-content: space-between; gap: 6px; text-align: left; }

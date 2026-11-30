@@ -2,6 +2,8 @@
 
 CrewMesh includes components adapted from ReUI and uses the libraries below. Their upstream notices are retained alongside the source.
 
+- Linear and Gitee logos from [Simple Icons v15.0.0](https://github.com/simple-icons/simple-icons/tree/15.0.0) ([CC0 1.0](docs/licenses/Simple-Icons-CC0.txt)).
+- Integration logos from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0) ([MIT license](docs/licenses/Devicon-MIT.txt)).
 - [ReUI](docs/licenses/ReUI-MIT.txt)
 - [Radix UI](docs/licenses/radix-ui-MIT.txt)
 - [dnd-kit](docs/licenses/dnd-kit-MIT.txt)

@@ -95,6 +95,14 @@ export function InboxPage({ api, snapshot, all, openTask, openTaskComment, openD
   const { pending, error, run } = useWorkspaceAction()
   const query = search.trim().normalize('NFKC').toLocaleLowerCase()
   const filtered = Boolean(query || category || sort !== 'all')
+  const empty = filtered
+    ? { icon: Search, title: t('没有符合条件的通知', 'No matching notifications'), detail: t('清除筛选条件即可查看这个列表中的全部通知。', 'Clear the filters to see all notifications in this list.') }
+    : tab === 'later'
+      ? { icon: Clock3, title: t('没有待提醒的通知', 'No reminders scheduled'), detail: t('设为稍后的通知会在约定时间回到收件箱。', 'Snoozed notifications return to your inbox at the scheduled time.') }
+      : tab === 'cleared'
+        ? { icon: CheckCheck, title: t('暂无已清理的通知', 'No cleared notifications'), detail: t('从收件箱清理的通知可以在这里找回。', 'Find notifications you have cleared from the inbox here.') }
+        : { icon: Inbox, title: t('收件箱已清空', 'You’re all caught up'), detail: t('任务分派、关注的更新和团队邀请会出现在这里。', 'Task assignments, updates you follow, and team invitations appear here.') }
+  const EmptyIcon = empty.icon
   const categoryLabel: Record<Category, string> = {
     invite: t(categories.invite, 'Invitations and requests'),
     assign: t(categories.assign, 'Task assignments'),
@@ -232,7 +240,11 @@ export function InboxPage({ api, snapshot, all, openTask, openTaskComment, openD
         {item.state !== 'cleared' && !item.invite && <Button type="button" className="secondary-button" disabled={pending} onClick={() => setStatus(ids, 'cleared')}><Check size={14} />{t('清理', 'Clear')}</Button>}
         {item.state !== 'active' && <Button type="button" className="secondary-button" disabled={pending} onClick={() => setStatus(ids, 'active')}>{t('移回待处理', 'Move to inbox')}</Button>}
       </div>
-    </article>})}</div> : <p className="team-empty product-inbox-empty"><span className="product-inbox-empty-icon" aria-hidden="true"><Inbox size={24} /></span>{filtered ? t('没有符合条件的通知。', 'No matching notifications.') : tab === 'later' ? t('暂无稍后处理的内容。', 'No reminders for later.') : tab === 'cleared' ? t('暂无已清理的内容。', 'No cleared notifications.') : t('这里暂无消息。', 'No messages here yet.')}</p>}
+    </article>})}</div> : <div className="team-empty product-inbox-empty">
+      <span className="product-inbox-empty-icon" aria-hidden="true"><EmptyIcon size={23} /></span>
+      <strong>{empty.title}</strong><p>{empty.detail}</p>
+      {filtered && <Button type="button" size="sm" variant="outline" onClick={() => { setCategory(''); setSort('all'); clearSearch() }}>{t('清除筛选条件', 'Clear filters')}</Button>}
+    </div>}
     </div>
   </section>
 }

@@ -2,6 +2,7 @@ import { useUiLanguage } from './ui-language'
 import { Button } from './ui-kit/Button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui-kit/DropdownMenu'
 import './desktop-menu.css'
+import { CrewMeshLogo } from './BrandLogo'
 import { OrganizationMark } from './OrganizationMark'
 import type { OrganizationMarkBrand } from './OrganizationMark'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -227,6 +228,7 @@ export function DesktopLayout({
       </header>
 
       <nav className="rail" aria-label={t('主导航', 'Main navigation')}>
+        <CrewMeshLogo size={28} className="rail-brand" label="CrewMesh" />
         {!expanded && <Button ref={sidebarToggle} type="button" className="icon-button sidebar-expand" aria-label={t('展开侧栏', 'Expand sidebar')} title={t('展开侧栏', 'Expand sidebar')}
           aria-controls={sidebarId} aria-expanded={false} onClick={() => setSidebarCollapsed(false)}><ChevronsRight size={16} aria-hidden="true" /></Button>}
         {rail}

@@ -11,7 +11,7 @@ import { Select } from './ui-kit/Select'
 import { markdownTableComponents } from './ui-kit/MarkdownTable'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui-kit/Table'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, Copy, Download, Ellipsis, FileText, Folder, FolderInput, History, ListPlus, MoveHorizontal, Pencil, Plus, Search, Table2, Braces, Trash2, Upload } from './ui-kit/icons'
+import { BookOpen, ChevronDown, Library, Copy, Download, Ellipsis, FileText, Folder, FolderInput, History, ListPlus, MoveHorizontal, Pencil, Plus, Search, Table2, Braces, Trash2, Upload } from './ui-kit/icons'
 import Markdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { documentCollectionNameLimit, documentImportDepthLimit, documentImportFileLimit, documentImportTotalLimit, documentLimit } from '../../shared/documents'
@@ -357,6 +357,11 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
   taskId, openDocumentTask, closeDocumentTask, openDocument, openTaskChat, newTaskChat, runTask, sendKey, branchShortcut, openTaskLink, openMoveTask, draftTaskWithAgent }: Props) {
   const { t, language } = useUiLanguage()
   const [query, setQuery] = useState('')
+  const directoryId = useId()
+  const directoryToggle = useRef<HTMLButtonElement>(null)
+  const [directoryRoute, setDirectoryRoute] = useState<string>()
+  const locationKey = JSON.stringify([spaceId, routeCollectionId, documentId])
+  const directoryOpen = directoryRoute === locationKey
   const [collectionEditor, setCollectionEditor] = useState<CollectionEditor>()
   const collectionEditorTrigger = useRef<HTMLButtonElement | null>(null)
   const collectionMenuTrigger = useRef<HTMLButtonElement>(null)
@@ -559,12 +564,17 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
     if (document.id !== selectedId && !confirmLeave()) return
     setQuery('')
     setSearchOpen(false)
+    setDirectoryRoute(undefined)
     if (document.id !== selectedId) openLibrary(document.spaceId ?? null, { documentId: document.id })
   }
 
   function select(id: string | null) {
     if (!confirmLeave()) return false
+    setDirectoryRoute(undefined)
     onSelect(id, collectionId)
+    if (directoryOpen && directoryToggle.current?.offsetWidth) {
+      requestAnimationFrame(() => documentPanel.current?.focus({ preventScroll: true }))
+    }
     return true
   }
 
@@ -713,8 +723,14 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
     setFailure('')
   }
 
-  return <section className="product-documents" data-task-expanded={inDocumentTask && taskExpanded ? 'true' : undefined}>
-    <aside className="product-document-sidebar" inert={!!inDocumentTask && taskExpanded}>
+  return <section className="product-documents" data-directory-open={directoryOpen || undefined} data-task-expanded={inDocumentTask && taskExpanded ? 'true' : undefined}>
+    <div className="document-compact-toolbar" hidden={!!inDocumentTask}>
+      <Button ref={directoryToggle} type="button" size="sm" variant="ghost" aria-expanded={directoryOpen} aria-controls={directoryId}
+        onClick={() => setDirectoryRoute(directoryOpen ? undefined : locationKey)}>
+        <Library size={15} />{t('文档目录', 'Document directory')}<ChevronDown size={13} />
+      </Button>
+    </div>
+    <aside id={directoryId} className="product-document-sidebar" inert={!!inDocumentTask && taskExpanded}>
       <div className="product-document-head">
         <h1><BookOpen size={18} />{space?.name ?? t('我的文档', 'My documents')}</h1>
         {canCreate && <div className="team-inline">

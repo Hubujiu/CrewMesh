@@ -1,0 +1,24 @@
+[data-tone='blue'] { --identity-color: #3374ca; }
+[data-tone='indigo'] { --identity-color: #5257c7; }
+[data-tone='violet'] { --identity-color: #8051bb; }
+[data-tone='teal'] { --identity-color: #167f76; }
+[data-tone='rose'] { --identity-color: #b44c72; }
+[data-tone='amber'] { --identity-color: #ac671d; }
+[data-tone='slate'] { --identity-color: #62748a; }
+.market-identity {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 10px;
+  color: color-mix(in srgb, var(--identity-color) 78%, var(--ink));
+  background: color-mix(in srgb, var(--identity-color) 13%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--identity-color) 16%, transparent);
+}
+.market-identity[data-small] { width: 23px; height: 23px; border-radius: 6px; }
+.market-identity img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.market-identity img[data-loaded] { opacity: 1; }
+:root[data-theme]:not([data-theme='light']) .market-identity { color: color-mix(in srgb, var(--identity-color) 35%, var(--ink)); }

@@ -1,4 +1,5 @@
 import type { Snapshot } from '../../shared/application-api'
+import type { CSSProperties } from 'react'
 import { useUiLanguage } from './ui-language'
 import { Button } from './ui-kit/Button'
 import { BookOpen, Bot, Check, CodeXml, Compass, FlaskConical, Sparkles } from './ui-kit/icons'
@@ -40,7 +41,12 @@ export function AgentAvatarPicker({ value, label, disabled, change }: { value: A
 
 export function AgentIcon({ agent, size = 19 }: { agent: AgentIdentity; size?: number }) {
   const Icon = avatars[agent.avatar].icon
-  return <span className="agent-icon" data-avatar={agent.id || agent.avatar !== defaultBuiltInAssistant.avatar ? agent.avatar : 'default'} aria-hidden="true">
-    {agent.avatarImage ? <img src={agent.avatarImage} alt="" /> : <Icon size={size} />}
+  const builtIn = !agent.id && agent.avatar === defaultBuiltInAssistant.avatar
+  // Give default robots a stable identity across the directory, conversations and pickers.
+  const hue = agent.avatar === 'bot' && agent.id && agent.id !== 'preview'
+    ? Array.from(agent.id).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0) % 360 : undefined
+  return <span className="agent-icon" data-avatar={builtIn ? 'default' : agent.avatar} data-tinted={hue !== undefined || undefined} data-brand={builtIn && !agent.avatarImage || undefined}
+    style={hue === undefined ? undefined : { '--avatar-hue': hue } as CSSProperties} aria-hidden="true">
+    {agent.avatarImage ? <img src={agent.avatarImage} alt="" /> : builtIn ? <img src="./icon.svg" alt="" /> : <Icon size={size} />}
   </span>
 }

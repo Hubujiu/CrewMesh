@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
 import { Input } from './ui-kit/Input'
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Bot, ChevronDown, ChevronRight, Copy, Ellipsis, GitFork, Layers, ListFilter, Lock, MessageCircle, Plus, Search, Shield, Star, UserRound, UsersRound, Wrench } from './ui-kit/icons'
+import { Bot, ChevronDown, ChevronRight, Copy, Ellipsis, GitFork, Globe2, Layers, ListFilter, Lock, MessageCircle, Plus, Search, Shield, Star, UserRound, UsersRound, Wrench } from './ui-kit/icons'
 import { builtInAssistantDescription } from '../../shared/assistant'
 import type { AgentIdentity } from '../../shared/assistant'
 import type { AgentDuplicationReceipt } from '../../shared/workspace'
@@ -30,8 +30,9 @@ const AgentEditor = loadPage(async () => (await import('./Agents')).AgentEditor)
 const BuiltInAssistantEditor = loadPage(async () => (await import('./BuiltInAssistantPanel')).BuiltInAssistantEditor)
 const CreateAgentDialog = lazy(async () => ({ default: (await import('./Agents')).CreateAgentDialog }))
 
-function AgentCard({ agent, roleTitle, description, skillCount, active, disabled, disabledReason, edit, chat, favorite, toggleFavorite, tools, directoryCreator, directoryVisibility }: {
+function AgentCard({ agent, roleTitle, description, context, skillCount, active, disabled, disabledReason, edit, chat, favorite, toggleFavorite, tools, directoryCreator, directoryVisibility }: {
   agent: AgentIdentity; roleTitle?: string; description: string; active?: boolean; disabled: boolean; disabledReason?: string; edit?: () => void; chat: () => void; tools?: (transfer: () => void) => ReactNode
+  context?: { visibility: Visibility; label: string }
   skillCount?: { total: number; label: string }
   favorite?: boolean; toggleFavorite?: () => void
   directoryCreator?: string; directoryVisibility?: Visibility
@@ -43,7 +44,7 @@ function AgentCard({ agent, roleTitle, description, skillCount, active, disabled
   const identity = <Button type="button" className="agent-card-identity" onClick={edit ?? chat} aria-label={edit ? t(`查看 ${agent.name}`, `View ${agent.name}`) : t(`与${agent.name}对话`, `Chat with ${agent.name}`)}
       aria-expanded={edit ? !!active : undefined} aria-describedby={skillCount ? skillCountId : undefined} disabled={!edit && disabled}>
       <AgentIcon agent={agent} size={23} />
-      <span><strong>{agent.name}{roleTitle && <span className="agent-role-title"> · {roleTitle}</span>}</strong>
+      <span><strong>{agent.name}{roleTitle && roleTitle !== agent.name && <span className="agent-role-title"> · {roleTitle}</span>}</strong>
         <span className="agent-card-meta">{directoryVisibility === 'private' && <Lock size={12} aria-hidden="true" />}<small title={description}>{description}</small>
           {skillCount && <span id={skillCountId} role="img" aria-label={skillCount.label} title={skillCount.label} className="agent-card-skill-count">
             <Wrench size={11} aria-hidden="true" />{skillCount.total}
@@ -71,7 +72,15 @@ function AgentCard({ agent, roleTitle, description, skillCount, active, disabled
   return directoryCreator !== undefined ? <TableRow className="agent-member-row" data-active={active}>
     <TableCell>{identity}</TableCell><TableCell className="agent-member-creator"><span title={directoryCreator}>{directoryCreator}</span></TableCell>
     <TableCell className="agent-member-actions">{actions}</TableCell>
-  </TableRow> : <article className="agent-card" data-active={active}>{identity}{actions}</article>
+  </TableRow> : <article className="agent-card agent-directory-card" data-active={active} data-builtin={!agent.id || undefined}>
+    {identity}
+    <div className="agent-card-footer">
+      {context && <span className="agent-card-context" title={context.label}>
+        {context.visibility === 'private' ? <Lock size={13} /> : <Globe2 size={13} />}<span>{context.label}</span>
+      </span>}
+      {actions}
+    </div>
+  </article>
 }
 
 export function UnavailableAgentRoute({ resource, back, backDisabled, list }: {
@@ -242,9 +251,10 @@ export function AgentDirectory({ api, snapshot, disabled, startChat, openConvers
         shared === undefined ? undefined : t(`空间共享技能 ${shared} 项`, `Shared space skills: ${shared}`)].filter(Boolean).join(' · '),
     } : undefined
     const visibility = t(visibilityLabels[auth.visibility], auth.visibility === 'private' ? 'Private' : 'Public')
-    const summary = [agent.description, location, visibility, auth.isVariant ? t('分身', 'Variant') : '', auth.archived ? t('已归档', 'Archived') : '', auth.machineBinding === 'unbound' ? t('未绑定机器', 'No machine') : ''].filter(Boolean).join(' · ')
+    const context = [location, visibility, auth.isVariant ? t('分身', 'Variant') : '', auth.archived ? t('已归档', 'Archived') : '', auth.machineBinding === 'unbound' ? t('未绑定机器', 'No machine') : ''].filter(Boolean).join(' · ')
+    const summary = memberDirectory ? [agent.description, context].filter(Boolean).join(' · ') : agent.description
     const hasMoreActions = auth.permission === 'manage' || auth.canClone || auth.canCreateVariant
-    return <AgentCard key={agent.id} agent={agent} roleTitle={agent.roleTitle} description={summary} skillCount={skillCount} active={selection === agent.id}
+    return <AgentCard key={agent.id} agent={agent} roleTitle={agent.roleTitle} description={summary} context={{ visibility: auth.visibility, label: context }} skillCount={skillCount} active={selection === agent.id}
       directoryCreator={memberDirectory ? creatorName(auth.ownerId) ?? t('不可用', 'Unavailable') : undefined} directoryVisibility={memberDirectory ? auth.visibility : undefined}
       disabledReason={auth.entryControls?.directChat === false ? t('此 Agent 已关闭私聊', 'Direct chat is disabled for this agent') : undefined}
       disabled={disabled || auth.entryControls?.directChat === false || !(auth.canStart || (!!auth.remoteMachine?.available && auth.ownerId === snapshot.account.current?.id && !auth.archived))}
@@ -335,9 +345,10 @@ export function AgentDirectory({ api, snapshot, disabled, startChat, openConvers
                 <CollapsibleTrigger aria-label={`${item.name}，${agents.length + groupCrews.length} 项`}><span>{item.name}</span><small>{agents.length + groupCrews.length}</small><ChevronDown size={14} /></CollapsibleTrigger>
                 <CollapsibleContent><div className="agent-grid">
                   {agents.map(agentCard)}
-                  {groupCrews.map(crew => <div className="agent-card agent-crew-card" data-active={activeCrew?.id === crew.id || undefined} key={crew.id}>
-                    <Button type="button" variant="ghost" className="agent-card-identity" onClick={() => { setEditingBuiltIn(false); crewDirectory.select(crew.id) }}><span className="agent-crew-icon"><UsersRound size={19} /></span><span><strong>{crew.name}</strong><small>{[crew.description, '小队', visibilityLabels[crew.visibility]].filter(Boolean).join(' · ')}</small></span></Button>
-                    <Button type="button" variant="ghost" size="sm" mode="icon" aria-label={crewFavorites.includes(crew.id) ? `取消收藏小队 ${crew.name}` : `收藏小队 ${crew.name}`} aria-pressed={crewFavorites.includes(crew.id)} onClick={() => toggleCrewFavorite(crew.id)}><Star size={15} fill={crewFavorites.includes(crew.id) ? 'currentColor' : 'none'} /></Button>
+                  {groupCrews.map(crew => <div className="agent-card agent-directory-card agent-crew-card" data-active={activeCrew?.id === crew.id || undefined} key={crew.id}>
+                    <Button type="button" variant="ghost" className="agent-card-identity" onClick={() => { setEditingBuiltIn(false); crewDirectory.select(crew.id) }}><span className="agent-crew-icon"><UsersRound size={19} /></span><span><strong>{crew.name}</strong><small>{crew.description}</small></span></Button>
+                    <div className="agent-card-footer"><span className="agent-card-context"><UsersRound size={13} />{t('小队', 'Crew')} · {visibilityLabels[crew.visibility]}</span>
+                    <Button type="button" variant="ghost" size="sm" mode="icon" aria-label={crewFavorites.includes(crew.id) ? `取消收藏小队 ${crew.name}` : `收藏小队 ${crew.name}`} aria-pressed={crewFavorites.includes(crew.id)} onClick={() => toggleCrewFavorite(crew.id)}><Star size={15} weight={crewFavorites.includes(crew.id) ? 'bold' : 'outline'} /></Button></div>
                   </div>)}
                 </div></CollapsibleContent>
               </Collapsible>

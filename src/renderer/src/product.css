@@ -1,6 +1,6 @@
 .product-section-heading { display: flex; align-items: center; gap: 8px; font-size: 16px; }
 .product-preview-list { padding-inline-start: 22px; font-size: 13px; line-height: 1.6; }
-.product-documents { flex: 1; display: grid; grid-template-columns: clamp(188px, 24%, 256px) minmax(0, 1fr); min-height: 0; }
+.product-documents { flex: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); container: documents / inline-size; grid-template-columns: clamp(188px, 24%, 256px) minmax(0, 1fr); min-height: 0; }
 .product-document-sidebar { min-width: 0; overflow: auto; padding: 14px 12px; background: var(--surface-subtle); border-inline-end: 1px solid var(--line); }
 .product-document-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .product-document-head h1 { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; }
@@ -269,17 +269,9 @@
   text-align: center;
   color: var(--muted);
 }
-.product-inbox-empty-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--inset));
-  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
-  color: var(--accent);
-  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 18%, rgba(15, 23, 42, 0.12)), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
+.product-inbox-empty strong { color: var(--ink); font-size: 15px; font-weight: 600; }
+.product-inbox-empty p { margin: -6px 0 0; max-width: 34em; font-size: 12.5px; line-height: 1.6; }
+.product-inbox-empty-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 13px; background: var(--inset); color: var(--muted); }
 .product-inbox-search-chip { max-width: min(190px, 100%); }
 .product-inbox-search-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .product-inbox-search-chip svg { flex-shrink: 0; }
