@@ -509,7 +509,8 @@ export class Assistant {
     if (active?.kind === 'turn' && (active.questions?.size || active.approvals?.size)) return 'waiting'
     if (active) return 'working'
     if (this.preparingHasConversation(member.id)) return 'waiting'
-    if (!this.localExecutionEnabled || chat.turns.at(-1)?.state === 'stopped' || visible?.sharing.workStatus) return 'paused'
+    const workStatus = visible?.sharing.workStatus
+    if (!this.localExecutionEnabled || chat.turns.at(-1)?.state === 'stopped' || workStatus === 'completed' || workStatus === 'discarded') return 'paused'
     return this.repositoryOnline.has(member.id) ? 'idle' : 'offline'
   }
 

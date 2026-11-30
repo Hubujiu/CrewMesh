@@ -51,7 +51,7 @@ export interface ChatAuthorization {
   crewId?: string
 }
 
-export type ConversationWorkStatus = 'completed' | 'discarded'
+export type ConversationWorkStatus = 'completed' | 'unfinished' | 'discarded'
 
 export interface ConversationForward {
   id: string

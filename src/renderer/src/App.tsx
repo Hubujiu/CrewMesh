@@ -30,9 +30,9 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import type { FormEvent } from 'react'
 import { version } from '../../../package.json'
 import {
-  ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookOpen, Bot, Sparkles, ChevronDown, Check, CircleAlert, CircleCheck, ClipboardList, Copy,
+  ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookOpen, Bot, Sparkles, ChevronDown, Check, CircleAlert, CircleCheck, CircleDashed, CircleX, ClipboardList, Copy,
   Download, Ellipsis, FilePlus2, FolderInput, Forward, GitFork, Grip, HardDrive, Hash, House, Image, Inbox, KeyRound, Link2, ListTodo, Lock, LogOut, MessageCircle, MessageSquarePlus, MessagesSquare, Monitor,
-  Pencil, Plug, Plus, Quote, Search, Settings, Share2, SlidersHorizontal, Square, SquareTerminal, Star, Store, Upload, UserPlus, UserRound, UsersRound, Wrench, X, Zap,
+  Pencil, Plug, Plus, Quote, RefreshCw, Search, Settings, Share2, SlidersHorizontal, Square, SquareTerminal, Star, Store, Upload, UserPlus, UserRound, UsersRound, Wrench, X, Zap,
 } from './ui-kit/icons'
 import { CrewMeshLogo } from './BrandLogo'
 import { formatConversationDeepLink, organizationDeepLinkAllowed, parseTaskDeepLink, parseWorkspaceDeepLink } from '../../shared/task-deep-link'
@@ -250,7 +250,7 @@ function ConversationList({ chats, selected, active, onSelect, layout = 'home', 
 }) {
   const { language, t } = useUiLanguage()
   const statusLabels = { queued: t('排队中', 'Queued'), running: t('运行中', 'Running'), completed: t('已完成', 'Completed'),
-    discarded: t('已废弃', 'Discarded'), failed: t('失败', 'Failed'), stopped: t('已停止', 'Stopped') }
+    unfinished: t('未完成', 'Unfinished'), discarded: t('已废弃', 'Discarded'), failed: t('失败', 'Failed'), stopped: t('已停止', 'Stopped') }
   return <ul className="conversation-list" data-layout={layout}>{chats.map(chat => {
     const turn = chat.turns.findLast(turn => !turn.repositoryDelivery)
     const draft = turn && chat.taskDraft?.turnId === turn.id
@@ -1011,6 +1011,17 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
   }, [sending, apple, preferences.shortcuts, snapshot.workspace.organizationId, selectedMoveTask, route.area, beginGlobalSearch])
 
   const chat = snapshot.conversations.find(item => item.id === selected)
+  const workStatus = chat?.sharing.workStatus
+  const workStatuses = {
+    completed: { icon: CircleCheck, label: t('已完成', 'Completed') },
+    unfinished: { icon: CircleDashed, label: t('未完成', 'Unfinished') },
+    discarded: { icon: CircleX, label: t('已废弃', 'Discarded') },
+  }
+  const currentWorkStatus = workStatus ? workStatuses[workStatus] : undefined
+  const WorkStatusIcon = currentWorkStatus?.icon ?? RefreshCw
+  const workStatusLabel = currentWorkStatus
+    ? t(`工作状态：${currentWorkStatus.label}`, `Work status: ${currentWorkStatus.label}`)
+    : t('工作状态：无状态', 'Work status: No status')
   const revision = snapshot.revision
   const organization = snapshot.workspace.organizations.find(item => item.id === snapshot.workspace.organizationId)
   const channelActor = snapshot.account.current?.id
@@ -2687,21 +2698,22 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
               {chat && (chat.sharing.canManage && !chat.sharing.archived
                 ? <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild>
-                      <Button type="button" className="settings-button" aria-label={t('会话工作状态', 'Conversation status')} disabled={sending || activeHere || runningElsewhere}>
-                        {chat.sharing.workStatus === 'completed' ? t('已完成', 'Completed') : chat.sharing.workStatus === 'discarded' ? t('已废弃', 'Discarded') : t('工作状态', 'Status')}
-                        <ChevronDown size={13} data-slot="button-arrow" aria-hidden="true" />
+                      <Button type="button" variant="dim" size="xs" mode={workStatus ? undefined : 'icon'}
+                        className={workStatus ? 'conversation-work-status' : undefined} data-status={workStatus}
+                        aria-label={workStatusLabel} title={workStatusLabel} disabled={sending || activeHere || runningElsewhere}>
+                        <WorkStatusIcon size={15} aria-hidden="true" />
+                        {currentWorkStatus && <>{currentWorkStatus.label}<ChevronDown size={12} data-slot="button-arrow" aria-hidden="true" /></>}
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" aria-label={t('会话工作状态', 'Chat work status')}>
-                      <DropdownMenuRadioGroup value={chat.sharing.workStatus ?? ''}>
-                        <DropdownMenuRadioItem value="completed" disabled={sending || chat.sharing.workStatus === 'completed'}
-                          onSelect={() => action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: 'completed' }))}>
-                          {t('标记为已完成', 'Mark completed')}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="discarded" disabled={sending || chat.sharing.workStatus === 'discarded'}
-                          onSelect={() => action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: 'discarded' }))}>
-                          {t('标记为已废弃', 'Mark discarded')}
-                        </DropdownMenuRadioItem>
+                      <DropdownMenuRadioGroup value={workStatus ?? ''}>
+                        {(['completed', 'unfinished', 'discarded'] as const).map(status => {
+                          const { icon: StatusIcon, label } = workStatuses[status]
+                          return <DropdownMenuRadioItem key={status} value={status}
+                            onSelect={() => { if (status !== workStatus) action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: status })) }}>
+                            <StatusIcon size={15} aria-hidden="true" />{label}
+                          </DropdownMenuRadioItem>
+                        })}
                       </DropdownMenuRadioGroup>
                       {chat.sharing.workStatus && <>
                         <DropdownMenuSeparator />
@@ -2712,19 +2724,17 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                       </>}
                     </DropdownMenuContent>
                   </DropdownMenu>
-                : chat.sharing.workStatus && <span className="team-tag">{chat.sharing.workStatus === 'completed' ? t('已完成', 'Completed') : t('已废弃', 'Discarded')}</span>)}
-              {linkedTask && !splitTask && chat && <Button type="button" className="settings-button" onClick={() => openTaskConversation(chat.id, linkedTask)}><ListTodo size={16} /><span>{linkedTask.key}</span></Button>}
-              {canHandOff && <Button type="button" className="settings-button" title="交接给下一位 Agent" aria-label="交接给下一位 Agent"
+                : currentWorkStatus && <span className="conversation-work-status" data-status={workStatus}><WorkStatusIcon size={15} aria-hidden="true" />{currentWorkStatus.label}</span>)}
+              {linkedTask && !splitTask && chat && <Button type="button" variant="dim" size="xs" onClick={() => openTaskConversation(chat.id, linkedTask)}><ListTodo size={16} /><span>{linkedTask.key}</span></Button>}
+              {canHandOff && <Button type="button" variant="dim" size="xs" title="交接给下一位 Agent" aria-label="交接给下一位 Agent"
                 disabled={busy || sending} onClick={() => setModal('crew-handoff')}><GitFork size={16} /><span>交接</span></Button>}
-              {canBindConversationTask && <Button type="button" className="settings-button" title="关联任务" aria-label="关联任务"
+              {canBindConversationTask && <Button type="button" variant="dim" size="xs" mode="icon" title="关联任务" aria-label="关联任务"
                 disabled={sending || runningHere || runningElsewhere} onClick={() => setModal('bind-task')}><ClipboardList size={16} /></Button>}
-              {chat && !builtInSpaceId && <Button type="button" className="settings-button" aria-label="会话权限" title={chat.sharing.participants.length ? '会话权限 · 受邀成员可访问' : '会话权限 · 会话私有'}
-                onClick={() => setModal('access')}>{chat.sharing.participants.length ? <UsersRound size={16} aria-hidden="true" /> : <Lock size={15} aria-hidden="true" />}</Button>}
               {(ordinaryChatHeader || chat) && <DropdownMenu key={chat?.id ?? 'draft'} modal={false}>
                 <DropdownMenuTrigger asChild>
                   <Button
                     ref={chat ? conversationMenu : undefined}
-                    className="settings-button"
+                    variant="dim" size="xs" mode="icon"
                     type="button"
                     aria-label={chat ? t('更多会话操作', 'More conversation actions') : agent.id ? t('更多会话草稿操作', 'More draft actions') : t('更多小助手操作', 'More assistant actions')}
                     disabled={!chat && (sending || readOnly)}
@@ -2831,17 +2841,17 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>}
-              {ordinaryChatHeader && currentAgentProfile && <Button type="button" variant="ghost" size="sm" mode="icon"
+              {ordinaryChatHeader && currentAgentProfile && <Button type="button" variant={currentAgentFavorite ? 'ghost' : 'dim'} size="xs" mode="icon"
                 aria-label={currentAgentFavorite ? t('取消收藏当前 Agent', 'Remove current agent from favorites') : t('收藏当前 Agent', 'Favorite current agent')}
                 title={currentAgentFavorite ? t('取消收藏', 'Remove from favorites') : t('收藏 Agent', 'Favorite agent')} aria-pressed={currentAgentFavorite}
                 onClick={() => toggleChatAgentFavorite(currentAgentProfile.id)}><Star size={16} fill={currentAgentFavorite ? 'currentColor' : 'none'} aria-hidden="true" /></Button>}
-              {currentAgentProfile ? <Button type="button" className="settings-button" aria-label={t('设置', 'Settings')} title={t('设置', 'Settings')} onClick={() => setModal('agent-profile')}>
-                <Settings size={16} aria-hidden="true" /></Button>
-                : !remoteComposer && !channelMentionSource && <Button type="button" className="settings-button"
+              {currentAgentProfile ? <Button type="button" variant="dim" size="xs" onClick={() => setModal('agent-profile')}>
+                <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>
+                : !remoteComposer && !channelMentionSource && <Button type="button" variant="dim" size="xs"
                   aria-label={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
                   title={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
                   onClick={() => agent.id ? openLocalMachineSettings() : setModal('assistant-profile')}>
-                  <Settings size={16} aria-hidden="true" /></Button>}
+                  <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>}
             </div>
           </header> : null}
 

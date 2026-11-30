@@ -7294,7 +7294,7 @@ export class TeamStore {
         if (command.archived !== undefined) chat.archived = boolean(command.archived)
         if (command.workStatus !== undefined) {
           check(!chat.archived && !chat.run && !remoteExecutionView(state, chat), '会话运行或归档期间不能改变工作状态。')
-          chat.workStatus = command.workStatus === null ? undefined : choice(command.workStatus, ['completed', 'discarded'] as const)
+          chat.workStatus = command.workStatus === null ? undefined : choice(command.workStatus, ['completed', 'unfinished', 'discarded'] as const)
           chat.updatedAt = Date.now()
         }
         break

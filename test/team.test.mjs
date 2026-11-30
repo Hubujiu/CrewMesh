@@ -318,6 +318,8 @@ test('forwarded conversations respect permissions, allow status changes and can 
   assert.equal(received().forwarded[0].note, 'For reference')
   command(owner, { ...update, workStatus: 'discarded' })
   assert.equal(view(member).conversations.find(chat => chat.id === source.chat.id).sharing.workStatus, 'discarded')
+  command(owner, { ...update, workStatus: 'unfinished' })
+  assert.equal(view(member).conversations.find(chat => chat.id === source.chat.id).sharing.workStatus, 'unfinished')
   command(owner, { ...update, workStatus: null })
   assert.equal(view(member).conversations.find(chat => chat.id === source.chat.id).sharing.workStatus, undefined)
   const convert = { type: 'chat.createTask', id: source.chat.id, spaceId, title: 'Turn into a task', description: '' }
