@@ -1,5 +1,5 @@
-import { Children, forwardRef, isValidElement, useCallback, useEffect, useRef, useState } from 'react'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { Children, forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
 import { Select as Primitive } from 'radix-ui'
 import { Check, ChevronDown, ChevronUp } from './icons'
 import './select.css'
@@ -31,6 +31,68 @@ function readOptions(children: ReactNode, groupDisabled = false): (Choice | Grou
 const encode = (value: string) => `option:${value}`
 const decode = (value: string) => value.slice('option:'.length)
 
+function SelectLabel({ children }: { children: ReactNode }) {
+  const viewport = useRef<HTMLSpanElement>(null)
+  const text = useRef<HTMLSpanElement>(null)
+  const [overflow, setOverflow] = useState(0)
+
+  useLayoutEffect(() => {
+    const viewportElement = viewport.current!
+    const textElement = text.current!
+    const measure = () => setOverflow(Math.max(0, textElement.offsetWidth - viewportElement.clientWidth))
+    const observer = new ResizeObserver(measure)
+    observer.observe(viewportElement)
+    observer.observe(textElement)
+    measure()
+    return () => observer.disconnect()
+  }, [])
+
+  const style = overflow > 0 ? {
+    '--select-label-travel': `${-overflow}px`,
+    '--select-label-duration': `${Math.max(350, overflow / 65 * 1000)}ms`,
+  } as CSSProperties : undefined
+
+  return <span ref={viewport} className="reui-select-text" data-overflow={overflow > 0 ? '' : undefined} style={style}>
+    <span ref={text} className="reui-select-text-inner">{children}</span>
+  </span>
+}
+
+function SelectTriggerValue({ children, leading }: { children: ReactNode; leading?: ReactNode }) {
+  return <>
+    <span className="reui-select-trigger-value">{leading}<SelectLabel>{children}</SelectLabel></span>
+    <Primitive.Icon asChild><ChevronDown className="reui-select-arrow" size={14} /></Primitive.Icon>
+  </>
+}
+
+function SelectPopup({ trigger, children }: { trigger: HTMLButtonElement | null; children: ReactNode }) {
+  return <Primitive.Portal container={trigger?.closest('dialog') ?? undefined}>
+    <Primitive.Content position="popper" sideOffset={5} collisionPadding={8} align="start" data-slot="select-content" className="reui-select-content" onPointerDownOutside={() => { requestAnimationFrame(() => trigger?.blur()) }}>
+      <Primitive.ScrollUpButton className="reui-select-scroll"><ChevronUp size={14} /></Primitive.ScrollUpButton>
+      <Primitive.Viewport className="reui-select-viewport">{children}</Primitive.Viewport>
+      <Primitive.ScrollDownButton className="reui-select-scroll"><ChevronDown size={14} /></Primitive.ScrollDownButton>
+    </Primitive.Content>
+  </Primitive.Portal>
+}
+
+function SelectOption({ value, label, text, disabled, leading, description, rich }: Omit<Choice, 'disabled'> & {
+  disabled?: boolean
+  leading?: ReactNode
+  description?: string
+  rich?: boolean
+}) {
+  return <Primitive.Item data-slot="select-item" className={rich ? 'reui-select-item reui-select-item-rich' : 'reui-select-item'}
+    value={encode(value)} disabled={disabled} textValue={text}>
+    <span className="reui-select-item-main">
+      {leading && <span className="reui-select-item-leading" aria-hidden="true">{leading}</span>}
+      <span className="reui-select-item-copy">
+        <Primitive.ItemText className="reui-select-item-title"><SelectLabel>{label}</SelectLabel></Primitive.ItemText>
+        {description && <small><SelectLabel>{description}</SelectLabel></small>}
+      </span>
+    </span>
+    <Primitive.ItemIndicator data-slot="select-indicator"><Check size={15} /></Primitive.ItemIndicator>
+  </Primitive.Item>
+}
+
 export const Select = forwardRef<HTMLSelectElement, Props>(function Select({ children, value, defaultValue, onChange, disabled, name, required, form, id, className, style, onInvalid, ...rest }, forwardedRef) {
   const nativeRef = useRef<HTMLSelectElement | null>(null)
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
@@ -38,6 +100,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select({ chi
   const choices = options.flatMap(item => 'options' in item ? item.options : [item])
   const [uncontrolled, setUncontrolled] = useState(() => String(defaultValue ?? choices.find(item => !item.disabled)?.value ?? ''))
   const selected = value === undefined ? uncontrolled : String(value)
+  const selectedChoice = choices.find(choice => choice.value === selected)
   const setNativeRef = useCallback((node: HTMLSelectElement | null) => {
     nativeRef.current = node
     if (typeof forwardedRef === 'function') forwardedRef(node)
@@ -54,12 +117,6 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select({ chi
     owner.addEventListener('reset', reset)
     return () => owner.removeEventListener('reset', reset)
   }, [value, form])
-  const portal = trigger?.closest('dialog') ?? undefined
-  function item(choice: Choice) {
-    return <Primitive.Item data-slot="select-item" className="reui-select-item" key={choice.value} value={encode(choice.value)} disabled={choice.disabled} textValue={choice.text}>
-      <Primitive.ItemText>{choice.label}</Primitive.ItemText><Primitive.ItemIndicator><Check size={15} /></Primitive.ItemIndicator>
-    </Primitive.Item>
-  }
   return <>
     <Primitive.Root value={encode(selected)} disabled={disabled} onValueChange={next => {
       const element = nativeRef.current
@@ -75,13 +132,14 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select({ chi
         aria-invalid={rest['aria-invalid']} aria-required={required || undefined} tabIndex={rest.tabIndex}
         data-initial-focus={rest['data-initial-focus' as keyof typeof rest] as string | undefined}
         data-filter-focus={rest['data-filter-focus' as keyof typeof rest] as string | undefined}>
-        <Primitive.Value /><Primitive.Icon asChild><ChevronDown className="reui-select-arrow" size={14} /></Primitive.Icon>
+        <SelectTriggerValue>{selectedChoice?.label}</SelectTriggerValue>
       </Primitive.Trigger>
-      <Primitive.Portal container={portal}><Primitive.Content position="popper" sideOffset={5} collisionPadding={8} align="start" data-slot="select-content" className="reui-select-content" onPointerDownOutside={() => { requestAnimationFrame(() => trigger?.blur()) }}>
-        <Primitive.ScrollUpButton className="reui-select-scroll"><ChevronUp size={14} /></Primitive.ScrollUpButton><Primitive.Viewport className="reui-select-viewport">
-          {options.map((entry, index) => 'options' in entry ? <Primitive.Group key={`${entry.label}-${index}`}><Primitive.Label className="reui-select-label">{entry.label}</Primitive.Label>{entry.options.map(item)}</Primitive.Group> : item(entry))}
-        </Primitive.Viewport><Primitive.ScrollDownButton className="reui-select-scroll"><ChevronDown size={14} /></Primitive.ScrollDownButton>
-      </Primitive.Content></Primitive.Portal>
+      <SelectPopup trigger={trigger}>
+        {options.map((entry, index) => 'options' in entry ? <Primitive.Group key={`${entry.label}-${index}`}>
+          <Primitive.Label className="reui-select-label"><SelectLabel>{entry.label}</SelectLabel></Primitive.Label>
+          {entry.options.map(choice => <SelectOption key={choice.value} {...choice} />)}
+        </Primitive.Group> : <SelectOption key={entry.value} {...entry} />)}
+      </SelectPopup>
     </Primitive.Root>
     <select {...rest} ref={setNativeRef} name={name} form={form} required={required} disabled={disabled} tabIndex={-1} aria-hidden="true" data-slot="select-form-value"
       value={value} defaultValue={defaultValue} onChange={event => { if (value === undefined) setUncontrolled(event.currentTarget.value); onChange?.(event) }}
@@ -118,7 +176,6 @@ export function SelectField({
   'aria-label'?: string
 }) {
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
-  const portal = trigger?.closest('dialog') ?? undefined
   const selected = options.find(option => option.value === value)
   const hasRichOption = options.some(option => Boolean(option.description))
 
@@ -130,39 +187,11 @@ export function SelectField({
         className={['reui-select-trigger', className].filter(Boolean).join(' ')}
         aria-label={ariaLabel}
       >
-        <span className="reui-select-trigger-value">
-          {selected?.leading}
-          <span>{selected?.label ?? placeholder ?? ''}</span>
-        </span>
-        <Primitive.Icon asChild><ChevronDown className="reui-select-arrow" size={14} /></Primitive.Icon>
+        <SelectTriggerValue leading={selected?.leading}>{selected?.label ?? placeholder ?? ''}</SelectTriggerValue>
       </Primitive.Trigger>
-      <Primitive.Portal container={portal}>
-        <Primitive.Content position="popper" sideOffset={5} collisionPadding={8} align="start" data-slot="select-content" className="reui-select-content" onPointerDownOutside={() => { requestAnimationFrame(() => trigger?.blur()) }}>
-          <Primitive.ScrollUpButton className="reui-select-scroll"><ChevronUp size={14} /></Primitive.ScrollUpButton>
-          <Primitive.Viewport className="reui-select-viewport">
-            {options.map(option => (
-              <Primitive.Item
-                key={option.value}
-                value={encode(option.value)}
-                disabled={option.disabled}
-                textValue={option.label}
-                data-slot="select-item"
-                className={['reui-select-item', (hasRichOption || option.description) && 'reui-select-item-rich'].filter(Boolean).join(' ')}
-              >
-                <span className="reui-select-item-main">
-                  {option.leading && <span className="reui-select-item-leading" aria-hidden="true">{option.leading}</span>}
-                  <span className="reui-select-item-copy">
-                    <Primitive.ItemText>{option.label}</Primitive.ItemText>
-                    {option.description && <small>{option.description}</small>}
-                  </span>
-                </span>
-                <Primitive.ItemIndicator data-slot="select-indicator"><Check size={15} /></Primitive.ItemIndicator>
-              </Primitive.Item>
-            ))}
-          </Primitive.Viewport>
-          <Primitive.ScrollDownButton className="reui-select-scroll"><ChevronDown size={14} /></Primitive.ScrollDownButton>
-        </Primitive.Content>
-      </Primitive.Portal>
+      <SelectPopup trigger={trigger}>
+        {options.map(option => <SelectOption key={option.value} {...option} text={option.label} rich={hasRichOption} />)}
+      </SelectPopup>
     </Primitive.Root>
   )
 }
