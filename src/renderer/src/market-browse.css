@@ -1,6 +1,5 @@
 .market-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 16px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
 .market-toolbar h1 { margin: 0; font-size: var(--page-title-size); font-weight: 620; letter-spacing: -.025em; }
-.market-toolbar .reui-segmented-toggle { max-width: 100%; --seg-item-height: 29px; }
 .market-directory-search { margin-bottom: 14px; }
 .ecosystem-card > .market-identity { grid-area: 1 / 1 / 3 / 2; }
 .market-filter-row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px; }

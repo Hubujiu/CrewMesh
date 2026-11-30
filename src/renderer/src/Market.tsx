@@ -212,7 +212,7 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
   return <section className="ecosystem-page market-page" aria-label="市场">
     <header className="market-toolbar">
       <h1>市场</h1>
-      <SegmentedToggle ariaLabel="目录类型" value={tab} onValueChange={changeTab} iconVisibility="always"
+      <SegmentedToggle size="sm" ariaLabel="目录类型" value={tab} onValueChange={changeTab}
         options={[
           { value: 'skills', label: 'SkillHub 技能', icon: <Globe2 size={15} /> },
           { value: 'templates', label: 'Grok Bot 模板', icon: <Bot size={15} /> },
