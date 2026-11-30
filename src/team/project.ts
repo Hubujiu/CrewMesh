@@ -8,7 +8,7 @@ import {
 } from '../shared/project.js'
 import type {
   Epic, ExternalTaskReference, Iteration, ProjectCommand, ProjectConfig, ProjectResult, ProjectTask, ProjectView, TaskField, TaskLabel, TaskLabelGroup, RelationType,
-  TaskAssignee, TaskDisplaySettings, TaskEvent, TaskFieldValue, TaskFilters, TaskInput, TaskStatusTranslations, TaskCommentAttachment, SavedTaskView,
+  TaskAgentSnapshot, TaskAssignee, TaskDisplaySettings, TaskEvent, TaskFieldValue, TaskFilters, TaskInput, TaskStatusTranslations, TaskCommentAttachment, SavedTaskView,
 } from '../shared/project.js'
 import type { GitHubIssue } from './github-app.js'
 import type { GitHubIssueReference } from '../shared/github-tasks.js'
@@ -30,6 +30,7 @@ export interface ProjectScope {
   usableAgent(spaceId: string, agentId: string): boolean
   canAssignAgent?(spaceId: string, agentId: string): boolean
   canSeeAgent(spaceId: string, agentId: string): boolean
+  taskAgentSnapshots?(taskId: string): readonly TaskAgentSnapshot[] | undefined
   canSeeCrew?(spaceId: string, crewId: string): boolean
   assigneeName?(spaceId: string, assignee: TaskAssignee): string | undefined
 }
@@ -95,10 +96,10 @@ function changeableSpace(scope: ProjectScope, spaceId: string, admin = false) {
   return space
 }
 
-function visibleAssignee(scope: ProjectScope, spaceId: string, assignee: TaskAssignee): boolean {
+function visibleAssignee(scope: ProjectScope, spaceId: string, assignee: TaskAssignee, snapshots?: readonly TaskAgentSnapshot[]): boolean {
   const space = scope.spaces.find(item => item.id === spaceId && item.role)
   return !!space && (assignee.kind === 'member' ? space.memberIds.includes(assignee.id)
-    : assignee.kind === 'agent' ? scope.canSeeAgent(spaceId, assignee.id) : !!scope.canSeeCrew?.(spaceId, assignee.id))
+    : assignee.kind === 'agent' ? scope.canSeeAgent(spaceId, assignee.id) || !!snapshots?.some(item => item.id === assignee.id) : !!scope.canSeeCrew?.(spaceId, assignee.id))
 }
 
 function setTaskAssignees(task: ProjectTask, values: readonly TaskAssignee[]) {
@@ -126,58 +127,65 @@ export function projectView(project: ProjectView | undefined, scope: ProjectScop
     })
   const visibleEpics = new Set(epics.map(epic => epic.id))
   return {
-    tasks: tasks.map(task => ({
-      ...task,
-      activity: task.activity.map(entry => {
-        if (entry.assignmentSetChange && !entry.assignmentChange) {
-          const { assignmentSetChange, ...safe } = entry
-          const { spaceId, before, after } = assignmentSetChange
-          const visibleBefore = before.filter(item => visibleAssignee(scope, spaceId, item))
-          const visibleAfter = after.filter(item => visibleAssignee(scope, spaceId, item))
-          const hidden = visibleBefore.length !== before.length || visibleAfter.length !== after.length
-          const label = (items: TaskAssignee[]) => items.length ? items.map(item => scope.assigneeName?.(spaceId, item) ?? '不可用对象').join('、') : '未指派'
-          const detail = hidden ? '更改了处理人' : `将处理人从「${label(visibleBefore)}」改为「${label(visibleAfter)}」`
+    tasks: tasks.map(task => {
+      const snapshots = scope.taskAgentSnapshots?.(task.id)
+      const snapshot = (id: string) => snapshots?.find(item => item.id === id)
+      const canSeeAgent = (spaceId: string, id: string) => !!snapshot(id) || scope.canSeeAgent(spaceId, id)
+      const seeAssignee = (spaceId: string, assignee: TaskAssignee) => visibleAssignee(scope, spaceId, assignee, snapshots)
+      const assigneeName = (spaceId: string, assignee: TaskAssignee) =>
+        (assignee.kind === 'agent' ? snapshot(assignee.id)?.name : undefined) ?? scope.assigneeName?.(spaceId, assignee)
+      const assignees = taskAssignees(task).filter(item => seeAssignee(task.spaceId, item))
+      return {
+        ...task,
+        agentSnapshots: snapshots?.slice(),
+        activity: task.activity.map(entry => {
+          if (entry.assignmentSetChange && !entry.assignmentChange) {
+            const { assignmentSetChange, ...safe } = entry
+            const { spaceId, before, after } = assignmentSetChange
+            const visibleBefore = before.filter(item => seeAssignee(spaceId, item))
+            const visibleAfter = after.filter(item => seeAssignee(spaceId, item))
+            const hidden = visibleBefore.length !== before.length || visibleAfter.length !== after.length
+            const label = (items: TaskAssignee[]) => items.length ? items.map(item => assigneeName(spaceId, item) ?? '不可用对象').join('、') : '未指派'
+            const detail = hidden ? '更改了处理人' : `将处理人从「${label(visibleBefore)}」改为「${label(visibleAfter)}」`
+            return { ...safe, detail: safe.detail === '更改了处理人' ? detail : `${safe.detail}。${detail}`,
+              ...(!hidden ? { assignmentSetChange: { spaceId, before: visibleBefore, after: visibleAfter } } : {}) }
+          }
+          if (!entry.assignmentChange) return entry
+          const { assignmentChange, assignmentSetChange: _collection, ...safe } = entry
+          const { spaceId, before, after } = assignmentChange
+          const visible = (assignee: TaskAssignee | null) => !!spaces.get(spaceId) && (!assignee || seeAssignee(spaceId, assignee))
+          const label = (assignee: TaskAssignee | null, permitted: boolean) => !assignee ? '未指派'
+            : permitted ? assigneeName(spaceId, assignee) ?? '不可用对象' : '不可见对象'
+          const beforeVisible = visible(before)
+          const afterVisible = visible(after)
+          const previous = label(before, beforeVisible)
+          const next = label(after, afterVisible)
+          const detail = !before ? `添加了处理人「${next}」` : !after ? `移除了处理人「${previous}」` : `将处理人从「${previous}」改为「${next}」`
           return { ...safe, detail: safe.detail === '更改了处理人' ? detail : `${safe.detail}。${detail}`,
-            ...(!hidden ? { assignmentSetChange: { spaceId, before: visibleBefore, after: visibleAfter } } : {}) }
-        }
-        if (!entry.assignmentChange) return entry
-        const { assignmentChange, assignmentSetChange: _collection, ...safe } = entry
-        const { spaceId, before, after } = assignmentChange
-        const space = spaces.get(spaceId)
-        const visible = (assignee: TaskAssignee | null) => !!space && (!assignee || (assignee.kind === 'member'
-          ? space.memberIds.includes(assignee.id)
-          : assignee.kind === 'agent' ? scope.canSeeAgent(spaceId, assignee.id) : !!scope.canSeeCrew?.(spaceId, assignee.id)))
-        const label = (assignee: TaskAssignee | null, permitted: boolean) => !assignee ? '未指派'
-          : permitted ? scope.assigneeName?.(spaceId, assignee) ?? '不可用对象' : '不可见对象'
-        const beforeVisible = visible(before)
-        const afterVisible = visible(after)
-        const previous = label(before, beforeVisible)
-        const next = label(after, afterVisible)
-        const detail = !before ? `添加了处理人「${next}」` : !after ? `移除了处理人「${previous}」` : `将处理人从「${previous}」改为「${next}」`
-        return { ...safe, detail: safe.detail === '更改了处理人' ? detail : `${safe.detail}。${detail}`,
-          ...(beforeVisible && afterVisible ? { assignmentChange } : {}) }
-      }),
-      comments: task.comments.map(comment => {
-        if (!comment.reactions) return comment
-        const members = spaces.get(task.spaceId)?.memberIds ?? []
-        const reactions = comment.reactions.map(reaction => ({ ...reaction, memberIds: reaction.memberIds.filter(id => members.includes(id)) })).filter(reaction => reaction.memberIds.length)
-        return { ...comment, reactions: reactions.length ? reactions : undefined }
-      }),
-      origin: task.origin?.type === 'agent-draft' ? { type: 'agent-draft' as const, agentId: task.origin.agentId && scope.canSeeAgent(task.spaceId, task.origin.agentId) ? task.origin.agentId : undefined } : undefined,
-      githubIssue: task.githubIssue && { ...task.githubIssue, managedAssignees: undefined, importedAssignees: undefined },
-      fields: Object.fromEntries(Object.entries(task.fields).filter(([id, value]) => projectConfig(project, task.spaceId).fields.find(field => field.id === id)?.kind !== 'member' || typeof value !== 'string' ||
-        (!value.startsWith('agent:') || scope.canSeeAgent(task.spaceId, value.slice(6))) && (!value.startsWith('crew:') || scope.canSeeCrew?.(task.spaceId, value.slice(5))))),
-      assignee: taskAssignees(task).find(item => visibleAssignee(scope, task.spaceId, item)),
-      assignees: taskAssignees(task).filter(item => visibleAssignee(scope, task.spaceId, item)),
-      hasHiddenAssignees: taskAssignees(task).some(item => !visibleAssignee(scope, task.spaceId, item)) ? true as const : undefined,
-      epicId: task.epicId && visibleEpics.has(task.epicId) ? task.epicId : undefined,
-      parentId: task.parentId && visibleTasks.has(task.parentId) ? task.parentId : undefined,
-      relations: task.relations.filter(relation => visibleTasks.has(relation.taskId)),
-      triage: task.triage && {
-        ...task.triage,
-        duplicateId: task.triage.duplicateId && visibleTasks.has(task.triage.duplicateId) ? task.triage.duplicateId : undefined,
-      },
-    })),
+            ...(beforeVisible && afterVisible ? { assignmentChange } : {}) }
+        }),
+        comments: task.comments.map(comment => {
+          if (!comment.reactions) return comment
+          const members = spaces.get(task.spaceId)?.memberIds ?? []
+          const reactions = comment.reactions.map(reaction => ({ ...reaction, memberIds: reaction.memberIds.filter(id => members.includes(id)) })).filter(reaction => reaction.memberIds.length)
+          return { ...comment, reactions: reactions.length ? reactions : undefined }
+        }),
+        origin: task.origin?.type === 'agent-draft' ? { type: 'agent-draft' as const, agentId: task.origin.agentId && canSeeAgent(task.spaceId, task.origin.agentId) ? task.origin.agentId : undefined } : undefined,
+        githubIssue: task.githubIssue && { ...task.githubIssue, managedAssignees: undefined, importedAssignees: undefined },
+        fields: Object.fromEntries(Object.entries(task.fields).filter(([id, value]) => projectConfig(project, task.spaceId).fields.find(field => field.id === id)?.kind !== 'member' || typeof value !== 'string' ||
+          (!value.startsWith('agent:') || scope.canSeeAgent(task.spaceId, value.slice(6))) && (!value.startsWith('crew:') || scope.canSeeCrew?.(task.spaceId, value.slice(5))))),
+        assignee: assignees[0],
+        assignees,
+        hasHiddenAssignees: assignees.length < taskAssignees(task).length ? true as const : undefined,
+        epicId: task.epicId && visibleEpics.has(task.epicId) ? task.epicId : undefined,
+        parentId: task.parentId && visibleTasks.has(task.parentId) ? task.parentId : undefined,
+        relations: task.relations.filter(relation => visibleTasks.has(relation.taskId)),
+        triage: task.triage && {
+          ...task.triage,
+          duplicateId: task.triage.duplicateId && visibleTasks.has(task.triage.duplicateId) ? task.triage.duplicateId : undefined,
+        },
+      }
+    }),
     iterations: project.iterations.filter(item => spaces.has(item.spaceId)),
     epics,
     savedViews: project.savedViews.filter(item => spaces.has(item.spaceId) && (item.visibility !== 'private' || item.ownerId === scope.actorId)).map(view => {
@@ -333,11 +341,13 @@ function editTask(project: ProjectView, scope: ProjectScope, task: ProjectTask, 
     requireValue(!(input.assignee !== undefined && input.assignment !== undefined), '不能同时使用两种处理人设置。')
     const previous = [...taskAssignees(task)]
     const previousKeys = new Set(previous.map(taskAssigneeKey))
+    const snapshots = scope.taskAgentSnapshots?.(task.id)
+    const visible = (item: TaskAssignee) => visibleAssignee(scope, space.id, item, snapshots)
     const validate = (value: TaskAssignee, adding: boolean): TaskAssignee => {
       const kind = option(['member', 'agent', 'crew'] as const, value?.kind)
       const id = text(value.id, '处理人', 80, true)
       const item = { kind, id }
-      requireValue(visibleAssignee(scope, space.id, item), '处理人不可见或不可用。')
+      requireValue(visible(item), '处理人不可见或不可用。')
       if (adding && !previousKeys.has(taskAssigneeKey(item))) {
         requireValue(kind === 'member' ? space.memberIds.includes(id) : kind === 'agent' ? scope.usableAgent(space.id, id) : !!scope.canSeeCrew?.(space.id, id), '当前空间没有可以指派的该成员或 Agent。')
         if (kind === 'agent') requireValue(scope.canAssignAgent?.(space.id, id) !== false, '此 Agent 已停用任务指派。')
@@ -346,13 +356,13 @@ function editTask(project: ProjectView, scope: ProjectScope, task: ProjectTask, 
     }
     let next: TaskAssignee[]
     if (input.assignee !== undefined) {
-      requireValue(previous.length <= 1 && previous.every(item => visibleAssignee(scope, space.id, item)), '当前处理人无法使用旧方式更改，请刷新后重试。')
+      requireValue(previous.length <= 1 && previous.every(visible), '当前处理人无法使用旧方式更改，请刷新后重试。')
       next = input.assignee === null ? [] : [validate(input.assignee, true)]
     } else {
       const assignment = input.assignment!
       requireValue(assignment && typeof assignment === 'object' && !Array.isArray(assignment), '处理人设置无效。')
       if (assignment.mode === 'replace') {
-        requireValue(Object.keys(assignment).every(key => ['mode', 'assignees'].includes(key)) && previous.every(item => visibleAssignee(scope, space.id, item)), '当前处理人不可全部查看，无法替换。')
+        requireValue(Object.keys(assignment).every(key => ['mode', 'assignees'].includes(key)) && previous.every(visible), '当前处理人不可全部查看，无法替换。')
         next = entries(assignment.assignees, 100).map(item => validate(item, true))
       } else {
         requireValue(assignment.mode === 'modify' && Object.keys(assignment).every(key => ['mode', 'add', 'remove'].includes(key)), '处理人设置无效。')

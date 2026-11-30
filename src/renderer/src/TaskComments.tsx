@@ -8,7 +8,7 @@ import type { ProjectTask, TaskComment, TaskCommentReactionEmoji, TaskCommentAtt
 import { submitsMessage } from '../../shared/shortcuts'
 import type { SendKey } from '../../shared/shortcuts'
 import type { ProjectMutation } from './project-ui'
-import { shortDateTime } from './project-ui'
+import { shortDateTime, taskAgentIdentity } from './project-ui'
 import { MarkdownEditor, MarkdownPreview } from './MarkdownEditor'
 import { QuickReplies } from './QuickReplies'
 import { Modal } from './Modal'
@@ -285,7 +285,7 @@ export function TaskComments({ api, task, account, snapshot, openChat, actorId, 
       {deleted ? <p className="task-comment-tombstone">{t('此评论已删除', 'This comment was deleted')}</p> : comment.body.trim() &&
         <div className="markdown task-comment-body"><MarkdownPreview value={comment.body} openLink={url => { void api.openLink(url).catch(() => setFailure(t('无法打开链接。', 'Could not open the link.'))) }} /></div>}
       {!deleted && snapshot.workspace.agentMentions?.filter(item => item.taskId === task.id && item.commentId === comment.id).map(item => <div className="task-comment-mention-status" key={item.id}>
-        <span>{t('请求 Agent：', 'Requested agent: ')}{snapshot.agents.find(agent => agent.id === item.agentId)?.name ?? 'Agent'}</span>
+        <span>{t('请求 Agent：', 'Requested agent: ')}{taskAgentIdentity(task, snapshot, item.agentId)?.name ?? 'Agent'}</span>
         {item.conversationId ? <Button type="button" variant="outline" size="sm" disabled={!openChat} onClick={() => openChat?.(item.conversationId!)}>{t('打开运行', 'Open run')}</Button>
           : item.canStart ? <Button type="button" variant="outline" size="sm" disabled={mentionBusy} onClick={() => void startMention(item.id, item.agentId, task.id)}>{t('启动 Agent', 'Start agent')}</Button>
           : <small>{t('当前不可启动', 'Unable to start')}</small>}

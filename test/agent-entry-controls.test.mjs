@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -26,8 +26,55 @@ async function fixture(t) {
   const task = (user, title, assignee) => command(user, { type: 'task.create', spaceId: space, input: { title, description: '', assignee } }).id
   const begin = (user, input = {}) => store.beginTurn(user.token, organization, { conversationId: null, agentId: agent, prompt: 'Review this', attachments: [], ...input })
   const finish = (user, ticket) => store.finishTurn(user.token, { conversationId: ticket.chat.id, lease: ticket.lease, state: 'completed', reply: 'Done' })
-  return { owner, member, space, agent, saveAgent, view, command, toggle, task, begin, finish, store: () => store, restart: () => { store = new TeamStore(file) } }
+  return { owner, member, space, agent, saveAgent, view, command, toggle, task, begin, finish, store: () => store, restart: () => { store = new TeamStore(file) },
+    persisted: () => JSON.parse(readFileSync(file, 'utf8')) }
 }
+
+test('permanent deletion removes the archived agent while preserving authorized task identity snapshots', async t => {
+  const f = await fixture(t)
+  const { owner, member, agent, space, view, command } = f
+  const assignee = { kind: 'agent', id: agent }
+  const assigned = f.task(member, 'Assigned task', assignee)
+  const past = f.task(member, 'Previously assigned task', assignee)
+  command(member, { type: 'task.update', id: past, patch: { assignee: null } })
+  const runOnly = f.task(member, 'Task with a private run')
+  const ticket = f.begin(member, { taskId: runOnly })
+  f.finish(member, ticket)
+  const unrelated = f.task(member, 'Unrelated task')
+  assert.throws(() => command(owner, { type: 'agent.delete', id: agent }), /已归档/)
+  command(owner, { type: 'agent.archive', id: agent, archived: true })
+  assert.throws(() => command(member, { type: 'agent.delete', id: agent }), /管理权限/)
+  command(owner, { type: 'agent.delete', id: agent })
+  f.restart()
+
+  const snapshot = { id: agent, name: 'Review Agent', avatar: 'code', description: 'Existing description' }
+  const task = (user, id) => view(user).project.tasks.find(item => item.id === id)
+  assert.equal(view(owner).agents.some(item => item.id === agent), false)
+  assert.equal(f.persisted().agents.some(item => item.id === agent), false)
+  assert.deepEqual(f.persisted().deletedTaskAgents[0].identity, snapshot)
+  assert.deepEqual(JSON.parse(JSON.stringify(task(member, assigned).agentSnapshots)), [snapshot])
+  assert.deepEqual(task(member, assigned).assignee, assignee)
+  assert.ok(task(member, past).activity.some(item => item.detail.includes(snapshot.name)))
+  assert.equal(task(member, runOnly).agentSnapshots[0].name, snapshot.name)
+  assert.equal(task(owner, runOnly).agentSnapshots, undefined)
+  assert.equal(task(member, unrelated).agentSnapshots, undefined)
+  assert.equal(view(member).conversations.find(chat => chat.id === ticket.chat.id).turns[0].reply, 'Done')
+  assert.throws(() => command(owner, { type: 'agent.archive', id: agent, archived: false }))
+  assert.throws(() => command(member, { type: 'task.create', spaceId: space, input: { title: 'New task', assignee } }))
+  assert.throws(() => f.begin(member, { taskId: assigned }))
+  command(member, { type: 'task.update', id: assigned, patch: { assignee: null } })
+  assert.equal(task(member, assigned).assignee, undefined)
+  assert.equal(task(member, assigned).agentSnapshots[0].name, snapshot.name)
+
+  const privateAgent = f.saveAgent('Private')
+  const privateTask = f.task(owner, 'Private agent task', { kind: 'agent', id: privateAgent })
+  command(owner, { type: 'agent.policy', id: privateAgent, spaceId: space, visibility: 'private', grants: [], clone: 'use', variant: 'use' })
+  command(owner, { type: 'agent.archive', id: privateAgent, archived: true })
+  command(owner, { type: 'agent.delete', id: privateAgent })
+  assert.equal(task(owner, privateTask).agentSnapshots[0].name, 'Private')
+  assert.equal(task(member, privateTask).agentSnapshots, undefined)
+  assert.equal(task(member, privateTask).hasHiddenAssignees, true)
+})
 
 test('assignment and private chat admission persists and keeps established tasks and runs', async t => {
   const f = await fixture(t)

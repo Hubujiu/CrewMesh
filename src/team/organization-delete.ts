@@ -20,6 +20,7 @@ export function removeOrganization(state: State, organizationId: string): void {
   state.teams = state.teams.filter(item => item.id !== organizationId)
   state.spaces = state.spaces.filter(keep)
   state.agents = state.agents.filter(item => !agents.has(item.id))
+  state.deletedTaskAgents = state.deletedTaskAgents?.filter(keep)
   state.chats = state.chats.filter(keep)
   state.invitations = state.invitations.filter(keep)
   state.chatInvitations = state.chatInvitations.filter(item => !chats.has(item.chatId))

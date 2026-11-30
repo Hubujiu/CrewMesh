@@ -76,7 +76,7 @@ export function PersonalTaskStatistics({ tasks, project, snapshot, now, openTask
     risk.tasks.push(task)
     const assigned = taskAssignees(task)
     for (const assignee of assigned) {
-      addTask(assignees, `assignee:${taskAssigneeKey(assignee)}`, assigneeDisplayName(assignee, snapshot, language), task)
+      addTask(assignees, `assignee:${taskAssigneeKey(assignee)}`, assigneeDisplayName(assignee, snapshot, language, task), task)
     }
     if (task.hasHiddenAssignees) addTask(assignees, 'hidden', t('其他处理人', 'Other assignees'), task)
     else if (!assigned.length) addTask(assignees, 'unassigned', t('未指派', 'Unassigned'), task)

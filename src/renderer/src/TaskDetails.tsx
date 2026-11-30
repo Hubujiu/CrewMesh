@@ -37,6 +37,7 @@ import type { Chord, SendKey } from '../../shared/shortcuts'
 import { Modal } from './Modal'
 import { CreateAgentDialog } from './Agents'
 import { AssigneePicker, MultipleAssigneePicker, taskAgentAssignees } from './AssigneePicker'
+import { AgentIcon } from './AgentIdentity'
 import { MarkdownEditor, remarkUnderline } from './MarkdownEditor'
 import type { TaskReferenceCandidate } from './VisualMarkdownEditor'
 import { ProjectSettings } from './ProjectPlanning'
@@ -61,7 +62,7 @@ import { TaskAttachments } from './TaskAttachments'
 import { LabelColor } from './TaskLabelSettings'
 import { TaskTriageAcceptDialog } from './TaskTriageAcceptDialog'
 import type { RunTask } from './TaskAgentActions'
-import { assigneeName, configFor, groupOf, shortDateTime, spaceWritable, statusName, taskMemberFieldChoices } from './project-ui'
+import { assigneeName, configFor, groupOf, shortDateTime, spaceWritable, statusName, taskAgentIdentity, taskMemberFieldChoices } from './project-ui'
 import type { ProjectMutation } from './project-ui'
 import { useWorkspaceAction } from './workspace-ui'
 import './project.css'
@@ -503,7 +504,7 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
         <label>{t('状态', 'Status')}<TaskStatusPicker value={currentStatus?.id ?? ''} statuses={statuses} current={currentStatus} choose={setStatus} /></label>
         <label>{t('优先级', 'Priority')}<Select value={priority} onChange={event => setPriority(event.target.value as TaskPriority)}>{taskPriorityOptions(snapshot.workspace.organizationTaskDefaults?.priorityLevels, task?.priority, language).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</Select></label>
         <label>{t('处理人', 'Assignee')}{multipleAssignments ? <MultipleAssigneePicker label={t('处理人', 'Assignee')} value={assignmentValues} onChange={setAssignmentValues} disabled={pending} hasHidden={task?.hasHiddenAssignees}
-          members={space.members ?? []} agents={assignableAgents} crews={assignableCrews} /> : <Combobox label={t('处理人', 'Assignee')} value={assignment} onValueChange={setAssignment} searchPlaceholder={t('搜索成员、Agent 或小队', 'Search members, Agents or crews')}
+          members={space.members ?? []} agents={assignableAgents} crews={assignableCrews} agentSnapshots={task?.agentSnapshots} /> : <Combobox label={t('处理人', 'Assignee')} value={assignment} onValueChange={setAssignment} searchPlaceholder={t('搜索成员、Agent 或小队', 'Search members, Agents or crews')}
           valueLabel={task ? assigneeName(task, snapshot, language) : t('原处理人已不可用', 'Previous assignee unavailable')} groups={[
             { options: [{ value: '', label: t('未指派', 'Unassigned') }] },
             { label: t('成员', 'Members'), options: (space.members ?? []).map(member => ({ value: `member:${member.id}`, label: member.name })) },
@@ -574,7 +575,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
   const documents = snapshot.workspace.documents?.filter(document => document.taskIds.includes(task.id)) ?? []
   const sources = documents.filter(document => document.createdTaskIds?.includes(task.id))
   const otherDocuments = documents.filter(document => !document.createdTaskIds?.includes(task.id))
-  const sourceAgent = task.origin?.agentId ? snapshot.agents.find(agent => agent.id === task.origin?.agentId) : undefined
+  const sourceAgent = task.origin?.agentId ? taskAgentIdentity(task, snapshot, task.origin.agentId) : undefined
   const writable = spaceWritable(space) && !task.archived
   const canDelete = snapshot.workspace.supportsTaskTrash === true && spaceWritable(space)
   const active = !!space?.role && !space.archived && !task.archived
@@ -958,7 +959,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
               </Button>}
             </div>
             <div><span>{t('处理人', 'Assignee')}</span>{writable && snapshot.workspace.supportsMultipleTaskAssignees && config.allowMultipleAssignees ? <MultipleAssigneePicker value={taskAssignees(task).map(taskAssigneeKey)} hasHidden={task.hasHiddenAssignees} disabled={pending}
-              members={space?.members ?? []} agents={assignableAgents} crews={assignableCrews} onChange={values => updateProperty({ assignment: assigneeDelta(taskAssignees(task), values) })} /> : writable ? <AssigneePicker value={currentAssignment} currentName={assigneeName(task, snapshot, language)} disabled={pending}
+              members={space?.members ?? []} agents={assignableAgents} crews={assignableCrews} agentSnapshots={task.agentSnapshots} onChange={values => updateProperty({ assignment: assigneeDelta(taskAssignees(task), values) })} /> : writable ? <AssigneePicker value={currentAssignment} currentName={assigneeName(task, snapshot, language)} disabled={pending}
               members={(space?.members ?? []).map(member => ({ id: member.id, name: member.name }))} agents={assignableAgents} crews={assignableCrews}
               onChange={value => { const [kind, id] = value.split(':'); updateProperty({ assignee: kind === 'member' || kind === 'agent' || kind === 'crew' ? { kind, id } : null }) }} />
               : <strong>{assigneeName(task, snapshot, language)}</strong>}</div>
@@ -1145,6 +1146,15 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
                 { value: 'chats', label: t('对话记录', 'Conversations'), icon: <MessagesSquare size={15} />, badge: chats.length },
               ]}
             />
+            {tab === 'activity' && !!task.agentSnapshots?.length && <ul className="task-agent-snapshots" aria-label={t('已删除 Agent 的历史快照', 'Deleted agent snapshots')}>
+              {task.agentSnapshots.map(agent => <li key={agent.id}>
+                <AgentIcon agent={agent} size={16} />
+                <div><strong>{agent.name}</strong>{agent.roleTitle && agent.roleTitle !== agent.name && <span> · {agent.roleTitle}</span>}
+                  <small>{t('已删除 Agent', 'Deleted agent')}</small>
+                  {agent.description && <p>{agent.description}</p>}
+                </div>
+              </li>)}
+            </ul>}
             {tab === 'activity' && <ol className="project-activity">{activityRows.map(row => 'chat' in row
               ? <li key={`chat:${row.chat.id}`}><TaskConversationCard chat={row.chat} open={openChat} /></li>
               : <li key={row.event.id}><strong>{row.event.authorName}</strong> {row.event.detail}<time dateTime={new Date(row.time).toISOString()}>{shortDateTime.format(row.time)}</time></li>)}</ol>}
@@ -1179,7 +1189,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
     {space && writable && dialog === 'assignee' && <Modal title={t('更改处理人', 'Change assignee')} onClose={dismiss} className="project-modal">
       <div className="team-form">
         {snapshot.workspace.supportsMultipleTaskAssignees && config.allowMultipleAssignees ? <MultipleAssigneePicker value={taskAssignees(task).map(taskAssigneeKey)} hasHidden={task.hasHiddenAssignees} disabled={pending}
-          members={space.members ?? []} agents={assignableAgents} crews={assignableCrews} onChange={values => updateProperty({ assignment: assigneeDelta(taskAssignees(task), values) })} /> : <AssigneePicker value={currentAssignment} currentName={assigneeName(task, snapshot, language)} disabled={pending}
+          members={space.members ?? []} agents={assignableAgents} crews={assignableCrews} agentSnapshots={task.agentSnapshots} onChange={values => updateProperty({ assignment: assigneeDelta(taskAssignees(task), values) })} /> : <AssigneePicker value={currentAssignment} currentName={assigneeName(task, snapshot, language)} disabled={pending}
           members={(space.members ?? []).map(member => ({ id: member.id, name: member.name }))}
           agents={assignableAgents} crews={assignableCrews}
           onChange={value => {

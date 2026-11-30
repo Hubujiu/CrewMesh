@@ -456,7 +456,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
     }
     if (selectedGroup === 'assignee') {
       const assigned = taskAssignees(task)
-      if (assigned.length) return assigned.map(assignee => ({ key: taskAssigneeKey(assignee), name: assigneeDisplayName(assignee, snapshot, language) }))
+      if (assigned.length) return assigned.map(assignee => ({ key: taskAssigneeKey(assignee), name: assigneeDisplayName(assignee, snapshot, language, task) }))
       return [{ key: task.hasHiddenAssignees ? 'hidden' : 'none', name: task.hasHiddenAssignees ? t('其他处理人', 'Other assignees') : t('未指派', 'Unassigned') }]
     }
     if (selectedGroup === 'space') return [{ key: task.spaceId, name: spaceName }]

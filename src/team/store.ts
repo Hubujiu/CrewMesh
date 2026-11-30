@@ -84,7 +84,7 @@ import type { CodexApprovalSubmission, RuntimeId, ConversationAttachment } from 
 import { portableRuntime } from '../shared/portable-runtime.js'
 import { choice, str } from '../shared/command-validation.js'
 import { addTaskAssignee, defaultProjectConfig, defaultTaskStatuses, defaultTaskType, emptyProject, isClosedTaskStatusGroup, isOpenIteration, isProjectCommand, isSpaceModuleEnabled, isTriageEnabled, iterationAutomationOptions, remoteTaskContextMarker, splitRemoteTaskPrompt, taskAssignees, taskHasAssignee, taskExecutionPrompt, taskPriorities, taskStatusGroup } from '../shared/project.js'
-import type { ProjectConfig, ProjectTask, ProjectView, TaskStatus, TaskType } from '../shared/project.js'
+import type { ProjectConfig, ProjectTask, ProjectView, TaskAgentSnapshot, TaskStatus, TaskType } from '../shared/project.js'
 import { taskStatusDefinitionKey, taskStatusesForType } from '../shared/project.js'
 import { accessibleTask, applyProject, backfillIterationSequences, configureIterationSettings, createTask, projectConfig, projectView, redactFieldDefaults, observeIterationProgress, reconcileAutomaticIterations, sharedFieldBaseline, syncExistingSharedField, syncSharedCatalog, withCloneRelation } from './project.js'
 import type { ProjectScope } from './project.js'
@@ -328,7 +328,7 @@ function canListSpace(space: SpaceRecord, team: Team, actor: string) {
   return !!role && (!!spaceRole(space, actor) || isAdministrator(role) || (role !== 'guest' && space.visibility === 'public'))
 }
 
-function permission(state: State, agent: AgentRecord, actor: string): AgentPermission | undefined {
+function permission(state: State, agent: Pick<AgentRecord, 'spaceId' | 'ownerId' | 'grants' | 'visibility'>, actor: string): AgentPermission | undefined {
   const space = state.spaces.find(item => item.id === agent.spaceId)
   const team = space && state.teams.find(item => item.id === space.organizationId)
   if (!space || !team || !orgRole(team, actor) || !spaceRole(space, actor)) return
@@ -589,7 +589,51 @@ function variantSkills(state: State, agent: AgentRecord | undefined, actor: stri
   return parent ? { parentId: parent.id } : {}
 }
 
+function taskAgentSnapshots(state: State, team: Team, actor: string) {
+  const byTask = new Map<string, TaskAgentSnapshot[]>()
+  const visibleAgents = new Map((state.deletedTaskAgents ?? []).filter(agent => agent.organizationId === team.id && permission(state, agent, actor))
+    .map(agent => [agent.identity.id, agent]))
+  const add = (taskId: string, identity: TaskAgentSnapshot) => {
+    const current = byTask.get(taskId)
+    if (!current) byTask.set(taskId, [identity])
+    else if (!current.includes(identity)) current.push(identity)
+  }
+  for (const { identity, taskIds } of visibleAgents.values()) for (const taskId of taskIds) add(taskId, identity)
+  if (visibleAgents.size) {
+    for (const chat of state.chats) {
+      const agent = chat.agent && visibleAgents.get(chat.agent.id)
+      if (agent && chat.taskId && chat.organizationId === team.id && canReadChat(state, chat, actor)) add(chat.taskId, agent.identity)
+    }
+    for (const association of [...state.assignmentRuns ?? [], ...state.agentMentions ?? []]) {
+      const agent = visibleAgents.get(association.agentId)
+      if (agent && association.actorId === actor && association.organizationId === team.id) add(association.taskId, agent.identity)
+    }
+  }
+  return byTask
+}
+
+function preserveDeletedTaskAgent(state: State, team: Team, agent: AgentRecord) {
+  const id = agent.id
+  const matches = (assignee: { kind: string; id: string } | null) => assignee?.kind === 'agent' && assignee.id === id
+  const spaceIds = new Set(state.spaces.filter(space => space.organizationId === team.id).map(space => space.id))
+  const taskIds = (state.project?.tasks ?? []).filter(task => spaceIds.has(task.spaceId) &&
+    (taskHasAssignee(task, 'agent', id) || task.origin?.agentId === id ||
+      task.activity.some(({ assignmentChange, assignmentSetChange }) => assignmentChange &&
+        [assignmentChange.before, assignmentChange.after].some(matches) || assignmentSetChange &&
+        [...assignmentSetChange.before, ...assignmentSetChange.after].some(matches))))
+    .map(task => task.id)
+  if (!taskIds.length && !state.chats.some(chat => chat.organizationId === team.id && chat.taskId && chat.agent?.id === id) &&
+    !state.assignmentRuns?.some(run => run.organizationId === team.id && run.agentId === id) &&
+    !state.agentMentions?.some(mention => mention.organizationId === team.id && mention.agentId === id)) return
+  const { name, avatar, avatarImage, description, roleTitle } = effectiveConfig(state, agent)
+  const { spaceId, ownerId, visibility, grants } = agent
+  const deleted = state.deletedTaskAgents ??= []
+  deleted.push({ organizationId: team.id, spaceId, ownerId, visibility, grants, taskIds,
+    identity: { id, name, avatar, avatarImage, description, roleTitle } })
+}
+
 function projectScope(state: State, team: Team, actor: string): ProjectScope {
+  let historicalAgents: ReturnType<typeof taskAgentSnapshots> | undefined
   return {
     actorId: actor,
     actorName: state.users.find(user => user.id === actor)?.name ?? '成员',
@@ -605,6 +649,7 @@ function projectScope(state: State, team: Team, actor: string): ProjectScope {
     usableAgent: (spaceId, id) => state.agents.some(agent => agent.id === id && agent.spaceId === spaceId && activeAgent(state, agent, actor)),
     canAssignAgent: (spaceId, id) => state.agents.some(agent => agent.id === id && agent.spaceId === spaceId && acceptsEntry(agent, 'assignment')),
     canSeeAgent: (spaceId, id) => state.agents.some(agent => agent.id === id && agent.spaceId === spaceId && permission(state, agent, actor)),
+    taskAgentSnapshots: taskId => (historicalAgents ??= taskAgentSnapshots(state, team, actor)).get(taskId),
     canSeeOrganizationFieldDefault: value => {
       if (value.startsWith('agent:')) return state.agents.some(agent => agent.id === value.slice(6) && state.spaces.some(space => space.id === agent.spaceId && space.organizationId === team.id) && activeAgent(state, agent, actor))
       if (value.startsWith('crew:')) return !!state.operations?.crews.some(crew => crew.id === value.slice(5) && !crew.archived && state.spaces.some(space => space.id === crew.spaceId && space.organizationId === team.id) && canSeeCrew(crew, operationsAccess(state, team, actor)))
@@ -7066,6 +7111,22 @@ export class TeamStore {
       case 'agent.archive':
         check(access === 'manage' && !space.archived)
         agent.archived = boolean(command.archived)
+        break
+      case 'agent.delete':
+        check(access === 'manage' && !space.archived && agent.archived, '只能永久删除有管理权限且已归档的 Agent。')
+        preserveDeletedTaskAgent(state, team, agent)
+        state.agents = state.agents.filter(item => item !== agent)
+        state.agentRequests = state.agentRequests.filter(item => item.agentId !== agent.id)
+        for (const run of state.assignmentRuns ?? []) {
+          if (run.agentId === agent.id && !run.conversationId) run.cancelled = true
+        }
+        for (const mention of state.agentMentions ?? []) {
+          if (mention.agentId === agent.id && !mention.conversationId) mention.cancelled = true
+        }
+        if (state.operations) {
+          for (const rule of state.operations.automations) if (rule.agentId === agent.id) rule.enabled = false
+          resetAgentWorkflowTriggers(state.operations, agent.id)
+        }
         break
       case 'agent.transfer':
         check(agent.ownerId === actor && access === 'manage' && !space.archived)

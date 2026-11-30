@@ -12,6 +12,7 @@ import { Button } from './ui-kit/Button'
 import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
 import { Select } from './ui-kit/Select'
 import { formatError } from './workspace-ui'
+import { taskAgentIdentity } from './project-ui'
 import './task-agent-actions.css'
 
 export type TaskRunTarget = { kind: 'agent' | 'crew'; id: string; remoteMachineId?: string }
@@ -147,7 +148,7 @@ export function TaskAgentActions({ api, snapshot, task, pending, runTask, openCh
     </Popover>
     {assignmentRuns.map(run => {
       const machine = run.remoteMachineId && snapshot.workspace.machines?.find(item => item.id === run.remoteMachineId)
-      const agentName = snapshot.agents.find(agent => agent.id === run.agentId)?.name ?? 'Agent'
+      const agentName = taskAgentIdentity(task, snapshot, run.agentId)?.name ?? 'Agent'
       const label = run.state === 'queued' && run.remoteMachineId ? '等待配对机器领取' : assignmentRunLabels[run.state]
       const remoteQueueDetail = machine && machine.status === 'offline' ? '设备离线，上线后可继续领取。' :
         machine && !machine.acceptsRuns ? '设备尚未启用运行服务。' : '设备允许自动运行后可领取。'

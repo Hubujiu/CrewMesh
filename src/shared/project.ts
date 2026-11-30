@@ -296,7 +296,13 @@ export interface TaskEvent {
 }
 export interface TaskTriage { snoozedUntil?: number; outcome?: 'accepted' | 'rejected' | 'duplicate'; reason?: string; reasonCommentId?: string; duplicateId?: string }
 
+export type TaskAgentSnapshot = import('./assistant.js').AgentIdentity & {
+  description: string
+  roleTitle?: string
+}
+
 export interface ProjectTask {
+  agentSnapshots?: TaskAgentSnapshot[]
   previousKeys?: string[]
   triageEnteredAt?: number
   deletedAt?: number

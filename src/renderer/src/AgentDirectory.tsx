@@ -109,10 +109,16 @@ function ArchivedAgentsDialog({ api, snapshot, agents, close, openAgent }: {
   openAgent: (id: string) => void
 }) {
   const { t } = useUiLanguage()
-  const { pending, error, run } = useWorkspaceAction()
-  return <Modal title={t('已归档 Agent', 'Archived agents')} className="agent-archive-dialog" onClose={close}>
+  const { pending, error, run, clearError } = useWorkspaceAction()
+  const [deleting, setDeleting] = useState<{ id: string; name: string }>()
+  function cancelDelete() {
+    if (pending) return
+    clearError()
+    setDeleting(undefined)
+  }
+  return <><Modal title={t('已归档 Agent', 'Archived agents')} className="agent-archive-dialog" onClose={() => { if (!pending) close() }}>
     <p className="agent-archive-description">{t('这些 Agent 暂时无法被指派或提及，恢复后会重新出现在 Agent 列表中。', 'Archived agents cannot be assigned or mentioned. Restoring them returns them to the agent list.')}</p>
-    <TeamError error={error} />
+    {!deleting && <TeamError error={error} />}
     {agents.length ? <ul className="agent-archive-list" aria-label={t('已归档 Agent', 'Archived agents')}>
       {agents.map(agent => {
         const space = snapshot.workspace.spaces.find(item => item.id === agent.authorization.spaceId)
@@ -121,14 +127,33 @@ function ArchivedAgentsDialog({ api, snapshot, agents, close, openAgent }: {
             <AgentIcon agent={agent} />
             <span><strong>{agent.name}</strong><small>{[agent.description, space?.name].filter(Boolean).join(' · ')}</small></span>
           </Button>
-          {agent.authorization.permission === 'manage' && space && !space.archived && <Button type="button" variant="outline" size="sm" disabled={pending}
-            aria-label={t(`恢复 ${agent.name}`, `Restore ${agent.name}`)} onClick={() => void run(() => api.workspaceCommand({ type: 'agent.archive', id: agent.id, archived: false }))}>
-            {t('恢复', 'Restore')}
-          </Button>}
+          {agent.authorization.permission === 'manage' && space && !space.archived && <div className="agent-archive-actions">
+            <Button type="button" variant="outline" size="sm" disabled={pending}
+              aria-label={t(`恢复 ${agent.name}`, `Restore ${agent.name}`)} onClick={() => void run(() => api.workspaceCommand({ type: 'agent.archive', id: agent.id, archived: false }))}>
+              {t('恢复', 'Restore')}
+            </Button>
+            <Button type="button" variant="destructive" size="sm" disabled={pending}
+              aria-label={t(`永久删除 ${agent.name}`, `Permanently delete ${agent.name}`)} onClick={() => { clearError(); setDeleting(agent) }}>
+              {t('删除', 'Delete')}
+            </Button>
+          </div>}
         </li>
       })}
     </ul> : <p className="agent-archive-empty" role="status">{t('暂无已归档 Agent', 'No archived agents')}</p>}
   </Modal>
+    {deleting && <Modal title={t('永久删除 Agent', 'Permanently delete agent')} onClose={cancelDelete}>
+      <p>{t(`确定永久删除「${deleting.name}」吗？此操作无法撤销。`, `Permanently delete “${deleting.name}”? This action cannot be undone.`)}</p>
+      <p>{t('关联任务会保留此 Agent 的头像、名称和简介快照。', 'Related tasks will retain a snapshot of this agent’s avatar, name, and description.')}</p>
+      <TeamError error={error} />
+      <div className="team-actions">
+        <Button type="button" variant="outline" data-initial-focus disabled={pending} onClick={cancelDelete}>{t('取消', 'Cancel')}</Button>
+        <Button type="button" variant="destructive" disabled={pending} onClick={() => void run(async () => {
+          await api.workspaceCommand({ type: 'agent.delete', id: deleting.id })
+          setDeleting(undefined)
+        })}>{pending ? t('正在删除…', 'Deleting…') : t('永久删除', 'Delete permanently')}</Button>
+      </div>
+    </Modal>}
+  </>
 }
 
 export function AgentDirectory({ api, snapshot, disabled, startChat, openConversation, spaceId, selectSpace, openSpaces, selectedAgentId, onSelectAgent, onAgentDuplicated, openTask, openAutomation, createAutomation, openConnections, mine = false, crewDirectory, memberDirectory }: {

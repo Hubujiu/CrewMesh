@@ -20,18 +20,22 @@ export function statusColor(task: ProjectTask, project: ProjectView) {
   return configFor(project, task.spaceId).statuses.find(status => status.id === task.status)?.color
 }
 
-export function assigneeDisplayName(assignee: TaskAssignee, snapshot: Snapshot, language: UiLanguage = 'zh-CN') {
+export function taskAgentIdentity(task: ProjectTask, snapshot: Snapshot, id: string) {
+  return snapshot.agents.find(agent => agent.id === id) ?? task.agentSnapshots?.find(agent => agent.id === id)
+}
+
+export function assigneeDisplayName(assignee: TaskAssignee, snapshot: Snapshot, language: UiLanguage, task: ProjectTask) {
   const english = language === 'en'
   if (assignee.kind === 'member') return snapshot.workspace.members.find(member => member.id === assignee.id)?.name ?? (english ? 'Former member' : '已离开成员')
   if (assignee.kind === 'crew') {
     const crew = snapshot.workspace.operations?.crews.find(item => item.id === assignee.id)
     return crew ? `${crew.name} · ${english ? 'Crew' : '小队'}` : english ? 'Crew unavailable' : '小队不可用'
   }
-  return snapshot.agents.find(agent => agent.id === assignee.id)?.name ?? (english ? 'Archived agent' : '已停用 Agent')
+  return taskAgentIdentity(task, snapshot, assignee.id)?.name ?? (english ? 'Archived agent' : '已停用 Agent')
 }
 
 export function assigneeName(task: ProjectTask, snapshot: Snapshot, language: UiLanguage = 'zh-CN') {
-  const names = taskAssignees(task).map(assignee => assigneeDisplayName(assignee, snapshot, language))
+  const names = taskAssignees(task).map(assignee => assigneeDisplayName(assignee, snapshot, language, task))
   if (task.hasHiddenAssignees) names.push(language === 'en' ? 'Other assignees' : '其他处理人')
   return language === 'en' ? names.join(', ') || 'Unassigned' : names.join('、') || '未指派'
 }

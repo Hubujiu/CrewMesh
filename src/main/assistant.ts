@@ -1702,7 +1702,12 @@ export class Assistant {
         this.seedLocalBranchHistory(command, result.id)
       }
       if (command.type.startsWith('spaceSkill.') || command.type === 'agent.sharedSkills' || command.type === 'agent.duplicate') this.requireContext(context)
-      const moved = command.type === 'agent.machineBinding' && command.binding === 'unbound' ? command.ids
+      if (command.type === 'agent.delete') {
+        this.history.data.agents = this.history.data.agents.filter(agent => agent.id !== command.id)
+        this.save()
+      }
+      const moved = command.type === 'agent.delete' ? [command.id]
+        : command.type === 'agent.machineBinding' && command.binding === 'unbound' ? command.ids
         : command.type === 'agent.remoteMachine' && command.machineId ? [command.id] : undefined
       if (moved && context === this.context()) {
         const detached = new Set(moved)

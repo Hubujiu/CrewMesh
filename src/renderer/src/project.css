@@ -236,6 +236,11 @@
 .project-comment time, .project-activity time { margin-inline-start: auto; font-size: 10px; color: var(--muted); }
 .project-activity { list-style: none; padding: 0; margin: 10px 0 0; font-size: 12px; }
 .project-activity li { display: flex; gap: 5px; padding-block: 5px; flex-wrap: wrap; }
+.task-agent-snapshots { display: grid; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; font-size: 12px; }
+.task-agent-snapshots li { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.task-agent-snapshots .agent-icon { flex: none; width: 32px; height: 32px; }
+.task-agent-snapshots small { display: block; color: var(--muted); }
+.task-agent-snapshots p { margin: 4px 0 0; color: var(--muted); }
 .project-form-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-tag-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-tag-picker label { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }

@@ -56,7 +56,7 @@ export function groupTasks(tasks: ProjectTask[], by: TaskGroupBy, seeds: readonl
     else {
       const assignee = by === 'assignee' ? taskAssignees(task).find(item => taskAssigneeKey(item) === id) : undefined
       const label = id === 'hidden' && by === 'assignee' ? (language === 'en' ? 'Other assignees' : '其他处理人') :
-        assignee ? assigneeDisplayName(assignee, snapshot, language) : taskGroupLabel(task, by, project, snapshot, statusLocale, language)
+        assignee ? assigneeDisplayName(assignee, snapshot, language, task) : taskGroupLabel(task, by, project, snapshot, statusLocale, language)
       groups.set(id, { id, label, tone: by === 'status' ? groupOf(task, project) : undefined, tasks: [task] })
     }
   }

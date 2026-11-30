@@ -14,7 +14,7 @@ import type { AzureDevOpsState } from './azure-devops-state.js'
 import type { TapdState } from './tapd-state.js'
 import type { InviteDelivery } from './email.js'
 import type { SlackAgentAutomationRule, SlackAgentAutomationView, TaskWebhook } from '../shared/webhook.js'
-import type { ProjectConfig, TaskAttachment, TaskCommentAttachment, ProjectView } from '../shared/project.js'
+import type { ProjectConfig, TaskAgentSnapshot, TaskAttachment, TaskCommentAttachment, ProjectView } from '../shared/project.js'
 import type {
   AgentIdentity, RuntimeId, Turn, ChannelAgentMentionSource, ConversationWorkStatus,
   ConversationAttachment,
@@ -133,6 +133,12 @@ export interface AgentRecord {
     authorId?: string
   }[]
   instructionTranslation?: InstructionTranslationRequest
+}
+
+export interface DeletedTaskAgent extends Pick<AgentRecord, 'spaceId' | 'ownerId' | 'visibility' | 'grants'> {
+  organizationId: string
+  identity: TaskAgentSnapshot
+  taskIds: string[]
 }
 
 export interface AgentMentionRecord extends Omit<AgentMention, 'canStart'> {
@@ -523,6 +529,7 @@ export interface State {
   teams: Team[]
   spaces: SpaceRecord[]
   agents: AgentRecord[]
+  deletedTaskAgents?: DeletedTaskAgent[]
   chats: ChatRecord[]
   invitations: (TeamInvitation & { organizationId: string; issuerId: string; digest: string })[]
   chatInvitations: { id: string; chatId: string; fromId: string; toId: string; note: string }[]

@@ -488,6 +488,7 @@ export type WorkspaceCommand =
   | { type: 'agent.remoteMachine'; id: string; machineId: string | null }
   | { type: 'agent.runtimeTargetInheritance'; id: string; inherit: boolean }
   | { type: 'agent.archive'; id: string; archived: boolean }
+  | { type: 'agent.delete'; id: string }
   | { type: 'agent.duplicate'; id: string; spaceId: string; variant: boolean; name?: string }
   | { type: 'agent.inherit'; id: string; fields: InheritedField[]; ifInstructionRevision?: string }
   | { type: 'agent.instructions'; id: string; instructions: string; ifRevision?: string }

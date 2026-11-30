@@ -42,9 +42,9 @@ import { Checkbox } from './ui-kit/Checkbox'
 import { Input } from './ui-kit/Input'
 import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
 
-export function MultipleAssigneePicker({ value, members, agents, crews, disabled, onChange, label, hasHidden = false }: {
+export function MultipleAssigneePicker({ value, members, agents, crews, disabled, onChange, label, hasHidden = false, agentSnapshots }: {
   value: string[]; members: AssigneeOption[]; agents: AssigneeOption[]; crews: AssigneeOption[]
-  disabled: boolean; onChange: (value: string[]) => void; label?: string; hasHidden?: boolean
+  disabled: boolean; onChange: (value: string[]) => void; label?: string; hasHidden?: boolean; agentSnapshots?: readonly AssigneeOption[]
 }) {
   const { t } = useUiLanguage()
   const pickerLabel = label ?? t('任务处理人', 'Task assignees')
@@ -57,7 +57,9 @@ export function MultipleAssigneePicker({ value, members, agents, crews, disabled
     { label: t('小队', 'Crews'), items: crews.map(item => ({ ...item, key: `crew:${item.id}` })) },
   ]
   const knownKeys = new Set(groups.flatMap(group => group.items.map(item => item.key)))
-  const unavailable = value.filter(key => !knownKeys.has(key)).map(key => ({ id: key, key, name: unavailableLabel }))
+  const unavailable = value.filter(key => !knownKeys.has(key)).map(key => ({
+    id: key, key, name: agentSnapshots?.find(agent => key === `agent:${agent.id}`)?.name ?? unavailableLabel,
+  }))
   if (unavailable.length) groups.push({ label: t('当前已选', 'Selected assignees'), items: unavailable })
   const names = value.map(key => groups.flatMap(group => group.items).find(item => item.key === key)?.name ?? unavailableLabel)
   if (hasHidden) names.push(t('其他不可见处理人', 'Other assignees'))

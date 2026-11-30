@@ -74,7 +74,7 @@ export function TaskTriageAcceptDialog({ task, space, snapshot, project, pending
             {statuses.map(status => <option key={status.id} value={status.id}>{taskStatusLabel(status, statusLocale)}</option>)}
           </Select></div>
           <div><span>处理人</span>{snapshot.workspace.supportsMultipleTaskAssignees && config.allowMultipleAssignees ? <MultipleAssigneePicker label="接受后处理人" value={assignmentValues} hasHidden={task.hasHiddenAssignees} disabled={pending}
-            members={members} agents={agents} crews={crews.filter(item => item.canStart)} onChange={values => {
+              members={members} agents={agents} crews={crews.filter(item => item.canStart)} agentSnapshots={task.agentSnapshots} onChange={values => {
               setAssignmentValues(values)
               const before = taskAssignees(task)
               const oldKeys = before.map(taskAssigneeKey)
