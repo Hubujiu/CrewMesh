@@ -370,7 +370,7 @@ test('space Git defaults are local, validated and used only for eligible new Age
   const runs = []
   assistant.run = async active => {
     runs.push({ source: active.chat.gitSource, cwd: active.chat.cwd, prepareGit: active.prepareGit })
-    if (active.prepareGit) await assistant.prepareGitCheckout(active.chat, active.chat.gitSource, active.gitAuthor, active.context, active.controller.signal)
+    if (active.prepareGit) await assistant.prepareGitCheckout(active.chat, active.gitAuthor, active.context, active.controller.signal)
     await assistant.workspace.finishTurn({ conversationId: active.chat.id, lease: active.lease, state: 'completed', reply: '' })
   }
   const send = extra => assistant.send({ conversationId: null, prompt: 'inspect', attachmentIds: [], ...extra })
