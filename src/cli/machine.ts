@@ -3,6 +3,7 @@ import { createInterface } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 import spawn from 'cross-spawn'
 import { machineFetch } from './machine-proxy.js'
+import { machineConversationTaskCliPath } from '../shared/cli-tasks.js'
 import { machineSkillClaimPath, machineSkillReadPath, maxSharedSkillUploadBytes } from '../shared/space-skills.js'
 import { machineEventsPath, readTeamEvents } from '../shared/team-events.js'
 import type { MachineQueueEvent } from '../shared/team-events.js'
@@ -76,6 +77,7 @@ export async function post(server: URL, path: string, data: object, token?: stri
     if (!reader) throw new MachineConnectionError('机器服务返回空响应。')
     const maximum = path === machineSkillReadPath ? maxSharedSkillUploadBytes : path === machineCrewFileReadPath ? crewWorkspaceFileResponseBytes :
       path === machineConversationAttachmentPath ? Math.ceil(maxConversationAttachmentBytes / 3) * 4 + 256 :
+      path === machineConversationTaskCliPath ? 16 * 1024 * 1024 :
       path === managedCrewToolPath ? managedCrewResultBytes : ['/api/machines/runs/claim', '/api/machines/runs/claim-with-policy', machineSkillClaimPath, machineExecutionClaimPath, machineWorkspaceClaimPath, managedCrewClaimPath, machineConversationClaimPath, machineConfiguredConversationClaimPath].includes(path) ? 409_600 : 4096
     const chunks: Uint8Array[] = []
     let size = 0

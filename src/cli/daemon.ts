@@ -14,6 +14,7 @@ import type { MachineDaemonProcessStatus } from '../shared/machine-daemon.js'
 import { isNewerRelease, releaseVersionParts } from '../shared/release-version.js'
 import { executeRun, MachineConversationError, machineConversationCatalogs, machineRuntimeCapabilities } from './runner.js'
 import { preparePairedConversationJob } from './paired-workspace.js'
+import { machineConversationTaskCliPath } from '../shared/cli-tasks.js'
 import { publishPairedRunProgress } from './paired-run-progress.js'
 import { pairedRunProgressPath } from '../shared/paired-run-progress.js'
 import { crewWorkspaceMaxFiles, machineCrewFileReadPath, validCrewWorkspaceFile } from '../shared/crew-workspace.js'
@@ -345,6 +346,11 @@ function parseJob(value: unknown): MachineRunJob | null {
       throw new MachineConnectionError('Invalid conversation workspace scope.')
     }
   }
+  if (job.taskCli !== undefined) {
+    const scope = job.taskCli as MachineRunJob['taskCli']
+    if (job.workflow || !job.conversationFiles || job.runtimeId === 'pi' ||
+      !scope || !bounded(scope.organizationId, 80) || !bounded(scope.spaceId, 80)) throw new MachineConnectionError('Invalid task CLI scope.')
+  }
   if (job.crew !== undefined && (job.crew !== true || !job.workflow)) throw new MachineConnectionError('Invalid crew run flag.')
   if (job.crewFiles !== undefined && (job.crew !== true || !Array.isArray(job.crewFiles) || job.crewFiles.length > crewWorkspaceMaxFiles ||
     !job.crewFiles.every(validCrewWorkspaceFile) || new Set(job.crewFiles.map(item => item.id)).size !== job.crewFiles.length)) {
@@ -622,7 +628,8 @@ async function runWorker(instance: string, runningVersion: string, cred: Credent
                       respond(decision, grantIds)
                       if (decision === 'cancel') controller.abort()
                     })
-                  } : undefined, progress?.report)
+                  } : undefined, progress?.report,
+                  claimed.taskCli ? input => send(machineConversationTaskCliPath, input) : undefined)
                 const eligible = await getEnabled() && (!claimed.workflow || getPolicy() === true)
                 resultState = timedOut ? 'failed' : eligible && !controller.signal.aborted ? 'completed' : 'interrupted'
               }

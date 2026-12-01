@@ -96,6 +96,20 @@ test('a paired conversation applies the selected directory, permission and model
   assert.deepEqual(firstJob.conversationOptions, options)
   assert.equal(firstJob.modelId, 'codex')
   const firstTurn = view().conversations.find(chat => chat.id === id).turns[0]
+  const taskSpaceId = view().spaces[0].id
+  const outsideSpaceId = command({ type: 'space.create', name: 'Other space', key: 'OUT', description: '', visibility: 'private' }).id
+  assert.deepEqual(firstJob.taskCli, { organizationId: org, spaceId: taskSpaceId })
+  const taskAccess = { id: firstJob.id, lease: firstJob.lease, action: 'spaces' }
+  assert.deepEqual(store.machineConversationTaskCli(first.token, taskAccess).organizations[0].spaces.map(space => space.id), [taskSpaceId])
+  assert.throws(() => store.machineConversationTaskCli(second.token, taskAccess), /失效/)
+  const taskRequest = { ...taskAccess, action: 'create', request: { organizationId: org, spaceId: taskSpaceId, title: 'Paired task', description: '' } }
+  assert.throws(() => store.machineConversationTaskCli(first.token, {
+    ...taskRequest, request: { ...taskRequest.request, spaceId: outsideSpaceId },
+  }), /未授权/)
+  const { task } = store.machineConversationTaskCli(first.token, taskRequest)
+  assert.ok(task.id)
+  assert.equal(store.machineConversationTaskCli(first.token, taskRequest).task.id, task.id)
+  assert.equal(view().project.tasks.filter(item => item.title === task.title).length, 1)
   const finish = (machine, job, output) => store.finishMachineRun(machine.token, { id: job.id, lease: job.lease, state: 'completed', output })
   const before = store.executionEvent(owner.token, org).value.revision
   let approvalFailure
@@ -121,6 +135,7 @@ test('a paired conversation applies the selected directory, permission and model
   assert.ifError(approvalFailure)
   assert.equal(reply, 'Approval: accept')
   assert.equal(finish(first, firstJob, reply).accepted, true)
+  assert.throws(() => store.machineConversationTaskCli(first.token, taskRequest), /失效/)
   assert.deepEqual(firstTurn.runSource.options, options)
 
   const switched = { access: 'read-only', modelId: null, directory: nextDirectory }

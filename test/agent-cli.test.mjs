@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
-import { openAgentCli } from '../src/main/agent-cli.ts'
+import { openAgentCli } from '../src/runtime/agent-cli.ts'
 
 test('turn CLI broker scopes requests and closes on abort', async t => {
   const cliFile = fileURLToPath(new URL('../src/cli/main.ts', import.meta.url))
@@ -24,7 +24,12 @@ test('turn CLI broker scopes requests and closes on abort', async t => {
   }
   const controller = new AbortController()
   const originalToken = process.env.CREWMESH_TOKEN
-  const cli = await openAgentCli(workspace, 'chat', 'lease', 'org', 'space', cliFile, controller.signal)
+  const open = (chat, lease) => openAgentCli({
+    spaces: () => workspace.cliRunSpaces(chat, lease, 'space'),
+    list: (...args) => workspace.listCliRunTasks(chat, lease, ...args),
+    create: input => workspace.createCliRunTask(chat, lease, input),
+  }, 'org', 'space', cliFile, controller.signal)
+  const cli = await open('chat', 'lease')
   t.after(cli.close)
   assert.ok(Number(new URL(cli.env.CREWMESH_SERVER).port) >= 49152)
   assert.match(cli.env.CREWMESH_TOKEN, /^run_/)
@@ -48,7 +53,7 @@ test('turn CLI broker scopes requests and closes on abort', async t => {
   for (const invalid of ['Bearer pat_somepersonaltoken', `Bearer ${cli.env.CREWMESH_TOKEN}x`, cli.env.CREWMESH_TOKEN]) {
     assert.equal((await fetch(`${cli.env.CREWMESH_SERVER}/api/cli/spaces`, { headers: { authorization: invalid } })).status, 401)
   }
-  const other = await openAgentCli(workspace, 'other-chat', 'other-lease', 'org', 'space', cliFile, controller.signal)
+  const other = await open('other-chat', 'other-lease')
   t.after(other.close)
   assert.notEqual(other.env.CREWMESH_TOKEN, cli.env.CREWMESH_TOKEN)
   assert.equal((await fetch(`${other.env.CREWMESH_SERVER}/api/cli/spaces`, { headers: { authorization } })).status, 401)

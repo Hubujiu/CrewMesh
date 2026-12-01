@@ -179,11 +179,16 @@ async function localCommand(call: CallLocal, command: string, options: Options, 
 
 export async function main(args = process.argv.slice(2), env = process.env): Promise<number> {
   let core: CorePeer | undefined
+  const runAuthorization = env.CREWMESH_RUN_AUTH
+  if (runAuthorization !== undefined) env = { ...env, CREWMESH_TOKEN: runAuthorization }
   const callLocal = async <T,>(method: string, ...input: unknown[]): Promise<T> => {
     try { return await core!.call<T>(method, ...input) }
     catch (error) { throw new CliError(error instanceof Error ? error.message : String(error)) }
   }
   try {
+    if (runAuthorization !== undefined && !/^run_[A-Za-z0-9_-]{43}$/.test(runAuthorization)) {
+      throw new CliError('Invalid agent task authorization')
+    }
     if (args[0] === 'app') {
       if (env.CREWMESH_TOKEN?.startsWith('run_')) throw new CliError('Agent task permission cannot access the application session')
       if (args[1] === homeMigrationCommand && args.length === 2 && process.platform === 'win32') {
@@ -374,7 +379,7 @@ export async function main(args = process.argv.slice(2), env = process.env): Pro
       const input = { organizationId: org.id, spaceId: space.id, title: options.title, description: options.body ?? '',
         ...(type ? { type } : {}), ...(status ? { status } : {}), ...(options['request-id'] ? { requestId: options['request-id'] } : {}) }
       result = remote ? await remote('/api/tasks', { method: 'POST', body: JSON.stringify(input) }) : await callLocal('cli.createTask', directory.context, input)
-      if (!result.task || typeof result.task !== 'object' || typeof result.task.id !== 'string' || typeof result.task.title !== 'string') throw new CliError('Server returned an invalid task response')
+      if (!result.task || typeof result.task !== 'object' || typeof result.task.id !== 'string' || !result.task.id.trim() || typeof result.task.title !== 'string') throw new CliError('Server returned an invalid task response')
       if (format === 'text') {
         process.stdout.write(`${terminalText(result.task.key ?? result.task.id)}\t${terminalText(result.task.title)}\n`)
         if (result.task.link) process.stdout.write(terminalText(result.task.link) + '\n')

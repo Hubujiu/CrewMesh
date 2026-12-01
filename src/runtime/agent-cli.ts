@@ -1,11 +1,16 @@
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
 import { once } from 'node:events'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import type { CliTaskCreateInput } from '../shared/cli-tasks'
-import type { WorkspaceSession } from './workspace'
+import type { CliTaskCreateInput } from '../shared/cli-tasks.js'
+
+export interface AgentCliOperations {
+  spaces(): Promise<unknown>
+  list(organizationId: string, spaceId: string, after: number): Promise<unknown>
+  create(input: CliTaskCreateInput): Promise<unknown>
+}
 
 // This listener is a turn-scoped capability, not a general proxy to the team service.
-export async function openAgentCli(workspace: WorkspaceSession, conversationId: string, lease: string,
+export async function openAgentCli(operations: AgentCliOperations,
   organizationId: string, spaceId: string, cliPath: string, signal: AbortSignal) {
   signal.throwIfAborted()
   const token = `run_${randomBytes(32).toString('base64url')}`
@@ -35,7 +40,7 @@ export async function openAgentCli(workspace: WorkspaceSession, conversationId: 
       }
       const parsedUrl = new URL(request.url ?? '/', 'http://127.0.0.1')
       if (request.method === 'GET' && parsedUrl.pathname === '/api/cli/spaces') {
-        const result = await workspace.cliRunSpaces(conversationId, lease, spaceId)
+        const result = await operations.spaces()
         if (!closed && !signal.aborted) reply(response, 200, result)
         return
       }
@@ -47,7 +52,7 @@ export async function openAgentCli(workspace: WorkspaceSession, conversationId: 
         if (targetOrg !== organizationId || !targetSpace || !Number.isSafeInteger(after) || after < 0) {
           reply(response, 403, { error: 'Scope denied' }); return
         }
-        const result = await workspace.listCliRunTasks(conversationId, lease, targetOrg, targetSpace, after)
+        const result = await operations.list(targetOrg, targetSpace, after)
         if (!closed && !signal.aborted) reply(response, 200, result)
         return
       }
@@ -59,7 +64,7 @@ export async function openAgentCli(workspace: WorkspaceSession, conversationId: 
         }
         signal.throwIfAborted()
         if (closed) return
-        const result = await workspace.createCliRunTask(conversationId, lease, input as CliTaskCreateInput)
+        const result = await operations.create(input as CliTaskCreateInput)
         if (!closed && !signal.aborted) reply(response, 200, result)
         return
       }

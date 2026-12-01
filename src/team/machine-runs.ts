@@ -8,7 +8,7 @@ export type RunStatus = MachineRunStatus
 export interface MachineRunRecord {
   id: string; organizationId: string; ownerId: string; machineId: string; agentId: string; agentName: string; prompt: string
   status: RunStatus; createdAt: number; updatedAt: number; output?: string; leaseDigest?: string; tokenDigest?: string; leaseUntil?: number; finished?: boolean; requestId?: string; requestFingerprint?: string; chatId?: string; turnId?: string; operationId?: string; operationSince?: number
-  conversationExecution?: { files: import('../shared/assistant.js').ConversationAttachment[]; git?: import('../shared/conversation-execution.js').ConversationGitContext; options?: PairedConversationOptions; approvals?: MachineApproval[]; progressRevision?: number }
+  conversationExecution?: { files: import('../shared/assistant.js').ConversationAttachment[]; git?: import('../shared/conversation-execution.js').ConversationGitContext; options?: PairedConversationOptions; approvals?: MachineApproval[]; progressRevision?: number; cliSpaceId?: string }
   skillPackageStamp?: string
   assignmentRunId?: string
   runtimeId?: RuntimeId

@@ -1,3 +1,4 @@
+import type { MachineTaskCliRequest } from '../shared/cli-tasks.js'
 import { AuthenticationError } from '../shared/workspace-access.js'
 import type { OrganizationGuideEvidence } from '../shared/onboarding-guide.js'
 import type { Account, Member, OrganizationRole, SpaceRole, Visibility } from '../shared/workspace-access.js'
@@ -3379,8 +3380,13 @@ export class TeamStore {
           const modelId = options?.modelId === null ? undefined
             : options?.modelId ?? (config?.runtime.runtimeId === run.runtimeId ? config?.runtime.modelId : undefined)
           const parent = agent && skillSource(state, agent, run.ownerId)
+          const team = state.teams.find(item => item.id === run.organizationId)!
+          const taskSpace = run.runtimeId !== 'pi' && chat.runtime.collaborationMode !== 'plan' && state.spaces.find(space =>
+            space.organizationId === team.id && (chat.spaceId === undefined || space.id === chat.spaceId) && this.canWriteCliSpace(team, space, run.ownerId))
+          run.conversationExecution.cliSpaceId = taskSpace ? taskSpace.id : undefined
           return { agentName: run.agentName, runtimeId: run.runtimeId, modelId,
             ...(options ? { conversationOptions: options } : {}),
+            ...(taskSpace ? { taskCli: { organizationId: team.id, spaceId: taskSpace.id } } : {}),
             ...(agent || !options?.directory ? { conversationWorkspace: { accountId: run.ownerId, organizationId: run.organizationId,
               agentId: agent?.id, parentAgentId: parent?.id, assistantSpaceId: chat.builtInAssistantSpaceId } } : {}),
             instructions: [agent ? translatedInstruction(state, agent) ?? config?.instructions : chat.instructions, ...inline].filter(Boolean).join('\n\n'),
@@ -3451,6 +3457,38 @@ export class TeamStore {
     const file = run.conversationExecution.files.find(item => item.id === input.attachmentId)
     check(file, '此运行无法访问该附件。')
     return { content: Buffer.from(this.commentBlobs.read(file.id, file.size)).toString('base64') }
+  }
+
+  machineConversationTaskCli(token: string, input: { id: string; lease: string } & MachineTaskCliRequest) {
+    const scope = (state: State) => {
+      const { machine, tokenDigest } = this.machineCredential(state, token)
+      const run = state.machineRuns?.find(item => item.id === input?.id)
+      check(run?.conversationExecution?.cliSpaceId && run.status === 'running' &&
+        leaseMatches(run, machine.id, tokenDigest, input?.lease) &&
+        !needsRunExpiry(run, item => this.machineRunEligible(state, item)), '任务 CLI 授权已失效。')
+      const team = state.teams.find(item => item.id === run.organizationId)
+      const space = state.spaces.find(item => item.id === run.conversationExecution!.cliSpaceId && item.organizationId === run.organizationId)
+      check(team && space && this.canWriteCliSpace(team, space, run.ownerId), '目标空间权限已变更。')
+      return { run, team, space }
+    }
+    const { run, team, space } = scope(this.data)
+    const checkTarget = (target: { organizationId: string; spaceId: string }) =>
+      check(target.organizationId === team.id && target.spaceId === space.id, '任务 CLI 未授权此空间。')
+    switch (input.action) {
+      case 'spaces':
+        return { organizations: [{ id: team.id, name: team.name, spaces: [this.cliSpaceMetadata(space, true)] }] }
+      case 'list':
+        checkTarget(input)
+        return this.readCliTasks(run.ownerId, team.id, space.id, input.after)
+      case 'create': {
+        const request = cliTaskInput(input.request)
+        checkTarget(request)
+        request.requestId ??= 'auto-' + cliTaskFingerprint(request)
+        return this.writeCliTask(run.ownerId, `machine-run:${run.id}`, Date.now() + day, request, scope)
+      }
+      default:
+        throw new Error('任务 CLI 操作无效。')
+    }
   }
 
   machineConversationApproval(token: string, input: { id: string; lease: string; request: unknown }) {
@@ -3616,8 +3654,9 @@ export class TeamStore {
     return this.writeCliTask(accountId, `session-cli:${accountId}`, Date.now() + day, cliTaskInput(body))
   }
 
-  private writeCliTask(accountId: string, tokenId: string, expiresAt: number, input: CliTaskCreateInput): CliTaskCreateResult {
+  private writeCliTask(accountId: string, tokenId: string, expiresAt: number, input: CliTaskCreateInput, authorize?: (state: State) => void): CliTaskCreateResult {
     return this.write(state => {
+      authorize?.(state)
       const team = state.teams.find(item => item.id === input.organizationId)
       const space = state.spaces.find(item => item.id === input.spaceId && item.organizationId === input.organizationId)
       check(team && space && this.canWriteCliSpace(team, space, accountId), '你当前无权在此空间创建任务。')

@@ -23,6 +23,8 @@ import { conversationAttachmentTool } from '../runtime/crew-file-tool.js'
 import type { ManagedCrewToolRequest } from './crew-managed-tools.js'
 import { boundedRunReply, pairedRunProgress } from './paired-run-progress.js'
 import type { PairedRunProgress } from '../shared/paired-run-progress.js'
+import type { MachineTaskCliRequest } from '../shared/cli-tasks.js'
+import { openPairedTaskCli } from './paired-task-cli.js'
 
 // Retain OS and executable lookup variables. Codex also needs the login
 // directory selected by the operator of this machine. Jobs supply no environment overrides.
@@ -112,7 +114,8 @@ async function runDirectory(directory: string | undefined, temporary: string): P
 export async function executeRun(job: MachineRunJob, signal: AbortSignal,
   loadPackage?: (reference: { id: string; revision: number }) => Promise<Record<string, unknown>>, readFile?: ReadCrewFile, crewRequest?: ManagedCrewToolRequest,
   readConversationFile?: (file: ConversationAttachment) => Promise<Uint8Array>,
-  onApproval?: CodexInteractions['onApproval'], onProgress?: (progress: PairedRunProgress) => void): Promise<string> {
+  onApproval?: CodexInteractions['onApproval'], onProgress?: (progress: PairedRunProgress) => void,
+  taskRequest?: (input: MachineTaskCliRequest) => Promise<unknown>): Promise<string> {
   const root = join(machineDataDirectory(), 'runner-workspaces')
   await mkdir(root, { recursive: true })
   const temporary = await mkdtemp(join(root, 'run-'))
@@ -120,6 +123,7 @@ export async function executeRun(job: MachineRunJob, signal: AbortSignal,
   let unsubscribeProgress: (() => void) | undefined
   const progress = onProgress && pairedRunProgress(onProgress)
   let crewMcp: Awaited<ReturnType<typeof openCrewWorkspaceMcp>> | undefined
+  let taskCli: Awaited<ReturnType<typeof openPairedTaskCli>> | undefined
   let disposed = true
   const markDisposable = () => writeFile(join(temporary, '.crewmesh-disposable.json'), JSON.stringify({ schema: 1, terminal: true, finishedAt: Date.now() }), { flag: 'wx', mode: 0o600 })
   try {
@@ -132,11 +136,13 @@ export async function executeRun(job: MachineRunJob, signal: AbortSignal,
     }, signal)
     const gitContext = await conversationGitInstructions(job.conversationGit, signal)
     const prompt = [workspace.prompt, conversationFiles.prompt, gitContext.prompt].filter(Boolean).join('\n\n')
-    const instructions = [job.instructions]
+    if (job.taskCli && taskRequest) taskCli = await openPairedTaskCli(job.taskCli, taskRequest, signal)
+    const instructions = [taskCli?.instructions, job.instructions]
     if (job.managedCrew && !crewRequest) throw new Error('当前 worker 没有连接到托管小队工具。')
     const managed = job.managedCrew && crewRequest ? await prepareManagedCrew(job.managedCrew, crewRequest) : undefined
     if (managed) instructions.push(...managed.instructions)
     const tools = [...managed?.tools ?? [],
+      ...(taskCli ? [taskCli.tool] : []),
       ...(conversationFiles.readText ? [{ ...conversationAttachmentTool, invoke: conversationFiles.readText }] : []),
       ...(gitContext.tool ? [gitContext.tool] : []),
     ]
@@ -161,7 +167,7 @@ export async function executeRun(job: MachineRunJob, signal: AbortSignal,
       const native = job.runtimeId === 'pi'
         ? await openPi(runtime.installation, { ...options, readCrewText: workspace.readText, crewTools: tools, finalMessageOnly: job.crew === true })
         : await openCopilot(runtime.installation, {
-          ...options, access, onApproval, launch: { parameters: [], environment: {} }, environment: cleanEnv(), crewMcp: crewMcp?.mcp, crewMcpTools: crewMcp?.toolNames,
+          ...options, access, onApproval, launch: { parameters: [], environment: {} }, environment: { ...cleanEnv(), ...taskCli?.env }, crewMcp: crewMcp?.mcp, crewMcpTools: crewMcp?.toolNames,
         })
       session = native
       if (progress) unsubscribeProgress = native.events(progress.native)
@@ -169,7 +175,7 @@ export async function executeRun(job: MachineRunJob, signal: AbortSignal,
       if (reply === undefined || signal.aborted) throw new Error('机器运行未完成。')
       return boundedRunReply(reply)
     }
-    const clean = cleanEnv(true)
+    const clean = { ...cleanEnv(true), ...taskCli?.env }
     const installation = await findCodex(clean, undefined, signal)
     if (!installation) throw new Error('Codex CLI is unavailable.')
     const { sandbox, nativeSandbox, approvalPolicy, approvalsReviewer } = accessPolicies[access]
@@ -206,6 +212,7 @@ export async function executeRun(job: MachineRunJob, signal: AbortSignal,
     throw error
   } finally {
     unsubscribeProgress?.()
+    taskCli?.close()
     crewMcp?.close()
     if (session) { try { await session.dispose() } catch { disposed = false } }
     // Only a known terminal, disposed session may leave a cleanup receipt.

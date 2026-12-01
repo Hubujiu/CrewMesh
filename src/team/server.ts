@@ -1,3 +1,4 @@
+import { machineConversationTaskCliPath } from '../shared/cli-tasks.js'
 import { json } from './http-response.js'
 import { createServer } from 'node:http'
 import { isIP } from 'node:net'
@@ -398,7 +399,7 @@ export function createTeamServer(store: TeamStore, iterationMaintenance?: Iterat
         return
       }
       if (request.method === 'POST' && ['/api/machines/runs/claim', '/api/machines/runs/claim-with-policy', machineSkillClaimPath, machineSkillReadPath, machineExecutionClaimPath, machineWorkspaceClaimPath, machineCrewFileReadPath, managedCrewClaimPath, managedCrewToolPath, machineConversationClaimPath, machineConversationAttachmentPath,
-        machineConfiguredConversationClaimPath, machineConversationApprovalPath, pairedRunProgressPath, '/api/machines/runs/defer', '/api/machines/runs/renew', '/api/machines/runs/finish'].includes(path)) {
+        machineConfiguredConversationClaimPath, machineConversationApprovalPath, machineConversationTaskCliPath, pairedRunProgressPath, '/api/machines/runs/defer', '/api/machines/runs/renew', '/api/machines/runs/finish'].includes(path)) {
         if (request.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') { json(response, 415, { error: 'Invalid content type' }); return }
         const token = /^Bearer (mach_[A-Za-z0-9_-]{43})$/.exec(request.headers.authorization ?? '')?.[1]
         if (!token) throw new MachineAuthorizationError('Invalid machine token')
@@ -407,6 +408,7 @@ export function createTeamServer(store: TeamStore, iterationMaintenance?: Iterat
           : path === machineCrewFileReadPath ? store.readMachineCrewFile(token, body)
           : path === managedCrewToolPath ? await store.crewServices.machineTool(token, body)
           : path === machineConversationAttachmentPath ? store.readMachineConversationAttachment(token, body)
+          : path === machineConversationTaskCliPath ? store.machineConversationTaskCli(token, body)
           : path === machineConversationApprovalPath ? store.machineConversationApproval(token, body)
           : path === pairedRunProgressPath ? store.updatePairedRunProgress(token, body)
           : path === machineConfiguredConversationClaimPath ? store.claimMachineRun(token, body, true, true, true, true, true, true)

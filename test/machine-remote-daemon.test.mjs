@@ -32,6 +32,7 @@ test('paired Windows daemon runs a remote Agent with checked Codex permissions a
   const finishReply = join(root, 'finish-reply.flag')
   await writeFile(script, String.raw`
 const fs = require('node:fs')
+const { execFileSync } = require('node:child_process')
 const readline = require('node:readline')
 const args = process.argv.slice(2)
 if (args.includes('--version')) { console.log('codex-cli 0.169.1'); process.exit(0) }
@@ -43,14 +44,17 @@ const finishReply = ${JSON.stringify(finishReply)}
 const send = value => console.log(JSON.stringify(value))
 const turn = (status, items = []) => ({ id: 'fixture-turn', status, items })
 const threadId = 'fixture-thread'
+let taskMcp
 readline.createInterface({ input: process.stdin }).on('line', async line => {
   const message = JSON.parse(line)
-  fs.appendFileSync(logFile, JSON.stringify({ args, cwd: process.cwd(), method: message.method, params: message.params, hasAppToken: 'CREWMESH_TOKEN' in process.env }) + '\n')
+  fs.appendFileSync(logFile, JSON.stringify({ args, cwd: process.cwd(), method: message.method, params: message.params, hasAppToken: 'CREWMESH_TOKEN' in process.env, hasRunAuth: 'CREWMESH_RUN_AUTH' in process.env }) + '\n')
   const reply = result => send({ id: message.id, result })
   if (message.method === 'initialize') reply({ userAgent: 'codex-cli/0.169.1' })
   else if (message.method === 'config/read') reply({ config: { mcp_servers: { testConnector: { command: 'never-start-this-connector' } } } })
-  else if (message.method === 'thread/start') reply({ thread: { id: threadId }, model: 'fixture-model', reasoningEffort: 'medium', sandbox: { type: fs.existsSync(unsafeFile) ? 'workspaceWrite' : 'readOnly' }, approvalPolicy: 'never' })
-  else if (message.method === 'thread/name/set') reply({})
+  else if (message.method === 'thread/start') {
+    taskMcp = message.params.config.mcp_servers.crewmesh_crew
+    reply({ thread: { id: threadId }, model: 'fixture-model', reasoningEffort: 'medium', sandbox: { type: fs.existsSync(unsafeFile) ? 'workspaceWrite' : 'readOnly' }, approvalPolicy: 'never' })
+  } else if (message.method === 'thread/name/set') reply({})
   else if (message.method === 'turn/start') {
     reply({ turn: turn('inProgress') })
     send({ method: 'turn/started', params: { threadId, turn: turn('inProgress') } })
@@ -72,7 +76,26 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
       send({ method: 'turn/completed', params: { threadId, turn: turn('completed') } })
       return
     }
-    const item = { id: 'fixture-message', type: 'agentMessage', text: 'Result from the paired daemon' }
+    let text = 'Result from the paired daemon'
+    if (message.params.input.some(item => item.text.includes('create a task through the paired CLI'))) {
+      try {
+        const cli = (...args) => JSON.parse(execFileSync(process.env.CREWMESH_CLI_NODE, [process.env.CREWMESH_CLI_PATH, ...args, '--output', 'json'], { encoding: 'utf8', timeout: 5000 }))
+        const catalog = cli('space', 'list')
+        if (catalog.organizations.length !== 1 || catalog.organizations[0].spaces.length !== 1) throw new Error('Unexpected task CLI scope')
+        const fields = { title: 'Created through the paired CLI', description: '中'.repeat(5000), requestId: 'paired-test-task' }
+        const result = cli('task', 'create', '--title', fields.title, '--body', fields.description, '--request-id', fields.requestId)
+        const response = await fetch(taskMcp.url, {
+          method: 'POST', headers: { ...taskMcp.http_headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'create_crewmesh_task', arguments: fields } }),
+        })
+        const payload = await response.json()
+        const retry = JSON.parse(payload.result.content[0].text)
+        if (!result.task.id || retry.task.id !== result.task.id || !retry.replayed) throw new Error('Task creation returned an invalid receipt')
+        if (!cli('task', 'list').tasks.some(task => task.id === result.task.id)) throw new Error('Created task is missing from task list')
+        text = 'Created task ' + result.task.id
+      } catch (error) { text = 'Task CLI failed: ' + error.message }
+    }
+    const item = { id: 'fixture-message', type: 'agentMessage', text }
     send({ method: 'item/completed', params: { threadId, turnId: 'fixture-turn', item } })
     send({ method: 'turn/completed', params: { threadId, turn: turn('completed', [item]) } })
   } else if (message.method === 'turn/interrupt') {
@@ -164,7 +187,7 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
   assert.equal(opening.params.approvalPolicy, 'never')
   assert.deepEqual(opening.params.config.mcp_servers, { testConnector: { enabled: false } })
   assert.match(JSON.stringify(opening.params), /Use the portable Agent instructions\./)
-  assert.ok(initialCalls.every(call => !call.hasAppToken))
+  assert.ok(initialCalls.every(call => !call.hasAppToken && !call.hasRunAuth))
   assert.ok(initialCalls.filter(call => call.method === 'thread/start' || call.method === 'turn/start')
     .every(call => call.cwd.includes('runner-workspaces')))
 
@@ -247,6 +270,22 @@ readline.createInterface({ input: process.stdin }).on('line', async line => {
   const continuation = pairedCalls.findLast(call => call.method === 'turn/start').params.input[0].text
   assert.match(continuation, /The workspace is clean\./)
   assert.match(continuation, /confirm the earlier reply and local skill/)
+
+  const taskCliConversation = command({ type: 'chat.runOnMachine', conversationId: null, agentId, machineId, runtimeId: 'codex',
+    prompt: 'create a task through the paired CLI', requestId: randomUUID() }).id
+  const taskCliTurn = await until(() => {
+    const turn = view().conversations.find(chat => chat.id === taskCliConversation).turns[0]
+    return ['completed', 'failed'].includes(turn.state) && turn
+  }, 'paired CLI task run did not finish')
+  assert.equal(taskCliTurn.state, 'completed')
+  const cliTasks = view().project.tasks.filter(task => task.title === 'Created through the paired CLI')
+  assert.equal(cliTasks.length, 1, taskCliTurn.reply)
+  assert.equal(cliTasks[0].spaceId, spaceId)
+  assert.equal(taskCliTurn.reply, 'Created task ' + cliTasks[0].id)
+  const cliOpening = (await calls()).findLast(call => call.method === 'thread/start')
+  assert.equal(cliOpening.hasAppToken, false)
+  assert.equal(cliOpening.hasRunAuth, true)
+  assert.match(cliOpening.params.developerInstructions, /only after a result contains a nonempty task\.id/)
 
   const taskId = command({ type: 'task.create', spaceId, input: { title: 'Daemon automation fixture', description: '' } }).id
   const automationId = command({ type: 'automation.save', spaceId, settings: { name: 'Review new comments', prompt: 'Summarize the new comment.',

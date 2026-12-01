@@ -1,3 +1,15 @@
+export const machineConversationTaskCliPath = '/api/machines/runs/conversation-task-cli'
+
+export interface CliTaskScope {
+  organizationId: string
+  spaceId: string
+}
+
+export type MachineTaskCliRequest =
+  | { action: 'spaces' }
+  | ({ action: 'list'; after: number } & CliTaskScope)
+  | { action: 'create'; request: CliTaskCreateInput }
+
 export interface CliSpaceCatalog {
   organizations: {
     id: string

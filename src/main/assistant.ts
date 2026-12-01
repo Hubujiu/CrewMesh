@@ -17,7 +17,7 @@ import { listSkillHub, previewSkillHub, skillHubCategories } from './skillhub-ma
 import { listGrokMarket, previewGrokMarket } from './grok-market'
 import { grokListingUrl } from '../shared/grok-market'
 import type { GrokTemplatePreview, GrokUpdateMode } from '../shared/grok-market'
-import { openAgentCli } from './agent-cli'
+import { openAgentCli } from '../runtime/agent-cli'
 import { normalizeJiraConfig, previewJira, verifyJira } from './jira-import'
 import { linearProjects, previewLinear } from './linear'
 import { readCodexSkillPackage } from './codex-skill-import'
@@ -5224,7 +5224,7 @@ export class Assistant {
     }
     if (active.knowledgeContext) parts.push(active.knowledgeContext)
     if (!active.unattended && !active.crewRelay) parts.push(replyQuoteDirective(Math.max(1, active.chat.turns.length)))
-    if (hasTaskCli) parts.push('CrewMesh CLI is available for this turn. On Windows PowerShell, run & $env:CREWMESH_CLI_PATH --help (supports space list, task list, and task create). The organization and default space are already configured through the environment; keep credentials private.')
+    if (hasTaskCli) parts.push('CrewMesh CLI is available for this turn. On Windows PowerShell, run & $env:CREWMESH_CLI_PATH --help (supports space list, task list, and task create). The organization and default space are already configured through the environment. For task creation use task create --output json and report success only after the command returns task.id. Keep credentials private.')
     return parts.join('\n\n')
   }
 
@@ -5528,8 +5528,12 @@ export class Assistant {
       await this.prepareRepositorySession(active)
       if (active.repositoryTools) stopRepositoryWatch = this.repository.watch(chat.id, controller.signal)
       if (active.taskCli) {
-        cli = await openAgentCli(this.workspace, chat.id, active.lease, active.taskCli.organizationId,
-          active.taskCli.spaceId, this.agentCliPath!, controller.signal)
+        const { organizationId, spaceId } = active.taskCli
+        cli = await openAgentCli({
+          spaces: async () => this.workspace.cliRunSpaces(chat.id, active.lease, spaceId),
+          list: async (org, space, after) => this.workspace.listCliRunTasks(chat.id, active.lease, org, space, after),
+          create: input => this.workspace.createCliRunTask(chat.id, active.lease, input),
+        }, organizationId, spaceId, this.agentCliPath!, controller.signal)
       }
       if (chat.runtime.runtimeId !== 'codex') {
         await this.runNativeTurn(active, images, deadline, timeout, cli?.env)

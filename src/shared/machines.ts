@@ -81,6 +81,7 @@ export interface MachineRun {
 export type MachineRunSummary = Omit<MachineRun, 'prompt' | 'output'> & { promptPreview: string }
 
 export interface MachineRunJob {
+  taskCli?: import('./cli-tasks.js').CliTaskScope
   conversationWorkspace?: import('./conversation-execution.js').PairedWorkspaceScope
   conversationOptions?: import('./conversation-execution.js').PairedConversationOptions
   conversationFiles?: import('./assistant.js').ConversationAttachment[]
