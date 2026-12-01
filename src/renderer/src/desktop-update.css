@@ -1,0 +1,33 @@
+.desktop-update-notice {
+  position: fixed;
+  inset-inline-end: 20px;
+  inset-block-end: 20px;
+  z-index: 80;
+  width: min(326px, calc(100vw - 40px));
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover);
+  font-size: 13px;
+}
+
+.desktop-update-notice p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.desktop-update-actions {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+
+.desktop-update-action {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}

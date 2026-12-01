@@ -24,6 +24,8 @@ CrewMesh 把 Agent 对话与团队项目放在一个工作区。你可以在自�
 
 桌面端提供 Windows x64 发布包。下载并解压后，可直接运行 `CrewMesh.exe`，或用包内的 `Install-CrewMesh.cmd` 安装桌面端和 CLI。
 
+安装版会在窗口右下角提示 GitHub 新版本。点击「更新并重启」即可同时更新桌面端和 CLI，也可以在「关于 CrewMesh」手动检查。
+
 如果已有 CrewMesh 服务，在登录页填写服务地址即可。首次部署可在源码目录用 Docker 启动个人后端，或按[部署指南](docs/guide.md#部署个人或团队后端)配置团队 HTTPS 服务。
 
 ```powershell

@@ -1,0 +1,61 @@
+name: Publish Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify release tag
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($version -cnotmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' -or $env:GITHUB_REF_NAME -cne "v$version") {
+            throw 'The tag must match the stable package version.'
+          }
+      - run: npm ci
+      - run: npm run package:win
+      - name: Archive desktop and CLI
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $directory = "release/$version"
+          $archive = "CrewMesh-$version-win-x64.zip"
+          tar.exe -a -cf "$directory/$archive" -C $directory CrewMesh-win32-x64
+          if ($LASTEXITCODE -ne 0) { throw 'Could not create Windows distribution archive.' }
+          $digest = (Get-FileHash "$directory/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $archive" | Set-Content "$directory/SHA256SUMS.txt" -Encoding ascii
+      - name: Publish release after both assets upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag.Substring(1)
+          $directory = "release/$version"
+          $archive = "CrewMesh-$version-win-x64.zip"
+          $draft = gh release view $tag --json isDraft --jq '.isDraft' 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --verify-tag --draft --title "CrewMesh $tag" --generate-notes
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } elseif ($draft -eq 'false') {
+            Write-Host "$tag is already published."
+            exit 0
+          }
+          gh release upload $tag "$directory/$archive#CrewMesh Windows x64" "$directory/SHA256SUMS.txt#SHA-256 checksums" --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release edit $tag --draft=false --latest

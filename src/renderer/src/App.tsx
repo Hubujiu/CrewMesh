@@ -91,6 +91,7 @@ import type { Preferences } from './workspace-preferences'
 import { TaskStatusLanguage } from './task-status-language'
 import { readUiLanguage } from '../../shared/ui-language'
 import { UiLanguageProvider, useUiLanguage } from './ui-language'
+import { DesktopUpdateNotice } from './DesktopUpdateNotice'
 import { formatRelativeTime } from './relative-time'
 import { RuntimeControls } from './RuntimeControls'
 import { QuickReplies } from './QuickReplies'
@@ -675,6 +676,7 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
       <NetworkProxyDialog api={api} close={() => setNetworkProxyOpen(false)} />
     </MachineSettingsDataContext.Provider>}
     {connectionDialog}
+    <DesktopUpdateNotice api={api} />
   </div>
   return <UiLanguageProvider language={readUiLanguage(snapshot.account.current.uiLanguage)}>
     <MachineDaemonContext.Provider value={machineDaemon}>
@@ -685,6 +687,7 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
       </MachineSettingsDataContext.Provider>
     </MachineDaemonContext.Provider>
     {connectionDialog}
+    <DesktopUpdateNotice api={api} />
     {documentDraftConflict && <Modal title="打开文档链接" onClose={() => queueWorkspaceLink(undefined)}>
       <div className="team-form">
         <p>当前文档有未保存的修改。放弃修改并打开链接？</p>

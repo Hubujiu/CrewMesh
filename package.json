@@ -1,7 +1,7 @@
 {
   "name": "crewmesh",
   "productName": "CrewMesh",
-  "version": "0.2.252",
+  "version": "0.2.253",
   "license": "MIT",
   "private": true,
   "description": "A local desktop workspace for AI agents and team collaboration",

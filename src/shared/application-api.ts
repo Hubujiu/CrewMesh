@@ -502,17 +502,20 @@ export interface AssistantApi {
   setConversationAccess(conversationId: string, access: AccessMode): Promise<void>
   stop(conversationId?: string): Promise<void>
   checkForUpdates(): Promise<UpdateCheckResult>
+  installUpdate?(version: string): Promise<void>
   openLink(url: string): Promise<void>
 }
 
 export type UpdateCheckResult =
   | { status: 'unconfigured' }
   | { status: 'current' }
-  | { status: 'available'; version: string; releaseUrl: string }
+  | { status: 'available'; version: string; releaseUrl: string; canInstall?: boolean }
   | { status: 'error'; message: string }
 
+export const installUpdateChannel = 'desktop:install-update'
+
 type ApplicationChannel =
-  | Exclude<keyof AssistantApi, 'onSnapshot' | 'onNotificationOpen' | 'onWorkspaceDeepLink'>
+  | Exclude<keyof AssistantApi, 'onSnapshot' | 'onNotificationOpen' | 'onWorkspaceDeepLink' | 'installUpdate'>
   | 'changed'
   | 'notificationOpen'
   | 'workspaceDeepLinkReady'

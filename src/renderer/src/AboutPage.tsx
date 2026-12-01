@@ -2,6 +2,7 @@ import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, UpdateCheckResult } from '../../shared/application-api'
 import { useState } from 'react'
 import { CrewMeshLogo } from './BrandLogo'
+import { UpdateAction } from './DesktopUpdateNotice'
 import { Button } from './ui-kit/Button'
 import { useUiLanguage } from './ui-language'
 import './about-page.css'
@@ -27,6 +28,7 @@ export function AboutPage({ api, version }: { api: AssistantApi; version?: strin
       <small>{t('AI Agent 与团队协作本地桌面工作台', 'A local desktop workspace for AI agents and team collaboration')}</small>
     </div>
     <div className="about-actions"><FeedbackNotice message={status} />
+      {!checking && result?.status === 'available' && <UpdateAction key={result.version} api={api} update={result} />}
       {!checking && result?.status === 'available' && <Button type="button" variant="outline" onClick={() => void api.openLink(result.releaseUrl).catch(() => setResult({ status: 'error', message: t('无法打开发布页面。', 'Could not open the release page.') }))}>{t('查看发布页面', 'View release')}</Button>}
       <Button type="button" variant="outline" disabled={checking} onClick={() => void check()}>{t('检查更新', 'Check for updates')}</Button>
     </div>

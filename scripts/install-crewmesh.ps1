@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param()
+param([switch]$Update)
 
 $ErrorActionPreference = 'Stop'
 $local = [Environment]::GetFolderPath('LocalApplicationData')
@@ -153,6 +153,13 @@ try {
     $installRoot = New-InstallDirectory $installRoot
     $releases = New-InstallDirectory (Join-Path $installRoot 'releases')
     $bin = New-InstallDirectory (Join-Path $installRoot 'bin')
+    $selection = Join-Path $bin 'current-release.txt'
+    if ($Update -and [IO.File]::Exists($selection)) {
+        $selected = [IO.File]::ReadAllText($selection).Trim()
+        if ($selected -match '^([0-9]+\.[0-9]+\.[0-9]+)-[0-9a-f]{16}\z' -and [Version]$Matches[1] -gt [Version]$version) {
+            throw 'A newer CrewMesh version is already installed.'
+        }
+    }
     $target = Join-Path $releases $release
     if (-not [IO.Directory]::Exists($target)) {
         $staging = New-InstallDirectory (Join-Path $releases ('.install-' + [Guid]::NewGuid().ToString('N')))
@@ -196,7 +203,6 @@ try {
         }
     }
 
-    $selection = Join-Path $bin 'current-release.txt'
     $hasSelection = [IO.File]::Exists($selection)
     if (-not $hasSelection -or [IO.File]::ReadAllText($selection) -cne $release) {
         $pendingSelection = Join-Path $bin ('.release-' + [Guid]::NewGuid().ToString('N'))

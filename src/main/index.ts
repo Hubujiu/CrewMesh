@@ -1,16 +1,17 @@
-import { channels } from '../shared/application-api'
+import { channels, installUpdateChannel } from '../shared/application-api'
 import type { Snapshot } from '../shared/application-api'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Notification, safeStorage, session, shell } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, net, Notification, safeStorage, session, shell } from 'electron'
 import type { IpcMainInvokeEvent } from 'electron'
 import { execFile, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { applicationMethods } from '../cli/application-api'
 import { surfaceMethods } from '../cli/presentation'
 import type { ApplicationSurface } from '../cli/presentation'
 import { connectCore } from '../core/client.ts'
-import { crewMeshProfile, homeMigrationCommand, needsWindowsHomeMigration } from '../core/profile.ts'
+import { crewMeshProfile, homeMigrationCommand, needsWindowsHomeMigration, windowsCrewMeshHome } from '../core/profile.ts'
 import { coreCredentialArgument } from '../core/protocol.ts'
 import type { CorePeer } from '../core/protocol.ts'
 import { appearanceThemes } from '../shared/appearance'
@@ -21,6 +22,8 @@ import type { DesktopDeepLink } from '../shared/task-deep-link'
 import { errorText } from './error-text'
 import { daemonLoginArgument } from './machine-daemon'
 import { startDevBridge, type DevBridge } from './dev-bridge'
+import { checkGitHubUpdates, installGitHubUpdate } from './github-update'
+import { releaseVersionParts } from '../shared/release-version.ts'
 
 app.setName('CrewMesh')
 const profileDirectory = process.platform === 'win32' || process.env.CREWMESH_PROFILE_DIR
@@ -48,6 +51,8 @@ let core: CorePeer | undefined
 let ready = false
 let quitting = false
 let restartPending = false
+let installingUpdate = false
+const updateRestartArgument = '--crewmesh-after-update'
 const chromeColor = '#eceff3'
 const transparentColor = '#00000000'
 // DWM system backdrops are available starting with Windows 11 22H2 (build 22621).
@@ -103,6 +108,7 @@ function createWindow(): BrowserWindow {
   contents.session.setPermissionRequestHandler((_contents, _permission, callback) => callback(false))
   contents.session.setPermissionCheckHandler(() => false)
   window.once('ready-to-show', () => window?.show())
+  window.on('close', event => { if (installingUpdate) event.preventDefault() })
   window.on('closed', () => { window = null })
   const loading = devUrl ? window.loadURL(devUrl) : window.loadFile(rendererFile)
   void loading.catch(error => {
@@ -204,7 +210,7 @@ function presentation(): ApplicationSurface {
     async takeDeepLinks() { return pendingWorkspaceLinks.splice(0) },
     async queueDeepLink(link) { queueWorkspaceLink(link) },
     async restart(link) {
-      if (restartPending || quitting) throw new Error('CrewMesh 正在重启。')
+      if (restartPending || quitting || installingUpdate) throw new Error('CrewMesh 正在更新或重启。')
       restartPending = true
       try { relaunchForWorkspace(link) }
       catch (error) { restartPending = false; throw error }
@@ -266,6 +272,8 @@ if (process.argv.includes(coreCredentialArgument)) {
       : undefined
     const native = presentation()
     const attach = async () => {
+      // Give an idle core from the previous bundle time to release the profile.
+      if (process.argv.includes(updateRestartArgument)) await delay(2500)
       const peer = core = await connectCore({
         profile: profileDirectory, cliEntry: cliEntry(), executable: coreNode(), agentCliPath,
         event: (name, value) => { if (name === 'snapshot') publish(value as Snapshot) },
@@ -290,9 +298,32 @@ if (process.argv.includes(coreCredentialArgument)) {
     }
     const attached = attach()
 
+    const githubUpdates = app.isPackaged && process.platform === 'win32' && process.arch === 'x64' && !process.env.CREWMESH_UPDATE_FEED
+    const installHome = windowsCrewMeshHome().home
+    const canInstallUpdate = githubUpdates && /^[0-9]+\.[0-9]+\.[0-9]+-[0-9a-f]{16}\\CrewMesh\.exe$/i.test(
+      relative(join(installHome, 'releases'), process.execPath),
+    )
+    handleDesktop(installUpdateChannel, async (version: unknown) => {
+      if (!canInstallUpdate || typeof version !== 'string' || !releaseVersionParts(version)) throw new Error('此安装不支持直接更新。')
+      if (installingUpdate || quitting) throw new Error('CrewMesh 正在更新或退出。')
+      installingUpdate = true
+      try {
+        // Node's fetch exposes the Location header for a manual redirect.
+        const executable = await installGitHubUpdate(installHome, version, app.getVersion(), net.fetch, fetch)
+        app.relaunch({ execPath: executable, args: [updateRestartArgument] })
+        restartPending = true
+        setTimeout(() => app.quit(), 100)
+      } catch (error) {
+        console.error('CrewMesh update failed:', error)
+        throw new Error('更新失败。请检查 GitHub 连接与磁盘空间后重试。')
+      } finally { installingUpdate = false }
+    })
+
     const devHandlers = devBridgePort ? new Map<string, (...args: unknown[]) => unknown>() : undefined
     for (const [method, channel] of applicationMethods) {
-      const invoke = async (...args: unknown[]) => (await attached).call('app.invoke', method, args)
+      const invoke = githubUpdates && method === 'checkForUpdates'
+        ? () => checkGitHubUpdates(app.getVersion(), net.fetch, canInstallUpdate)
+        : async (...args: unknown[]) => (await attached).call('app.invoke', method, args)
       handleDesktop(channel, invoke)
       if (!method.startsWith('repository') && !['workspaceConnections', 'selectWorkspaceConnection'].includes(method)) {
         devHandlers?.set(channel, (...args) => {

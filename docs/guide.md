@@ -640,7 +640,11 @@ npm run package:win
 
 解压完整发布包后，运行其中的 `Install-CrewMesh.cmd` 即可为当前 Windows 用户安装桌面端和 CLI。安装程序把版本文件放在 `%USERPROFILE%\.crewmesh\releases`，添加开始菜单入口，并将 `%USERPROFILE%\.crewmesh\bin` 加入用户 PATH。配置和本机数据位于 `.crewmesh\data`，连接服务日志位于 `.crewmesh\data\machine-daemon\daemon.log`。打开新终端后，可以在任意目录运行 `crewmesh core status` 或 `crewmesh app shell`。重复安装会更新命令指向的版本，并保留其它 PATH 条目。
 
-发布便携版时，可以生成更新清单，并将其发布到自己的 HTTPS 地址。下面两个地址应替换为实际发布页面和清单地址。
+安装版启动后自动检查 GitHub 的最新正式发布。发现新版本时，窗口右下角会显示提示。点击「更新并重启」会校验安装包的 SHA-256，并切换桌面端和 CLI。也可从「关于 CrewMesh」手动检查。便携版可以从同一提示打开发布页面并下载。
+
+发布时，同步更新 `package.json` 和 `package-lock.json` 的版本号并提交，然后推送对应的 `v<版本>` 标签。GitHub Actions 会打包 Windows x64 桌面端和 CLI，上传 ZIP 和 SHA-256 文件，再公开 Release。本机 Docker 后端可在源码目录用 `docker compose up -d --build --wait` 独立更新，保留原有数据卷。
+
+自行托管发布页面时，可以生成更新清单，并将其发布到自己的 HTTPS 地址。下面两个地址应替换为实际发布页面和清单地址。
 
 ```powershell
 node scripts/update-manifest.mjs update.json https://releases.example.com/crewmesh/0.2.172

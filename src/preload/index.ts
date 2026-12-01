@@ -1,4 +1,4 @@
-import { channels } from '../shared/application-api'
+import { channels, installUpdateChannel } from '../shared/application-api'
 import type { AssistantApi, Snapshot } from '../shared/application-api'
 import { contextBridge, ipcRenderer } from 'electron'
 import type { IpcRendererEvent } from 'electron'
@@ -179,6 +179,7 @@ const api: AssistantApi = {
   setConversationAccess: (conversationId, access) => ipcRenderer.invoke(channels.setConversationAccess, conversationId, access),
   stop: conversationId => ipcRenderer.invoke(channels.stop, conversationId),
   checkForUpdates: () => ipcRenderer.invoke(channels.checkForUpdates),
+  installUpdate: version => ipcRenderer.invoke(installUpdateChannel, version),
   openLink: url => ipcRenderer.invoke(channels.openLink, url),
 }
 
