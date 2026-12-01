@@ -92,7 +92,7 @@ export function UnavailableAgentRoute({ resource, back, backDisabled, list }: {
   return <section className="agent-route-recovery" aria-labelledby="missing-agent-route-title">
     <div>
       <h1 id="missing-agent-route-title" ref={heading} tabIndex={-1}>{t('未找到', 'Not found')}</h1>
-      <p>{resource === 'space' ? t('此空间当前不可访问。', 'This space is unavailable.') : t('此 Agent 当前不可访问。', 'This agent is unavailable.')}</p>
+      <p data-feedback="error">{resource === 'space' ? t('此空间当前不可访问。', 'This space is unavailable.') : t('此 Agent 当前不可访问。', 'This agent is unavailable.')}</p>
       <div className="agent-route-recovery-actions">
         {back && <Button type="button" variant="primary" size="sm" disabled={backDisabled} onClick={back}>{t('返回上一页', 'Go back')}</Button>}
         <Button type="button" variant="outline" size="sm" onClick={list}>{t('查看 Agent 列表', 'View agents')}</Button>
@@ -139,7 +139,7 @@ function ArchivedAgentsDialog({ api, snapshot, agents, close, openAgent }: {
           </div>}
         </li>
       })}
-    </ul> : <p className="agent-archive-empty" role="status">{t('暂无已归档 Agent', 'No archived agents')}</p>}
+    </ul> : <p className="agent-archive-empty" role="status" data-feedback="info">{t('暂无已归档 Agent', 'No archived agents')}</p>}
   </Modal>
     {deleting && <Modal title={t('永久删除 Agent', 'Permanently delete agent')} onClose={cancelDelete}>
       <p>{t(`确定永久删除「${deleting.name}」吗？此操作无法撤销。`, `Permanently delete “${deleting.name}”? This action cannot be undone.`)}</p>

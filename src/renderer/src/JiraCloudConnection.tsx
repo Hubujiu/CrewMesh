@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import { useState } from 'react'
 import { KeyRound } from './ui-kit/icons'
@@ -42,8 +43,8 @@ export function JiraCloudConnection({ api, connection, disabled }: { api: Assist
         {savedHere && <Button type="button" size="sm" variant="ghost" disabled={disabled || pending} onClick={remove}>解除绑定</Button>}
       </div>}
     </div>
-    {notice && <p role="status" className="team-muted">{notice}</p>}
-    {error && <p role="alert" className="team-error">{error}</p>}
+    {notice && <FeedbackNotice message={notice} />}
+    {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
     {editing && save && <JiraCredentialDialog api={api} close={() => setEditing(false)} connection={connection} save={save}
       saved={() => { setEditing(false); setNotice('Jira Cloud 凭据已验证并保存。') }} />}
   </>
@@ -72,7 +73,7 @@ function JiraCredentialDialog({ api, connection, save, close, saved }: {
       <div className="team-inline"><Button type="button" variant="ghost" mode="link" size="sm" disabled={pending}
         onClick={() => void run(() => api.openLink(tokenSettingsUrl))}>打开 Atlassian 令牌设置</Button></div>
       <p className="team-muted">本机加密保存令牌，仅供当前账号在当前组织导入 Jira Cloud。此连接使用站点通用 API 令牌。</p>
-      {error && <p role="alert" className="team-error">{error}</p>}
+      {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" size="sm" variant="outline" disabled={pending} onClick={close}>取消</Button>
         <Button type="submit" size="sm" variant="primary" disabled={!canSubmit}>{pending ? '正在验证…' : '验证并绑定'}</Button></div>
     </form>

@@ -26,7 +26,7 @@ export function loadPage<Props extends object>(load: () => Promise<FunctionCompo
     const { t } = useUiLanguage()
     if (!View) return <LoadingSkeleton variant="page" />
     if (View instanceof Error) return <div className="team-page">
-      <p className="team-error" role="alert">{t('无法加载页面。', 'Could not load this page.')}</p>
+      <p className="team-error" role="alert" data-feedback="error">{t('无法加载页面。', 'Could not load this page.')}</p>
       <Button onClick={() => { result = undefined; preload(); notify() }}>{t('重试', 'Retry')}</Button>
     </div>
     return <View {...props} />

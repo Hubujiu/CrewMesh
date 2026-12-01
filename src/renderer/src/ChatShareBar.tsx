@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from 'react'
 import type { Conversation, Turn } from '../../shared/assistant'
@@ -490,8 +491,8 @@ export function ChatShareBar({
         </Button>
       </div>
       {(status || error) && <div className="chat-share-feedback">
-        {status && <span role="status">{status}</span>}
-        {error && <span className="team-error" role="alert">{error}</span>}
+        {status && <FeedbackNotice message={status} />}
+        {error && <span className="team-error" role="alert" data-feedback="error">{error}</span>}
       </div>}
     </div>
 

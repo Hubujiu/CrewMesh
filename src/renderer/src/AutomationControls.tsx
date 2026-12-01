@@ -30,7 +30,7 @@ export function AutomationStateDialog({ api, change, rule, writable, close, comp
         : change.enabled ? t('已启用的触发器会开始接收新事件，并按当前计划运行。', 'Enabled triggers will receive new events and run on schedule.')
         : t('计划和事件触发将停止，等待调度的事件会被清除。', 'Scheduled and event triggers will stop; queued events will be cleared.')}
     </p>
-    {error && <p className="team-error" role="alert">{error}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     <div className="team-actions">
       <Button type="button" variant="outline" data-initial-focus disabled={pending} onClick={close}>{allowed ? t('取消', 'Cancel') : t('关闭', 'Close')}</Button>
       {allowed && <Button type="button" className="team-primary" disabled={pending} onClick={() => void run(async () => {

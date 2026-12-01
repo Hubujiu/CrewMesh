@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { useMemo, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { ChevronDown, ChevronRight, MoreHorizontal, Plus, Search, Tag } from './ui-kit/icons'
@@ -178,8 +179,8 @@ export function TaskLabelSettings({ config, project, organizationDefaults = fals
         <strong>还没有标签</strong><p className="team-muted">标签可帮助按主题、领域或优先级组织任务。</p>
         {writable && <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => edit('label')}>创建标签</Button>}
       </div>}
-    {error && !editor && !removing && <p className="team-error" role="alert">{error}</p>}
-    {feedback && !editor && !removing && !error && <p className="team-muted task-label-feedback" role="status">{feedback}</p>}
+    {error && !editor && !removing && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+    {feedback && !editor && !removing && !error && <FeedbackNotice message={feedback} />}
     {editor && <Modal className="task-label-dialog project-modal" title={`${editor.id ? '编辑' : '创建'}${editor.kind === 'group' ? '分组' : '标签'}`} onClose={() => { if (!pending) setEditor(undefined) }}>
       <form className="team-form" onSubmit={submit}>
         <label>名称<Input data-initial-focus required maxLength={80} value={name} onChange={event => setName(event.target.value)} placeholder={editor.kind === 'group' ? '例如 严重程度' : '例如 改进'} /></label>
@@ -195,16 +196,16 @@ export function TaskLabelSettings({ config, project, organizationDefaults = fals
         </>}
         {!supportsGroups && <label>分组<Input maxLength={80} value={legacyGroup} onChange={event => setLegacyGroup(event.target.value)} /></label>}
         {allowOrganizationSharing && <label className="team-checkbox"><Checkbox aria-label="同步到现有和新建空间" checked={syncExisting} disabled={pending || hasSharedLabels} onCheckedChange={checked => setSyncExisting(checked === true)} />同步到现有和新建空间</label>}
-        {needsSharedGroup && <p className="team-muted">请先共享所选分组，或取消同步此标签。</p>}
-        {hasSharedLabels && <p className="team-muted">取消分组同步前，请先取消其中共享标签的同步。</p>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {needsSharedGroup && <p className="team-muted" data-feedback="warning">请先共享所选分组，或取消同步此标签。</p>}
+        {hasSharedLabels && <p className="team-muted" data-feedback="warning">取消分组同步前，请先取消其中共享标签的同步。</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setEditor(undefined)}>取消</Button>
           <Button type="submit" variant="primary" disabled={pending || !name.trim() || !!color && !colorPattern.test(color) || !!needsSharedGroup}>保存</Button></div>
       </form>
     </Modal>}
     {removing && <Modal title={removing.kind === 'group' ? '删除标签分组' : '删除标签'} onClose={() => { if (!pending) setRemoving(undefined) }}>
       <p>确定删除「{removing.name}」吗？{organizationDefaults && removing.shared && '各空间保留现有副本和已用记录。'}</p>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setRemoving(undefined)}>取消</Button>
         <Button type="button" variant="destructive" disabled={pending} onClick={() => mutate({ type: removing.kind === 'group' ? 'project.labelGroupDelete' : 'project.labelDelete', spaceId: config.spaceId, id: removing.id }, () => {
           setFeedback(removing.kind === 'group' ? '已删除分组' : '已删除标签'); setRemoving(undefined); setFilter('')

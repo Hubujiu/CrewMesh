@@ -80,10 +80,10 @@ export function EpicTaskLinkDialog({ api, epic, project, candidates, spaces, clo
           {t('显示更多任务', 'Show more tasks')}
         </Button>}
       </div>
-      {stale && <p className="team-error" role="alert">{t('部分任务已变更或不可用，请重新选择。', 'Some tasks changed or are unavailable. Please select them again.')}</p>}
-      {error && !stale && <p className="team-error" role="alert">{error}</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">{t('部分任务已变更或不可用，请重新选择。', 'Some tasks changed or are unavailable. Please select them again.')}</p>}
+      {error && !stale && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="epic-link-actions">
-        <span className="team-muted" role="status">{t(`已选 ${selected.size} 项`, `${selected.size} selected`)}{selected.size === taskBulkUpdateLimit && t('，已达上限', ', limit reached')}</span>
+        <span className="team-muted" role="status" data-feedback="warning">{t(`已选 ${selected.size} 项`, `${selected.size} selected`)}{selected.size === taskBulkUpdateLimit && t('，已达上限', ', limit reached')}</span>
         {stale && <Button type="button" variant="ghost" size="sm" onClick={() => setSelected(new Map())}>{t('清除选择', 'Clear selection')}</Button>}
         <Button type="button" variant="outline" size="sm" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" variant="primary" size="sm" disabled={pending || !selected.size || stale}>{pending ? t('正在关联…', 'Linking…') : t('关联', 'Link')}</Button>

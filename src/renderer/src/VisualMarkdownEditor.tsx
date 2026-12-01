@@ -223,7 +223,7 @@ export function VisualMarkdownEditor({ value, onChange, onUnsupported, label, ro
           if (event.key === 'Enter') applyLink()
           else cancelLink()
         }} /></label>
-      {linkError && <span role="alert" className="team-error">{t('请输入没有空格或括号的 HTTP 或 HTTPS 地址。', 'Enter an HTTP or HTTPS URL without spaces or parentheses.')}</span>}
+      {linkError && <span role="alert" className="team-error" data-feedback="error">{t('请输入没有空格或括号的 HTTP 或 HTTPS 地址。', 'Enter an HTTP or HTTPS URL without spaces or parentheses.')}</span>}
       <Button type="button" variant="outline" onClick={applyLink}>{t('应用链接', 'Apply link')}</Button>
       {selection.href && <Button type="button" onClick={() => {
         editor.chain().focus().setTextSelection({ from: link.from, to: link.to }).extendMarkRange('link').unsetLink().run()
@@ -235,7 +235,7 @@ export function VisualMarkdownEditor({ value, onChange, onUnsupported, label, ro
     <EditorContent editor={editor} className="markdown markdown-visual-editor" />
     {blockInsertion && editor.state.doc === blockInsertion.document &&
       <MarkdownBlockMenu editor={editor} position={blockInsertion.position} document={blockInsertion.document} close={() => setBlockInsertion(undefined)} />}
-    {tooLong && <p className="team-error" role="alert">{t(`内容已达 ${maxLength} 字符，未插入额外内容。`, `The ${maxLength}-character limit has been reached. No extra text was inserted.`)}</p>}
+    {tooLong && <p className="team-error" role="alert" data-feedback="error">{t(`内容已达 ${maxLength} 字符，未插入额外内容。`, `The ${maxLength}-character limit has been reached. No extra text was inserted.`)}</p>}
   </>
 }
 

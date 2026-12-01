@@ -137,7 +137,7 @@ export function TaskAgentActions({ api, snapshot, task, pending, runTask, openCh
         <section aria-label="快捷指令">
           <h3>快捷指令</h3>
           {!commands.length && <p className="team-muted">没有可用的快捷指令</p>}
-          {commands.length > 0 && taskAssigneeUnavailable && <p className="team-muted">当前处理人不可运行，请先更换处理人。</p>}
+          {commands.length > 0 && taskAssigneeUnavailable && <p className="team-muted" data-feedback="warning">当前处理人不可运行，请先更换处理人。</p>}
           {commands.map(command => <Button key={command.id} type="button" variant="ghost" disabled={chooseRunner ? pending || working : blockedFor(assigned) || taskAssigneeUnavailable} aria-label={`运行 ${command.name}`}
             onClick={() => { if (chooseRunner) openAction('execute', command); else { setMenu(false); void run({ kind: 'command', target: assigned, prompt: command.prompt }) } }}>
             <Play size={15} /><span title={command.name}>{command.name}</span>
@@ -162,10 +162,10 @@ export function TaskAgentActions({ api, snapshot, task, pending, runTask, openCh
         {canCancel && <Button type="button" size="sm" variant="ghost" aria-label={`取消自动运行 ${agentName}`} disabled={!!cancelingAssignment}
           onClick={() => void cancelAssignment(run.id)}>{cancelingAssignment === run.id ? '正在取消…' : '取消自动运行'}</Button>}</div>
     })}
-    {assignmentError && <span className="team-error task-agent-feedback" role="alert">{assignmentError}</span>}
+    {assignmentError && <span className="team-error task-agent-feedback" role="alert" data-feedback="error">{assignmentError}</span>}
     {consentDialog && <Modal title="自动指派运行授权" onClose={() => { if (!consentBusy) { setConsentDialog(false); requestAnimationFrame(() => trigger.current?.focus()) } }}>
       <div className="team-form"><p>你新指派给 Agent 的任务进入「待开始」或「进行中」后，可按授权以只读权限运行。Agent 需要启用自动启动。授权适用于之后的新指派。</p>
-        {consentError && <p className="team-error" role="alert">{consentError}</p>}
+        {consentError && <p className="team-error" role="alert" data-feedback="error">{consentError}</p>}
         <div className="task-assignment-consent-row"><span><strong>本机</strong><small>{snapshot.workspace.agentAssignmentConsent ? '已授权' : '未授权'}</small></span>
           <Button type="button" variant="outline" disabled={consentBusy} onClick={() => void changeConsent()}>{snapshot.workspace.agentAssignmentConsent ? '撤销授权' : '授权自动运行'}</Button></div>
         {snapshot.workspace.supportsRemoteAgentAssignmentRuns && <div className="task-assignment-consent-row"><span><strong>配对机器</strong>
@@ -174,8 +174,8 @@ export function TaskAgentActions({ api, snapshot, task, pending, runTask, openCh
             {snapshot.workspace.remoteAgentAssignmentConsent ? '撤销配对机器授权' : '授权配对机器运行'}</Button></div>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={consentBusy} onClick={() => { setConsentDialog(false); requestAnimationFrame(() => trigger.current?.focus()) }}>关闭</Button></div></div>
     </Modal>}
-    {working && !mode && <span className="team-muted task-agent-feedback" role="status">正在启动…</span>}
-    {error && !mode && <span className="team-error task-agent-feedback" role="alert">{error}</span>}
+    {working && !mode && <span className="team-muted task-agent-feedback" role="status" data-feedback="info">正在启动…</span>}
+    {error && !mode && <span className="team-error task-agent-feedback" role="alert" data-feedback="error">{error}</span>}
     {runId && !mode && !working && <Button type="button" className="project-text-button" onClick={() => openChat(runId)}>查看执行会话</Button>}
     {manager && <TaskQuickCommandsDialog commands={commands} save={save} close={() => {
       setManager(false)
@@ -208,9 +208,9 @@ export function TaskAgentActions({ api, snapshot, task, pending, runTask, openCh
           {selectionChanged && <div className="team-inline" role="status"><span>Agent 的执行机器已更改。</span>
             {chosen?.available && <Button type="button" variant="outline" onClick={() => setSelectedMachine(chosen.remoteMachineId)}>确认新的执行机器</Button>}</div>}
           {mode !== 'chat' && chosen?.remoteMachineId && <p className="team-muted">将在 {chosen.label} 上以只读权限执行任务。</p>}
-          {agentTargets.some(agent => agent.remoteMachineId && !agent.available) && <p className="team-muted">离线或未启用远程运行的机器暂不可选。</p>}
+          {agentTargets.some(agent => agent.remoteMachineId && !agent.available) && <p className="team-muted" data-feedback="warning">离线或未启用远程运行的机器暂不可选。</p>}
         </>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={working} onClick={closeDialog}>取消</Button>
           {(mode === 'execute' || !!targets.length) && <Button type="submit" variant="primary"
             disabled={selectionChanged || selected === 'choose' || (mode === 'chat' ? !chosen || !chosen.available : blockedFor(chosen) || (mode === 'assign' && !chosen))}>

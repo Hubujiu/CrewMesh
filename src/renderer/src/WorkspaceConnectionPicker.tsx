@@ -62,7 +62,7 @@ export function WorkspaceConnectionPicker({ api, children, close, invitation, do
   const isLocalCurrent = choices?.current === localTeamServer
   const content = <div className="workspace-connection-picker" aria-busy={!choices && !failure}>
     {invitation?.server && (
-      <div className="auth-invite-banner" role="status">
+      <div className="auth-invite-banner" role="status" data-feedback="info">
         <Globe2 size={15} aria-hidden="true" />
         <span>{t(`连接 ${invitation.server} 后可接受组织邀请。`, `Connect to ${invitation.server} to accept the organization invitation.`)}</span>
       </div>
@@ -109,13 +109,13 @@ export function WorkspaceConnectionPicker({ api, children, close, invitation, do
           </Button>
         </li>
       })}
-        {!choices?.servers.length && <li className="workspace-connection-recent-status" role={failure ? 'alert' : 'status'}>
+        {!choices?.servers.length && <li className="workspace-connection-recent-status" role={failure ? 'alert' : 'status'} data-feedback={failure ? 'error' : undefined}>
           {failure || (choices ? t('暂无最近连接。', 'No recent connections.') : <LoadingSkeleton label={t('正在读取工作区连接…', 'Loading workspace connections…')} />)}
         </li>}
       </ul>
     </section>
-    {documentDraft && <div className="auth-alert" role="status"><CircleAlert size={15} aria-hidden="true" /><span>{t('请先保存或关闭正在编辑的文档。', 'Save or close the document you are editing before switching.')}</span></div>}
-    <p className={`workspace-connection-note workspace-connection-feedback${error ? ' team-error' : ''}`} role={error ? 'alert' : 'status'}>
+    {documentDraft && <div className="auth-alert" role="status" data-feedback="warning"><CircleAlert size={15} aria-hidden="true" /><span>{t('请先保存或关闭正在编辑的文档。', 'Save or close the document you are editing before switching.')}</span></div>}
+    <p className={`workspace-connection-note workspace-connection-feedback${error ? ' team-error' : ''}`} role={error ? 'alert' : 'status'} data-feedback={error ? 'error' : 'info'}>
       {error || (busy ? <><LoaderCircle size={13} className="spin" aria-hidden="true" /> {restarting ? t('正在切换工作区…', 'Switching workspaces…') : t('正在打开工作区…', 'Opening the workspace…')}</>
         : !documentDraft && close ? t('切换工作区时 CrewMesh 会自动重新打开。', 'CrewMesh reopens automatically when you switch workspaces.') : '')}
     </p>

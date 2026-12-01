@@ -76,9 +76,9 @@ export function OrganizationStatusAttachDialog({ api, snapshot, project, status,
           {group.types.map(type => <label key={type.id}><Checkbox aria-label={`${group.space.name} · ${type.name}`} checked={!!selected[targetKey(group.space.id,type.id)]} disabled={pending} onCheckedChange={value => update(group.space.id,[type],group.binding,value === true)} /><TaskTypeIconMark {...type}/><span>{type.name}</span></label>)}
         </fieldset>
       })}{!matching.length && <p className="team-muted">{groups.length ? '没有匹配的空间或任务类型。' : mode === 'detach' ? '没有可解除的类型绑定。' : '没有可添加的任务类型。请确认空间管理权限与状态定义兼容。'}</p>}</div>
-      {count > 100 && <p role="alert" className="team-error">一次最多选择 100 个任务类型，请减少选择。</p>}
-      {sourceChanged && <p role="alert" className="team-error">组织状态已更新。请关闭后重新打开。</p>}
-      {stale && <p role="alert" className="team-error">所选任务类型已有变化。请清空选择后重新选择。</p>}{error && <p role="alert" className="team-error">{error}</p>}
+      {count > 100 && <p role="alert" className="team-error" data-feedback="error">一次最多选择 100 个任务类型，请减少选择。</p>}
+      {sourceChanged && <p role="alert" className="team-error" data-feedback="error">组织状态已更新。请关闭后重新打开。</p>}
+      {stale && <p role="alert" className="team-error" data-feedback="error">所选任务类型已有变化。请清空选择后重新选择。</p>}{error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       <div className="team-actions">{stale && <Button type="button" disabled={pending} onClick={() => setSelected({})}>清空选择</Button>}<Button type="button" variant="outline" disabled={pending} onClick={close}>{mode === 'detach' ? '取消' : '暂不添加'}</Button><Button type="button" variant="primary" disabled={pending || !count || count > 100 || stale || sourceChanged} onClick={() => void submit()}>{mode === 'detach' ? '移除绑定' : '添加'}{count ? `（${count}）` : ''}</Button></div>
     </div>
   </Modal>

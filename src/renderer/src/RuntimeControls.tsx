@@ -24,7 +24,7 @@ import { localRuntime, switchRuntime } from './local-runtimes'
 import type { LocalRuntimeId } from './local-runtimes'
 import { RuntimeMachinePicker } from './RuntimeMachinePicker'
 import { useMachineDaemon } from './MachineDaemonSettings'
-import type { ConversationTarget } from './RuntimeMachinePicker'
+import type { ConversationTarget, ExecutionMachineStatus } from './RuntimeMachinePicker'
 import { animateSharedContainerResize } from './popup-motion'
 
 export function useRuntimeAccessOptions(workspace: Snapshot['workspace'], runtimeId: RuntimeId, settings?: RuntimeSettings) {
@@ -121,7 +121,7 @@ function ContextControl({ api, chat, running, compacting, disabled, compact }: {
       </> : <p className="composer-menu-detail" role="status">{missingContextText}</p>}
       <footer>
         <div className="context-auto-compact">
-          {compacting && <span role="status">{t('正在压缩上下文…', 'Compacting context…')}</span>}
+          {compacting && <span role="status" data-feedback="info">{t('正在压缩上下文…', 'Compacting context…')}</span>}
           {compacted && !compacting && <small>{usedTokens === undefined ? t('压缩完成', 'Compaction complete') : t('压缩后 · Codex 估算', 'After compaction · Codex estimate')}</small>}
         </div>
         <Button type="button" className="context-compact-button" disabled={disabled} onClick={compact}>
@@ -317,7 +317,7 @@ function CodexModelControl({
               : t('推荐模型集', 'Recommended models')}
             selected={paired ? paired.modelId === null : !settings?.modelId} defaultOption onSelect={() => chooseModel(null)} />
           {loading && !catalog?.models.length && <LoadingSkeleton label={t('正在读取本机模型…', 'Loading local models…')} />}
-          {error && <p className="composer-menu-detail error" role="alert">{error}</p>}
+          {error && <p className="composer-menu-detail error" role="alert" data-feedback="error">{error}</p>}
           {shownModels.map(model => {
             const selected = (paired ? paired.modelId : settings?.modelId) === model.id
             return <CodexModelItem key={model.id} title={model.id} label={model.label} selected={selected} onSelect={() => chooseModel(model.id)} />
@@ -391,7 +391,7 @@ function PermissionControl({ modes, value, disabled, select, load, showNextTurn,
         })}
       </DropdownMenuRadioGroup>
       {showNextTurn && <DropdownMenuLabel>{t('更改从下一轮消息起生效。', 'Changes take effect on the next message.')}</DropdownMenuLabel>}
-      {error && <DropdownMenuLabel role="status">{error}</DropdownMenuLabel>}
+      {error && <DropdownMenuLabel role="status" data-feedback="warning">{error}</DropdownMenuLabel>}
     </DropdownMenuContent>
   </DropdownMenu>
 }
@@ -436,6 +436,7 @@ interface RuntimeControlsProps {
   selectableTarget?: boolean
   selectedMachineId?: string
   targetRuntimeId?: RuntimeId
+  executionStatus?: ExecutionMachineStatus
   pairedOptions?: PairedConversationOptions
   changePairedOptions?: (options: PairedConversationOptions) => void
   onSelectTarget?: (target: ConversationTarget) => void
@@ -459,6 +460,7 @@ export function RuntimeControls({
   selectableTarget = false,
   selectedMachineId,
   targetRuntimeId,
+  executionStatus,
   pairedOptions,
   changePairedOptions,
   onSelectTarget,
@@ -585,6 +587,7 @@ export function RuntimeControls({
       selectedMachineId={selectedMachineId}
       machineLabel={machineLabel}
       runtimeLabel={entry.name}
+      executionStatus={executionStatus}
       locked={!!chat}
       selectableTarget={selectableTarget}
       disabled={disabled}
@@ -716,7 +719,7 @@ export function RuntimeControls({
         </div>
           {chat && <p className="composer-menu-detail">{t('更改从下一轮消息起生效。', 'Changes take effect on the next message.')}</p>}
           {visibleCatalog?.loading ? <LoadingSkeleton label={t('正在读取本机模型…', 'Loading local models…')} /> : catalogError ?
-            <p className="composer-menu-detail error" role="alert">{catalogError}</p> : catalog && !catalog.models.length && <p className="composer-menu-detail">{t(`${cliLabel} 未返回模型列表`, `${cliLabel} returned no models`)}</p>}
+            <p className="composer-menu-detail error" role="alert" data-feedback="error">{catalogError}</p> : catalog && !catalog.models.length && <p className="composer-menu-detail">{t(`${cliLabel} 未返回模型列表`, `${cliLabel} returned no models`)}</p>}
         </>} />}
     {!paired && chat && kind === 'codex' && <ContextControl key={chat.id} api={api} chat={chat}
       running={!!activeLocalKind(snapshot, chat.id)}

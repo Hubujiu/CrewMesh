@@ -208,7 +208,7 @@ export function InboxPage({ api, snapshot, all, openTask, openTaskComment, openD
           onClick={() => setStatus(clearable.map(item => item.id), 'cleared')}><Check size={14} />{clearableItems.length > 50 ? t(`清理前 50 条（共 ${clearableItems.length}）`, `Clear first 50 of ${clearableItems.length}`) : t(`清理筛选结果${clearable.length ? `（${clearable.length}）` : ''}`, `Clear results${clearable.length ? ` (${clearable.length})` : ''}`)}</Button>
       </div>
     </div>
-    {error && <p className="team-error" role="alert">{error}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     {grouped.length ? <div className="team-card team-list">{grouped.map(({ matches: group, important }) => {
       const item = group[0]
       const ids = group.map(entry => entry.id)

@@ -43,6 +43,7 @@ export interface TeamMachine extends MachineAccessSettings {
   timeZone?: string
   codexVersion?: string
   runtimes?: RuntimeId[]
+  runtimeProbing?: true
   conversationRuns?: true
   conversationCatalogs?: import('./conversation-execution.js').PairedRuntimeCatalogs
   conversationModelTuning?: true

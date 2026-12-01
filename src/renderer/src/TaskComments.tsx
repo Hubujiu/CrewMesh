@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -158,7 +159,7 @@ export function TaskComments({ api, task, account, snapshot, openChat, actorId, 
     if (!supportsAttachments) return null
     return <div className="task-comment-attachments"><Button type="button" variant="ghost" className="task-comment-attach" disabled={pending || !!fileBusy || fileList(key).length >= maxTaskCommentAttachments} onClick={() => void chooseFiles(key)}><Paperclip size={15} />{t('添加附件', 'Add attachment')}</Button>
       {fileList(key).map(file => <Attachment className="task-comment-file" key={file.id}><AttachmentMedia><Paperclip size={14} aria-hidden="true"/></AttachmentMedia><AttachmentContent><AttachmentTitle title={file.name}>{file.name}</AttachmentTitle></AttachmentContent><AttachmentActions><AttachmentAction aria-label={t(`移除附件 ${file.name}`, `Remove attachment ${file.name}`)} disabled={pending || !!fileBusy} onClick={() => void discardFile(key, file)}><X size={14}/></AttachmentAction></AttachmentActions></Attachment>)}
-      {fileBusy === key && <span role="status">{t('正在处理附件…', 'Processing attachments…')}</span>}
+      {fileBusy === key && <span role="status" data-feedback="warning">{t('正在处理附件…', 'Processing attachments…')}</span>}
     </div>
   }
   async function downloadFile(comment: TaskComment, file: TaskCommentAttachment) {
@@ -288,7 +289,7 @@ export function TaskComments({ api, task, account, snapshot, openChat, actorId, 
         <span>{t('请求 Agent：', 'Requested agent: ')}{taskAgentIdentity(task, snapshot, item.agentId)?.name ?? 'Agent'}</span>
         {item.conversationId ? <Button type="button" variant="outline" size="sm" disabled={!openChat} onClick={() => openChat?.(item.conversationId!)}>{t('打开运行', 'Open run')}</Button>
           : item.canStart ? <Button type="button" variant="outline" size="sm" disabled={mentionBusy} onClick={() => void startMention(item.id, item.agentId, task.id)}>{t('启动 Agent', 'Start agent')}</Button>
-          : <small>{t('当前不可启动', 'Unable to start')}</small>}
+          : <span data-feedback="warning">{t('当前不可启动', 'Unable to start')}</span>}
       </div>)}
       {!deleted && supportsAttachments && !!comment.attachments?.length && <div className="task-comment-attachments">{comment.attachments.map(file => <Attachment key={file.id} className="task-comment-file"><AttachmentMedia><Paperclip size={14} aria-hidden="true"/></AttachmentMedia><AttachmentContent><AttachmentTitle title={file.name}>{file.name}</AttachmentTitle>{!canDownloadAttachments && <AttachmentDescription>{t('归档后不可下载', 'Download unavailable while archived')}</AttachmentDescription>}</AttachmentContent>{canDownloadAttachments && <AttachmentActions><AttachmentAction onClick={() => void downloadFile(comment, file)} aria-label={t(`下载附件 ${file.name}`, `Download attachment ${file.name}`)}><Download size={14}/></AttachmentAction></AttachmentActions>}</Attachment>)}</div>}
       {!deleted && supportsReactions && <div className="task-comment-reactions" role="group" aria-label={t('评论回应', 'Comment reactions')}>
@@ -328,7 +329,7 @@ export function TaskComments({ api, task, account, snapshot, openChat, actorId, 
     </article>
   }
   return <div className="task-comments">
-    {failure && <p className="team-error" role="alert">{failure}</p>}{feedback && <p className="team-muted" role="status">{feedback}</p>}
+    {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}{feedback && <FeedbackNotice message={feedback} />}
     {!roots.length && !writable && <p className="team-muted">{t('暂无评论', 'No comments yet')}</p>}
     {roots.map(comment => {
       if (!comment.resolved) return renderComment(comment, comment, false)
@@ -355,19 +356,19 @@ export function TaskComments({ api, task, account, snapshot, openChat, actorId, 
       <div className="team-form"><p>{t('发布评论并请求 ', 'Post the comment and ask ')}<strong>{mentionReview.agentName}</strong>{t(' 使用本机只读工作区处理此任务评论。', ' to handle it in a local read-only workspace.')}</p>
         <p className="task-comment-mention-preview">{mentionReview.body}</p>
         {mentionReview.attachmentIds.length > 0 && <p className="team-muted">{t('附件随评论保存。Agent 接收上方文字请求。', 'Attachments stay with the comment. The agent receives the text above.')}</p>}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={mentionBusy} onClick={() => setMentionReview(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="button" variant="primary" disabled={mentionBusy} onClick={() => void commitMention()}>{mentionBusy ? t('正在发布…', 'Posting…') : t('确认发布并请求', 'Post and request agent')}</Button></div></div>
     </Modal>}
     {edit && <Modal title={t('编辑评论', 'Edit comment')} className="task-comment-dialog" onClose={() => { if (!pending) setEdit(undefined) }}><form className="team-form" onSubmit={event => {
       event.preventDefault(); if ((!edit.body.trim() && !edit.comment.attachments?.length) || pending) return
       mutate({ type: 'task.commentEdit', id: task.id, commentId: edit.comment.id, ifRevision: edit.comment.revision ?? 0, body: edit.body }, () => setEdit(undefined))
-    }}><MarkdownEditor label={t('编辑评论内容', 'Comment text')} rows={4} value={edit.body} onChange={body => setEdit({ ...edit, body })} maxLength={8000} />{error && <p className="team-error" role="alert">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setEdit(undefined)}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="primary" disabled={pending || (!edit.body.trim() && !edit.comment.attachments?.length)}>{t('保存', 'Save')}</Button></div></form></Modal>}
+    }}><MarkdownEditor label={t('编辑评论内容', 'Comment text')} rows={4} value={edit.body} onChange={body => setEdit({ ...edit, body })} maxLength={8000} />{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setEdit(undefined)}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="primary" disabled={pending || (!edit.body.trim() && !edit.comment.attachments?.length)}>{t('保存', 'Save')}</Button></div></form></Modal>}
     {resolving && <Modal title={t('评论并解决话题', 'Resolve with a comment')} className="task-comment-dialog" onClose={() => { if (!pending) setResolving(undefined) }}><form className="team-form" onSubmit={event => {
       event.preventDefault(); if ((!resolving.body.trim() && !fileList(`resolve:${resolving.comment.id}`).length) || pending || fileBusy) return
       mutate({ type: 'task.resolveComment', id: task.id, commentId: resolving.comment.id, resolved: true, ifRevision: resolving.comment.revision ?? 0, body: resolving.body, ...(supportsAttachments ? { attachmentIds: fileList(`resolve:${resolving.comment.id}`).map(file => file.id) } : {}) }, () => { clearFiles(`resolve:${resolving.comment.id}`); setResolveDrafts(drafts => { const next = { ...drafts }; delete next[resolving.comment.id]; return next }); setResolving(undefined) })
-    }}><MarkdownEditor label={t('解决话题的评论', 'Resolution comment')} rows={4} value={resolving.body} onChange={body => { setResolving({ ...resolving, body }); setResolveDrafts(drafts => ({ ...drafts, [resolving.comment.id]: body })) }} maxLength={8000} />{attachmentDraft(`resolve:${resolving.comment.id}`)}{failure && <p className="team-error" role="alert">{failure}</p>}{error && <p className="team-error" role="alert">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setResolving(undefined)}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="primary" disabled={pending || !!fileBusy || (!resolving.body.trim() && !fileList(`resolve:${resolving.comment.id}`).length)}>{t('评论并解决', 'Post and resolve')}</Button></div></form></Modal>}
-    {remove && <Modal title={t('删除评论', 'Delete comment')} onClose={() => { if (!pending) setRemove(undefined) }}><p>{t('删除后评论内容将不可见，已有回复会保留。确定删除这条评论吗？', 'Delete this comment? Existing replies will remain.')}</p>{error && <p className="team-error" role="alert">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setRemove(undefined)}>{t('取消', 'Cancel')}</Button><Button type="button" variant="destructive" disabled={pending} onClick={() => mutate({ type: 'task.commentDelete', id: task.id, commentId: remove.id, ifRevision: remove.revision ?? 0 }, () => setRemove(undefined))}>{t('删除评论', 'Delete comment')}</Button></div></Modal>}
+    }}><MarkdownEditor label={t('解决话题的评论', 'Resolution comment')} rows={4} value={resolving.body} onChange={body => { setResolving({ ...resolving, body }); setResolveDrafts(drafts => ({ ...drafts, [resolving.comment.id]: body })) }} maxLength={8000} />{attachmentDraft(`resolve:${resolving.comment.id}`)}{failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setResolving(undefined)}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="primary" disabled={pending || !!fileBusy || (!resolving.body.trim() && !fileList(`resolve:${resolving.comment.id}`).length)}>{t('评论并解决', 'Post and resolve')}</Button></div></form></Modal>}
+    {remove && <Modal title={t('删除评论', 'Delete comment')} onClose={() => { if (!pending) setRemove(undefined) }}><p>{t('删除后评论内容将不可见，已有回复会保留。确定删除这条评论吗？', 'Delete this comment? Existing replies will remain.')}</p>{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}<div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setRemove(undefined)}>{t('取消', 'Cancel')}</Button><Button type="button" variant="destructive" disabled={pending} onClick={() => mutate({ type: 'task.commentDelete', id: task.id, commentId: remove.id, ifRevision: remove.revision ?? 0 }, () => setRemove(undefined))}>{t('删除评论', 'Delete comment')}</Button></div></Modal>}
   </div>
 }
 

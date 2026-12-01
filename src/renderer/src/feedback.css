@@ -1,0 +1,67 @@
+.feedback-notifications {
+  position: fixed;
+  inset: 48px 12px auto;
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100vh - 60px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.feedback-notifications:popover-open { display: grid; gap: 8px; }
+.feedback-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 16px #0002;
+  font: 500 14px/1.5 var(--font-sans, system-ui), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.feedback-notification svg { flex: none; margin-top: 2px; color: var(--accent); }
+.feedback-notification[data-tone='success'] svg { color: var(--success, #168445); }
+.feedback-notification[data-tone='error'] { border-color: color-mix(in srgb, var(--error) 34%, var(--line)); }
+.feedback-notification[data-tone='error'] svg { color: var(--error); }
+
+:root [data-feedback] {
+  --feedback-color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--feedback-color) 27%, var(--line));
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--feedback-color) 8%, var(--surface));
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+span[data-feedback], small[data-feedback], strong[data-feedback] { display: inline-block; }
+:root [data-feedback='error'] { --feedback-color: var(--error); background: var(--error-surface); }
+[data-feedback='success'] { --feedback-color: var(--success, #168445); }
+[data-feedback='warning'] { --feedback-color: var(--warning, #a26311); }
+[data-feedback]::before {
+  content: '!' / '';
+  display: inline-grid;
+  place-content: center;
+  width: 15px;
+  height: 15px;
+  box-sizing: border-box;
+  margin-inline-end: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--feedback-color);
+  font: 700 11px/1 system-ui, sans-serif;
+  vertical-align: 1px;
+}
+[data-feedback='info']::before { content: 'i' / ''; }
+[data-feedback='success']::before { content: '✓' / ''; }
+[data-feedback]:empty { display: none; }

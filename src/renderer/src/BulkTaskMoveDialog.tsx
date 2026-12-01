@@ -47,8 +47,8 @@ export function BulkTaskMoveDialog({ api, snapshot, ids, close, moved }: {
       {(snapshot.workspace.project?.tasks ?? []).some(task => selection.expectedUpdatedAt[task.id] !== undefined && (taskAssignees(task).length > 1 || task.hasHiddenAssignees)) && <p className="team-muted">仅保留目标空间可指派的处理人；不可见处理人由服务端核对。目标空间未启用多人指派且仍有多人可保留时，整个操作会被拒绝。</p>}
       <label>目标空间<Combobox label="目标空间" value={to} groups={[{ options: targets.map(space => ({ value: space.id, label: space.name, description: space.key })) }]}
         searchPlaceholder="按名称和标识搜索" emptyText="没有可写的目标空间" onValueChange={id => { setTo(id); setError('') }} disabled={pending} /></label>
-      {selection.tooLarge && <p className="team-error" role="alert">子任务数量过多，请缩小选择范围。</p>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {selection.tooLarge && <p className="team-error" role="alert" data-feedback="error">子任务数量过多，请缩小选择范围。</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={close}>取消</Button>
         <Button type="submit" className="team-primary" disabled={!destination || source?.role !== 'admin' || source.archived || pending || selection.tooLarge}>{pending ? '正在移动…' : '移动任务'}</Button></div>
     </form>

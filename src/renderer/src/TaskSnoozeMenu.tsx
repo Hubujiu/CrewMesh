@@ -140,7 +140,7 @@ export function TaskSnoozeMenu({ until, revision, pending, error, change, refres
             <RotateCcw size={14} /><strong>{t('取消稍后处理', 'Unsnooze')}</strong>
           </Button>}
         </div>
-        {failure && <p className="team-error task-snooze-help" role="alert">{failure}</p>}
+        {failure && <p className="team-error task-snooze-help" role="alert" data-feedback="error">{failure}</p>}
         {recovery}
       </PopoverContent>
     </Popover>
@@ -152,7 +152,7 @@ export function TaskSnoozeMenu({ until, revision, pending, error, change, refres
           <label>{t('本地时间', 'Local time')}<TimeField label={t('稍后处理时间', 'Snooze time')} value={time} onValueChange={value => { setTime(value); setLocalError('') }} required disabled={busy} /></label>
         </div>
         {failure || (day && time && customTime === undefined)
-          ? <p className="team-error" role="alert">{failure || invalidTime}</p> : null}
+          ? <p className="team-error" role="alert" data-feedback="error">{failure || invalidTime}</p> : null}
         {recovery}
         <div className="team-actions"><Button type="button" variant="outline" size="sm" disabled={busy} onClick={closeCustom}>{t('取消', 'Cancel')}</Button>
           <Button ref={customSubmit} type="submit" variant="primary" size="sm" disabled={blocked || customTime === undefined}>{t('设为稍后处理', 'Snooze task')}</Button></div>

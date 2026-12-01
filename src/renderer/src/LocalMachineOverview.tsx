@@ -78,7 +78,7 @@ export function LocalMachineOverview({ api, snapshot, initialRuntime = 'codex', 
       void api.setLocalExecutionEnabled(!snapshot.localExecution.enabled).catch(() => setExecutionError('无法保存本机执行设置，请重试。')).finally(() => setExecutionSaving(false))
     }}>{snapshot.localExecution.enabled ? '暂停接收新执行' : '恢复接收新执行'}</Button></div>
     <p className="machine-note">暂停后不启动新的对话、压缩或自动化；已有执行可继续或停止。设置保存在本机，适用于所有账号。</p>
-    {executionError && <p className="team-inline-error" role="alert">{executionError}</p>}
+    {executionError && <p className="team-inline-error" role="alert" data-feedback="error">{executionError}</p>}
     <LocalRuntimeInventory api={api} snapshot={snapshot} agents={localAgents} initialRuntime={initialRuntime} />
     <div className="machine-section-heading"><h3><Cpu size={16} />本机系统</h3></div>
     <dl className="machine-facts">

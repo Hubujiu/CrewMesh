@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -127,9 +128,9 @@ export function TaskRichTextField({ api, task, field, canEdit, canCreateReferenc
             <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setDraft(undefined)}>取消编辑</Button>
             <Button type="button" size="sm" variant="primary" disabled={busy || !!conflicting || draft.value === draft.base} onClick={save}>保存富文本</Button>
           </div>}
-        {action.error && <p role="alert" className="team-error">{action.error}</p>}
+        {action.error && <p role="alert" className="team-error" data-feedback="error">{action.error}</p>}
       </> : <div className="markdown"><MarkdownPreview value={value} openLink={openWebLink} taskReference={taskReference} /></div>}
-      {notice && <p className="team-muted" role="status">{notice}</p>}
+      {notice && <FeedbackNotice message={notice} />}
     </div>
   </section>
 }

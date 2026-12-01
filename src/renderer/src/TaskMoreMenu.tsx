@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -74,8 +75,8 @@ export function TaskCardMenu({ api, task, snapshot, project, pending, open, chan
         {children}
       </DropdownMenuContent>
     </DropdownMenu>
-    <span className="project-key-feedback" role="status">{copied ? copiedLabel : ''}</span>
-    {action.error && <span className="team-error" role="alert">{action.error}</span>}
+    <FeedbackNotice tone="success" message={copied ? copiedLabel : ''} />
+    {action.error && <span className="team-error" role="alert" data-feedback="error">{action.error}</span>}
   </>
 }
 
@@ -199,7 +200,7 @@ export function TaskMoreMenu({ api, task, snapshot, project, writable, canArchiv
         </>}
       </DropdownMenuContent>
     </DropdownMenu>
-    <span className="project-key-feedback" role="status">{message}</span>
-    {action.error && <span role="alert" className="team-error">{action.error}</span>}
+    <FeedbackNotice message={message} />
+    {action.error && <span role="alert" className="team-error" data-feedback="error">{action.error}</span>}
   </>
 }

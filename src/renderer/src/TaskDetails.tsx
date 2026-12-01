@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
 import { useTaskStatusLanguage } from './task-status-language'
@@ -433,7 +434,7 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
       maxLength={24000} placeholder={t('填写任务目标、背景或验收条件', 'Add the task goal, context or acceptance criteria')} /></div>
     {canAttachDraft && <div className="task-create-file-field"><span>{t('附件', 'Attachments')} <small>{t(`最多 ${maxTaskAttachments} 个，每个不超过 5 MiB`, `Up to ${maxTaskAttachments} files, 5 MiB each`)}</small></span>
       <TaskAttachments files={taskFiles} busy={attachmentBusy} canAdd={taskFiles.length < maxTaskAttachments} add={() => void chooseDraftAttachments()} remove={file => void discardDraftFile(file)} />
-      {attachmentError && <p className="team-error" role="alert">{attachmentError}</p>}
+      {attachmentError && <p className="team-error" role="alert" data-feedback="error">{attachmentError}</p>}
     </div>}
   </>
   return <><Modal title={dialogTitle ?? (task ? t(`编辑 ${task.key}`, `Edit ${task.key}`) : parent ? t('新建子任务', 'New subtask') : t('新建任务', 'New task'))}
@@ -464,11 +465,11 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
         !!(estimate || assignment || assignmentValues.length || startDate || dueDate || iterationId || labels.length || fieldsEdited || taskFiles.length) || epicId !== (preset?.epicId ?? ''))}>
         {spaceChoices.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
       </Select></label>}
-      {notice && <p className="team-muted task-create-notice">{notice}</p>}
+      {notice && <FeedbackNotice message={notice} />}
       {parent && <p className="team-muted">{parent.key} · {parent.title}</p>}
-      {createdAnother && <p role="status" className="team-muted task-create-notice">{parent
+      {createdAnother && <FeedbackNotice tone="success" message={parent
         ? t(`已创建子任务「${createdAnother}」，可以继续创建。`, `Subtask “${createdAnother}” created. You can add another.`)
-        : t(`已创建任务「${createdAnother}」，可以继续创建。`, `Task “${createdAnother}” created. You can add another.`)}</p>}
+        : t(`已创建任务「${createdAnother}」，可以继续创建。`, `Task “${createdAnother}” created. You can add another.`)} />}
       {mode === 'manual' ? <>
         <div className="task-create-title-row"><label>{t('任务类型', 'Task type')}{typePicker}</label>
           <label>{t('任务标题', 'Task title')}<Input ref={titleInput} data-initial-focus value={title} onChange={event => setTitle(event.target.value)} required maxLength={200} /></label></div>
@@ -497,7 +498,7 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
             {catalog?.models.map(model => <option key={model.id} value={model.id}>{model.label}</option>)}
           </Select></label>
         </div>
-        {catalogError && <p className="team-muted" role="status">{t('模型列表暂不可用，将使用默认模型。', 'The model list is unavailable. The default model will be used.')}</p>}
+        {catalogError && <p className="team-muted" role="status" data-feedback="warning">{t('模型列表暂不可用，将使用默认模型。', 'The model list is unavailable. The default model will be used.')}</p>}
       </section>}
       <div className="project-form-grid task-create-properties">
         {mode === 'agent' && <label>{t('任务类型', 'Task type')}{typePicker}</label>}
@@ -520,7 +521,7 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
           { value: '', label: t('无专项', 'No epic') }, ...epics.map(item => ({ value: item.id, label: item.name })),
         ] }]} /></label>}
       </div>
-      {iterationNotice && <p role="status" className="team-muted">{iterationNotice}</p>}
+      {iterationNotice && <FeedbackNotice message={iterationNotice} />}
       {!task && manualContent}
       {mode === 'agent' && <div className="task-create-agent-options">
         <Collapsible className="task-create-runtime-details">
@@ -537,7 +538,7 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
       {selectionTitle !== undefined && <TaskReferenceConfirmation title={selectionTitle} pending={pending} attach={!!selectedReference}
         onChange={setSelectionTitle} confirm={saveSelectedSubtask} cancel={() => { setSelectionTitle(undefined); setSelectedReference(undefined) }} />}
       {createdSubtask && <p role="status" className="team-muted">{createdSubtask}</p>}
-      {(localError || error) && <p role="alert" className="team-error">{localError || error}</p>}
+      {(localError || error) && <p role="alert" className="team-error" data-feedback="error">{localError || error}</p>}
       </div>
       <div className="team-actions task-create-footer">
         {!task && !relatedFrom && allowCreateAnother && mode === 'manual' && <label className="task-create-another">
@@ -848,7 +849,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
         })}>
         {task.key}{copiedTaskKey === task.key ? <CheckCircle2 size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
       </Button>
-      <span className="project-key-feedback" role="status">{copiedTaskKey === task.key ? t(`已复制任务编号 ${task.key}`, `Task number ${task.key} copied`) : ''}</span>
+      <FeedbackNotice tone="success" message={copiedTaskKey === task.key ? t(`已复制任务编号 ${task.key}`, `Task number ${task.key} copied`) : ''} />
       <span className="team-muted project-detail-space" title={space?.name}>{space?.name}</span>
       <div className="project-detail-actions">
         {inTriage && writable && <div className="project-triage-actions" aria-label={t('分拣任务操作', 'Triage actions')}>
@@ -882,7 +883,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
           if (!organizationId) return
           void run.run(async () => { await api.copyText(formatTaskDeepLink({ taskId: task.id, organizationId })); setCopiedLink(true) })
         }}>{copiedLink ? <CheckCircle2 size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}</Button>
-        <span className="project-key-feedback" role="status">{copiedLink ? t('已复制链接', 'Link copied') : ''}</span>
+        <FeedbackNotice tone="success" message={copiedLink ? t('已复制链接', 'Link copied') : ''} />
         {writable && openChat && runTask && newTaskChat && <TaskAgentActions api={api} snapshot={snapshot} task={task}
           pending={pending} runTask={runTask} newChat={newTaskChat} openChat={openChat} />}
         <TaskMoreMenu api={api} task={task} snapshot={snapshot} project={project} pending={pending} writable={writable} branchShortcut={branchShortcut}
@@ -897,7 +898,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
     </div>
     <div className="project-detail-scroll">
       <div className="task-detail-header">
-        {forwarded && <p className="team-muted" role="status">{t('已转发到对方的收件箱。', 'Forwarded to their inbox.')}</p>}
+        {forwarded && <FeedbackNotice tone="success" message={t('已转发到对方的收件箱。', 'Forwarded to their inbox.')} />}
         {parent && <div className="project-relation">
           <Button type="button" className="project-backlink project-parent-link" onClick={() => openTask(parent.id)} title={parent.title}
             aria-label={t(`打开父任务 ${parent.key}，${parent.title}，${parentState}，已完成 ${finishedSiblings}/${siblings.length} 子任务`,
@@ -1041,7 +1042,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
           </dl>
         </aside>
         <section ref={bodyRegion} tabIndex={-1} className="task-detail-body" aria-label={t('任务正文与动态', 'Task content and activity')}>
-          {error && !dialog && !commentTask && <p className="team-error" role="alert">{error}</p>}
+          {error && !dialog && !commentTask && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
           <div className="project-description">
             {task.description ? <ReactMarkdown skipHtml remarkPlugins={[remarkGfm, remarkUnderline]}
               urlTransform={url => parseTaskDeepLink(url) ? url : defaultUrlTransform(url)} components={{
@@ -1074,7 +1075,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
               download={!task.archived && !space?.archived ? file => void downloadTaskFile(file) : undefined}
               remove={writable ? file => mutate({ type: 'task.removeAttachment', id: task.id, attachmentId: file.id, ifUpdatedAt: task.updatedAt }) : undefined}
               unavailable={!!task.archived || !!space?.archived} />
-            {taskAttachmentNotice && <p className="team-muted" role="status">{taskAttachmentNotice}</p>}{taskAttachmentError && <p className="team-error" role="alert">{taskAttachmentError}</p>}
+            {taskAttachmentNotice && <FeedbackNotice message={taskAttachmentNotice} />}{taskAttachmentError && <p className="team-error" role="alert" data-feedback="error">{taskAttachmentError}</p>}
           </section>}
           {(writable || children.length > 0) && <TaskSubtasks tasks={children} config={config} snapshot={snapshot}
             canCreate={writable} writable={spaceWritable(space)} pending={pending} mutate={mutate} open={openTask} create={() => show('child')} />}
@@ -1087,7 +1088,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
               {writable && <Button ref={addRelationTrigger} type="button" variant="outline" size="xs" aria-label={t('添加关联任务', 'Add task relation')} disabled={pending} onClick={event => showRelation(event.currentTarget)}>
                 <Link2 size={13} aria-hidden="true" />{t('添加关联', 'Add relation')}</Button>}
             </div>
-            {relationNotice && <p className="team-muted" role="status">{relationNotice}</p>}
+            {relationNotice && <FeedbackNotice message={relationNotice} />}
             <div id={relationsId} hidden={!relationsOpen || !related.length} className="project-relation-list">{related.map(item => {
               const [source, target] = item.outgoing ? [task, item.task] : [item.task, task]
               const canRemove = !source.archived && spaceWritable(snapshot.workspace.spaces.find(space => space.id === source.spaceId))
@@ -1167,7 +1168,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
               onShare={comment => forward({ kind: 'task-comment', id: task.id, commentId: comment.id })}
               onCreate={(comment, asChild) => setCommentTask({ comment, asChild })} />}
           </section>
-          {run.error && !dialog && <p className="team-error" role="alert">{run.error}</p>}
+          {run.error && !dialog && <p className="team-error" role="alert" data-feedback="error">{run.error}</p>}
         </section>
       </div>
     </div>
@@ -1196,7 +1197,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
             const [kind, id] = value.split(':')
             updateProperty({ assignee: kind === 'member' || kind === 'agent' || kind === 'crew' ? { kind, id } : null }, task.updatedAt, dismiss)
           }} />}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={dismiss}>{t('取消', 'Cancel')}</Button></div>
       </div>
     </Modal>}
@@ -1222,7 +1223,7 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
         {dialog === 'delete' && <>
           <p>{t(`将「${task.key} · ${task.title}」移入任务回收站？`, `Move “${task.key} · ${task.title}” to task trash?`)}</p>
           <p className="team-muted">{t('删除后会从任务列表和关联中隐藏。空间成员可以在任务回收站恢复。', 'The task will be hidden from task lists and relations. Space members can restore it from task trash.')}</p>
-          {hasChildren && <p className="team-error">{t('请先移出或删除现有子任务，包括已归档的子任务。', 'Move or delete existing subtasks first, including archived subtasks.')}</p>}
+          {hasChildren && <p className="team-error" data-feedback="error">{t('请先移出或删除现有子任务，包括已归档的子任务。', 'Move or delete existing subtasks first, including archived subtasks.')}</p>}
         </>}
         {dialog === 'reject' && <div className="task-triage-body"><p className="task-triage-title">{task.title}</p>
           <label>{t('拒绝原因（选填）', 'Rejection reason (optional)')}<Textarea data-initial-focus rows={3} value={reason} onChange={event => setReason(event.target.value)} maxLength={4000} disabled={pending}
@@ -1230,9 +1231,9 @@ export function TaskDetails({ api, task, context, close, onDeleted, openTask, op
           {snapshot.workspace.supportsTaskTriageRejectReasonComment && <p id="triage-reject-reason-info" className="team-muted">{t('填写的原因会作为可回复的任务评论发布。', 'The reason will be posted as a comment that people can reply to.')}</p>}
         </div>}
         {(dialog === 'accept' || dialog === 'duplicate') && <label>分拣说明<Textarea rows={3} value={reason} onChange={event => setReason(event.target.value)} maxLength={4000} /></label>}
-        {triageStale && <div className="task-triage-conflict" role="status"><span>任务已有修改。重新载入状态后可继续，草稿会保留。</span>
+        {triageStale && <div className="task-triage-conflict" role="status" data-feedback="warning"><span>任务已有修改。重新载入状态后可继续，草稿会保留。</span>
           <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => setTriageRevision(task.updatedAt)}>重新载入状态</Button></div>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className={`team-actions${dialog === 'reject' ? ' task-triage-footer' : ''}`}>
           {dialog === 'reject' && rejectSubscription && <label className="task-triage-subscribe"><Switch size="sm" checked={subscribeOnReject} onCheckedChange={setSubscribeOnReject} disabled={pending} />{t('订阅更新', 'Subscribe to updates')}</label>}
           <Button type="button" className="secondary-button" data-initial-focus={dialog === 'delete' ? '' : undefined} disabled={pending} onClick={dismiss}>{t('取消', 'Cancel')}</Button>

@@ -317,7 +317,7 @@ export function BuiltInAssistantEditor({
             </nav>
           </div>
           <div className="agent-editor-content">
-            {displayedError && <p className="agent-editor-inline-error" role="alert">{displayedError}</p>}
+            {displayedError && <p className="agent-editor-inline-error" role="alert" data-feedback="error">{displayedError}</p>}
             {tab === 'tasks' ? <section className="agent-history" aria-label={t('Agent 任务', 'Agent tasks')}>
               <p>{t('小助手是内置不可删除的全局 Agent，可直接发起对话或在空间自动化中使用。', 'The assistant is a built-in, non-deletable global agent available for direct chats and space automations.')}</p>
             </section> : tab === 'history' ? <section className="agent-history" aria-label={t('运行历史', 'Run history')}>
@@ -448,7 +448,7 @@ export function BuiltInAssistantEditor({
                 <span className="agent-section-icon"><Archive size={17} aria-hidden="true" /></span>
                 <div>
                   <strong>{t('归档', 'Archive')}</strong>
-                  <small>{t('已归档 Agent 无法被指派或提及。历史会被保留，可以稍后恢复。', 'Archived agents cannot be assigned or mentioned. History is preserved and can be restored later.')}</small>
+                  <span data-feedback="warning">{t('已归档 Agent 无法被指派或提及。历史会被保留，可以稍后恢复。', 'Archived agents cannot be assigned or mentioned. History is preserved and can be restored later.')}</span>
                 </div>
                 <Button type="button" variant="outline" size="sm" disabled title={t('内置 Agent 不可归档', 'Built-in agent cannot be archived')}>
                   {t('归档', 'Archive')}

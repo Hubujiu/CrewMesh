@@ -58,7 +58,7 @@ export function SkillHubMarket({ api, onOpen, refreshKey }: { api: AssistantApi;
       </Select></label>
     </MarketDirectoryToolbar>
     <div className="skillhub-feedback" hidden={!hasError}>
-      <p className="skillhub-note" role={directoryError ? 'alert' : 'status'}>
+      <p className="skillhub-note" role={directoryError ? 'alert' : 'status'} data-feedback={directoryError ? 'error' : 'info'}>
         {directoryError && `无法读取 SkillHub 目录：${directoryError}`}
         {categoryError && (directoryError ? ' · 分类暂不可用。' : '分类暂不可用。')}
       </p>

@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from './ui-kit/Button'
@@ -64,7 +65,7 @@ export function SlackWorkspaceConnection({ api, snapshot }: { api: AssistantApi;
   }
   function authorizationActions(refresh: boolean) {
     return <>
-      {connection?.authorization && <p role="status">{expired ? '授权已过期，请重新连接。' : ({ pending: '等待在 Slack 完成授权。', exchanging: '正在完成授权…', denied: 'Slack 授权已取消或拒绝。', failed: '授权未完成，请重试。' } as const)[connection.authorization.state]}</p>}
+      {connection?.authorization && <p role="status" data-feedback="warning">{expired ? '授权已过期，请重新连接。' : ({ pending: '等待在 Slack 完成授权。', exchanging: '正在完成授权…', denied: 'Slack 授权已取消或拒绝。', failed: '授权未完成，请重试。' } as const)[connection.authorization.state]}</p>}
       <div className="slack-workspace-actions">
         {connection?.available && (!pending || expired) && <Button ref={connectButton} type="button" variant={refresh ? 'outline' : 'primary'} disabled={busy} onClick={() => void action(() => beginAuthorization(refresh))}>
           {refresh ? '更新 Slack 授权' : connection.authorization ? '重新连接 Slack' : '连接 Slack 工作区'}
@@ -76,7 +77,7 @@ export function SlackWorkspaceConnection({ api, snapshot }: { api: AssistantApi;
   }
   return <section ref={sectionRef} tabIndex={-1} className="slack-workspace-connection" aria-label="Slack 工作区连接">
     <div className="slack-workspace-heading"><h2>Slack 工作区</h2><span className="team-tag">{connection?.workspace ? '已连接' : '未连接'}</span></div>
-    {!connection ? <p>当前团队服务不支持组织工作区连接。</p> : !connection.available && !connection.workspace ?
+    {!connection ? <p data-feedback="warning">当前团队服务不支持组织工作区连接。</p> : !connection.available && !connection.workspace ?
       <p>{snapshot.account.server ? '团队服务尚未配置 Slack 工作区授权。' : '连接团队服务后，可以设置 Slack 工作区。'}</p> : <>
       {connection.workspace ? <><p><strong>{connection.workspace.name}</strong> · {connection.workspace.id}</p>
         <small>连接于 {new Date(connection.workspace.connectedAt).toLocaleString()}</small>
@@ -87,10 +88,10 @@ export function SlackWorkspaceConnection({ api, snapshot }: { api: AssistantApi;
           {authorizationActions(false)}
         </>}</>}
     </>}
-    {error && <p className="team-error" role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}{notice && <FeedbackNotice message={notice} />}
     {confirmDisconnect && <Modal title="移除 Slack 工作区连接" onClose={() => { if (!busy) dismissDisconnect() }}><div className="team-form">
       <p>确定移除此组织的 CrewMesh 工作区连接？Slack 中的应用安装仍会保留。</p>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" variant="outline" data-initial-focus disabled={busy} onClick={dismissDisconnect}>取消</Button>
         <Button type="button" variant="primary" disabled={busy} onClick={() => void action(async () => {
           await api.workspaceCommand({ type: 'slack.workspace.disconnect' })

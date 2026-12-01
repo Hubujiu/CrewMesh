@@ -128,7 +128,7 @@ export function TaskFieldSettingsDialog({ field, attachToTypeId, space, snapshot
             <Button type="button" variant="ghost" size="icon" aria-label={t(`删除选项 ${index + 1}`, `Delete option ${index + 1}`)} onClick={() => updateOption(row, null)}><Trash2 size={14} /></Button>
           </SortableItem>)}</Sortable>
           <Button type="button" size="sm" variant="outline" disabled={rows.length >= 60} onClick={() => { const id = nextId.current++; setRows(current => [...current, { id, label: '' }]); requestAnimationFrame(() => optionInputs.current.get(id)?.focus()) }}><Plus size={14} />{t('添加选项', 'Add option')}</Button>
-          {duplicates && <p className="team-error" role="alert">{t('选项名称需唯一。', 'Use a unique name for each option.')}</p>}
+          {duplicates && <p className="team-error" role="alert" data-feedback="error">{t('选项名称需唯一。', 'Use a unique name for each option.')}</p>}
         </fieldset>}
         {snapshot.workspace.supportsTaskFieldLibrary && field?.hasHiddenDefault && !valueTouched && <p className="team-muted">{t('默认值已隐藏。留空可保留现有值。', 'The current default is hidden. Leave the input blank to keep it.')}</p>}
         {!defaultMembersOnly && <fieldset><legend>{t('默认值（选填）', 'Default value (optional)')}</legend>{!choiceKind || options?.length
@@ -137,8 +137,8 @@ export function TaskFieldSettingsDialog({ field, attachToTypeId, space, snapshot
         {enhanced && <label>{t('描述（选填）', 'Description (optional)')}<Textarea value={description} rows={3} maxLength={1000} onChange={event => setDescription(event.target.value)} /></label>}
         {sharedDefaults && <><label className="task-field-settings-share"><Checkbox checked={shared} onCheckedChange={next => setShared(next === true)} />{t('同步到现有和新建空间', 'Sync to existing and new spaces')}</label>{initialField && field?.shared !== true && shared && <p className="team-muted">{t('恢复同步时会检查空间中的字段定义。', 'Resuming sync checks existing field definitions in each space.')}</p>}</>}
       </fieldset></div>
-      {stale && <p className="team-error" role="alert">{t('字段已有新修改，请关闭后重新打开。', 'The field was updated. Open the editor again to load the latest values.')}</p>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">{t('字段已有新修改，请关闭后重新打开。', 'The field was updated. Open the editor again to load the latest values.')}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions task-field-settings-actions"><Button type="button" variant="outline" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" variant="primary" disabled={pending || stale || !name.trim() || duplicates || (choiceKind && !options?.length)}>{t('保存', 'Save')}</Button></div>
     </form>

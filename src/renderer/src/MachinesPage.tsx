@@ -85,8 +85,8 @@ export function MachinesPage({ api, snapshot, selected, select, openAgent }: {
           <Button className="secondary-button" disabled={busy || machine.status === 'disconnected'} onClick={() => setConfirmDisconnect(true)}>断开连接</Button>
         </div>
       </>}
-      {error && <p className="team-inline-error" role="alert">{error}</p>}
-      {registered?.id === machine.id && daemonError && <p className="team-inline-error" role="alert">{daemonError}</p>}
+      {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
+      {registered?.id === machine.id && daemonError && <p className="team-inline-error" role="alert" data-feedback="error">{daemonError}</p>}
     </section>
     {workspace.supportsAgentMachineTarget && <MachineAgentTable key={machine.id} api={api} snapshot={current} agents={agents} machine={machine}
       sectionRef={agentList} openAgent={openAgent} remote />}
@@ -111,7 +111,7 @@ export function MachinesPage({ api, snapshot, selected, select, openAgent }: {
         <Button className="secondary-button" disabled={busy} onClick={() => void refresh()}><RefreshCw size={14} />刷新</Button>
       </div>
     </header>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     <section aria-label="本机机器">
       <h2 className="team-section-title">本机</h2>
       <div className="team-card machine-local-row">
@@ -126,7 +126,7 @@ export function MachinesPage({ api, snapshot, selected, select, openAgent }: {
           <MachineDaemonActions model={daemonModel} />
         </div>}
       </div>
-      {teamConnection && daemonError && <p className="team-inline-error" role="alert">{daemonError}</p>}
+      {teamConnection && daemonError && <p className="team-inline-error" role="alert" data-feedback="error">{daemonError}</p>}
     </section>
     {workspace.supportsTeamMachines && (['organization', 'space', 'private'] as const).map(kind => {
       const group = machines.filter(item => item.visibility === kind)

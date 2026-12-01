@@ -115,10 +115,10 @@ export function TaskTriageAcceptDialog({ task, space, snapshot, project, pending
           </div>)}
         </fieldset>}
       </div>
-      {stale && <div className="task-triage-conflict" role="status"><span>任务已有新修改。重新载入属性后可继续，评论草稿会保留。</span>
+      {stale && <div className="task-triage-conflict" role="status" data-feedback="warning"><span>任务已有新修改。重新载入属性后可继续，评论草稿会保留。</span>
         <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => { setPatch({}); setAssignmentValues(taskAssignees(task).map(taskAssigneeKey)); setRevision(task.updatedAt) }}>重新载入属性</Button></div>}
-      {!statuses.length && <p className="team-error" role="alert">此任务类型需要配置待规划、待开始或进行中的状态。</p>}
-      {error && !stale && <p className="team-error" role="alert">{error}</p>}
+      {!statuses.length && <p className="team-error" role="alert" data-feedback="error">此任务类型需要配置待规划、待开始或进行中的状态。</p>}
+      {error && !stale && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions task-triage-footer">
         {snapshot.workspace.supportsTaskSubscriptions && <label className="task-triage-subscribe">
           <Switch size="sm" checked={subscribe} onCheckedChange={setSubscribe} disabled={pending} />订阅更新

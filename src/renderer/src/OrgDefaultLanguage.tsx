@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import type { Organization, OrganizationDefaultLanguage } from '../../shared/workspace-access'
 import { useState } from 'react'
@@ -17,6 +18,6 @@ export function OrgDefaultLanguage({ api, organization }: { api: AssistantApi; o
         setNotice('')
         void run(async () => { await api.workspaceCommand({ type: 'organization.defaultLanguage', id: organization.id, language }); setNotice(t('组织默认语言已保存。', 'Organization default language saved.')) })
       }}><option value="zh-CN">简体中文</option><option value="en">English</option></Select></label></div>
-    {error && <p role="alert" className="team-error">{error}</p>}{notice && <p role="status" className="team-muted">{notice}</p>}
+    {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}{notice && <FeedbackNotice message={notice} />}
   </section>
 }

@@ -32,19 +32,21 @@ test('heartbeat, revocation, disconnect and re-enrollment invalidate credentials
   assert.throws(() => heartbeatMachine(registry, first.token, {}, owns), MachineAuthorizationError)
   assert.equal(machineViews(registry, 'org', 'owner', owns)[0].status, 'online')
 })
-test('a probing conversation worker keeps confirmed runtimes until it reports a new capability list', () => {
+test('machine presence distinguishes Runtime discovery from ready and unavailable runtimes', () => {
   const registry = {}
   const { token } = enrollMachine(registry, { ...info, code: issueMachinePair(registry, 'org', 'owner').code }, owns)
   const report = body => {
     heartbeatMachine(registry, token, body, owns)
-    return machineViews(registry, 'org', 'owner', owns)[0].runtimes
+    const { runtimes, runtimeProbing, acceptsRuns } = machineViews(registry, 'org', 'owner', owns)[0]
+    return { runtimes, runtimeProbing, acceptsRuns }
   }
   const enabled = { acceptsRuns: true, conversationRuns: true }
-  assert.deepEqual(report(enabled), [])
-  assert.deepEqual(report({ ...enabled, runtimes: ['pi'] }), ['pi'])
-  assert.deepEqual(report(enabled), ['pi'])
-  assert.deepEqual(report({ ...enabled, runtimes: [] }), [])
-  assert.equal(report({ acceptsRuns: true }), undefined)
+  assert.deepEqual(report(enabled), { runtimes: [], runtimeProbing: true, acceptsRuns: true })
+  assert.deepEqual(report({ ...enabled, runtimes: ['pi'] }), { runtimes: ['pi'], runtimeProbing: undefined, acceptsRuns: true })
+  assert.deepEqual(report(enabled), { runtimes: ['pi'], runtimeProbing: true, acceptsRuns: true })
+  assert.deepEqual(report({ ...enabled, runtimes: [] }), { runtimes: [], runtimeProbing: undefined, acceptsRuns: true })
+  assert.deepEqual(report({ ...enabled, offline: true }), { runtimes: undefined, runtimeProbing: undefined, acceptsRuns: false })
+  assert.deepEqual(report({ acceptsRuns: true }), { runtimes: undefined, runtimeProbing: undefined, acceptsRuns: true })
 })
 
 test('expired codes and invalid metadata are rejected', () => {

@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
 import { TriageDisplayOptions, readTriagePreferences } from './TriageDisplayOptions'
@@ -895,7 +896,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
       />
       <Button type="button" size="sm" variant="ghost" className="project-stats-toggle" aria-pressed={showStatistics} onClick={() => { setShowStatistics(!showStatistics); if (chosen) selectTask(null) }}><ChartNoAxesColumn size={15} />{t('统计', 'Statistics')}</Button>
     </div>}
-    {action.error && !creating && <p className="project-error" role="alert">{action.error}</p>}
+    {action.error && !creating && <p className="project-error" role="alert" data-feedback="error">{action.error}</p>}
     <div className={`project-work-area${chosen ? ` project-with-detail${detailExpanded ? ' project-detail-expanded' : ''}` : page === 'triage' && triageEnabled ? ' project-triage-with-empty' : ''}`}>
       <div className="project-browser-frame">
       <div className="project-browser">
@@ -997,7 +998,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
               {snapshot.workspace.supportsTaskViewEditing && <label className="project-view-description-field">{t('视图描述', 'View description')}<Textarea aria-label={t('视图描述', 'View description')} rows={2} maxLength={1000} value={viewEditor.description} disabled={viewAction.pending}
                 onChange={event => setViewEditor({ ...viewEditor, description: event.target.value })} placeholder={t('说明此视图的用途', 'Describe what this view is for')} /></label>}
             </div>
-            {viewError && <p className="team-error" role="alert">{viewError}</p>}
+            {viewError && <p className="team-error" role="alert" data-feedback="error">{viewError}</p>}
             {flatListSaveUnavailable && <p className="team-muted">{flatListSaveMessage}</p>}
             <div className="team-actions"><Button type="button" variant="outline" disabled={viewAction.pending} onClick={closeViewEditor}>{t('取消', 'Cancel')}</Button>
               <Button type="submit" variant="primary" disabled={viewAction.pending || !viewEditor.name.trim() || !canSaveView || flatListSaveUnavailable || (!!viewEditor.id && (!canEditView || viewProjectionAhead))}>{t('保存视图', 'Save view')}</Button></div>
@@ -1037,7 +1038,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
               clear={() => { setFilters({}); setFieldChoice(''); if (subscribedFilter || subscriberIds.length) changeSubscribers(false, []) }}
               saveView={canSaveView && !viewEditor ? () => showViewEditor(false) : undefined} />
             <span className="project-count" role="status">{tasks.length} {t('项', 'items')}</span>
-            {defaultSaved && <small className="project-count" role="status">{t('空间默认已更新', 'Space defaults updated')}</small>}
+            {defaultSaved && <FeedbackNotice tone="success" message={t('空间默认已更新', 'Space defaults updated')} />}
             {page === 'triage' && <TriageDisplayOptions value={triageDisplay} change={updateTriageDisplay} />}
             {page !== 'triage' && <TaskDisplayOptions layout={layout} display={display} onLayout={changeLayout} onChange={changeDisplay}
               onReset={resetDisplay} onSaveDefault={space?.role === 'admin' && writable && page === 'tasks' ? () => setDefaultDialog(true) : undefined} pending={action.pending} />}
@@ -1049,12 +1050,12 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
               </DropdownMenuContent>
             </DropdownMenu>}
           </div>
-          {viewUnavailable || viewConflict ? <div className="project-view-status" role="status">
+          {viewUnavailable || viewConflict ? <div className="project-view-status" role="status" data-feedback="warning">
             <span>{viewUnavailable ? t('视图已删除或不可访问。当前筛选和草稿已保留。', 'This view was deleted or is no longer accessible. Your filters and draft are still here.') :
               t('此视图有更新，当前筛选和草稿已保留。', 'This view has a newer revision. Your filters and draft are still here.')}</span>
             {activeView && <Button type="button" variant="outline" disabled={viewAction.pending} onClick={() => { loadView(activeView); closeViewEditor() }}>{t('重新加载视图', 'Reload view')}</Button>}
             {canSaveView && (!viewEditor || viewEditor.id) && <Button type="button" variant="outline" disabled={viewAction.pending} onClick={() => showViewEditor(false)}>{t('另存为新视图', 'Save as new view')}</Button>}
-          </div> : dirtyView || viewNoticeText ? <div className="project-view-status" role="status">
+          </div> : dirtyView || viewNoticeText ? <div className="project-view-status" role="status" data-feedback="warning">
             <span>{dirtyView ? t('当前筛选或显示设置尚未保存。', 'Your filters or display settings have unsaved changes.') : viewNoticeText}</span>
             {dirtyView && <Button type="button" variant="ghost" disabled={viewAction.pending} onClick={() => loadView(baselineView)}>{t('恢复已保存设置', 'Restore saved settings')}</Button>}
           </div> : null}
@@ -1126,11 +1127,11 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
             <Button type="submit" variant="outline" size="sm" disabled={action.pending || !bulkCalendar.dateText.trim()}>
               {action.pending ? t('正在保存…', 'Saving…') : t('设置日期', 'Set date')}
             </Button>
-            {bulkCalendar.error && <p className="team-error" role="alert">{bulkCalendar.error}</p>}
+            {bulkCalendar.error && <p className="team-error" role="alert" data-feedback="error">{bulkCalendar.error}</p>}
           </form>
         </PopoverContent>}
       </Popover>}
-      {bulkError && !bulkLabelsOpen && <p className="project-bulk-message team-error" role="alert">{bulkError}</p>}
+      {bulkError && !bulkLabelsOpen && <p className="project-bulk-message team-error" role="alert" data-feedback="error">{bulkError}</p>}
       {bulkNotice && <div className="project-bulk-notice" role="status"><CheckCircle2 size={16} aria-hidden="true" /><span>{bulkNotice}</span><Button type="button" variant="ghost" size="sm" mode="icon" aria-label={t('关闭批量操作提示', 'Dismiss bulk action notice')} onClick={() => setBulkNotice('')}><X size={14} /></Button></div>}
       </div>
       {page === 'triage' && triageEnabled && !chosen && <div className="project-triage-empty-detail"><h2>{tasks.length ? t('选择待分拣任务', 'Select a task to triage') : t('暂无待分拣任务', 'No tasks to triage')}</h2>
@@ -1171,7 +1172,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
         setGuestSubmit(false); setGuestTitle(''); setGuestDescription('')
       }) }}><label>{t('标题', 'Title')}<Input value={guestTitle} maxLength={200} required onChange={event => setGuestTitle(event.target.value)} /></label>
         <label>{t('描述', 'Description')}<Textarea value={guestDescription} maxLength={24000} onChange={event => setGuestDescription(event.target.value)} /></label>
-        {action.error && <p role="alert" className="team-error">{action.error}</p>}
+        {action.error && <p role="alert" className="team-error" data-feedback="error">{action.error}</p>}
         <Button type="submit" variant="primary" disabled={action.pending || !guestTitle.trim()}>{t('提交任务', 'Submit task')}</Button>
       </form>
     </Modal>}
@@ -1185,8 +1186,8 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
           ? snapshot.agents.filter(agent => agent.authorization.spaceId === space.id && !agent.authorization.archived)
           : taskAgentAssignees(snapshot, space.id)}
         crews={(snapshot.workspace.operations?.crews ?? []).filter(crew => crew.spaceId === space.id && !crew.archived && (bulkAssignment.mode === 'remove' || crew.canStart))} />
-      {bulkAssignment.mode === 'replace' && selectedTasks.some(task => task.hasHiddenAssignees) && <p className="team-error" role="alert">{t('所选任务包含不可见处理人，无法替换；可以添加或移除可见处理人。', 'Selected tasks have hidden assignees. You can add or remove visible assignees, but cannot replace them.')}</p>}
-      {action.error && <p className="team-error" role="alert">{action.error}</p>}
+      {bulkAssignment.mode === 'replace' && selectedTasks.some(task => task.hasHiddenAssignees) && <p className="team-error" role="alert" data-feedback="error">{t('所选任务包含不可见处理人，无法替换；可以添加或移除可见处理人。', 'Selected tasks have hidden assignees. You can add or remove visible assignees, but cannot replace them.')}</p>}
+      {action.error && <p className="team-error" role="alert" data-feedback="error">{action.error}</p>}
       <div className="team-actions"><Button type="button" variant="outline" onClick={() => setBulkAssignment(undefined)}>{t('取消', 'Cancel')}</Button><Button type="button" variant="primary" disabled={action.pending || (bulkAssignment.mode !== 'replace' && !bulkAssignment.values.length) || (bulkAssignment.mode === 'replace' && selectedTasks.some(task => task.hasHiddenAssignees))} onClick={() => {
         if (selectedTasks.length !== Object.keys(bulkAssignment.revisions).length || selectedTasks.some(task => bulkAssignment.revisions[task.id] !== task.updatedAt)) { setBulkError(t('所选任务已变更，请重新打开操作。', 'Selected tasks changed. Reopen the action.')); setBulkAssignment(undefined); return }
         const values = bulkAssignment.values.flatMap(value => { const [kind, id] = value.split(':'); return (kind === 'member' || kind === 'agent' || kind === 'crew') && id ? [{ kind, id } as TaskAssignee] : [] })
@@ -1229,7 +1230,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
           }}
           api={api} initialMode={createMode} onAgentDraft={draftTaskWithAgent && (page === 'tasks' || canCreateTriage) ? request => draftTaskWithAgent(createTarget.id, request) : undefined} />)}
     {creatingForEpic && creating && !createTarget && <Modal title={t('新建专项任务', 'New epic task')} className="project-modal" onClose={() => { setCreating(null); setCreatingForEpic(false); setPendingCreateSpace(undefined) }}>
-      <p className="team-error" role="alert">当前空间已不属于此专项，或你已失去写入权限。关闭后可以重新选择空间。</p>
+      <p className="team-error" role="alert" data-feedback="error">当前空间已不属于此专项，或你已失去写入权限。关闭后可以重新选择空间。</p>
     </Modal>}
     {pendingCreateSpace && createTarget && <Modal title={t('切换任务空间', 'Change task space')} onClose={() => setPendingCreateSpace(undefined)} className="project-modal">
       <div className="team-form"><p>标题和描述将保留，任务属性与附件会按目标空间重新设置。</p><div className="team-actions">
@@ -1243,7 +1244,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
         <p>为「{space.name}」的普通任务页设置默认{taskLayouts[layout]}与显示选项。</p>
         <p className="team-muted">其他成员打开任务页时将看到这些设置。已保存视图保留各自的配置。</p>
         {flatListSaveUnavailable && <p className="team-muted">{flatListSaveMessage}</p>}
-        {action.error && <p className="team-error" role="alert">{action.error}</p>}
+        {action.error && <p className="team-error" role="alert" data-feedback="error">{action.error}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={action.pending} onClick={() => setDefaultDialog(false)}>{t('取消', 'Cancel')}</Button>
           <Button type="button" className="team-primary" disabled={action.pending || flatListSaveUnavailable} onClick={persistDefault}>{t('保存空间默认', 'Save space defaults')}</Button></div>
       </div>
@@ -1258,7 +1259,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
         })
       }}>
         <p>删除「{deletingView.name}」视图会移除保存的筛选与显示配置。</p>
-        {action.error && <p className="team-error" role="alert">{action.error}</p>}
+        {action.error && <p className="team-error" role="alert" data-feedback="error">{action.error}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={action.pending} onClick={() => setDeletingView(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" variant="destructive" disabled={action.pending}>{t('删除视图', 'Delete view')}</Button></div>
       </form>

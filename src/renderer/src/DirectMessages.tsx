@@ -271,7 +271,7 @@ export function MessagePane(props: MessagePaneProps) {
     }} tabIndex={0} aria-label={t(`${subject}历史`, `${subject} history`)}>
       <Button type="button" className="dm-earlier" size="sm" variant="outline" data-layout-hidden={!current?.hasMore || undefined}
         disabled={older || !current?.hasMore} onClick={loadOlder}>{older ? t('正在读取…', 'Loading…') : t('加载更早消息', 'Load earlier messages')}</Button>
-      {loadError && <div className="dm-history-error"><p role="alert" className="team-error">{loadError}</p><Button type="button" variant="outline" size="sm" onClick={() => setRefresh(value => value + 1)}>{t('重试读取', 'Retry')}</Button></div>}
+      {loadError && <div className="dm-history-error"><p role="alert" className="team-error" data-feedback="error">{loadError}</p><Button type="button" variant="outline" size="sm" onClick={() => setRefresh(value => value + 1)}>{t('重试读取', 'Retry')}</Button></div>}
       {threadId && !loadError && !current && <LoadingSkeleton label={t(`正在读取${subject}…`, `Loading ${subject}…`)} />}
       {(!threadId || (channel && current && !messages.length)) && <p className="team-empty">{t('还没有消息。', 'No messages yet.')}</p>}
       {messages.length > 0 && <ol className="dm-messages" aria-label={t('消息', 'Messages')} aria-live="polite" aria-relevant="additions">{messages.map(message => {
@@ -288,8 +288,8 @@ export function MessagePane(props: MessagePaneProps) {
       })}</ol>}
     </div>
     <form className="dm-composer" onSubmit={event => { event.preventDefault(); send() }}>
-      {error && <p className="team-error" role="alert">{error}</p>}
-      {mentionFeedback && <p className="team-error" role="status">{mentionFeedback}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+      {mentionFeedback && <p className="team-error" role="status" data-feedback="error">{mentionFeedback}</p>}
       {awayFromLatest && unread > 0 && <Button className="dm-jump" type="button" variant="outline" size="sm"
         onClick={revealLatest}>{t(`查看 ${unread} 条未读消息`, `View ${unread} unread messages`)}</Button>}
       {archived ? <p className="dm-archived team-muted">{retired ? t('此会话已转为历史记录。', 'This conversation is read-only history.') : t('已归档的频道仅供查看。', 'Archived channels are read-only.')}</p>
@@ -308,7 +308,7 @@ export function MessagePane(props: MessagePaneProps) {
           disabled={pending || mentionSending || !draft.trim()}><Send size={15} aria-hidden="true" />{t('发送', 'Send')}</Button>
       </div>}
     </form>
-    {review && <Modal title={t('确认请求 Agent', 'Confirm Agent request')} onClose={() => { if (!mentionSending) setReview(undefined) }}><div className="team-form"><p>向 {review.agentName} 发送频道消息并请求处理。Agent 将以只读方式运行，只有你可以打开运行会话。</p><p className="dm-agent-review">{review.body}</p>{mentionFeedback && <p className="team-error" role="alert">{mentionFeedback}</p>}
+    {review && <Modal title={t('确认请求 Agent', 'Confirm Agent request')} onClose={() => { if (!mentionSending) setReview(undefined) }}><div className="team-form"><p>向 {review.agentName} 发送频道消息并请求处理。Agent 将以只读方式运行，只有你可以打开运行会话。</p><p className="dm-agent-review">{review.body}</p>{mentionFeedback && <p className="team-error" role="alert" data-feedback="error">{mentionFeedback}</p>}
       <div className="team-inline"><Button type="button" variant="outline" disabled={mentionSending} onClick={() => setReview(undefined)}>{t('取消', 'Cancel')}</Button><Button type="button" variant="primary" disabled={mentionSending} onClick={() => void confirmMention()}>{mentionSending ? t('正在发送…', 'Sending…') : t('确认发送并启动', 'Send and start')}</Button></div></div></Modal>}
   </section>
 }
@@ -317,6 +317,6 @@ function MessageRow({ message, own, receipt, author, authorAvatar, mention, ment
   const { t } = useUiLanguage()
   return <li className="dm-message" data-own={own || undefined}>
     {!own && author && <span className="dm-message-author">{authorAvatar}{author}</span>}
-    <p>{message.body}</p>{mention && <div className="dm-agent-status"><span><AtSign size={12} aria-hidden="true" /> {mention.agentName}</span>{starting ? <span role="status">{t('正在启动…', 'Starting…')}</span> : mention.conversationId && openMention ? <Button type="button" variant="ghost" size="sm" onClick={() => openMention(mention.conversationId!)}>{t('打开 Agent 会话', 'Open Agent chat')}</Button> : mention.canStart && retryMention ? <Button type="button" variant="ghost" size="sm" disabled={mentionBusy} onClick={() => retryMention(mention.agentId)}>{t('重试启动 Agent', 'Retry Agent')}</Button> : null}</div>}<div><time dateTime={new Date(message.createdAt).toISOString()}>{shortDateTime.format(message.createdAt)}</time>{receipt && <span>{receipt}</span>}</div>
+    <p>{message.body}</p>{mention && <div className="dm-agent-status"><span><AtSign size={12} aria-hidden="true" /> {mention.agentName}</span>{starting ? <span role="status" data-feedback="info">{t('正在启动…', 'Starting…')}</span> : mention.conversationId && openMention ? <Button type="button" variant="ghost" size="sm" onClick={() => openMention(mention.conversationId!)}>{t('打开 Agent 会话', 'Open Agent chat')}</Button> : mention.canStart && retryMention ? <Button type="button" variant="ghost" size="sm" disabled={mentionBusy} onClick={() => retryMention(mention.agentId)}>{t('重试启动 Agent', 'Retry Agent')}</Button> : null}</div>}<div><time dateTime={new Date(message.createdAt).toISOString()}>{shortDateTime.format(message.createdAt)}</time>{receipt && <span>{receipt}</span>}</div>
   </li>
 }

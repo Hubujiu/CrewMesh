@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { Select } from './ui-kit/Select'
 import { Input } from './ui-kit/Input'
@@ -255,7 +256,7 @@ export function TransferPage({ api, snapshot, openTasks, initialSource, returnTo
         {!selectedType && <option value="">{types.length ? '选择可用任务类型' : '此空间没有可用任务类型'}</option>}
         {types.map(type => <option key={type.id} value={type.id}>{type.name}</option>)}
       </Select>
-      {!canChooseType && <small className="team-muted">当前团队服务使用空间默认任务类型。升级后可选择其他类型。</small>}
+      {!canChooseType && <span className="team-muted" data-feedback="warning">当前团队服务使用空间默认任务类型。升级后可选择其他类型。</span>}
     </label>}
     {!!preview.source?.groups?.length && <Table aria-label="Trello 列表状态映射" wrapperProps={{ className: 'transfer-status-table' }}>
       <TableHeader><TableRow><TableHead>看板列表</TableHead><TableHead>卡片</TableHead><TableHead>目标状态</TableHead></TableRow></TableHeader>
@@ -271,7 +272,7 @@ export function TransferPage({ api, snapshot, openTasks, initialSource, returnTo
     {preview.errors.length > 0 && <section aria-label="待修正的任务">
       <h3>待修正（{preview.errors.length}）</h3>
       <ul className="product-preview-list team-error">{preview.errors.slice(0, 8).map((error, index) => <li key={`${index}-${error}`}>{error}</li>)}</ul>
-      {preview.errors.length > 8 && <p className="team-muted">还有 {preview.errors.length - 8} 条错误未显示，请修正文件后重新预览。</p>}
+      {preview.errors.length > 8 && <p className="team-muted" data-feedback="error">还有 {preview.errors.length - 8} 条错误未显示，请修正文件后重新预览。</p>}
     </section>}
     {preview.items.length > 0 && <section aria-label="通过校验的任务">
       <h3>通过校验（{preview.items.length}）</h3>
@@ -417,8 +418,8 @@ export function TransferPage({ api, snapshot, openTasks, initialSource, returnTo
         {space && !space.archived && <Button type="button" className="secondary-button" onClick={() => openTasks(space.id)}>打开空间任务</Button>}
       </div>
     </section>}
-    {failure && <p className="team-error" role="alert">{failure}</p>}
-    {notice && <div className="team-inline"><p role="status">{notice}</p>
+    {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
+    {notice && <div className="team-inline"><FeedbackNotice message={notice} />
       {(dedicatedSource || bulk && !pending && !preview) && space && <Button type="button" variant="outline" size="sm" onClick={() => openTasks(space.id)}>打开空间任务</Button>}
     </div>}
   </section>

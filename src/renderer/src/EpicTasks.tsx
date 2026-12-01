@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, Ellipsis, Link2, Unlink } from './ui-kit/icons'
@@ -182,16 +183,16 @@ export function EpicTasks({ api, tasks, epic, project, snapshot, space, openTask
           onReset={() => { changeDisplay(epicDisplay(layout)); setFolded({}) }} pending={false} />
       </div>
     </div>
-    {notice && <p className="team-muted" role="status">{notice}</p>}
-    {copy.error && <p className="team-error" role="alert">{copy.error}</p>}
+    {notice && <FeedbackNotice message={notice} />}
+    {copy.error && <p className="team-error" role="alert" data-feedback="error">{copy.error}</p>}
     {tasks.length > 0 && visible.length === 0 ? <p className="project-empty">{emptyMessage}</p> : layout === 'board' ?
       <TaskBoard key={`${display.groupBy}:${display.subgroupBy}`} {...presentation} columnOptions={columnOptions} rowOptions={rowOptions} collectFoldedStatuses /> :
       <TaskList {...presentation} groups={taskListGroups({ tasks: visible, layout, display, columnOptions, rowOptions, project, snapshot, statusLocale })} />}
     {detachTarget && <Modal title={t('从专项移除任务', 'Remove task from epic')} onClose={() => { if (!removal.pending) closeDetach() }}>
       <div className="team-form">
         <p>{t(`将「${detachTarget.key} ${detachTarget.title}」移出「${epic.name}」。`, `Remove “${detachTarget.key} ${detachTarget.title}” from “${epic.name}”.`)}</p>
-        {removal.error ? <p className="team-error" role="alert">{removal.error}</p> : !canConfirm && !removal.pending &&
-          <p className="team-error" role="alert">{t('任务已更新。请关闭后重新选择。', 'The task changed. Close this dialog and select it again.')}</p>}
+        {removal.error ? <p className="team-error" role="alert" data-feedback="error">{removal.error}</p> : !canConfirm && !removal.pending &&
+          <p className="team-error" role="alert" data-feedback="error">{t('任务已更新。请关闭后重新选择。', 'The task changed. Close this dialog and select it again.')}</p>}
         <div className="team-actions">
           <Button type="button" variant="outline" data-initial-focus disabled={removal.pending} onClick={() => closeDetach()}>{t('取消', 'Cancel')}</Button>
           <Button type="button" variant="destructive" disabled={removal.pending || !canConfirm} onClick={detach}>{t('移除', 'Remove')}</Button>

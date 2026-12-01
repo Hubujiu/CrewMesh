@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { LockKeyhole, MoreHorizontal, Plus } from './ui-kit/icons'
@@ -85,8 +86,8 @@ export function TaskRelationSettings({ config, writable, pending, error, clearEr
   return <section className="task-relation-settings" aria-label={title}>
     <div className="task-relation-heading"><div><h2>{title}</h2><p className="team-muted">{t('管理任务之间的关联。内置类型为锁定状态。', 'Define how tasks relate to each other. Built-in types are locked.')}</p></div>
       {writable && <Button ref={createButton} type="button" className="team-primary" disabled={pending} onClick={() => open(null)}><Plus size={15} />{t('新建关联类型', 'New relation type')}</Button>}</div>
-    {!supportsManagement && <p className="team-muted">{t('升级团队服务后可设置链出描述、编辑和删除自定义类型。', 'Update the team service to set outgoing descriptions and manage custom types.')}</p>}
-    {errorText && editing === undefined && !removing && <p className="team-error" role="alert">{errorText}</p>}
+    {!supportsManagement && <p className="team-muted" data-feedback="warning">{t('升级团队服务后可设置链出描述、编辑和删除自定义类型。', 'Update the team service to set outgoing descriptions and manage custom types.')}</p>}
+    {errorText && editing === undefined && !removing && <p className="team-error" role="alert" data-feedback="error">{errorText}</p>}
     <Table className="task-relation-table" wrapperProps={{ className: 'task-relation-table-wrap', role: 'region', 'aria-label': t('关联类型列表', 'Relation types'), tabIndex: 0 }}>
       <TableHeader><TableRow><TableHead scope="col">{nameLabel}</TableHead><TableHead scope="col">{outgoingLabel}</TableHead><TableHead scope="col">{incomingLabel}</TableHead><TableHead scope="col"><span className="task-relation-sr">{t('操作', 'Actions')}</span></TableHead></TableRow></TableHeader>
       <TableBody>{config.relationTypes.map(item => {
@@ -110,9 +111,9 @@ export function TaskRelationSettings({ config, writable, pending, error, clearEr
       })}</TableBody>
     </Table>
     {!config.relationTypes.length && <p className="team-muted">{t('暂无关联类型。', 'No relation types yet.')}</p>}
-    {feedback && editing === undefined && !removing && !errorText && <p className="team-muted" role="status">{{
+    {feedback && editing === undefined && !removing && !errorText && <FeedbackNotice tone="success" message={{
       created: t('已创建关联类型', 'Relation type created'), updated: t('已保存关联类型', 'Relation type saved'), deleted: t('已删除关联类型', 'Relation type deleted'),
-    }[feedback]}</p>}
+    }[feedback]} />}
     {editing !== undefined && <Modal title={editing ? t('编辑关联类型', 'Edit relation type') : t('创建关联类型', 'Create relation type')} className="task-relation-dialog" onClose={() => { if (!pending) dismiss() }}>
       <form className="team-form" onSubmit={submit}>
         <label>{nameLabel}<Input data-initial-focus required maxLength={80} value={name} onChange={event => setName(event.target.value)} placeholder={t('例如：验证', 'e.g. Verification')} /></label>
@@ -122,7 +123,7 @@ export function TaskRelationSettings({ config, writable, pending, error, clearEr
         {(!symmetric || editing) && <p className="team-muted task-relation-hint">{t('链出描述用于源任务，链入描述用于被关联任务。', 'The source task shows the outgoing description. The linked task shows the incoming description.')}</p>}
         {allowOrganizationSharing && <label className="team-checkbox"><Checkbox aria-label={t('同步到现有和新建空间', 'Sync to existing and new spaces')} checked={syncExisting} disabled={pending} onCheckedChange={checked => setSyncExisting(checked === true)} />{t('同步到现有和新建空间', 'Sync to existing and new spaces')}</label>}
         {allowOrganizationSharing && editing?.shared && !syncExisting && <p className="team-muted task-relation-hint">{t('停止同步后，各空间保留现有类型和任务关联。', 'Spaces keep their existing types and task relations when syncing stops.')}</p>}
-        {errorText && <p className="team-error" role="alert">{errorText}</p>}
+        {errorText && <p className="team-error" role="alert" data-feedback="error">{errorText}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => dismiss()}>{cancelLabel}</Button><Button type="submit" variant="primary" disabled={pending || !name.trim() || (!symmetric && !incoming.trim()) || (supportsManagement && !outgoing.trim())}>{t('保存', 'Save')}</Button></div>
       </form>
     </Modal>}
@@ -131,7 +132,7 @@ export function TaskRelationSettings({ config, writable, pending, error, clearEr
         <p>{t(`确定删除“${removing.name}”吗？`, `Delete “${removing.name}”?`)} {allowOrganizationSharing && removing.shared
           ? t('各空间保留现有类型和任务关联。', 'Spaces keep their existing types and task relations.')
           : t('已使用的类型可能需要先移除相关任务关联。', 'A type in use may require removing its task relations first.')}</p>
-        {errorText && <p className="team-error" role="alert">{errorText}</p>}
+        {errorText && <p className="team-error" role="alert" data-feedback="error">{errorText}</p>}
         <div className="team-actions">
           <Button type="button" variant="outline" data-initial-focus disabled={pending} onClick={() => dismiss()}>{cancelLabel}</Button>
           <Button type="button" variant="destructive" disabled={pending} onClick={() => mutate({ type: 'project.relationDelete', spaceId: config.spaceId, id: removing.id }, () => {

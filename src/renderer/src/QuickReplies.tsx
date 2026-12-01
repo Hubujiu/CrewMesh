@@ -92,7 +92,7 @@ export function QuickReplies({ account, draft, insert, focusComposer }: {
     <div className="quick-reply-manage-entry"><Button type="button" variant="ghost" className="quick-reply-option" onClick={() => {
       transferFocus.current = 'manager'; changeOpen(false); setManaging(true); setEditing(null)
     }}><Settings2 size={14} />{t('管理快捷回复', 'Manage quick replies')}</Button></div>
-    {failure && <p className="team-error" role="alert">{t('无法保存本机快捷回复。', 'Could not save quick replies on this device.')}</p>}
+    {failure && <p className="team-error" role="alert" data-feedback="error">{t('无法保存本机快捷回复。', 'Could not save quick replies on this device.')}</p>}
     </div>
   return <>
     <Popover open={open} onOpenChange={changeOpen}>
@@ -127,7 +127,7 @@ export function QuickReplies({ account, draft, insert, focusComposer }: {
       </li>)}</ul>
       {editing !== null && <div className="team-form"><label>{editing === -1 ? t('新建快捷回复', 'New quick reply') : t('编辑快捷回复', 'Edit quick reply')}<Textarea autoFocus rows={3} maxLength={8000} value={text} onChange={event => setText(event.target.value)} /></label>
         <div className="team-actions"><Button type="button" className="secondary-button" onClick={() => setEditing(null)}>{t('取消', 'Cancel')}</Button><Button type="button" className="team-primary" disabled={!text.trim() || phrases.some((item, index) => item === text.trim() && index !== editing)} onClick={saveEditor}>{t('保存', 'Save')}</Button></div></div>}
-      {failure && <p className="team-error" role="alert">{t('无法保存本机快捷回复。', 'Could not save quick replies on this device.')}</p>}
+      {failure && <p className="team-error" role="alert" data-feedback="error">{t('无法保存本机快捷回复。', 'Could not save quick replies on this device.')}</p>}
       <div className="team-actions"><Button type="button" className="secondary-button" disabled={phrases.length >= 20} onClick={() => { setEditing(-1); setText('') }}><Plus size={14} />{t('新建', 'New')}</Button><Button type="button" className="team-primary" onClick={closeManager}>{t('完成', 'Done')}</Button></div>
     </Modal>}
   </>

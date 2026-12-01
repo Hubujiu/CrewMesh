@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useRef, useState } from 'react'
 import type { OperationsView } from '../../shared/operations'
@@ -55,8 +56,8 @@ export function AutomationConsentList({ api, snapshot, spaceId }: { api: Assista
       const error = queued && snapshot.automationError?.ruleId === rule.id && snapshot.automationError.message
       return <li key={rule.id}>
         <span><strong>{rule.name}</strong><small>{author?.name ?? t('空间成员', 'Space member')} · {agent?.name ?? 'Agent'} · {rule.accepted ? t('已授权', 'Authorized') : t('待授权', 'Awaiting authorization')}</small>
-          {queued && <small role="status">{queueStatus}</small>}
-          {error && <span className="team-error" role="alert">{error}</span>}
+          {queued && <span role="status" data-feedback="info">{queueStatus}</span>}
+          {error && <span className="team-error" role="alert" data-feedback="error">{error}</span>}
         </span>
         <Button type="button" size="sm" variant="outline" disabled={pending}
           aria-label={rule.accepted ? t(`管理「${rule.name}」的授权`, `Manage authorization for ${rule.name}`) : t(`查看并授权「${rule.name}」`, `Review and authorize ${rule.name}`)} onClick={event => {
@@ -66,7 +67,7 @@ export function AutomationConsentList({ api, snapshot, spaceId }: { api: Assista
         }}>{rule.accepted ? t('管理授权', 'Manage authorization') : t('查看并授权', 'Review and authorize')}</Button>
       </li>
     })}</ul>
-    {notice && <p className="team-muted" role="status">{notice}</p>}
+    {notice && <FeedbackNotice message={notice} />}
     {review && <Modal title={t('自动化运行授权', 'Authorize automation')} onClose={() => { if (!pending) close() }}>
       <div className="team-form">
         <strong>{review.name}</strong>
@@ -74,8 +75,8 @@ export function AutomationConsentList({ api, snapshot, spaceId }: { api: Assista
           : t('请核对规则的运行指令。授权后，在你触发匹配的任务事件时，规则会在可用的本机客户端以只读权限运行。',
             'Review the instructions. Once authorized, the rule runs with read-only access on an available desktop client when your task actions match.')}</p>
         <p className="ops-triggerer-prompt" aria-label={t('规则运行指令', 'Rule instructions')}>{review.prompt}</p>
-        {stale && <p className="team-error" role="alert">{t('规则已变更或不可用，请关闭后重新核对。', 'The rule changed or became unavailable. Close this dialog and review it again.')}</p>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {stale && <p className="team-error" role="alert" data-feedback="error">{t('规则已变更或不可用，请关闭后重新核对。', 'The rule changed or became unavailable. Close this dialog and review it again.')}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">
           <Button type="button" variant="outline" disabled={pending} data-initial-focus onClick={close}>{t('关闭', 'Close')}</Button>
           <Button type="button" variant={review.accepted ? 'outline' : 'primary'} disabled={pending || (!review.accepted && stale)} onClick={change}>

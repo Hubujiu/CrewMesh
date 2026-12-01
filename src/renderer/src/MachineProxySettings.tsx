@@ -62,7 +62,7 @@ export function MachineProxySettingsSection({ api }: { api: AssistantApi }) {
       {mode === 'manual' && <label className="machine-proxy-address">代理地址<Input value={address} disabled={busy} onChange={event => { setAddress(event.target.value); setError(''); setSaved(false) }}
         onBlur={() => void save('manual', address)} placeholder="http://proxy.example:8080" spellCheck={false} autoComplete="off" maxLength={512} aria-describedby="machine-proxy-help" />
         <small id="machine-proxy-help">输入 HTTP、HTTPS 或 SOCKS5 协议、主机和端口，不支持连接凭据。按回车或移开焦点后自动保存。</small></label>}
-      {error && <p className="team-inline-error" role="alert">{error}</p>}{saved && <p role="status" className="machine-note">已自动保存。</p>}
+      {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{saved && <p role="status" className="machine-note">已自动保存。</p>}
     </form>
   </section>
 }

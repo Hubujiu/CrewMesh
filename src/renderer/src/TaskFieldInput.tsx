@@ -44,7 +44,7 @@ function TaskWebUrlInput({ label, value, onChange }: { label: string; value: str
         if (!next.trim() || normalizeTaskWebUrl(next.trim())) setShowError(false)
         onChange(next || undefined)
       }} />
-    {announced && <p className="team-error" role="alert" id={errorId}>{message}</p>}
+    {announced && <p className="team-error" role="alert" id={errorId} data-feedback="error">{message}</p>}
   </div>
 }
 

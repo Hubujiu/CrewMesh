@@ -35,6 +35,7 @@ import {
   Pencil, Plug, Plus, Quote, RefreshCw, Search, Settings, Share2, SlidersHorizontal, Square, SquareTerminal, Star, Store, Upload, UserPlus, UserRound, UsersRound, Wrench, X, Zap,
 } from './ui-kit/icons'
 import { CrewMeshLogo } from './BrandLogo'
+import { FeedbackNotice } from './Feedback'
 import { formatConversationDeepLink, organizationDeepLinkAllowed, parseTaskDeepLink, parseWorkspaceDeepLink } from '../../shared/task-deep-link'
 import type { OrganizationDeepLink, WorkspaceDeepLink } from '../../shared/task-deep-link'
 import type { InvitationLink } from '../../shared/invitation-link'
@@ -62,7 +63,7 @@ import type { AgentTaskDraftSubmission } from './AgentTaskDraft'
 import { AgentIcon, builtInAgent } from './AgentIdentity'
 import { NewConversationPicker } from './NewConversationPicker'
 import { WorkspaceConnectionPicker } from './WorkspaceConnectionPicker'
-import type { ConversationTarget } from './RuntimeMachinePicker'
+import { ExecutionMachineIndicator, type ConversationTarget, type ExecutionMachineStatus } from './RuntimeMachinePicker'
 import { maxConversationAttachments } from '../../shared/conversation-execution'
 import { DesktopLayout } from './DesktopLayout'
 import { OrganizationMark } from './OrganizationMark'
@@ -76,7 +77,7 @@ import { globalSearchSpaces, isSpaceSearchCommand, resolveGlobalSearchLink, sear
 import type { SpaceSearchCommand } from './global-search-actions'
 import type { IntegrationDirectoryPreferences } from './Integrations'
 import { useLocalMachineAlias } from './local-runtimes'
-import { hasTeamMachineConnection, MachineDaemonContext, useMachineDaemonState } from './MachineDaemonSettings'
+import { hasTeamMachineConnection, MachineDaemonContext, useMachineDaemon, useMachineDaemonState } from './MachineDaemonSettings'
 import { MachineSettingsDataContext, useMachineSettingsData } from './machine-settings-data'
 import { Modal } from './Modal'
 import { WorkspaceDrawer } from './WorkspaceDrawer'
@@ -202,7 +203,7 @@ function TriageSettings({ api, snapshot, spaceId, openTriage, slackOnly }: {
         void run(() => api.workspaceCommand({ type: 'project.triageSettings', spaceId, requirePriority: checked === true }))
       }} />要求明确优先级</label>
       <p className="team-muted">接受任务或将其加入迭代前，需设置优先级。</p></>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     </section>
     {!slackOnly && snapshot.workspace.supportsTaskTriagePolicies && <><section className="team-card team-form"><h2>分拣台责任</h2><p className="team-muted">新任务进入分拣台时，按规则或默认责任人分配。</p>
       <label>默认责任人<Select aria-label="默认责任人" value={config?.triageAssigneeId ?? ''} disabled={!canEdit} onChange={event => {
@@ -411,7 +412,7 @@ function TranscriptTurn({ turn, chatTurns, agent, runtimeLabel, userAvatar, user
           ))}
         </div>}
         {turn.crewRelay && <section className="crew-relay" aria-label="小队自动协作">
-          <div className="crew-relay-heading">小队自动协作 <span role="status" aria-live="polite">{turn.crewRelay.state === 'running' ? '协作中' : turn.crewRelay.state === 'completed' ? '协作完成' : turn.crewRelay.state === 'stopped' ? '协作已停止' : '协作失败'}</span></div>
+          <div className="crew-relay-heading">小队自动协作 <span role="status" aria-live="polite" data-feedback="warning">{turn.crewRelay.state === 'running' ? '协作中' : turn.crewRelay.state === 'completed' ? '协作完成' : turn.crewRelay.state === 'stopped' ? '协作已停止' : '协作失败'}</span></div>
           <div className="crew-relay-message"><div className="crew-relay-person"><AgentIcon agent={turn.crewRelay.lead} size={16} /><strong>{turn.crewRelay.lead.name}</strong><small>队长的请求</small></div><p>{turn.crewRelay.request}</p></div>
           <div className="crew-relay-message"><div className="crew-relay-person"><AgentIcon agent={turn.crewRelay.delegate} size={16} /><strong>{turn.crewRelay.delegate.name}</strong><small>协作成员</small></div>
             {turn.crewRelay.reply ? renderReply(turn.crewRelay.reply, false, false)
@@ -430,7 +431,7 @@ function TranscriptTurn({ turn, chatTurns, agent, runtimeLabel, userAvatar, user
         {interactions}
         <ChatTurnStatus turn={turn} runtimeLabel={runtimeLabel} externalStatus={runStatus} waiting={waiting} />
         {turn.state === 'stopped' && <div className="turn-note"><Square size={14} />已停止</div>}
-        {turn.state === 'failed' && <div className="turn-note error" role="alert"><CircleAlert size={16} /><span>{turn.error ?? `${runtimeLabel} 运行失败。`}</span></div>}
+        {turn.state === 'failed' && <div className="turn-note error" role="alert" data-feedback="error"><CircleAlert size={16} /><span>{turn.error ?? `${runtimeLabel} 运行失败。`}</span></div>}
         {turn.state === 'completed' && !turn.reply && !turn.codexNotices?.length && <div className="turn-note"><CircleCheck size={16} />本轮已完成，Codex 未返回文本。</div>}
         {!shareMode && replyActions && <div className="chat-turn-footer">{replyActions}</div>}
       </div>
@@ -487,7 +488,7 @@ function BranchReplyDialog({ api, chat, turn, part, previewText, close, created 
         ? t('此消息之前的已完成历史（含思维链与工具调用）将带入一个新的私有会话，这条消息会预填到输入框供修改或重新发送，首次运行使用只读的临时工作目录。', 'Completed history before this message (including reasoning and tool calls) will be carried into a new private conversation, with this message prefilled in the composer. Its first run uses a read-only temporary workspace.')
         : t('截至这条回复的已完成历史（含思维链与工具调用）将带入一个新的私有会话，首次运行使用只读的临时工作目录。', 'Completed history through this reply (including reasoning and tool calls) will be carried into a new private conversation. Its first run uses a read-only temporary workspace.')}</p>
       <blockquote className="conversation-reply-preview" aria-label={isPrompt ? t('分支起点消息', 'Message at branch point') : t('分支起点回复', 'Reply at branch point')}>{previewText}</blockquote>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" variant="primary" disabled={pending}>{pending ? t('正在创建…', 'Creating…') : t('创建分支', 'Create branch')}</Button>
@@ -503,7 +504,8 @@ export function App() {
 function ConnectedApp({ api }: { api?: AssistantApi }) {
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const machineDaemon = useMachineDaemonState(api)
-  const { refresh: refreshMachineDaemon } = machineDaemon
+  const { refresh: refreshMachineDaemon, daemon } = machineDaemon
+  const [machineStartup, setMachineStartup] = useState(true)
   const machineSettings = useMachineSettingsData(api)
   const [failure, setFailure] = useState('')
   const [workspaceLink, setWorkspaceLink] = useState<WorkspaceDeepLink>()
@@ -521,9 +523,18 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
   const accountId = snapshot?.account.current?.id
   const teamMachines = !!snapshot && hasTeamMachineConnection(snapshot)
   const ownedMachineIds = snapshot?.workspace.machines?.filter(machine => machine.ownerId === accountId).map(machine => machine.id).sort().join(',')
+  const localPresence = snapshot?.workspace.machines?.find(machine => machine.id === daemon?.machineId && machine.ownerId === accountId)
+  const localPresenceConfirmed = localPresence?.status === 'online' && localPresence.lastSeenAt >= (daemon?.startedAt ?? 0)
   useEffect(() => {
     if (teamMachines && accountId) void refreshMachineDaemon()
   }, [teamMachines, accountId, ownedMachineIds, refreshMachineDaemon])
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setMachineStartup(false), 30_000)
+    return () => window.clearTimeout(timeout)
+  }, [])
+  useEffect(() => {
+    if (daemon?.status === 'online' && localPresenceConfirmed) setMachineStartup(false)
+  }, [daemon?.status, localPresenceConfirmed])
   const server = snapshot?.account.server
   const foreignInvitation = canSwitchConnection && invitationLink?.server && invitationLink.server !== server ? invitationLink : undefined
   const selectedOrganizationId = snapshot?.workspace.organizationId
@@ -624,7 +635,7 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
     </div>
   </div>
   if (!snapshot) return failure
-    ? <div className="standalone-message"><p className="standalone-status error" role="alert">{failure}</p></div>
+    ? <div className="standalone-message"><p className="standalone-status error" role="alert" data-feedback="error">{failure}</p></div>
     : <LoadingSkeleton variant="workspace" />
   const connectionDialog = (connectionPickerOpen || foreignInvitation) && <WorkspaceConnectionPicker
     api={desktop} invitation={foreignInvitation} documentDraft={!!documentDraftId} close={() => {
@@ -665,7 +676,7 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
   return <UiLanguageProvider language={readUiLanguage(snapshot.account.current.uiLanguage)}>
     <MachineDaemonContext.Provider value={machineDaemon}>
       <MachineSettingsDataContext.Provider value={machineSettings}>
-        <WorkspaceApp key={`${snapshot.account.current.id}:${snapshot.workspace.organizationId ?? ''}`} api={api} snapshot={snapshot} workspaceLink={openableLink}
+        <WorkspaceApp key={`${snapshot.account.current.id}:${snapshot.workspace.organizationId ?? ''}`} api={api} snapshot={snapshot} machineStartup={machineStartup} workspaceLink={openableLink}
           workspaceLinkError={workspaceLinkError} openWorkspaceLink={queueWorkspaceLink} onDocumentDraftChange={setDocumentDraftId}
           invitationLink={foreignInvitation ? undefined : invitationLink} clearInvitationLink={() => setInvitationLink(undefined)} openWorkspaceConnections={openWorkspaceConnections} />
       </MachineSettingsDataContext.Provider>
@@ -683,7 +694,32 @@ function ConnectedApp({ api }: { api?: AssistantApi }) {
   </UiLanguageProvider>
 }
 
-function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWorkspaceLink, onDocumentDraftChange, invitationLink, clearInvitationLink, openWorkspaceConnections }: {
+function useExecutionMachineStatus(snapshot: Snapshot, target: { id: string; name: string; available: boolean } | undefined, needsTarget: boolean, startingUp: boolean): ExecutionMachineStatus | undefined {
+  const { t } = useUiLanguage()
+  const { api, daemon, refresh } = useMachineDaemon()
+  const machines = snapshot.workspace.machines ?? []
+  const machine = machines.find(item => item.id === target?.id)
+  const localMachine = machines.find(item => item.canManage && item.id === daemon?.machineId)
+  const waitingForLocalMachine = startingUp && !!api?.machineDaemonStatus && daemon?.available !== false &&
+    daemon?.runnerEnabled !== false && daemon?.status !== 'revoked' && !(daemon?.status === 'stopped' && daemon.lastError) &&
+    machine?.status !== 'disconnected' && !machine?.outsideAllowedOrganization &&
+    (target ? (daemon?.machineId ? daemon.machineId === target.id : !daemon && machine?.canManage) :
+      needsTarget && (!daemon || (!!daemon.machineId && localMachine?.status !== 'disconnected' && !localMachine?.outsideAllowedOrganization)))
+  const connecting = waitingForLocalMachine || !!machine?.runtimeProbing
+  useEffect(() => {
+    if (!waitingForLocalMachine || target?.available) return
+    void refresh()
+    const timer = window.setInterval(() => void refresh(), 2_000)
+    return () => window.clearInterval(timer)
+  }, [waitingForLocalMachine, target?.available, refresh])
+  if (target?.available) return undefined
+  if (connecting) return { state: 'connecting', label: t('正在连接执行机器', 'Connecting to the execution machine') }
+  if (target) return { state: 'unavailable', label: t(`${target.name} 当前无法接收运行`, `${target.name} cannot accept runs right now`) }
+  if (needsTarget) return { state: 'unavailable', label: t('请选择配对机器和 Runtime', 'Choose a paired machine and runtime') }
+}
+
+function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceLinkError, openWorkspaceLink, onDocumentDraftChange, invitationLink, clearInvitationLink, openWorkspaceConnections }: {
+  machineStartup: boolean
   api: AssistantApi; snapshot: Snapshot; workspaceLink?: WorkspaceDeepLink; workspaceLinkError: string
   openWorkspaceLink: (link: WorkspaceDeepLink | undefined) => void
   onDocumentDraftChange: (id: string | undefined) => void
@@ -1086,7 +1122,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
   const selectableTarget = snapshot.workspace.supportsMachineConversationRuns && ordinaryConversation &&
     (!chat || chat.sharing.canManage) && (!executionAgent || executionAgent.authorization.ownerId === snapshot.account.current?.id && executionAgent.authorization.machineBinding !== 'unbound')
   const targetScope = chat?.id ?? 'new:' + agent.id
-  const pairedOnly = selectableTarget && snapshot.workspace.requiresPairedConversationRuns
+  const pairedOnly = !!selectableTarget && snapshot.workspace.requiresPairedConversationRuns === true
   const defaultMachine = pairedConversationTarget(snapshot.workspace.machines ?? [], snapshot.account.current?.id,
     configuredRemote?.id, executionAgent?.runtime.runtimeId ?? snapshot.builtInAssistantRuntime?.runtimeId ?? 'codex', chat?.turns.at(-1)?.runSource)
   const chosenTarget = selectableTarget ? nextTarget?.scope === targetScope ? nextTarget.target : defaultMachine : undefined
@@ -1100,8 +1136,12 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
   const targetMachine = conversationTarget?.machineId && snapshot.workspace.machines?.find(item => item.id === conversationTarget.machineId)
   const remoteMachine = conversationTarget ? conversationTarget.machineId ? {
     id: conversationTarget.machineId, name: targetMachine ? targetMachine.name : t('配对机器', 'Paired machine'),
-    available: !!targetMachine && targetMachine.acceptsRuns && targetMachine.runtimes?.includes(conversationTarget.runtimeId) === true,
-  } : undefined : configuredRemote
+    available: !!targetMachine && !targetMachine.runtimeProbing && targetMachine.acceptsRuns === true && targetMachine.runtimes?.includes(conversationTarget.runtimeId) === true,
+  } : undefined : configuredRemote && {
+    ...configuredRemote,
+    available: configuredRemote.available && !snapshot.workspace.machines?.some(item => item.id === configuredRemote.id && item.runtimeProbing),
+  }
+  const executionStatus = useExecutionMachineStatus(snapshot, remoteMachine, pairedOnly && !conversationTarget, machineStartup)
   const canAttachConversationFiles = ordinaryConversation && snapshot.workspace.supportsConversationAttachments &&
     !!api.chooseConversationAttachments && (!remoteMachine || !!conversationTarget)
   const localImages = attachments.filter(file => !file.conversationUpload)
@@ -2603,11 +2643,11 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
             <Button type="button" variant="ghost" size="sm" mode="icon" aria-label={t('关闭 Agent 创建提示', 'Dismiss agent creation notice')} onClick={() => setDuplicatedAgent(undefined)}><X size={16} /></Button>
           </div>}
           <Suspense fallback={<LoadingSkeleton variant="page" />}>
-          {!showAssistant && (failure || snapshot.account.syncError) && <p className="team-inline-error" role="alert">{failure || snapshot.account.syncError}</p>}
+          <FeedbackNotice tone="error" message={(!taskReview && failure) || (showAssistant ? snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id]) : snapshot.account.syncError)} />
           {organization && directPeerId && (supportsDirect && directPeer && snapshot.account.current ? <MessagePane
             key={`${organization.id}:${snapshot.account.current.id}:${directPeer.id}`} api={api} snapshot={snapshot} peer={directPeer} thread={directThread}
             actorId={snapshot.account.current.id} sendKey={preferences.sendKey} closeHidden={() => navigate({ area: 'chat' })} />
-            : <p className="team-empty">{t('此私信当前不可访问。', 'This direct message is unavailable.')}</p>)}
+            : <p className="team-empty" data-feedback="error">{t('此私信当前不可访问。', 'This direct message is unavailable.')}</p>)}
           {organization && channelId && (supportsChannels && channel && channelActor ? <MessagePane
             key={`${organization.id}:${channelActor}:${channel.id}`} api={api} snapshot={snapshot} actorId={channelActor} sendKey={preferences.sendKey}
             channelAgentMentions={snapshot.workspace.supportsChannelAgentMentions && organization.role !== 'guest' ? {
@@ -2621,7 +2661,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                 navigate({ area: 'chat' })
                 requestAnimationFrame(() => teamChatModeButton.current?.focus())
               }} />} />
-            : <p className="team-empty">{t('此频道当前不可访问。', 'This channel is unavailable.')}</p>)}
+            : <p className="team-empty" data-feedback="error">{t('此频道当前不可访问。', 'This channel is unavailable.')}</p>)}
           {unavailableAgentRoute ? <UnavailableAgentRoute resource={unavailableAgentRoute}
             back={navigation.previous ? () => moveHistory(-1) : undefined} backDisabled={sending && !waitingForSlot}
             list={() => {
@@ -3120,7 +3160,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                       replySelected={selectedShareSet.has(replyKey)}
                       onToggleReplySelect={turn.state === 'completed' && replyText ? checked => toggleShareKey(chat.id, replyKey, checked) : undefined}
                       userActions={!inaccessible && !!userText && <div className="conversation-reply-actions" role="group" aria-label={t('消息操作', 'Message actions')}>
-                        {userReceipt && <span role="status">{userReceipt === 'copy' ? t('已复制', 'Copied') : t('已分享', 'Shared')}</span>}
+                        {userReceipt && <FeedbackNotice tone="success" message={userReceipt === 'copy' ? t('已复制', 'Copied') : t('已分享', 'Shared')} />}
                         <Button type="button" variant="ghost" size="sm" mode="icon" title={t('复制消息', 'Copy message')}
                           aria-label={t('复制消息', 'Copy message')} onClick={() => action(api.copyText(userText), () => setReplyReceipt({ turnId: turn.id, part: 'prompt', action: 'copy' }))}>
                           {userReceipt === 'copy' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
@@ -3163,7 +3203,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                         {chat.sharing.canBranch && <Button type="button" variant="ghost" size="sm" mode="icon" disabled={sending}
                           title={t('从此回复创建分支', 'Branch from this reply')} aria-label={t('从此回复创建分支', 'Branch from this reply')}
                           onClick={() => setReplyAction({ conversationId: chat.id, turnId: turn.id, part: 'reply', action: 'branch', text: replyText, authorLabel: agent.name })}><GitFork size={15} aria-hidden="true" /></Button>}
-                        {aiReceipt && <span role="status">{aiReceipt === 'copy' ? t('已复制', 'Copied') : t('已分享', 'Shared')}</span>}
+                        {aiReceipt && <FeedbackNotice tone="success" message={aiReceipt === 'copy' ? t('已复制', 'Copied') : t('已分享', 'Shared')} />}
                       </div>}
                       draftResult={draftResult} />
                     {turn.crewGit && <CrewGitReceipt git={turn.crewGit} />}
@@ -3209,21 +3249,6 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                 />
               ) : <>
               {!readOnly && <ChatQueuedMessages key={chat?.id} messages={queuedFollowUps} cancel={api.cancelLocalRun ? id => action(api.cancelLocalRun!(id)) : undefined} />}
-              {failure || snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id]) ? <div className="composer-status error" role="alert"><CircleAlert size={15} />{failure || snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id])}</div> : !readOnly && <div className="composer-status">
-                {taskRemoteTargetChanged ? <><span role="status">请确认本轮执行机器。</span>{splitTask && profile &&
-                    <Button type="button" onClick={() => navigation.replace({ ...splitTask, taskRemoteTargetId: remoteMachine?.id }, splitTask)}>{remoteMachine ? `使用 ${remoteMachine.name}` : '改用本机'}</Button>}</>
-                  : remoteRunStatus ? (remoteRun?.state === 'queued' ? <span role="status">{remoteRunStatus}</span> : null)
-                  : pairedOnly && !conversationTarget ? <span role="status">{t('请选择配对机器和 Runtime。', 'Choose a paired machine and runtime.')}</span>
-                  : remoteMachine && !remoteMachine.available ? <span role="status">{remoteMachine.name} 当前无法接收运行。</span>
-                  : remoteMachine && localImages.length > 0 ? <span role="status">请用「上传会话附件」添加可跨机读取的文件。</span>
-                  : piMode && localImages.length > 0 ? <span role="status">Pi 使用文本对话。请移除图片或切换 Runtime。</span>
-                  : waitingForSlot ? <><span role="status">{t('消息正在排队，等待本机执行槽。', 'Message queued for a local run slot.')}</span>{api.cancelLocalRun && <Button type="button" onClick={() => action(api.cancelLocalRun!(pendingRunId!))}>{t('取消排队', 'Cancel queued run')}</Button>}</>
-                  : snapshot.activeId && !activeHere ? <Button onClick={() => selectChat(snapshot.activeId)}>{t('查看正在运行的会话', 'View active conversation')}</Button>
-                  : runningElsewhere ? <span>{t('会话正在另一台客户端运行。', 'This conversation is running on another client.')}</span>
-                  : compactingHere ? <span>{t('正在压缩上下文…', 'Compacting context…')}</span>
-                  : !remoteMachine && !snapshot.localExecution.enabled ? <span>{t('本机已暂停接收新执行。', 'New runs are paused on this device.')}</span>
-                  : null}
-              </div>}
               {readOnly ? <div className="chat-readonly">
                 <Lock size={16} /><span>{chat?.sharing.archived ? t('此会话已归档，可回看历史。', 'This conversation is archived. You can still read its history.')
                   : channelMentionSource ? t('频道提及的私有运行记录', 'Private run from a channel mention')
@@ -3232,15 +3257,15 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   : remoteAutomation ? t('自动化运行记录', 'Automation run')
                   : remoteTask && !remoteMachine && chat?.sharing.canManage ? t('此任务会话需要配对机器。', 'Pair a machine to run this task conversation.')
                   : unboundChatAgent ? t('此 Agent 未绑定执行机器。', 'No execution machine is assigned to this agent.')
-                  : pairedOnly && !conversationTarget ? <span role="status">{t('请选择配对机器和 Runtime。', 'Choose a paired machine and runtime.')}</span>
-                  : remoteMachine && !remoteMachine.available ? t(`${remoteMachine.name} 当前无法接收运行。`, `${remoteMachine.name} cannot accept runs right now.`)
                   : !remoteTask && remoteMachine && (chat?.sharing.taskId || taskDraft || operationRun) ? t('此会话需要在本机执行。', 'Run this conversation on its assigned computer.')
                   : inaccessible ? t('当前会话或 Agent 已不可访问。', 'This conversation or agent is no longer accessible.')
                   : t('当前仅可查看历史。', 'You can only view the conversation history.')}</span>
                 {mentionChannel && <Button type="button" className="secondary-button" onClick={() => openChannel(mentionChannel.id)}>{t('返回来源频道', 'Back to source channel')}</Button>}
                 {channelMentionSource && activeKind === 'turn' && chat && <Button type="button" className="secondary-button"
                   disabled={chat.turns.at(-1)?.state === 'stopping'} onClick={() => action(api.stop(chat.id))}>停止运行</Button>}
-                {remoteMachine && (!remoteAutomation || remoteRun) && <Button type="button" className="secondary-button" onClick={() => navigate({ area: 'settings', page: 'runtime', entityId: remoteMachine.id })}>查看执行机器</Button>}
+                {remoteMachine && (!remoteAutomation || remoteRun) && <Button type="button" className="secondary-button" data-execution-state={executionStatus?.state} onClick={() => navigate({ area: 'settings', page: 'runtime', entityId: remoteMachine.id })}>
+                  {executionStatus ? <ExecutionMachineIndicator status={executionStatus} visibleLabel={executionStatus.label} /> : '查看执行机器'}
+                </Button>}
                 {remoteOwnerRunning && chat && <Button type="button" className="secondary-button" onClick={() => action(api.stop(chat.id))}>{remoteRun?.state === 'queued' ? '取消排队' : '停止远程运行'}</Button>}
                 {automationRule && <Button type="button" className="secondary-button" onClick={() => navigate({ area: 'home', page: 'automation', spaceId: automationRule.spaceId, entityId: automationRule.id, assistantAutomationOnly: automationRule.builtInAssistant })}>查看自动化规则</Button>}
                 {!remoteAutomation && unboundChatAgent?.authorization.permission === 'manage' && !unboundChatAgent.authorization.archived && !chat?.sharing.archived && <Button type="button" className="secondary-button"
@@ -3296,7 +3321,10 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                 {attachments.length > 0 && <div className="attachments">
                   {attachments.map(item => <span className="attachment" key={item.id} title={item.name}><Image size={15} /><span>{item.name}</span><Button type="button" aria-label={t(`移除 ${item.name}`, `Remove ${item.name}`)} disabled={sending} onClick={() => setAttachments(list => list.filter(value => value.id !== item.id))}><X size={14} /></Button></span>)}
                 </div>}
-                {!builtInDraftAllowed && <p role="alert" className="team-error">{t('所选空间已不可用，请新建普通对话或选择有权限的空间。', 'Choose an accessible space or start a regular conversation.')}</p>}
+                <FeedbackNotice tone="error" message={!builtInDraftAllowed && t('所选空间已不可用，请新建普通对话或选择有权限的空间。', 'Choose an accessible space or start a regular conversation.')} />
+                <FeedbackNotice tone="error" message={localImages.length > 0 && (remoteMachine
+                  ? t('请用「上传会话附件」添加可跨机读取的文件。', 'Use conversation attachments to upload files for runs on another machine.')
+                  : piMode && t('Pi 使用文本对话。请移除图片或切换 Runtime。', 'Pi accepts text only. Remove the images or choose another runtime.'))} />
                 {builtInSpaceId && assistantKnowledgeCount > 0 && <p className="team-muted">{snapshot.workspace.spaces.find(space => space.id === builtInSpaceId)?.name ?? t('所选空间', 'Selected space')}{t(` 已绑定 ${assistantKnowledgeCount} 份知识文档。`, ` · Linked documents: ${assistantKnowledgeCount}.`)}</p>}
                 <Textarea ref={input} aria-label={t('消息', 'Message')} placeholder={activeSlashCommand?.argumentHint ? t(`输入 ${activeSlashCommand.argumentHint} 后按 Enter…`, `Enter ${activeSlashCommand.argumentHint} and press Enter…`) : chat ? t(`继续和${agentDisplayName}对话…`, `Continue with ${agentDisplayName}…`) : guideDraft ? t('想了解 CrewMesh 的哪个功能？', 'What would you like to know about CrewMesh?') : t('今天想处理什么？', 'What would you like to work on?')} value={draft} maxLength={32_000} readOnly={sending} onChange={event => {
                   const nextValue = event.target.value
@@ -3359,6 +3387,11 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   }
                 }} />
                 <div className="composer-toolbar">
+                  {taskRemoteTargetChanged && splitTask && profile &&
+                    <Button type="button" variant="outline" title={t('请确认本轮执行机器', 'Confirm the machine for this run')} data-execution-state="unavailable"
+                      onClick={() => navigation.replace({ ...splitTask, taskRemoteTargetId: remoteMachine?.id }, splitTask)}>
+                      <CircleAlert size={15} aria-hidden="true" />{remoteMachine ? `使用 ${remoteMachine.name}` : '改用本机'}
+                    </Button>}
                   {(!remoteComposer || pairedCrewComposer || canAttachConversationFiles) && <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild><Button type="button" className="icon-button" aria-label={t('添加附件', 'Add attachment')} title={t('添加附件', 'Add attachment')}><Plus size={18} /></Button></DropdownMenuTrigger>
                     <DropdownMenuContent side="top" align="start" aria-label={t('添加附件', 'Add attachment')}
@@ -3380,13 +3413,18 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                       <DropdownMenuItem disabled={sending} onSelect={() => setModal('document-context')}><BookOpen size={16} />{t('从文档库选择', 'Choose from documents')}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>}
-                  {remoteComposer && !selectableTarget ? <span className="access-button remote-chat-target" title={pairedCrew?.name ?? remoteMachine?.name}><Monitor size={15} /><span>{taskRemoteTargetChanged ? '执行机器已变更' : pairedCrewComposer ? pairedCrew?.name ?? '小队' : remoteMachine?.name}</span><small>只读</small></span> :
+                  {remoteComposer && !selectableTarget ? <Button type="button" className="access-button remote-chat-target" data-execution-state={executionStatus?.state}
+                    disabled={!remoteMachine} onClick={() => { if (remoteMachine) navigate({ area: 'settings', page: 'runtime', entityId: remoteMachine.id }) }}>
+                    <Monitor size={15} />{executionStatus ? <ExecutionMachineIndicator status={executionStatus} visibleLabel={executionStatus.label} /> :
+                      <span>{taskRemoteTargetChanged ? '执行机器已变更' : pairedCrewComposer ? pairedCrew?.name ?? '小队' : remoteMachine?.name}</span>}
+                  </Button> :
                   <RuntimeControls api={api} snapshot={snapshot} draft={runtimeDraft} chat={chat?.cwd ? chat : undefined} assistantSpaceId={builtInSpaceId}
                     agentRuntime={currentAgentProfile ? { ...currentAgentProfile.runtime, workspaceOverride: currentAgentProfile.runtime.workspaceOverride ?? currentAgentProfile.inheritedWorkDirectory }
                       : !agent.id ? snapshot.builtInAssistantRuntime : undefined}
                     openAgentSettings={currentAgentProfile || !agent.id ? () => setModal(agent.id ? 'agent-profile' : 'assistant-profile') : undefined}
                     branchWorkspace={chat?.sharing.independentBranch && !chat.cwd} disabled={sending}
                     remoteOnly={remoteComposer} selectableTarget={selectableTarget} selectedMachineId={conversationTarget?.machineId} targetRuntimeId={conversationTarget?.runtimeId}
+                    executionStatus={executionStatus}
                     pairedOptions={conversationTarget?.options}
                     changePairedOptions={conversationTarget?.machineId ? options => setNextTarget({ scope: targetScope, target: { ...conversationTarget, options } }) : undefined}
                     onSelectTarget={target => {
@@ -3401,6 +3439,15 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
                   {!sending && <QuickReplies account={snapshot.account} draft={draft} focusComposer={() => input.current?.focus()} insert={text => {
                     setDraft(value => [value.trimEnd(), text].filter(Boolean).join('\n\n').slice(0, 32_000))
                   }} />}
+                  {waitingForSlot ? <Button type="button" variant="outline" disabled={!api.cancelLocalRun}
+                    title={t('消息正在排队，等待本机执行槽', 'Message queued for a local run slot')}
+                    onClick={() => action(api.cancelLocalRun!(pendingRunId!))}><CircleDashed size={15} aria-hidden="true" />{t('取消排队', 'Cancel queued run')}</Button>
+                    : snapshot.activeId && !activeHere ? <Button type="button" variant="outline" onClick={() => selectChat(snapshot.activeId)}>{t('查看正在运行的会话', 'View active conversation')}</Button>
+                    : null}
+                  <FeedbackNotice message={remoteRun?.state === 'queued' ? remoteRunStatus
+                    : runningElsewhere ? t('会话正在另一台客户端运行。', 'This conversation is running on another client.')
+                    : compactingHere ? t('正在压缩上下文…', 'Compacting context…')
+                    : !remoteMachine && !snapshot.localExecution.enabled ? t('本机已暂停接收新执行。', 'New runs are paused on this device.') : undefined} />
                   {followUpAction && <ChatFollowUpActions mode={followUpAction} steerAvailable={steerAvailable} disabled={sending} canSend={canSend} changeMode={setFollowUpMode}
                     stopLabel={stopRunLabel} stopping={chat?.turns.at(-1)?.state === 'stopping'} stop={runningHere && chat ? () => action(api.stop(chat.id)) : undefined} />}
                   {!followUpAction && (runningHere && chat ? <Button type="button" className="send-button" aria-label={stopRunLabel} title={stopRunLabel} disabled={chat.turns.at(-1)?.state === 'stopping'} onClick={() => action(api.stop(chat.id))}><Square size={14} /></Button> : <Button type="submit" className="send-button" aria-label={t('发送消息', 'Send message')} title={t('发送消息', 'Send message')} disabled={!canSend && !activeSlashCommand}><ArrowUp size={19} /></Button>)}
@@ -3488,7 +3535,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
           {memberProfile.bio && <p>{memberProfile.bio}</p>}
           {memberProfile.email && <p className="team-muted">{memberProfile.email}</p>}
           <ul>{searchSpaces.filter(space => space.members?.some(member => member.id === memberProfile.id)).map(space => <li key={space.id}>{space.name}</li>)}</ul>
-        </div> : <p className="team-muted">{t('此成员当前不可访问。', 'This member is unavailable.')}</p>}
+        </div> : <p className="team-muted" data-feedback="error">{t('此成员当前不可访问。', 'This member is unavailable.')}</p>}
         {modal === 'search-person' && <footer className="agent-dialog-actions"><Button type="button" variant="outline" onClick={() => setModal('search')}>{t('返回搜索', 'Back to search')}</Button>
           <Button type="button" variant="primary" onClick={() => navigate({ area: 'members', page: 'people' })}>{t('打开成员目录', 'Open member directory')}</Button></footer>}
       </Modal>}
@@ -3545,7 +3592,7 @@ function WorkspaceApp({ api, snapshot, workspaceLink, workspaceLinkError, openWo
               .map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</Select></label>
           <label>标题<Input data-initial-focus maxLength={200} required value={taskReview.title} onChange={event => setTaskReview({ ...taskReview, title: event.target.value })} /></label>
           <label>描述<Textarea rows={8} maxLength={24_000} value={taskReview.description} onChange={event => setTaskReview({ ...taskReview, description: event.target.value })} /></label>
-          {!!failure && <p className="team-error" role="alert">{failure}</p>}
+          {!!failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
           <div className="team-actions"><Button type="submit" className="team-primary" disabled={savingReview}>创建任务</Button></div>
         </form>
       </Modal>}

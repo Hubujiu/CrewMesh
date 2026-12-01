@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useRef, useState } from 'react'
 import { Box, ChevronRight, Cpu, Ellipsis, Monitor, Plus, Terminal } from './ui-kit/icons'
@@ -91,7 +92,7 @@ function RuntimeEditor({ profile, chooseExecutable, busy, error, onSave, onClose
         <Textarea id="machine-runtime-description" placeholder="可选描述" rows={2} value={description} onChange={event => setDescription(event.currentTarget.value)}
           maxLength={maxMachineRuntimeDescription} disabled={disabled} />
       </div>
-      {(error || pickerError) && <p className="team-inline-error" role="alert">{error || pickerError}</p>}
+      {(error || pickerError) && <p className="team-inline-error" role="alert" data-feedback="error">{error || pickerError}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={disabled}>取消</Button>
         <Button type="submit" variant="primary" size="sm" disabled={disabled || !canSave}>{busy ? '正在验证…' : profile ? '保存 Runtime' : '创建 Runtime'}</Button>
@@ -188,8 +189,8 @@ export function MachineRuntimeProfiles({ api, snapshot, openRuntime }: { api: As
         </div>
       </PopoverContent>
     </Popover>
-    {!editor && !remove && error && <p className="team-inline-error" role="alert">{error}</p>}
-    {notice && <p className="machine-note" role="status">{notice}</p>}
+    {!editor && !remove && error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
+    {notice && <FeedbackNotice message={notice} />}
     {editor && <RuntimeEditor profile={editor.profile} busy={busy} error={error} chooseExecutable={api.chooseMachineRuntimeExecutable}
       onClose={closeEditor} onSave={input => void run({ type: 'save', id: editor.profile?.id, input }, () => {
         closeEditor()
@@ -197,7 +198,7 @@ export function MachineRuntimeProfiles({ api, snapshot, openRuntime }: { api: As
       })} />}
     {remove && <Modal title="删除自定义 Runtime" onClose={() => { if (!busy) closeRemove() }}>
       <p>删除「{remove.name}」的本机配置？{settings?.activeId === remove.id && '本机将恢复使用内置 Codex。'}</p>
-      {error && <p className="team-inline-error" role="alert">{error}</p>}
+      {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" size="sm" disabled={busy} onClick={closeRemove}>取消</Button>
         <Button type="button" variant="destructive" size="sm" disabled={busy} onClick={() => void run({ type: 'remove', id: remove.id }, () => { closeRemove(); return '已删除 Runtime。' })}>删除 Runtime</Button>

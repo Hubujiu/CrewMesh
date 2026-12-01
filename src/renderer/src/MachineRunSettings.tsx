@@ -56,7 +56,7 @@ export function MachineRunSettings({ api, execution }: { api: AssistantApi; exec
   if (!draft || !policy) return null
   function update(patch: Partial<LocalRunPolicy>) { setDraft(value => value && { ...value, ...patch }); setFeedback('') }
   return <section className="machine-run-settings" aria-labelledby="machine-run-title">
-    <div className="machine-section-heading"><h3 id="machine-run-title">任务运行设置</h3>{(saving || feedback) && <span className="machine-run-feedback" role="status">{saving ? '正在保存…' : feedback}</span>}</div>
+    <div className="machine-section-heading"><h3 id="machine-run-title">任务运行设置</h3>{(saving || feedback) && <span className="machine-run-feedback" role="status" data-feedback="info">{saving ? '正在保存…' : feedback}</span>}</div>
     <div className="machine-run-card">
       <div className="machine-run-row"><label htmlFor="run-concurrent">最大并发运行任务数</label><Input id="run-concurrent" type="number" min={1} max={20} step={1} required value={concurrent} onChange={event => { setConcurrent(event.target.value); setFeedback('') }} /></div>
       <div className="machine-run-row"><div><label htmlFor="run-session-idle">持久会话空闲回收时间</label><small id="run-session-idle-help">本机 Codex 会话空闲达到设定时间后释放进程。填 0 可在每轮结束后释放。</small></div><div className="machine-run-value"><Input id="run-session-idle" aria-describedby="run-session-idle-help" type="number" min={0} max={maxSessionIdleMinutes} step={1} required value={idle} onChange={event => { setIdle(event.target.value); setFeedback('') }} /><span>分钟</span></div></div>

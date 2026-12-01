@@ -136,7 +136,7 @@ export function DocumentSearchDialog({ api, snapshot, initialQuery = '', spaceId
       })}
     </ul>
     <div className="document-search-feedback">
-      <p className={current?.failure ? 'team-error' : 'document-search-status'} role={current?.failure ? 'alert' : 'status'}>
+      <p className={current?.failure ? 'team-error' : 'document-search-status'} role={current?.failure ? 'alert' : 'status'} data-feedback={current?.failure ? 'error' : 'info'}>
         {current?.failure && supportsContent ? t('正文搜索失败。', 'Content search failed.') + current.failure
           : !query ? t('输入关键词开始搜索。', 'Enter a search term.')
           : loading ? <LoadingSkeleton variant="inline" label={t('正在搜索正文…', 'Searching content…')} />

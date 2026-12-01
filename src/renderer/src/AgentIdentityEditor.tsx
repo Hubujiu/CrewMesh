@@ -66,7 +66,7 @@ export function AgentIdentityEditor({ agent, roleTitle, subtitle, nameLimit, sav
         <p className="agent-editor-identity-sub">{subtitle}</p>
       </div>
     </div>
-    {nameError && <p className="agent-editor-inline-error" role="alert">{nameError}</p>}
+    {nameError && <p className="agent-editor-inline-error" role="alert" data-feedback="error">{nameError}</p>}
     {image && save && <AgentAvatarCrop file={image} close={() => setImage(undefined)} save={avatarImage => save({ avatarImage })} />}
   </>
 }
@@ -175,7 +175,7 @@ function AgentAvatarCrop({ file, close, save }: { file: File; close: () => void;
       <Input type="range" min={1} max={5} step={0.01} value={crop.zoom} disabled={!bitmap || pending}
         onChange={event => updateCrop({ ...crop, zoom: event.currentTarget.valueAsNumber })} />
     </label>
-    {error && <p className="team-error" role="alert">{error}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     <div className="team-actions agent-dialog-actions">
       <Button type="button" variant="outline" onClick={close} disabled={pending}>{t('取消', 'Cancel')}</Button>
       <Button type="button" variant="primary" onClick={() => void confirm()} disabled={!bitmap || pending}>{t('保存头像', 'Save avatar')}</Button>

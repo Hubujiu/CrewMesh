@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import { formatError } from './workspace-ui'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -95,10 +96,10 @@ export function AgentInstructionEditor({ value, dirty, pending, stale, saved, so
       {preview ? <div className="agent-instruction-preview" aria-label="指令 Markdown 预览" tabIndex={0} data-initial-focus={full ? '' : undefined}><MarkdownPreview value={value} /></div>
         : <Textarea aria-label={full ? '展开的 Agent 指令' : 'Agent 指令'} rows={full ? 17 : 6} maxLength={24_000} disabled={pending} data-initial-focus={full ? '' : undefined}
           placeholder="描述 Agent 的职责、工作方式与约束。" value={value} onChange={event => change(event.target.value)} />}
-      {stale && <div className="agent-instruction-warning" role="alert">指令已在其他位置修改。当前草稿仍保留。<Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => setConfirm('reload')}>载入当前指令</Button></div>}
-      {full && error && <p className="team-error" role="alert">{error}</p>}
+      {stale && <div className="agent-instruction-warning" role="alert" data-feedback="error">指令已在其他位置修改。当前草稿仍保留。<Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => setConfirm('reload')}>载入当前指令</Button></div>}
+      {full && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="agent-instruction-footer">
-        <div className="agent-instruction-tools">{source && <span className="agent-instruction-source">{source}</span>}{saved && <small role="status">指令已保存</small>}</div>
+        <div className="agent-instruction-tools">{source && <span className="agent-instruction-source">{source}</span>}{saved && <FeedbackNotice tone="success" message="指令已保存" />}</div>
         <div className="agent-instruction-tools">
           {inherit && <Button type="button" variant="outline" size="sm" disabled={pending || stale} onClick={() => dirty ? setConfirm('inherit') : inherit()}>恢复继承</Button>}
           {save && <Button type="button" variant="primary" size="sm" disabled={pending || stale || !dirty} onClick={save}>保存指令</Button>}
@@ -112,13 +113,13 @@ export function AgentInstructionEditor({ value, dirty, pending, stale, saved, so
     {expanded && <Modal title="编辑 Agent 指令" className="agent-instruction-dialog" onClose={closeExpanded}>{editor(true)}</Modal>}
     {showHistory && <Modal title="指令历史" className="agent-instruction-dialog" onClose={closeHistory}>
       <div className="agent-instruction-editor">
-        {historyError ? <div className="agent-instruction-warning" role="alert">{historyError}<Button type="button" size="sm" variant="outline" onClick={openHistory}>重试</Button></div>
+        {historyError ? <div className="agent-instruction-warning" role="alert" data-feedback="error">{historyError}<Button type="button" size="sm" variant="outline" onClick={openHistory}>重试</Button></div>
           : !historyData ? <LoadingSkeleton label="正在读取指令历史…" /> : <>
             <label className="agent-instruction-versions">版本<Select aria-label="选择指令版本" value={versionId} onChange={event => { setVersionId(event.target.value); setConfirmVersion(false) }}>
               {historyData.versions.map(item => <option key={item.id} value={item.id}>{item.id === historyData.currentRevision ? '当前版本' : item.savedAt ? new Date(item.savedAt).toLocaleString() : '早期版本'}{item.author ? ` · ${item.author}` : ''}{item.inherited ? ' · 继承' : ''}</option>)}
             </Select></label>
             <div className="agent-instruction-preview" aria-label="所选版本预览" tabIndex={0}><MarkdownPreview value={version?.instructions ?? ''} /></div>
-            {confirmVersion && <p className="agent-instruction-warning" role="alert">此操作会替换还未保存的指令草稿。</p>}
+            {confirmVersion && <p className="agent-instruction-warning" role="alert" data-feedback="error">此操作会替换还未保存的指令草稿。</p>}
             <div className="team-actions">
               <Button type="button" variant="outline" size="sm" onClick={closeHistory}>取消</Button>
               <Button type="button" variant="primary" size="sm" disabled={!version || version.id === historyData.currentRevision || pending} onClick={loadVersion}>{confirmVersion ? '替换草稿' : '载入草稿'}</Button>

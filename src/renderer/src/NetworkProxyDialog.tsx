@@ -78,7 +78,7 @@ export function NetworkProxyDialog({ api, close }: { api: AssistantApi; close: (
         </label>
         <p className="team-muted">测试连接会访问 GitHub 公共 API。Codex、独立连接器进程、团队服务和外部浏览器使用各自的网络配置。</p>
         <div className="network-proxy-feedback">
-          <div className={`network-proxy-notice ${notice?.kind === 'error' ? 'team-error' : ''}`} role={notice?.kind === 'error' ? 'alert' : 'status'} data-layout-hidden={!!mode && !notice || undefined}>
+          <div className={`network-proxy-notice ${notice?.kind === 'error' ? 'team-error' : ''}`} role={notice?.kind === 'error' ? 'alert' : 'status'} data-layout-hidden={!!mode && !notice || undefined} data-feedback={notice?.kind === 'error' ? 'error' : 'info'}>
             <p>{notice?.message ?? (!mode ? <LoadingSkeleton variant="inline" label="正在读取设置…" /> : '')}</p>{notice?.route && <small>测试路由 · {notice.route}</small>}
           </div>
           <Button type="button" className="secondary-button" data-layout-hidden={!!mode || !notice || undefined} disabled={!!mode || !notice}

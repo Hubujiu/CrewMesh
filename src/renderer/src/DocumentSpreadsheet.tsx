@@ -42,7 +42,7 @@ export function DocumentSpreadsheet({ content, presentation, disabled, change }:
     }
   }, [active])
 
-  if (!parsed.rows) return <p className="team-error" role="alert">{parsed.error}</p>
+  if (!parsed.rows) return <p className="team-error" role="alert" data-feedback="error">{parsed.error}</p>
   const rows = !parsed.rows.length && change ? [['列 1']] : parsed.rows
   if (!rows.length) return <p className="team-muted">{t('表格为空。', 'The table is empty.')}</p>
   const width = Math.max(...rows.map(row => row.length))
@@ -110,6 +110,6 @@ export function DocumentSpreadsheet({ content, presentation, disabled, change }:
     {editable && <Button type="button" variant="ghost" className="csv-preview-add" disabled={disabled || rows.length >= editableSheetRows} onClick={appendRow}>
       <Plus size={15} aria-hidden="true" />{t('添加一行', 'Add row')}
     </Button>}
-    {error && <p className="team-error" role="alert">{error}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
   </div>
 }

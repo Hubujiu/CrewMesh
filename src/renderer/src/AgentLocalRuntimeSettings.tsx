@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useEffect, useId, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -146,7 +147,7 @@ export function AgentLocalRuntimeSettings({ api, agent, machineCapacity, workspa
           placeholder={String(defaultAgentQueueTimeoutHours)} value={queue} onChange={event => setQueue(event.target.value)} /><span>小时</span></span>
       </label>}
     </div>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}{notice && <p className="machine-note" role="status">{notice}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{notice && <FeedbackNotice message={notice} />}
     {updateLocalRuntime && <div className="agent-local-runtime-actions">
       <Button type="button" className="secondary-button" disabled={busy} onClick={() => void save()}>保存本机运行设置</Button>
       <p>工作目录和单次运行时长通过面板底部保存。</p>

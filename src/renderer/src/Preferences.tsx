@@ -55,7 +55,7 @@ export function PreferencesPage({ api, account, value, update, view = 'preferenc
         <Select aria-label={t('界面语言', 'Interface language')} value={account.current?.uiLanguage ?? 'zh-CN'} disabled={!snapshot?.workspace.supportsUiLanguage || !account.current || languagePending} onChange={event => void changeLanguage(event.target.value === 'en' ? 'en' : 'zh-CN')}>
           <option value="zh-CN">简体中文</option><option value="en">English</option>
         </Select></div>
-        {languageError && <p className="team-error" role="alert">{t('无法保存界面语言：', 'Could not save interface language: ')}{languageError}</p>}
+        {languageError && <p className="team-error" role="alert" data-feedback="error">{t('无法保存界面语言：', 'Could not save interface language: ')}{languageError}</p>}
       </section>} />
       <section className="team-card task-conversation-settings" aria-labelledby="task-conversation-settings">
         <h2 id="task-conversation-settings">{t('任务会话', 'Task conversations')}</h2>
@@ -95,6 +95,6 @@ export function PreferencesPage({ api, account, value, update, view = 'preferenc
         {openDiagnostics && <Button type="button" className="secondary-button" onClick={openDiagnostics}>{t('打开诊断', 'Open diagnostics')}</Button>}</div>}
     </>}
     {view === 'about' && <AboutPage api={api} version={version} />}
-    {failure && <p role="alert" className="team-error">{t('无法保存本机偏好。', 'Could not save local preferences.')}</p>}
+    {failure && <p role="alert" className="team-error" data-feedback="error">{t('无法保存本机偏好。', 'Could not save local preferences.')}</p>}
   </section>
 }

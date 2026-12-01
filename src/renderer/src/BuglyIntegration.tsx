@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useState } from 'react'
@@ -75,11 +76,11 @@ export function BuglyIntegration({ api, snapshot, back, openTask }: Props) {
       <header className="bugly-heading"><div className="bugly-icon" aria-hidden="true"><Bug size={23} /></div>
         <div><h1>Bugly</h1><p>在 Bugly 提交缺陷工单后自动创建空间任务，可选配置状态回写。</p></div>
       </header>
-      <div className="bugly-feedback">{!modalOpen && notice && <p role="status">{notice}</p>}{!modalOpen && error && <p className="team-error" role="alert">{error}</p>}</div>
+      <div className="bugly-feedback">{!modalOpen && notice && <FeedbackNotice message={notice} />}{!modalOpen && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}</div>
       <section className="bugly-section" aria-labelledby="bugly-hook-heading">
         <h2 id="bugly-hook-heading">1. Bugly 提单 Webhook</h2>
         <p>在 Bugly 控制台打开设置 → 产品配置 → 缺陷管理，创建项目并粘贴 Webhook 地址。</p>
-        {!writable && <p>{unavailable}</p>}
+        {!writable && <p data-feedback="warning">{unavailable}</p>}
         {enabled ? <div className="bugly-actions">
           <Button type="button" size="sm" variant="mono" disabled={!writable || pending} onClick={() => void run(copyWebhook, 'Webhook 地址已复制。')}><Clipboard size={14} aria-hidden="true" />复制 Webhook 地址</Button>
           <Button type="button" size="sm" variant="outline" disabled={!writable || pending} onClick={() => open(() => setConfirmation({ kind: 'rotate' }))}>轮换密钥</Button>
@@ -94,7 +95,7 @@ export function BuglyIntegration({ api, snapshot, back, openTask }: Props) {
         {enabled ? <div className="bugly-actions">
           <Button type="button" size="sm" variant="outline" disabled={!writable || pending || !adminSpaces.length} onClick={() => open(() => setEditor({}))}><Plus size={14} aria-hidden="true" />添加绑定</Button>
           <Button type="button" size="sm" variant="ghost" disabled={!writable || pending} onClick={() => open(() => setMapping({}))}>组织默认映射</Button>
-        </div> : <p>请先启用 Webhook。</p>}
+        </div> : <p data-feedback="warning">请先启用 Webhook。</p>}
         {integration?.bindings.length ? <div className="bugly-list" aria-label="产品绑定">
           {integration.bindings.map(binding => {
             const space = workspace.spaces.find(item => item.id === binding.spaceId)
@@ -144,7 +145,7 @@ export function BuglyIntegration({ api, snapshot, back, openTask }: Props) {
         {writebacks.length ? <Table aria-label="最近回写" wrapperProps={{ className: 'bugly-table' }}>
           <TableHeader><TableRow><TableHead>缺陷</TableHead><TableHead>Bugly 状态</TableHead><TableHead>结果</TableHead><TableHead>更新时间</TableHead></TableRow></TableHeader>
           <TableBody>{writebacks.map(item => <TableRow key={item.id}><TableCell>{item.issueKey}</TableCell><TableCell>{buglyIssueStatuses[item.issueStatus]}</TableCell>
-            <TableCell><strong>{writebackStates[item.state]}</strong>{item.error && <small>{item.error}</small>}
+            <TableCell><strong>{writebackStates[item.state]}</strong>{item.error && <span data-feedback="warning">{item.error}</span>}
               {item.canRetry && adminSpaces.some(space => space.id === item.spaceId) && <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={() => void run(async () => {
                 await api.workspaceCommand({ type: 'bugly.retryWriteback', id: item.id })
               }, '已加入回写队列。')}><RefreshCw size={13} aria-hidden="true" />重试</Button>}</TableCell>
@@ -249,7 +250,7 @@ function MappingEditor({ binding, defaults, statuses, levels, pending, error, cl
 function DialogActions({ pending, error, close, label, disabled, confirm, destructive }: {
   pending: boolean; error: string; close: () => void; label: string; disabled?: boolean; confirm?: () => void; destructive?: boolean
 }) {
-  return <>{error && <p className="team-error" role="alert">{error}</p>}
+  return <>{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     <div className="bugly-actions bugly-dialog-actions">
       <Button type="button" size="sm" variant="outline" disabled={pending} onClick={close}>取消</Button>
       <Button type={confirm ? 'button' : 'submit'} size="sm" variant={destructive ? 'destructive' : 'mono'} disabled={pending || disabled} onClick={confirm}>{label}</Button>

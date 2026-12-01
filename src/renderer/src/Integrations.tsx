@@ -146,7 +146,7 @@ function ConnectorDialog({ api, snapshot, spaceId, connector, close }: Integrati
       <ul>{connector.examples.map(example => <li key={example}>{example}</li>)}</ul>
     </CollapsibleContent></Collapsible>
     <p className={`connector-feedback ${error ? 'team-error' : 'ecosystem-success'}`} data-layout-hidden={!error && !notice || undefined}
-      role={error ? 'alert' : 'status'}>{error || notice}</p>
+      role={error ? 'alert' : 'status'} data-feedback={error ? 'error' : 'info'}>{error || notice}</p>
   </Modal>
 }
 

@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from "react";
 import { ArrowLeft, Database, Plus, RefreshCw } from './ui-kit/icons';
@@ -111,11 +112,11 @@ export function TapdSettings({
         {!dialog && (error || message) && (
           <div className="tapd-feedback">
             {error && (
-              <p className="team-error" role="alert">
+              <p className="team-error" role="alert" data-feedback="error">
                 {error}
               </p>
             )}
-            {message && <p role="status">{message}</p>}
+            {message && <FeedbackNotice message={message} />}
           </div>
         )}
         <section className="tapd-section">
@@ -260,7 +261,7 @@ export function TapdSettings({
                       : ""}
                   </p>
                   {rule.error && (
-                    <p className="team-error" role="status">
+                    <p className="team-error" role="status" data-feedback="error">
                       {rule.error}
                     </p>
                   )}
@@ -374,7 +375,7 @@ export function TapdSettings({
                     {item.imported}，更新 {item.updated}，跳过 {item.skipped}
                   </p>
                   {item.error && (
-                    <p className="team-error" role="status">
+                    <p className="team-error" role="status" data-feedback="error">
                       {item.error}
                     </p>
                   )}
@@ -792,7 +793,7 @@ function TapdDialog({
           <p>操作后将停止相关同步，已导入的任务会保留。</p>
         )}
         {error && (
-          <p className="team-error" role="alert">
+          <p className="team-error" role="alert" data-feedback="error">
             {error}
           </p>
         )}

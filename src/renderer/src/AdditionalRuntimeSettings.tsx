@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useEffect, useState } from 'react'
@@ -64,6 +65,6 @@ export function AdditionalRuntimeSettings({ api, snapshot, runtimeId }: { api: A
       {piReady && catalog?.modelError && <p className="machine-note">{catalog.modelError}</p>}
     </div>
     <Button type="button" variant="ghost" mode="link" onClick={() => void run(() => api.openLink(runtimeId === 'pi' ? piGuide : antigravityGuide))}>{runtimeId === 'pi' ? '配置 Pi 模型凭据' : '打开官方安装指南'}</Button>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}{notice && <p className="machine-note" role="status">{notice}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{notice && <FeedbackNotice message={notice} />}
   </section>
 }

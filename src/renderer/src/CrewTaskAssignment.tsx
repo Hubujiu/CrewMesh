@@ -121,9 +121,9 @@ export function CrewTaskAssignmentDialog({ api, snapshot, crew, runTask, close, 
           <ListTodo size={16} aria-hidden="true" /><span><strong>{item.key}</strong> {item.title}</span><small>{statusName(item, project, statusLocale)}</small>
         </label>)}
       </RadioGroup> : <p className="crew-task-results crew-task-empty">没有找到匹配的任务。</p>}
-      {stale && <p className="team-error" role="alert">任务已变更或不可用，请重新选择。<Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => setSelection(undefined)}>重新选择</Button></p>}
-      {!canRun && !pending && <p className="team-muted" role="status">{canAssign ? '小队当前不可运行，仍可只指派任务。' : '小队当前不可用或你没有任务编辑权限。'}</p>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">任务已变更或不可用，请重新选择。<Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => setSelection(undefined)}>重新选择</Button></p>}
+      {!canRun && !pending && <p className="team-muted" role="status" data-feedback="warning">{canAssign ? '小队当前不可运行，仍可只指派任务。' : '小队当前不可用或你没有任务编辑权限。'}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="crew-task-footer">
         {createdId && !pending && <Button type="button" mode="link" onClick={() => { close(); openTask(createdId, crew.spaceId) }}>查看已创建任务</Button>}
         <div><Button type="button" variant="outline" disabled={pending} onClick={close}>取消</Button><Button type="button" variant="outline" disabled={!task || stale || pending || !canAssign} onClick={() => void assignOnly()}>只指派</Button><Button type="button" variant="primary" disabled={!task || stale || pending || !canAssign || !canRun} onClick={() => void confirm()}>{pending ? '正在指派…' : '指派并执行'}</Button></div>

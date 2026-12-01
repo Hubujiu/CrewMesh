@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { useEffect, useState } from 'react'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import type { GrokCatalog, GrokListing, GrokTemplatePreview } from '../../shared/grok-market'
@@ -65,8 +66,8 @@ export function GrokTemplateMarket({ api, snapshot, spaceId, openAgent }: {
         <option value="name">按名称</option>
       </Select></label>
     </MarketDirectoryToolbar>
-    {notice && <p role="status" className="ecosystem-note">{notice}</p>}
-    {catalogError && <p role="alert" className="team-error">{catalogError}</p>}
+    {notice && <FeedbackNotice message={notice} />}
+    {catalogError && <p role="alert" className="team-error" data-feedback="error">{catalogError}</p>}
     <div className="market-directory-grid" aria-label="Grok Bot 模板搜索结果" aria-busy={loading}>
       {!catalog && loading && <LoadingSkeleton label="正在加载 Grok Bot 市场…" />}
       {entries.map(item => <MarketDirectoryCard key={item.slug} name={item.name} subtitle={item.creator} description={item.description}
@@ -100,7 +101,7 @@ function GrokTemplateDialog({ api, snapshot, spaceId, slug, close, completed }: 
   }, [api, slug, attempt])
 
   if (!preview) return <AgentTemplateDialog title="Grok Bot 模板" onClose={close}>
-    {loadError ? <><p className="team-error" role="alert">{loadError}</p><Button type="button" onClick={() => { setLoadError(''); setAttempt(value => value + 1) }}>重试</Button></> : <LoadingSkeleton label="正在读取模板…" />}
+    {loadError ? <><p className="team-error" role="alert" data-feedback="error">{loadError}</p><Button type="button" onClick={() => { setLoadError(''); setAttempt(value => value + 1) }}>重试</Button></> : <LoadingSkeleton label="正在读取模板…" />}
   </AgentTemplateDialog>
   return <CreateAgentDialog api={api} snapshot={snapshot} grok={preview} selectedSpace={spaceId ?? null}
     close={close} created={(agent, createdSpaceId) => completed(agent.name, createdSpaceId, agent.id)} />

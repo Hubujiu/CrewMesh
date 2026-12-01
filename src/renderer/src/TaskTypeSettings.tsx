@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowUp, Ellipsis, Layers, Pencil, Plus, Search, X } from './ui-kit/icons'
 import { Button } from './ui-kit/Button'
@@ -152,7 +153,7 @@ export function TaskTypeSettings({ config, project, spaceId, writable, pending, 
       <Textarea id={`${formId}-description`} value={draft.description} disabled={!writable || pending} maxLength={1000} onChange={event => setDraft({ ...draft, description: event.target.value })} /></div>
       <div className="task-type-info-row"><div><label htmlFor={`${formId}-commit`}><strong>Git 提交类型</strong></label><small>复制 Git 提交信息时使用，留空默认使用 feat。</small></div>
         <Input id={`${formId}-commit`} value={draft.gitCommitType} disabled={!writable || pending} maxLength={32} placeholder="feat" onChange={event => setDraft({ ...draft, gitCommitType: event.target.value })} /></div>
-      {!validPrefix && <p className="team-error" role="alert">以小写字母开头，只能包含小写字母、数字和连字符，最多 32 字符。</p>}</> : <p>升级团队服务后可设置描述及管理类型。</p>}
+      {!validPrefix && <p className="team-error" role="alert" data-feedback="error">以小写字母开头，只能包含小写字母、数字和连字符，最多 32 字符。</p>}</> : <p>升级团队服务后可设置描述及管理类型。</p>}
   </div>
   const defaultStatus = draft?.id ? defaultTaskStatus({ ...config, types: config.types.map(type => type.id === draft.id ? { ...type, statusIds: draft.statusIds } : type) }, draft.id)?.id : undefined
   const fieldPicker = draft && writable && <Popover open={fieldMenu} onOpenChange={open => { if (open) setQuery(''); setFieldMenu(open) }}>
@@ -241,10 +242,10 @@ export function TaskTypeSettings({ config, project, spaceId, writable, pending, 
             <Button type="submit" variant="primary" disabled={!statusChoice || pending || stale}>{t('添加状态', 'Add status')}</Button>
           </div>
         </form></Modal>}</>}
-    {stale && <p className="team-error" role="alert">{t('任务类型已有新修改，返回列表重新打开后可继续编辑。', 'This task type has changed. Return to the list and reopen it to continue.')}</p>}
-    {error && <p className="team-error" role="alert">{error}</p>}{writable && <div className="team-actions"><Button type="button" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button><Button type="button" className="team-primary" disabled={pending || stale || !draft.name.trim() || !validPrefix} onClick={() => save()}>{t('保存类型', 'Save type')}</Button></div>}</section>
+    {stale && <p className="team-error" role="alert" data-feedback="error">{t('任务类型已有新修改，返回列表重新打开后可继续编辑。', 'This task type has changed. Return to the list and reopen it to continue.')}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}{writable && <div className="team-actions"><Button type="button" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button><Button type="button" className="team-primary" disabled={pending || stale || !draft.name.trim() || !validPrefix} onClick={() => save()}>{t('保存类型', 'Save type')}</Button></div>}</section>
   return <section className="task-type-settings"><div className="task-type-heading"><div><h2>任务类型</h2><p>管理此空间的任务类型及可用状态。</p></div>{writable && <Button type="button" className="team-primary" onClick={() => edit()}><Plus size={15} />添加任务类型</Button>}</div>
-    {!supportsManagement && <p className="team-muted">升级团队服务后可设置默认类型、启用状态和顺序。</p>}{notice && <p role="status">{notice}</p>}{error && <p className="team-error" role="alert">{error}</p>}
+    {!supportsManagement && <p className="team-muted" data-feedback="warning">升级团队服务后可设置默认类型、启用状态和顺序。</p>}{notice && <FeedbackNotice message={notice} />}{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     <Sortable ids={typeIds} move={reorderType}><ul className="project-config-list task-type-list">{config.types.map((item, index) => {
       const count = project.tasks.filter(task => task.spaceId === spaceId && task.typeId === item.id && !task.archived).length
       const isDefault = defaultTaskType(config)?.id === item.id
@@ -276,7 +277,7 @@ export function TaskTypeSettings({ config, project, spaceId, writable, pending, 
         }}>{exists ? '已添加' : '添加'}</Button></div>
       })}</section>}
     {creating && draft && <Modal title="新增任务类型" onClose={close}><form className="team-form" onSubmit={event => { event.preventDefault(); save() }}>
-      {information}{error && <p className="team-error" role="alert">{error}</p>}
+      {information}{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" disabled={pending} variant="outline" onClick={close}>取消</Button>
         <Button type="submit" className="team-primary" disabled={pending || !draft.name.trim() || !validPrefix}>保存类型</Button></div>
     </form></Modal>}

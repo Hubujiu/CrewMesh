@@ -96,11 +96,11 @@ export function AgentConnections({ api, runtime, snapshot, agent, connections, r
       <Button type="button" className="icon-button" aria-label="刷新 Codex 连接" title="刷新" disabled={inherited.loading} onClick={inherited.reload}><RefreshCw size={15} /></Button>
     </div>
     {inherited.loading && <LoadingSkeleton label="正在读取本机连接…" />}
-    {inherited.error && <p className="error" role="alert">{inherited.error}</p>}
+    {inherited.error && <p className="error" role="alert" data-feedback="error">{inherited.error}</p>}
     {visible?.length ? <>
       {canEdit && <p className="team-muted">勾选此 Agent 在本机下一轮运行可使用的连接。</p>}
       <ConnectionList connections={visible} toggle={canEdit ? change : undefined} busy={busy} disabledNames={agent.disabledCodexMcp} />
-      {changeError && <p className="error" role="alert">{changeError}</p>}
+      {changeError && <p className="error" role="alert" data-feedback="error">{changeError}</p>}
     </> : visible && <p>Codex 暂无可显示的继承连接。</p>}</>}
     {runtime.runtimeId !== 'codex' && <p>当前 Agent 的连接器在 Codex Runtime 生效。</p>}
     {connections.length > 0 && <div className="agent-resource-group">
@@ -144,7 +144,7 @@ function SkillPicker({ source, spaceId, api, runtime, snapshot, skills, close, a
     </label>}
     <div className="runtime-skill-options">
       {available.loading && <LoadingSkeleton label="正在读取技能…" />}
-      {available.error && <div role="alert"><p>{available.error}</p><Button type="button" className="secondary-button" onClick={available.reload}>重试</Button></div>}
+      {available.error && <div role="alert" data-feedback="error"><p>{available.error}</p><Button type="button" className="secondary-button" onClick={available.reload}>重试</Button></div>}
       {available.data && !visible.length && <p>{choices.length ? '没有匹配的技能。' : source === 'library'
         ? '没有可添加的技能。可在空间技能库创建，或从市场安装。'
         : '当前工作目录没有可导入的技能。'}</p>}
@@ -205,7 +205,7 @@ function ArchiveSkillDialog({ api, spaceId, close, add }: { api: AssistantApi; s
         <label className="agent-field">简介<Input maxLength={240} value={input.description} onChange={event => setInput({ ...input, description: event.target.value })} /></label>
         <SkillFilePreview body={input.body} files={input.supportFiles} disabled={pending} onBodyChange={body => setInput({ ...input, body })} />
         <p>保存到此电脑的空间技能库后，仍需保存 Agent 配置。支持文件仅保存，不会自动执行。</p></>}
-      {error && <p role="alert" className="error">{error}</p>}
+      {error && <p role="alert" className="error" data-feedback="error">{error}</p>}
       </div><footer className="agent-dialog-actions skill-url-footer"><Button type="button" className="secondary-button" disabled={pending} onClick={close}>取消</Button><Button type="submit" className="agent-primary" disabled={pending || !input?.name.trim() || !input.body.trim()}>保存并添加</Button></footer>
     </form>
   </Modal>
@@ -312,7 +312,7 @@ export function AgentRuntimeSettings({ api, snapshot, runtime, change, agentId, 
               const entry = localRuntime(snapshot, id)
               return <DropdownMenuRadioItem key={id} value={id} textValue={entry.name} aria-label={entry.name}
                 disabled={!localBound && (id !== 'codex' || !changeMachine)} onSelect={() => { if (!localBound && id === 'codex') changeMachine?.(null) }}>
-                <Laptop size={15} aria-hidden="true" /><span>{entry.name}<small>{!localBound && id !== 'codex' ? '先选择本机' : entry.label}</small></span>
+                <Laptop size={15} aria-hidden="true" /><span>{entry.name}{!localBound && id !== 'codex' ? <span data-feedback="warning">先选择本机</span> : <small>{entry.label}</small>}</span>
               </DropdownMenuRadioItem>
             })}
           </DropdownMenuRadioGroup>
@@ -323,7 +323,7 @@ export function AgentRuntimeSettings({ api, snapshot, runtime, change, agentId, 
            {changeMachine && (ownMachines.length > 0 || remote) && <><DropdownMenuSeparator /><DropdownMenuLabel>配对机器 · {snapshot.workspace.supportsCrewExecutions ? runtimeLabel : 'Codex'}</DropdownMenuLabel>
             {ownMachines.map(machine => <DropdownMenuItem key={machine.id} disabled={machine.status === 'disconnected' || (!snapshot.workspace.supportsCrewExecutions && (runtime.runtimeId !== 'codex' || agent?.runtime.runtimeId !== 'codex'))}
               onSelect={() => { if (remote?.id !== machine.id) changeMachine(machine.id) }}><Laptop size={15} aria-hidden="true" /><span>{machine.name}<small>{machineStatus(machine)}</small></span>{remote?.id === machine.id && <Check size={15} />}</DropdownMenuItem>)}
-            {remote && !currentMachine && <DropdownMenuItem disabled><span>{remote.name}<small>不可用</small></span></DropdownMenuItem>}
+            {remote && !currentMachine && <DropdownMenuItem disabled><span>{remote.name}<span data-feedback="warning">不可用</span></span></DropdownMenuItem>}
           </>}
           </>}
         </DropdownMenuContent>
@@ -345,7 +345,7 @@ export function AgentRuntimeSettings({ api, snapshot, runtime, change, agentId, 
           footer={() => <Button type="button" variant="ghost" size="sm" disabled={catalog.loading} onClick={catalog.reload}><RefreshCw size={14} aria-hidden="true" />刷新模型列表</Button>} />}
       </div>
       {catalog.loading && <LoadingSkeleton label="正在读取本机模型…" />}
-      {modelError && <div className="agent-inline-feedback" role="alert"><p>暂时无法读取本机模型。</p><Button type="button" className="secondary-button" title={modelError} onClick={catalog.reload}>重试</Button></div>}
+      {modelError && <div className="agent-inline-feedback" role="alert" data-feedback="error"><p>暂时无法读取本机模型。</p><Button type="button" className="secondary-button" title={modelError} onClick={catalog.reload}>重试</Button></div>}
       <div className="agent-setting-row">
         <span>{approvalLabel}</span>
         <DropdownMenu modal={false}>

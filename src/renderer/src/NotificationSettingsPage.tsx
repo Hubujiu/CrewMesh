@@ -114,7 +114,7 @@ export function NotificationSettingsPage({ api, settings, emailSettings, account
           onClick={() => void action(() => api.testNotification(channel), channel === 'desktop' ? t('系统已确认测试通知。', 'The system accepted the test notification.') : t('Slack 已接受测试通知。', 'Slack accepted the test notification.'))}><Bell size={14} />{t('发送测试通知', 'Send test notification')}</Button>}
         {channel === 'slack' && settings?.slackError && !feedback && <p role="status" className="team-muted">{settings.slackError}</p>}
       </>}
-      {feedback && <p role={feedback.failed ? 'alert' : 'status'} className={feedback.failed ? 'team-error' : 'team-muted'}>{feedback.message}</p>}
+      {feedback && <p role={feedback.failed ? 'alert' : 'status'} className={feedback.failed ? 'team-error' : 'team-muted'} data-feedback={feedback.failed ? 'error' : 'success'}>{feedback.message}</p>}
     </Modal>}
   </>
 }

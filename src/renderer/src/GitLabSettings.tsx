@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useState } from 'react'
@@ -69,7 +70,7 @@ export function GitLabSettings({ api, snapshot, kind, back }: { api: AssistantAp
           : '用访问令牌连接自部署实例，关联代码并同步 Issue。内网实例可由团队服务通过已配置的代理访问。'}</p></div>
       </header>
       {!dialog && (error || message) && <div className="gitlab-feedback">
-        {error && <p className="team-error" role="alert">{error}</p>}{message && <p role="status">{message}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}{message && <FeedbackNotice message={message} />}
       </div>}
       <section aria-labelledby="gitlab-connect-heading" className="gitlab-section">
         <h2 id="gitlab-connect-heading">连接</h2>
@@ -108,7 +109,7 @@ export function GitLabSettings({ api, snapshot, kind, back }: { api: AssistantAp
             return <div className="gitlab-card-row gitlab-rule" key={rule.id}>
               <div><strong>{rule.project}</strong><p>{space?.name} · {visibilityLabels[rule.visibility]} · {rule.exportTasks ? '双向任务同步' : `从 ${provider} 同步`}</p>
                 <p>{historyStates[rule.history]}{rule.lastDeliveryAt ? ` · 最近投递 ${new Date(rule.lastDeliveryAt).toLocaleString()}` : ''}</p>
-                {rule.syncError && <p className="team-error" role="status">{rule.syncError}</p>}</div>
+                {rule.syncError && <p className="team-error" role="status" data-feedback="error">{rule.syncError}</p>}</div>
               <div className="gitlab-actions">
                 <Button type="button" variant="outline" size="sm" disabled={!manage} onClick={() => openDialog({ type: 'rule', rule })}>编辑</Button>
                 <Button type="button" variant="outline" size="sm" disabled={!manage || rule.history === 'queued'} onClick={() => void run({ type: 'gitlab.importHistory', id: rule.id }, '历史导入已排队。')}>导入历史</Button>
@@ -205,7 +206,7 @@ function RuleForm({ provider, v5, inboundDefault, rule, spaces, pending, error, 
 function FormActions({ label, pending, error, close, disabled, confirm }: {
   label: string; pending: boolean; error: string; close: () => void; disabled?: boolean; confirm?: () => void
 }) {
-  return <>{error && <p className="team-error" role="alert">{error}</p>}
+  return <>{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     <div className="gitlab-actions gitlab-dialog-actions">
       <Button type="button" variant="outline" size="sm" disabled={pending} onClick={close}>取消</Button>
       <Button type={confirm ? 'button' : 'submit'} variant={confirm ? 'destructive' : 'mono'} size="sm" disabled={pending || disabled} onClick={confirm}>{pending ? '处理中…' : label}</Button>

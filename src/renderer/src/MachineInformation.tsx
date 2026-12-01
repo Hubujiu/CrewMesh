@@ -107,7 +107,7 @@ export function MachineInformation({ api, snapshot, machine, connectAction, oper
       {(timeZone || machine?.timeZone) && <InfoRow label="时区">{timeZone ?? machine?.timeZone}</InfoRow>}
       {!!machine?.registeredAt && <InfoRow label="创建时间">{new Date(machine.registeredAt).toLocaleString()}</InfoRow>}
     </div>
-    {error && !draft && <p className="team-inline-error" role="alert">{error}</p>}
+    {error && !draft && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     {draft && <Modal title="选择可见空间" onClose={() => { if (!busy) { setDraft(undefined); setError('') } }}>
       {spaces.length ? <div className="machine-space-options">{spaces.map((space, index) => {
         const id = `${spaceField}-${index}`
@@ -118,7 +118,7 @@ export function MachineInformation({ api, snapshot, machine, connectAction, oper
           <span>{space.name}<small>{organizations.find(organization => organization.id === space.organizationId)?.name}</small></span>
         </label>
       })}</div> : <p className="machine-note">当前允许的组织中没有已加入的有效空间。</p>}
-      {error && <p className="team-inline-error" role="alert">{error}</p>}
+      {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" disabled={busy} onClick={() => { setDraft(undefined); setError('') }}>取消</Button>
         <Button type="button" variant="primary" disabled={busy || !draft.length} onClick={() => {

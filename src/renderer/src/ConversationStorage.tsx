@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import { useEffect, useRef, useState } from 'react'
 import { Copy, FolderOpen, HardDrive, RefreshCw } from './ui-kit/icons'
@@ -61,7 +62,7 @@ export function ConversationStorage({ api, chat, active, close }: {
         <div><dt>当前目录</dt><dd>{preview.source}</dd></div>
         <div><dt>新目录</dt><dd>{preview.destination}</dd></div>
       </dl>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions conversation-storage-actions">
         <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={closePreview}>返回</Button>
         <Button type="button" variant="primary" disabled={pending || !!error} onClick={() => void run(async () => {
@@ -87,18 +88,18 @@ export function ConversationStorage({ api, chat, active, close }: {
         <div className="conversation-storage-size">
           <HardDrive size={17} aria-hidden="true" />
           <div><strong>目录占用</strong>
-            <p role="status" aria-live="polite">{usage ? `${usage.incomplete ? '至少 ' : ''}${formatStorageBytes(usage.bytes)} · ${usage.fileCount} 个文件` : scanning ? '正在统计…' : '统计不可用'}</p>
+            <p role="status" aria-live="polite" data-feedback="warning">{usage ? `${usage.incomplete ? '至少 ' : ''}${formatStorageBytes(usage.bytes)} · ${usage.fileCount} 个文件` : scanning ? '正在统计…' : '统计不可用'}</p>
           </div>
         </div>
         <Button type="button" variant="ghost" size="sm" onClick={() => setRefresh(value => value + 1)} disabled={pending || scanning}>
           <RefreshCw size={14} aria-hidden="true" />重新统计
         </Button>
       </section>
-      {usage?.incomplete && <p className="team-muted">已跳过链接和无法读取的条目，或已达到统计上限。</p>}
+      {usage?.incomplete && <p className="team-muted" data-feedback="warning">已跳过链接和无法读取的条目，或已达到统计上限。</p>}
       {measurement?.migrationUnavailable && <p className="team-muted">{measurement.migrationUnavailable}</p>}
       {measurement?.previousPath && <dl className="conversation-storage-paths"><div><dt>原目录备份</dt><dd>{measurement.previousPath}</dd></div></dl>}
-      {message && <p className="conversation-storage-message" role="status">{message}</p>}
-      {(scanError || error) && <p className="team-error" role="alert">{error || scanError}</p>}
+      {message && <FeedbackNotice message={message} />}
+      {(scanError || error) && <p className="team-error" role="alert" data-feedback="error">{error || scanError}</p>}
       <div className="team-actions conversation-storage-actions">
         <Button type="button" variant="outline" disabled={pending} onClick={close}>完成</Button>
         <Button ref={choose} type="button" variant="primary"

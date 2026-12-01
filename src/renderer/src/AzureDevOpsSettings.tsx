@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -114,11 +115,11 @@ export function AzureDevOpsSettings({
         {!dialog && (error || message) && (
           <div className="azure-feedback">
             {error && (
-              <p className="team-error" role="alert">
+              <p className="team-error" role="alert" data-feedback="error">
                 {error}
               </p>
             )}
-            {message && <p role="status">{message}</p>}
+            {message && <FeedbackNotice message={message} />}
           </div>
         )}
         <section className="azure-section">
@@ -262,7 +263,7 @@ export function AzureDevOpsSettings({
                           : ""}
                       </p>
                       {binding?.syncError && (
-                        <p className="team-error" role="status">
+                        <p className="team-error" role="status" data-feedback="error">
                           {binding.syncError}
                         </p>
                       )}
@@ -355,7 +356,7 @@ export function AzureDevOpsSettings({
                     {histories[rule.history]}
                   </p>
                   {rule.syncError && (
-                    <p className="team-error">{rule.syncError}</p>
+                    <p className="team-error" data-feedback="error">{rule.syncError}</p>
                   )}
                 </div>
                 <div className="azure-actions">
@@ -715,7 +716,7 @@ function AzureDialog({
           </p>
         )}
         {error && (
-          <p className="team-error" role="alert">
+          <p className="team-error" role="alert" data-feedback="error">
             {error}
           </p>
         )}

@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AssistantApi, BrowserCacheCleanupState, LocalStorageInfo } from '../../shared/application-api'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -42,7 +43,7 @@ function FullManagedCleanup({ api, refresh, externalBusy, onBusyChange }: { api:
   const hasWork = !!preview && !!(preview.workspaceCount || preview.cacheCount || preview.activeCount || preview.queuedCount)
   return <>
     <div className="storage-card storage-full-card"><div className="storage-row"><div><strong>清理全部</strong><small>停止可授权的本机托管运行并清理本机托管工作目录与可丢弃运行缓存。</small></div><Button type="button" variant="destructive" disabled={locked} onClick={() => void inspect()}>预览清理全部</Button></div><p className="machine-note">远程和手动选择的目录、仓库缓存及对话文本会保留。</p></div>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}{message && <p className="machine-note" role="status">{message}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{message && <FeedbackNotice message={message} />}
     {preview && <Modal title="确认清理全部托管内容" className="storage-full-confirm" onClose={() => { if (!busy) setPreview(undefined) }}>
       <div className="storage-full-body"><p>将处理 {preview.workspaceCount} 个工作目录和 {preview.cacheCount} 个运行缓存，约 {bytes(preview.bytes)}；预计停止 {preview.activeCount} 个运行、取消 {preview.queuedCount} 个排队。</p>
         <p>仅涉及当前账号可授权的本机应用托管内容。远程目录、手动选择的目录、仓库缓存和对话文本会保留。</p>
@@ -120,12 +121,12 @@ function ManagedStorage({ api, storage, refresh, externalBusy, onBusyChange, pol
         {!capacity && <p>尚无容量检查记录。</p>}
       </div>
       {state && <p className="machine-note">上次清理：{time(state.lastCleanupAt)} · 下次清理：{state.enabled ? time(state.nextCleanupAt) : '未启用'}</p>}
-      {state?.lastError && <p className="team-inline-error" role="alert">上次清理提示：{state.lastError}</p>}
+      {state?.lastError && <p className="team-inline-error" role="alert" data-feedback="error">上次清理提示：{state.lastError}</p>}
       <div className="storage-actions"><Button type="button" className="team-primary" disabled={locked} onClick={() => void (state ? save() : load(true))}>
         {state ? '保存缓存策略' : '重新读取策略'}
       </Button></div>
     </div>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}{message && <p className="machine-note" role="status">{message}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{message && <FeedbackNotice message={message} />}
     {preview && <Modal title="确认清理托管内容" className="storage-clean-confirm" onClose={() => { if (!busy) setPreview(undefined) }}><p>预计清理 {preview.workspaceCount} 个已结束任务工作目录和 {preview.cacheCount} 个可丢弃运行缓存，共约 {bytes(preview.bytes)}。</p><p>仅清理当前账号在本机符合条件的已结束工作目录及可丢弃运行缓存；活动目录与手动选择的工作目录不会清理。已结束工作目录可能包含未提交的文件，清理会丢弃本地运行上下文；对话文本会保留。</p><p className="machine-note">确认信息有效期为 5 分钟，实际清理时会再次检查并跳过不再符合条件的项目。</p><div className="team-actions"><Button type="button" className="secondary-button" disabled={locked} onClick={() => setPreview(undefined)}>取消</Button><Button type="button" variant="destructive" disabled={locked || (!preview.workspaceCount && !preview.cacheCount)} onClick={() => void clean()}>{busy ? '正在清理…' : '确认清理'}</Button></div></Modal>}
   </>
 }
@@ -273,7 +274,7 @@ export function MachineStorage({ api }: { api: AssistantApi }) {
         <Button type="button" className="secondary-button" onClick={() => setOpen(true)}>管理存储</Button>
       </div>
     </div>
-    {locationError && <p className="team-inline-error" role="alert">{locationError}</p>}
+    {locationError && <p className="team-inline-error" role="alert" data-feedback="error">{locationError}</p>}
     {open && <Modal title="管理存储" className="machine-storage-dialog" onClose={() => setOpen(false)}>
       <p className="storage-intro">查看这台设备的应用存储占用并管理可清理内容。</p>
       <div className="storage-dialog-body">
@@ -285,7 +286,7 @@ export function MachineStorage({ api }: { api: AssistantApi }) {
         </div>
         {!storage && loading && <LoadingSkeleton label="正在统计本机存储…" />}
         {storage && <div className="storage-card"><div className="storage-row"><div><strong>已统计存储占用</strong><small>上次计算 {time(storage.scannedAt)}{storageIncomplete ? ' · 统计不完整' : ''}</small></div><span>{storageIncomplete && storageTotal === 0 ? '暂无法统计' : `${storageIncomplete ? '至少 ' : ''}${bytes(storageTotal)}`}</span></div>
-          {loading && <p className="machine-note" role="status">正在重新计算，当前显示上次结果。</p>}
+          {loading && <p className="machine-note" role="status" data-feedback="warning">正在重新计算，当前显示上次结果。</p>}
           {storage.dataIncomplete && <p className="machine-note">文件类统计不完整，以下分类显示已确认的部分。</p>}
           {storageTotal > 0 && <div className="storage-distribution" role="img" aria-label={`已统计存储分布：${distribution.map(([name, value]) => `${name} ${name === '浏览器网络缓存' && browserIncomplete ? '暂无法统计' : bytes(value)}`).join('，')}${storageIncomplete ? '；统计不完整' : ''}`}>
             {distribution.map(([name, value], index) => value > 0 && <span key={name} className={`storage-segment storage-segment-${index}`} style={{ width: `${value / storageTotal * 100}%` }} />)}
@@ -297,12 +298,12 @@ export function MachineStorage({ api }: { api: AssistantApi }) {
         <div className="storage-card"><div className="storage-row"><div><strong>自动清理浏览器缓存</strong><small>仅清理 Chromium 网络缓存，默认关闭。</small></div><Switch aria-label="启用自动清理浏览器缓存" checked={enabled} onCheckedChange={setEnabled} disabled={settingsLocked} /></div>
           <div className="storage-row"><label htmlFor="cache-hours">清理频率（小时）<small>请输入 1–720 的整数</small></label><Input id="cache-hours" type="number" min={1} max={720} step={1} value={hours} onChange={e => setHours(e.target.value)} disabled={settingsLocked} /></div>
           {settings && <p className="machine-note">上次清理：{time(settings.lastClearedAt)} · 下次清理：{settings.enabled ? time(settings.nextCleanupAt) : '未启用'}</p>}
-          {settings?.lastError && <p className="team-inline-error" role="alert">上次清理失败：{settings.lastError}</p>}
-          {settingsError && <p className="team-inline-error" role="alert">{settingsError.detail}</p>}
+          {settings?.lastError && <p className="team-inline-error" role="alert" data-feedback="error">上次清理失败：{settings.lastError}</p>}
+          {settingsError && <p className="team-inline-error" role="alert" data-feedback="error">{settingsError.detail}</p>}
           <div className="storage-actions"><Button type="button" className="team-primary" disabled={settingsLocked} onClick={() => void save()}>{saving ? '正在保存…' : '保存设置'}</Button></div>
         </div>
         <FullManagedCleanup api={api} refresh={refresh} externalBusy={clearing || saving || loading || managedBusy} onBusyChange={setFullBusy} />
-        {error && <p className="team-inline-error" role="alert">{error}</p>}{actionError && <p className="team-inline-error" role="alert">{actionError}</p>}{status && <p role="status">{status}</p>}
+        {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{actionError && <p className="team-inline-error" role="alert" data-feedback="error">{actionError}</p>}{status && <FeedbackNotice message={status} />}
       </div>
     </Modal>}
     {quickPreview && <Modal title="确认一键清理缓存" className="storage-clean-confirm" onClose={() => { if (!clearing) setQuickPreview(undefined) }}><p>预计清理 {quickPreview.managed.cacheCount} 个可丢弃运行缓存（约 {bytes(quickPreview.managed.bytes)}）和浏览器网络缓存（{quickPreview.browserIncomplete ? '大小暂无法统计' : `约 ${bytes(quickPreview.browserBytes)}`}）。</p><p>仅处理已登记且闲置的运行缓存和 Chromium 网络缓存；代码仓库缓存、任务工作目录、对话文本和用户工作目录不会清理。</p><div className="team-actions"><Button type="button" className="secondary-button" disabled={clearing} onClick={() => setQuickPreview(undefined)}>取消</Button><Button type="button" variant="destructive" disabled={clearing || (!quickPreview.managed.cacheCount && !quickPreview.browserBytes && !quickPreview.browserIncomplete)} onClick={() => void clearQuickCleanup()}>{clearing ? '正在清理…' : '确认清理'}</Button></div></Modal>}

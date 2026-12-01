@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { TeamError, TeamPage } from './TeamPage'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { teamServiceOrigin } from '../../shared/workspace-access'
@@ -148,7 +149,7 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
     ) : serverBadge}
 
     {invitationNotice && (
-      <div className="auth-invite-banner" role="status">
+      <div className="auth-invite-banner" role="status" data-feedback="info">
         <Sparkles size={15} aria-hidden="true" />
         <span>{t('登录后可确认是否接受组织邀请。', 'Sign in to confirm and accept your organization invitation.')}</span>
       </div>
@@ -262,7 +263,7 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
         </label>
       </fieldset>
       {activeError && (
-        <div className="auth-alert" role="alert">
+        <div className="auth-alert" role="alert" data-feedback="error">
           <CircleAlert size={15} aria-hidden="true" />
           <span>{activeError}</span>
         </div>
@@ -285,14 +286,14 @@ export function AccountForm({ api, snapshot, close, variant = 'dialog', invitati
     {!register && snapshot.account.server && api.startSlackSignIn && (
       <div className="account-slack-signin">
         {slackPending ? <div className="account-slack-signin-progress">
-            <p className="team-muted" role="status">{t('请在此电脑的浏览器完成 Slack 授权。', 'Complete Slack authorization in a browser on this computer.')}</p>
+            <p className="team-muted" role="status" data-feedback="info">{t('请在此电脑的浏览器完成 Slack 授权。', 'Complete Slack authorization in a browser on this computer.')}</p>
             <Button type="button" size="sm" variant="outline" onClick={() => void api.cancelSlackSignIn?.().catch(reason => setSlackError(formatError(reason)))}>{t('取消登录', 'Cancel sign-in')}</Button>
           </div> : <Button type="button" variant="outline" className="auth-slack-button" disabled={pending || !slackAvailable}
             onClick={() => void signInWithSlack()}>
             <img src="./integrations/slack.svg" width="16" height="16" alt="" />
             {slackAvailable === false ? t('此工作区未启用 Slack 登录', 'Slack sign-in is disabled for this workspace') : t('使用 Slack 登录', 'Sign in with Slack')}
           </Button>}
-        {slackError && <div className="auth-alert" role="alert">
+        {slackError && <div className="auth-alert" role="alert" data-feedback="error">
           <CircleAlert size={15} aria-hidden="true" />
           <span>{slackError}</span>
         </div>}
@@ -349,7 +350,7 @@ function OrganizationDialog({ api, snapshot, dialog, initialInvitation, close }:
           <label>{t('简介', 'Description')}<Textarea value={description} onChange={event => setDescription(event.target.value)} rows={2} maxLength={240} /></label>
         </> : <label>{dialog === 'share' ? t('分享码或分享链接', 'Share code or link') : t('邀请码或邀请链接', 'Invitation code or link')}<Input data-initial-focus aria-label={dialog === 'share' ? t('分享码或分享链接', 'Share code or link') : t('邀请码或邀请链接', 'Invitation code or link')} value={code} required maxLength={2048} onChange={event => setCode(event.target.value)} /></label>}
       </fieldset>
-      {joinError && <p className="team-error" role="alert">{joinError}</p>}
+      {joinError && <p className="team-error" role="alert" data-feedback="error">{joinError}</p>}
       <TeamError error={error} />
       <div className="team-actions"><Button type="submit" className="team-primary" disabled={pending || !!joinError}>{dialog === 'organization' ? t('创建', 'Create') : dialog === 'share' ? t('打开', 'Open') : t('加入', 'Join')}</Button></div>
     </form>}
@@ -455,11 +456,11 @@ function InviteDialog({ api, snapshot, close, initialSpaceId }: WorkspaceProps &
         {inviteMode === 'email' ? <label>{t('受邀者邮箱', 'Invitee email')}
           <Textarea data-initial-focus aria-label={t('受邀者邮箱', 'Invitee email')} required rows={3} maxLength={maxInvitationEmails * 255} value={email} placeholder="name@example.com"
             onChange={event => setEmail(event.target.value)} aria-invalid={!!invalid.length || tooManyEmails} aria-describedby="invitation-email-hint" />
-          <small className={invalid.length || tooManyEmails ? 'team-error' : 'team-muted'} id="invitation-email-hint">
+          <span className={invalid.length || tooManyEmails ? 'team-error' : 'team-muted'} id="invitation-email-hint" data-feedback="error">
             {tooManyEmails ? t(`一次最多邀请 ${maxInvitationEmails} 个邮箱。`, `Enter up to ${maxInvitationEmails} addresses at a time.`)
               : invalid.length ? t(`请检查 ${invalid.join('、')}`, `Check these addresses: ${invalid.join(', ')}`)
               : t('多个邮箱可用逗号、空格或换行分隔。', 'Separate addresses with commas, spaces, or line breaks.')}
-          </small>
+          </span>
         </label> : role === 'admin' && <label>{t('受邀者邮箱', 'Invitee email')}
           <Input type="email" aria-label={t('受邀者邮箱', 'Invitee email')} required value={email} onChange={event => setEmail(event.target.value)} maxLength={254} />
         </label>}
@@ -706,7 +707,7 @@ function SpaceDialog({ api, space, sources = [], supportsTemplates, snapshot, cl
         <div className="space-key-confirm" aria-label={t('确认标识符变更', 'Confirm identifier change')}>
           <p>{t('更改标识符会更新此空间内任务的显示编号，包括已归档和回收站中的任务。原有任务链接仍可使用。', 'Changing the identifier updates displayed task numbers, including archived and trashed tasks. Existing links remain valid.')}</p>
           <p><strong>{t('编号示例', 'Example number')}</strong> <code>{exampleTask?.key ?? `${originalKey}-${exampleNumber}`}</code> → <code>{key}-{exampleNumber}</code></p>
-          {staleKey && <p className="team-error" role="alert">{t('空间标识符已被其他人更改，请关闭并重新打开编辑。', 'The space identifier changed elsewhere. Close and reopen the editor.')}</p>}
+          {staleKey && <p className="team-error" role="alert" data-feedback="error">{t('空间标识符已被其他人更改，请关闭并重新打开编辑。', 'The space identifier changed elsewhere. Close and reopen the editor.')}</p>}
           <TeamError error={error} />
           <div className="team-actions"><Button type="button" variant="outline" data-key-confirm-back disabled={pending} onClick={() => { setConfirmKey(false); clearError() }}>{t('返回修改', 'Back to edit')}</Button><Button type="submit" variant="primary" disabled={pending || staleKey}>{pending ? t('正在保存…', 'Saving…') : t('确认更改标识符', 'Confirm identifier change')}</Button></div>
         </div>
@@ -741,7 +742,7 @@ function SpaceDialog({ api, space, sources = [], supportsTemplates, snapshot, cl
               description: item.visibility === 'private' ? t(`${item.key} · 私有`, `${item.key} · Private`) : item.key,
             })) }]} />
         </div>}
-        {unavailableSource && <p id="unavailable-space-copy-source" className="space-copy-recovery" role="alert">
+        {unavailableSource && <p id="unavailable-space-copy-source" className="space-copy-recovery" role="alert" data-feedback="error">
           {sourceError}
         </p>}
         {canConfigure && validSource && !unavailableSource && <>
@@ -749,8 +750,8 @@ function SpaceDialog({ api, space, sources = [], supportsTemplates, snapshot, cl
             <p className="team-muted">{t('选择新空间启用的任务类型。至少保留一项。', 'Choose task types for the new space. Select at least one.')}</p>
             <div className="space-setup-grid">{displayedTypes.map(type => <SpaceTaskTypeChoice key={type.id} type={type} checked={selectedTypeIds.includes(type.id)}
               onChange={enabled => changeSetup({ ...draft, taskTypeIds: enabled ? [...selectedTypeIds, type.id] : selectedTypeIds.filter(id => id !== type.id) })} />)}</div>
-            {!availableTypes.length && <p className="team-error" role="alert">{t('当前配置没有可用的任务类型。', 'No task types are available in this configuration.')}</p>}
-            {availableTypes.length > 0 && !selectedTypeIds.length && <p className="team-error" role="alert">{t('请至少选择一种任务类型。', 'Select at least one task type.')}</p>}
+            {!availableTypes.length && <p className="team-error" role="alert" data-feedback="error">{t('当前配置没有可用的任务类型。', 'No task types are available in this configuration.')}</p>}
+            {availableTypes.length > 0 && !selectedTypeIds.length && <p className="team-error" role="alert" data-feedback="error">{t('请至少选择一种任务类型。', 'Select at least one task type.')}</p>}
           </fieldset>
           <fieldset className="space-setup-group"><legend>{t('功能模块', 'Modules')}</legend>
             <div className="space-setup-grid"><label className="space-setup-choice"><span><ListTodo size={15} aria-hidden="true" />{t('任务', 'Tasks')}</span><Checkbox size="sm" aria-label={t('任务（必需）', 'Tasks (required)')} checked disabled /></label>
@@ -787,7 +788,7 @@ function SpaceDialog({ api, space, sources = [], supportsTemplates, snapshot, cl
           <label>{t('标识符', 'Identifier')}<span className="space-counted-input"><Input required minLength={2} maxLength={7} pattern="[A-Za-z0-9]{2,7}" aria-label={t('标识符', 'Identifier')} placeholder="ENG"
             value={key} disabled={!!space && !snapshot.workspace.supportsSpaceIdentifierChanges} onChange={event => { setKey(event.target.value.toUpperCase()); clearError() }} /><small aria-hidden="true">{key.length}/7</small></span>
             <span className="team-muted">{t('用于任务编号，例如 ENG-123。输入 2 至 7 位字母或数字。', 'Used in task numbers, such as ENG-123. Enter 2–7 letters or digits. ')}{space && !snapshot.workspace.supportsSpaceIdentifierChanges ? t('当前团队服务不支持更改标识符。', 'This team service does not support changing identifiers.') : ''}</span></label>
-          {staleKey && <p className="team-error" role="alert">{t('空间标识符已被其他人更改，请关闭并重新打开编辑。', 'The space identifier changed elsewhere. Close and reopen the editor.')}</p>}
+          {staleKey && <p className="team-error" role="alert" data-feedback="error">{t('空间标识符已被其他人更改，请关闭并重新打开编辑。', 'The space identifier changed elsewhere. Close and reopen the editor.')}</p>}
           <fieldset><legend>{t('空间访问权限', 'Space access')}</legend>
             <RadioGroup aria-label={t('空间访问权限', 'Space access')} value={visibility} disabled={!!space && space.role !== 'admin'}
               onValueChange={value => setVisibility(value as Visibility)} className="space-choice-grid space-visibility-choices">
@@ -798,7 +799,7 @@ function SpaceDialog({ api, space, sources = [], supportsTemplates, snapshot, cl
           <label>{t('简介（选填）', 'Description (optional)')}<Textarea rows={2} maxLength={240} value={description} onChange={event => setDescription(event.target.value)} /></label>
         </fieldset>
         {unavailableSource && <div className="space-copy-recovery">
-          <p role="alert">{sourceError}</p>
+          <p role="alert" data-feedback="error">{sourceError}</p>
           <Button type="button" variant="outline" size="sm" disabled={pending} onClick={chooseAnotherSource}>{t('重新选择来源', 'Choose another source')}</Button>
         </div>}
         {!unavailableSource && <TeamError error={error} />}
@@ -987,9 +988,9 @@ export function ProfileSettings({ api, snapshot }: WorkspaceProps) {
         </div>
         <input ref={file} type="file" hidden accept="image/png,image/jpeg,image/webp" disabled={avatarBusy} onChange={event => { const selected = event.currentTarget.files?.[0]; event.currentTarget.value = ''; if (selected) void chooseAvatar(selected) }} />
       </div>
-      {changedElsewhere && <p className="team-error" role="alert">{t('头像已在其他位置更改，请重新载入后再修改。', 'The photo changed elsewhere. Reload it before editing.')}</p>}
-      {avatarError && <p className="team-error" role="alert">{avatarError}</p>}<TeamError error={avatarAction.error} />
-      {avatarNotice && <p role="status">{avatarNotice}</p>}
+      {changedElsewhere && <p className="team-error" role="alert" data-feedback="error">{t('头像已在其他位置更改，请重新载入后再修改。', 'The photo changed elsewhere. Reload it before editing.')}</p>}
+      {avatarError && <p className="team-error" role="alert" data-feedback="error">{avatarError}</p>}<TeamError error={avatarAction.error} />
+      {avatarNotice && <FeedbackNotice message={avatarNotice} />}
       {(preview !== undefined || changedElsewhere) && <div className="team-actions">{changedElsewhere ? <Button type="button" variant="outline" onClick={reloadAvatar}>{t('重新载入头像', 'Reload photo')}</Button> : <><Button type="button" variant="outline" disabled={avatarBusy} onClick={reloadAvatar}>{t('取消', 'Cancel')}</Button><Button type="button" variant="primary" disabled={avatarBusy} onClick={saveAvatar}>{t('保存头像', 'Save photo')}</Button></>}</div>}
     </section>}
     <form className="team-card team-form" onSubmit={event => { event.preventDefault(); void action.run(() => api.workspaceCommand({ type: 'profile.update', name, bio })) }}>
@@ -1002,14 +1003,14 @@ export function ProfileSettings({ api, snapshot }: WorkspaceProps) {
       <div className="team-actions"><Button className="team-primary" disabled={action.pending}>{t('保存资料', 'Save profile')}</Button></div>
     </form>
     {bindingEmail && !account.email && snapshot.workspace.loginEmailBinding && <LoginEmailBindingDialog key={account.id} api={api} accountId={account.id} binding={snapshot.workspace.loginEmailBinding} close={() => setBindingEmail(false)} />}
-    {deletionInfo && <section className="profile-danger" aria-labelledby="profile-danger-title"><h2 id="profile-danger-title" className="team-subheading">{t('危险区', 'Danger zone')}</h2><div className="team-card team-row"><div><strong>{t('注销账号', 'Delete account')}</strong><small>{t('永久删除账号及个人资料，并退出组织。此操作无法撤销。', 'Permanently delete your account and personal data, and leave organizations. This cannot be undone.')}</small></div><Button type="button" variant="destructive" disabled={snapshot.busy || deletion.pending || deletionCheck.pending} onClick={openDelete}>{t('注销账号', 'Delete account')}</Button></div></section>}
+    {deletionInfo && <section className="profile-danger" aria-labelledby="profile-danger-title"><h2 id="profile-danger-title" className="team-subheading">{t('危险区', 'Danger zone')}</h2><div className="team-card team-row"><div><strong>{t('注销账号', 'Delete account')}</strong><span data-feedback="warning">{t('永久删除账号及个人资料，并退出组织。此操作无法撤销。', 'Permanently delete your account and personal data, and leave organizations. This cannot be undone.')}</span></div><Button type="button" variant="destructive" disabled={snapshot.busy || deletion.pending || deletionCheck.pending} onClick={openDelete}>{t('注销账号', 'Delete account')}</Button></div></section>}
     {confirmDelete && deletionInfo && <Modal title={t('注销账号', 'Delete account')} onClose={closeDelete}>
       <form className="team-form" onSubmit={event => { event.preventDefault(); if (!deletionPreview || confirmation !== confirmationPhrase || deletionPreview.ownerBlockers?.length || deletion.pending || (deletionPreview.requiresPassword && !password)) return
         void deletion.run(async () => { await api.accountCommand({ type: 'delete', confirmation: '注销账号', ...(deletionPreview.requiresPassword ? { password } : {}), ifActorId: account.id }); setConfirmDelete(false) }) }}>
         <p>{t('注销会永久删除账号、你的私有资料及仅有你一人的组织及其内容，并撤销登录和访问令牌。共同成员可继续查看保留的共享历史。此操作无法撤销。', 'This permanently deletes your account, private data, and organizations containing only you, and revokes sessions and access tokens. Other members can still see retained shared history. This cannot be undone.')}</p>
-        {deletionCheck.pending && <p role="status">{t('正在检查账号注销条件…', 'Checking account deletion requirements…')}</p>}
+        {deletionCheck.pending && <p role="status" data-feedback="info">{t('正在检查账号注销条件…', 'Checking account deletion requirements…')}</p>}
         {deletionCheck.error && <div><TeamError error={deletionCheck.error} /><Button type="button" variant="outline" size="sm" onClick={loadDeletionPreview}>{t('重试检查', 'Retry check')}</Button></div>}
-        {!!deletionPreview?.ownerBlockers?.length && <div className="team-error" role="alert"><p>{t('请先处理以下组织或资源的所有权：', 'Resolve ownership of these organizations or resources first:')}</p><ul>{deletionPreview.ownerBlockers.map(item => <li key={item.id}>{item.name}{item.reason ? ` · ${item.reason}` : ''}</li>)}</ul></div>}
+        {!!deletionPreview?.ownerBlockers?.length && <div className="team-error" role="alert" data-feedback="error"><p>{t('请先处理以下组织或资源的所有权：', 'Resolve ownership of these organizations or resources first:')}</p><ul>{deletionPreview.ownerBlockers.map(item => <li key={item.id}>{item.name}{item.reason ? ` · ${item.reason}` : ''}</li>)}</ul></div>}
         <label>{t('输入“注销账号”以确认', 'Enter DELETE to confirm')}<Input data-initial-focus aria-label={t('输入注销账号以确认', 'Enter DELETE to confirm')} value={confirmation} disabled={deletion.pending} onChange={event => setConfirmation(event.target.value)} autoComplete="off" /></label>
         {deletionPreview?.requiresPassword && <label>{t('账号密码', 'Account password')}<Input type="password" autoComplete="current-password" value={password} disabled={deletion.pending} onChange={event => setPassword(event.target.value)} /></label>}
         <TeamError error={deletion.error} /><div className="team-actions"><Button type="button" variant="outline" disabled={deletion.pending} onClick={closeDelete}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="destructive" disabled={deletion.pending || deletionCheck.pending || !deletionPreview || confirmation !== confirmationPhrase || !!deletionPreview.ownerBlockers?.length || deletionPreview.requiresPassword && !password}>{t('确认注销', 'Confirm deletion')}</Button></div>
@@ -1075,7 +1076,7 @@ function LoginEmailBindingDialog({ api, accountId, binding, close }: {
       <label>{t('登录邮箱', 'Sign-in email')}<Input data-initial-focus={!active || undefined} type="email" aria-label={t('登录邮箱', 'Sign-in email')} autoComplete="email" maxLength={254} value={email} disabled={pending} onChange={event => { setEmail(event.target.value); setError(''); setNotice('') }} /></label>
       {!localBinding.available && <p className="team-muted">{t('团队服务尚未配置邮件发送，请联系管理员。', 'The team service has not configured email delivery. Contact an administrator.')}</p>}
       <Button type={active ? 'button' : 'submit'} variant="outline" size="sm" disabled={pending || !validEmail || wait > 0 || !localBinding.available} onClick={active ? () => void requestCode() : undefined}>{wait > 0 ? t(`${wait} 秒后可重发`, `Resend in ${wait}s`) : challenge ? t('重新发送验证码', 'Resend code') : t('发送验证码', 'Send code')}</Button>
-      <div className="login-email-binding-status" role="status">
+      <div className="login-email-binding-status" role="status" data-feedback="warning">
         {challenge && <p className="team-muted">{t(`验证码发往 ${challenge.email}。`, `Code for ${challenge.email}. `)}{challenge.expiresAt <= now ? t('验证码已过期，请重新发送。', 'The code expired. Please resend it.') : !matchesEmail ? t('邮箱已更改，请为新邮箱发送验证码。', 'Email changed. Send a code to the new address.') : t(`有效期至 ${new Date(challenge.expiresAt).toLocaleTimeString(language)}`, `Expires at ${new Date(challenge.expiresAt).toLocaleTimeString(language)}`)}</p>}
         {(notice || challenge?.delivery === 'uncertain' || challenge?.delivery === 'unavailable') && <p>{notice || (challenge?.delivery === 'uncertain' ? t('邮件是否送达暂未确认。请检查收件箱，或稍后重发。', 'Delivery could not be confirmed. Check your inbox or resend later.') : t('邮件暂未发送，请稍后重试。', 'The email was not sent. Try again later.'))}</p>}
       </div>
@@ -1085,7 +1086,7 @@ function LoginEmailBindingDialog({ api, accountId, binding, close }: {
         <label>{t('确认密码', 'Confirm password')}<Input aria-label={t('确认密码', 'Confirm password')} type="password" autoComplete="new-password" minLength={8} maxLength={256} value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} /></label>
         <p className="team-muted">{t('密码须为 8 至 256 个字符。', 'Password must be 8 to 256 characters.')}</p>
       </fieldset>
-      <p className="team-error login-email-binding-error" role="alert">{error || (confirmPassword && password !== confirmPassword ? t('两次输入的密码不一致。', 'Passwords do not match.') : '')}</p>
+      <p className="team-error login-email-binding-error" role="alert" data-feedback="error">{error || (confirmPassword && password !== confirmPassword ? t('两次输入的密码不一致。', 'Passwords do not match.') : '')}</p>
       <div className="team-actions"><Button type="button" variant="outline" disabled={operation === 'bind'} onClick={close}>{t('取消', 'Cancel')}</Button><Button type="submit" variant="primary" disabled={!active || pending || !/^\d{6}$/.test(code) || !validPassword}>{operation === 'bind' ? t('正在绑定…', 'Binding…') : t('确认绑定', 'Confirm binding')}</Button></div>
     </form>
   </Modal>

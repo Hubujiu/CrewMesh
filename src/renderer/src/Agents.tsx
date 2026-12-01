@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AgentInput, AssistantApi, Snapshot, TemplateAgentResult } from '../../shared/application-api'
 import type { Visibility } from '../../shared/workspace-access'
@@ -161,7 +162,7 @@ export function WorkEditor({ api, snapshot, spaceId, work, runtime, change, setE
             </Select>
           </label>
         </>}
-        {githubError && <p className="team-error" role="alert">{githubError}</p>}
+        {githubError && <p className="team-error" role="alert" data-feedback="error">{githubError}</p>}
         {githubAccountOpen && <Modal title="关联 GitHub 账号" onClose={() => setGithubAccountOpen(false)} className="ecosystem-dialog"><GitHubAccount api={api} snapshot={snapshot} /></Modal>}
       </div>}
     </div>}
@@ -268,8 +269,8 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
       onChange={event => setInstructions(event.target.value)} />}
   </div>
   const creationStatus = <>
-    {error && <p className="agent-form-error" role="alert">{error}</p>}
-    {failure && <div ref={failureNotice} className="agent-form-error agent-template-create-status" role="alert">
+    {error && <p className="agent-form-error" role="alert" data-feedback="error">{error}</p>}
+    {failure && <div ref={failureNotice} className="agent-form-error agent-template-create-status" role="alert" data-feedback="error">
       <p>{failure.message}</p>
       {!!failure.preparedSkills.length && <p>目标空间已就绪 {failure.preparedSkills.length} 个模板技能。重试会复用已有文件。</p>}
       {failure.next === 'retry' && <p>点击重试保存继续同一次创建。</p>}
@@ -340,7 +341,7 @@ export function CreateAgentDialog({ api, snapshot, selectedSpace, close, created
           <h3>Agent 指令</h3>
           <p className="agent-template-instructions">{template?.instructions || '该模板未附带人设指令。'}</p>
         </section>
-        {!!grok.omittedSkills.length && <p className="ecosystem-note">以下技能无法导入：{grok.omittedSkills.join('、')}</p>}
+        {!!grok.omittedSkills.length && <p className="ecosystem-note" data-feedback="error">以下技能无法导入：{grok.omittedSkills.join('、')}</p>}
         {!spaces.length && <p className="team-muted">当前组织没有你可创建 Agent 的空间。</p>}
       </>}
     </AgentTemplateDialog>
@@ -433,7 +434,7 @@ export function AgentAutomations({ api, snapshot, rules, write, create, open }: 
       </DropdownMenu>}
     </li>)}</ul> : <p className="team-muted">暂无自动化规则。</p>}
     {create && <Button type="button" size="sm" variant="outline" onClick={create}><Plus size={15} aria-hidden="true" />创建自动化</Button>}
-    {notice && <p className="team-muted" role="status">{notice}</p>}
+    {notice && <FeedbackNotice message={notice} />}
     {change && <AutomationStateDialog key={change.id} api={api} change={change} rule={active} writable={!!active && writable(active)}
       close={() => setChange(undefined)} complete={(rule, enabled) => {
         setChange(undefined)
@@ -480,7 +481,7 @@ function AgentEntryControl({ api, agentId, option, enabled, blocked, channelMent
   return <div className="agent-entry-control">
     <div className="agent-entry-control-copy"><strong>{option.label}</strong><p id={descriptionId}>{option.id === 'mention' && channelMentions
       ? '允许成员在任务评论或频道中明确请求此 Agent。' : option.description}</p>
-      {blocked && <p>请先启用“被指派任务”。</p>}{error && <p className="team-error" role="alert">{error}</p>}</div>
+      {blocked && <p>请先启用“被指派任务”。</p>}{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}</div>
     <Switch aria-label={option.label} aria-describedby={descriptionId} aria-busy={busy} aria-disabled={busy || (blocked && !checked)}
       checked={checked} onCheckedChange={value => void change(value)} />
   </div>
@@ -504,7 +505,7 @@ function GrokTemplateSettings({ api, agent, pending, perform }: {
       <option value="automatic">自动更新</option>
     </Select></label>
     {source.updateMode === 'automatic' && <p className="team-muted">运行 CrewMesh 时自动检查并应用指令和技能更新。</p>}
-    {agent.grokTemplateUpdateError && <p className="team-error" role="status">自动更新待处理。{agent.grokTemplateUpdateError}</p>}
+    {agent.grokTemplateUpdateError && <p className="team-error" role="status" data-feedback="error">自动更新待处理。{agent.grokTemplateUpdateError}</p>}
     <Button type="button" variant="outline" disabled={pending} onClick={() => void perform(async () => {
       setNotice('')
       const preview = await api.previewGrokTemplate(source.slug)
@@ -515,7 +516,7 @@ function GrokTemplateSettings({ api, agent, pending, perform }: {
       await api.updateGrokTemplate(agent.id, preview.template.id, source.version)
       setNotice('已更新到最新模板')
     })}>{pending ? '处理中…' : '更新模板指令和技能'}</Button>
-    {notice && <p role="status">{notice}</p>}
+    {notice && <FeedbackNotice message={notice} />}
   </AgentSection>
 }
 
@@ -920,7 +921,7 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
             </nav>
           </div>
           <div className="agent-editor-content">
-            {error && <p className="agent-editor-inline-error" role="alert">{error}</p>}
+            {error && <p className="agent-editor-inline-error" role="alert" data-feedback="error">{error}</p>}
         {!canManage && agent.authorization.machineBinding === 'remote' && <p className="team-muted">执行机器：{agent.authorization.remoteMachine ? `${agent.authorization.remoteMachine.name} · ${agent.authorization.remoteMachine.available ? '可用' : '不可用'}` : '远程机器'}</p>}
         {tab === 'tasks' ? <section className="agent-history" aria-label={t('Agent 任务', 'Agent tasks')}>
           <SegmentedToggle
@@ -976,7 +977,7 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
               </Button>
               {automation && openAutomation && <Button type="button" className="agent-history-task" onClick={() => openAutomation(automation.id, automation.spaceId)}>查看自动化：{automation.name}</Button>}
               {linkedTask && <Button type="button" className="agent-history-task" disabled={!openTask} onClick={() => openTask?.(linkedTask.id, linkedTask.spaceId)}>关联任务：{linkedTask.key} · {linkedTask.title}</Button>}
-              {linkedTaskId && !linkedTask && <small className="agent-history-unavailable">关联任务不可访问</small>}
+              {linkedTaskId && !linkedTask && <span className="agent-history-unavailable" data-feedback="warning">关联任务不可访问</span>}
             </article>
           }) : <p>暂无可访问的运行记录。</p>}
         </section> : canManage ? <fieldset disabled={pending} className="agent-fields">
@@ -1026,7 +1027,7 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
               key={`${snapshot.account.current?.id}:${snapshot.workspace.organizationId}:${agent.id}:${agent.authorization.spaceId}:${canManageSharedSkills}`}
               api={api} snapshot={snapshot} agentId={agent.id} spaceId={agent.authorization.spaceId}
               binding={sharedSkillBinding} writable={canManageSharedSkills} canCreate={canManageSharedSkills} />}
-            {skillConflict && <div role="alert" className="agent-skill-conflict"><span>技能已在其他位置更改。重新载入会放弃此处未保存的技能修改，其他草稿保留。</span>
+            {skillConflict && <div role="alert" className="agent-skill-conflict" data-feedback="error"><span>技能已在其他位置更改。重新载入会放弃此处未保存的技能修改，其他草稿保留。</span>
               <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => void perform(async () => {
                 const latest = (await api.snapshot()).agents.find(item => item.id === agent.id)
                 if (!latest) throw new Error('Agent 已不可访问，请重新打开。')
@@ -1100,7 +1101,7 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
             <span className="agent-section-icon"><Archive size={17} aria-hidden="true" /></span>
             <div>
               <strong>{agent.authorization.archived ? t('恢复', 'Restore') : t('归档', 'Archive')}</strong>
-              <small>{t('已归档 Agent 无法被指派或提及。历史会被保留，可以稍后恢复。', 'Archived agents cannot be assigned or mentioned. History is preserved and can be restored later.')}</small>
+              <span data-feedback="warning">{t('已归档 Agent 无法被指派或提及。历史会被保留，可以稍后恢复。', 'Archived agents cannot be assigned or mentioned. History is preserved and can be restored later.')}</span>
             </div>
             <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => void perform(async () => {
               await api.workspaceCommand({ type: 'agent.archive', id: agent.id, archived: !agent.authorization.archived })
@@ -1116,7 +1117,7 @@ export function AgentEditor({ api, snapshot, agent, close, expanded, toggleExpan
       <div className="team-form"><p>恢复后将清除此分身已保存和未保存的本机技能，改为使用原 Agent 的技能。其他未保存的修改会保留。</p>
         <div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={() => setConfirmSkillInheritance(false)}>取消</Button>
           <Button type="button" variant="primary" disabled={pending} onClick={() => void perform(async () => { await changeSkillInheritance(true); setConfirmSkillInheritance(false) })}>恢复继承</Button></div>
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       </div>
     </Modal>}
     {slackAgentOpen && <SlackAgentConnections api={api} snapshot={snapshot} initialAgentId={agent.id} close={() => setSlackAgentOpen(false)} openTask={openTask} openConversation={openConversation} />}
@@ -1221,7 +1222,7 @@ export function AssignExistingTaskDialog({ api, snapshot, spaceId, agentId, clos
   return <Modal title="指派已有任务" onClose={() => { if (!pending) close() }}>
     <form className="team-form" onSubmit={submit}><label>选择任务<Combobox label="选择已有任务" value={selection?.id ?? ''} placeholder="搜索并选择任务" searchPlaceholder="搜索任务标题或编号" disabled={pending}
       groups={[{ options: tasks.map(task => ({ value: task.id, label: `${task.key} · ${task.title}` })) }]} onValueChange={id => { const task = tasks.find(item => item.id === id); setSelection(task ? { id: task.id, revision: task.updatedAt } : undefined) }} /></label>
-      {stale && <p className="team-error" role="alert">任务已变更或不可用，请重新选择。</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">任务已变更或不可用，请重新选择。</p>}
       <TeamError error={error} /><div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={close}>取消</Button><Button type="submit" className="team-primary" disabled={pending || !selected || stale}>确认指派</Button></div>
     </form>
   </Modal>

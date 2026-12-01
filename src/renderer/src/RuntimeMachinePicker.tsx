@@ -4,11 +4,21 @@ import type { RuntimeId } from '../../shared/assistant'
 import { localRuntime, type LocalRuntimeId } from './local-runtimes'
 import { Button } from './ui-kit/Button'
 import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
-import { ChevronDown, ChevronRight, Ellipsis, Laptop, LoaderCircle, Monitor } from './ui-kit/icons'
+import { ChevronDown, ChevronRight, Ellipsis, Laptop, LoaderCircle, Monitor, TriangleAlert } from './ui-kit/icons'
 import { useUiLanguage } from './ui-language'
 import './runtime-machine-picker.css'
 
 export type ConversationTarget = NonNullable<SendInput['conversationTarget']>
+export type ExecutionMachineStatus = { state: 'connecting' | 'unavailable'; label: string }
+
+export function ExecutionMachineIndicator({ status, visibleLabel }: { status: ExecutionMachineStatus; visibleLabel?: string }) {
+  const Icon = status.state === 'connecting' ? LoaderCircle : TriangleAlert
+  return <span className="execution-machine-indicator" data-state={status.state} role="status" title={status.label}>
+    <Icon size={15} className={status.state === 'connecting' ? 'spin' : undefined} aria-hidden="true" />
+    {visibleLabel && <span aria-hidden="true">{visibleLabel}</span>}
+    <span className="sr-only">{status.label}</span>
+  </span>
+}
 
 function CaretTriangle() {
   return (
@@ -118,6 +128,7 @@ export function RuntimeMachinePicker({
   selectedMachineId,
   machineLabel,
   runtimeLabel,
+  executionStatus,
   locked,
   selectableTarget = false,
   disabled,
@@ -131,6 +142,7 @@ export function RuntimeMachinePicker({
   selectedMachineId?: string
   machineLabel: string
   runtimeLabel: string
+  executionStatus?: ExecutionMachineStatus
   locked: boolean
   selectableTarget?: boolean
   disabled: boolean
@@ -179,10 +191,7 @@ export function RuntimeMachinePicker({
         ? t('无法检测 Runtime', 'Runtime unavailable')
         : t('待检测', 'Not checked')
     return (
-      <span className="runtime-option-status">
-        <span>{text}</span>
-        <WifiSignal online={false} />
-      </span>
+      <ExecutionMachineIndicator status={{ state: 'unavailable', label: text }} />
     )
   }
 
@@ -190,12 +199,17 @@ export function RuntimeMachinePicker({
     const key = `remote:${machine.id}`
     const expanded = expandedMachines[key] ?? selectedMachineId === machine.id
     const online = machine.status === 'online'
+    const selectedStatus = selectedMachineId === machine.id ? executionStatus : undefined
+    const machineStatus = selectedStatus?.state === 'connecting' ? selectedStatus : machine.runtimeProbing
+      ? { state: 'connecting' as const, label: t('正在连接执行机器', 'Connecting to the execution machine') }
+      : undefined
     const statusText = online
       ? (machine.acceptsRuns ? t('在线', 'Online') : t('未启用远程运行', 'Runs paused'))
       : machine.status === 'disconnected'
         ? t('已断开', 'Disconnected')
         : t('离线', 'Offline')
-    const runtimes: readonly RuntimeId[] = machine.runtimes?.length ? machine.runtimes : ['codex']
+    const runtimes = machine.runtimes?.slice() ?? []
+    if (selectedMachineId === machine.id && !runtimes.includes(selectedRuntimeId)) runtimes.push(selectedRuntimeId)
     const canSelectMachine = Boolean(selectableTarget && onSelectRemoteRuntime && machine.canManage && machine.conversationRuns && machine.runtimes?.length)
 
     return (
@@ -212,7 +226,9 @@ export function RuntimeMachinePicker({
           <span className="runtime-machine-name">
             <strong title={machine.name}>{machine.name}</strong>
           </span>
-          <WifiSignal online={online} />
+          {machineStatus ? <ExecutionMachineIndicator status={machineStatus} visibleLabel={machineStatus.label} /> :
+            online && machine.acceptsRuns ? <WifiSignal online /> :
+              <ExecutionMachineIndicator status={{ state: 'unavailable', label: statusText }} />}
         </Button>
         <div className="runtime-machine-children" data-open={expanded ? 'true' : 'false'}>
           <div className="runtime-machine-children-inner">
@@ -220,7 +236,9 @@ export function RuntimeMachinePicker({
               {runtimes.map(id => {
                 const info = localRuntime(snapshot, id)
                 const selected = selectedMachineId === machine.id && selectedRuntimeId === id
-                const rowDisabled = disabled || !canSelectMachine || !machine.acceptsRuns
+                const rowStatus = (selected ? selectedStatus : undefined) ?? machineStatus ??
+                  (!machine.acceptsRuns ? { state: 'unavailable' as const, label: statusText } : undefined)
+                const rowDisabled = disabled || !canSelectMachine || !!rowStatus
                 return (
                   <Button
                     key={id}
@@ -230,11 +248,9 @@ export function RuntimeMachinePicker({
                     data-selected={selected ? 'true' : undefined}
                     aria-pressed={selected}
                     disabled={rowDisabled}
-                    title={!canSelectMachine
+                    title={rowStatus?.label ?? (!canSelectMachine
                       ? t('该机器未开启会话运行或当前会话不支持切换远程机器', 'This machine does not support conversation runs or switching is unavailable here')
-                      : !machine.acceptsRuns
-                        ? t('该机器暂不可用', 'This machine is currently unavailable')
-                        : undefined}
+                      : undefined)}
                     onClick={() => {
                       if (!rowDisabled && onSelectRemoteRuntime) onSelectRemoteRuntime(machine.id, id)
                       setOpen(false)
@@ -243,10 +259,9 @@ export function RuntimeMachinePicker({
                     <span className="runtime-option-check">{selected && <SelectedCheck />}</span>
                     <span className="runtime-option-icon"><RuntimeBrandIcon id={id} /></span>
                     <span className="runtime-option-label">{info.name}</span>
-                    <span className="runtime-option-status">
-                      <span>{statusText}</span>
-                      <WifiSignal online={Boolean(online && machine.acceptsRuns)} />
-                    </span>
+                    {rowStatus ? <ExecutionMachineIndicator status={rowStatus} visibleLabel={
+                      rowStatus.state === 'unavailable' ? t('不可用', 'Unavailable') : undefined
+                    } /> : <span className="runtime-option-status"><span>{statusText}</span><WifiSignal online /></span>}
                   </Button>
                 )
               })}
@@ -262,9 +277,13 @@ export function RuntimeMachinePicker({
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <Button type="button" className="machine runtime-anchor" aria-label={t('选择 Runtime', 'Choose runtime')}
-          title={`${machineLabel} · ${runtimeLabel}`}>
-          <RuntimeBrandIcon id={selectedRuntimeId} size={16} />{machineLabel}<ChevronDown size={12} className="composer-trigger-chevron" aria-hidden="true" />
+        <Button type="button" className="machine runtime-anchor" data-execution-state={executionStatus?.state}
+          aria-label={[t('选择 Runtime', 'Choose runtime'), executionStatus?.label].filter(Boolean).join(' · ')}
+          title={executionStatus?.label ?? `${machineLabel} · ${runtimeLabel}`}>
+          <RuntimeBrandIcon id={selectedRuntimeId} size={16} />
+          {executionStatus?.state !== 'connecting' && machineLabel}
+          {executionStatus && <ExecutionMachineIndicator status={executionStatus} visibleLabel={executionStatus.state === 'connecting' ? executionStatus.label : undefined} />}
+          <ChevronDown size={12} className="composer-trigger-chevron" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -342,8 +361,8 @@ export function RuntimeMachinePicker({
                 </div>
               </div>
             </div>}
-            {selectableTarget && snapshot.workspace.requiresPairedConversationRuns && !ownMachines.length &&
-              <p>{t('在机器设置中配对执行端。', 'Pair an execution device in machine settings.')}</p>}
+            {executionStatus && !allTeamMachines.some(machine => machine.id === selectedMachineId) &&
+              <ExecutionMachineIndicator status={executionStatus} visibleLabel={executionStatus.label} />}
 
             {ownMachines.map(renderRemoteMachineNode)}
           </section>

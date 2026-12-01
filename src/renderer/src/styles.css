@@ -836,10 +836,6 @@ button.access-button:is([data-state='open'], [aria-expanded='true']) { backgroun
 .send-button:hover:not(:disabled) { background: var(--accent-strong); }
 .send-button:active:not(:disabled) { transform: scale(0.95); }
 .send-button:disabled { background: var(--inset); color: var(--muted-soft); box-shadow: none; }
-.composer-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-.composer-status:empty { display: none; }
-.composer-status svg { flex-shrink: 0; }
-.composer-status button { background: transparent; color: var(--accent); text-decoration: underline; }
 .attachments, .sent-attachments { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
 .attachment, .sent-attachments span { display: inline-flex; align-items: center; min-width: 0; gap: 6px; padding: 4px 7px; border-radius: 7px; background: var(--inset); color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
 .attachment button { background: transparent; border-radius: 4px; display: grid; place-items: center; padding: 1px; }

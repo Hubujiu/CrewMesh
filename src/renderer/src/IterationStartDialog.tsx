@@ -86,17 +86,17 @@ export function IterationStartDialog({ api, iteration, activeIteration, duration
             onChange={event => setDraft({ ...draft, endDate: event.target.value })} /></label>
         </div>}
       </>}
-      {unavailable && <p className="project-error" role="alert">{t('此迭代已不可启动。', 'This iteration can no longer be started.')}</p>}
-      {!unavailable && activeIteration && <p className="project-error" role="alert">{t(
+      {unavailable && <p className="project-error" role="alert" data-feedback="error">{t('此迭代已不可启动。', 'This iteration can no longer be started.')}</p>}
+      {!unavailable && activeIteration && <p className="project-error" role="alert" data-feedback="error">{t(
         `请先完成此空间当前的迭代「${activeIteration.name}」。`,
         `Complete “${activeIteration.name}” before starting another iteration in this space.`,
       )}</p>}
       {!unavailable && needsReview && <div className="iteration-start-review">
-        <p className="team-muted" role="alert">{t('迭代日期已变更。请查看最新日期，再确认启动。', 'The iteration dates changed. Review the latest dates before starting.')}</p>
+        <p className="team-muted" role="alert" data-feedback="error">{t('迭代日期已变更。请查看最新日期，再确认启动。', 'The iteration dates changed. Review the latest dates before starting.')}</p>
         <Button type="button" variant="outline" size="sm" disabled={busy || (!api.refreshWorkspace && !scheduleChanged)}
           onClick={reviewSchedule}>{t('查看最新日期', 'Review latest dates')}</Button>
       </div>}
-      {action.error && <p className="team-error" role="alert">{action.error}</p>}
+      {action.error && <p className="team-error" role="alert" data-feedback="error">{action.error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" data-initial-focus disabled={busy} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" variant="primary" disabled={disabled}>{title}</Button>

@@ -69,8 +69,8 @@ export function OrganizationFieldAttachDialog({ api, snapshot, project, field, c
           {group.types.map(type => <label key={type.id}><Checkbox aria-label={`${group.space.name} · ${type.name}`} checked={!!selected[targetKey(group.space.id,type.id)]} disabled={pending} onCheckedChange={value => update(group.space.id,[type],value === true)} /><TaskTypeIconMark {...type}/><span>{type.name}</span></label>)}
         </fieldset>
       })}{!matching.length && <p className="team-muted">{groups.length ? t('没有匹配的空间或任务类型。', 'No spaces or task types match your search.') : t('请同步字段并确认空间管理权限。', 'Sync the field and check your space permissions to add it to task types.')}</p>}</div>
-      {count > 100 && <p role="alert" className="team-error">{t('一次最多选择 100 个任务类型。', 'Select up to 100 task types at a time.')}</p>}
-      {stale && <p role="alert" className="team-error">{t('所选任务类型已有变化。请清空后重新选择。', 'The selected task types changed. Clear your selection and choose again.')}</p>}{error && <p role="alert" className="team-error">{error}</p>}
+      {count > 100 && <p role="alert" className="team-error" data-feedback="error">{t('一次最多选择 100 个任务类型。', 'Select up to 100 task types at a time.')}</p>}
+      {stale && <p role="alert" className="team-error" data-feedback="error">{t('所选任务类型已有变化。请清空后重新选择。', 'The selected task types changed. Clear your selection and choose again.')}</p>}{error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       <div className="team-actions">
         {stale && <Button type="button" disabled={pending} onClick={() => setSelected({})}>{t('清空选择', 'Clear selection')}</Button>}
         <Button type="button" variant="outline" disabled={pending} onClick={close}>{t('暂不添加', 'Skip for now')}</Button>

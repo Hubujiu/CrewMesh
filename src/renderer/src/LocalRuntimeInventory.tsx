@@ -76,7 +76,7 @@ export function LocalRuntimeInventory({ api, snapshot, agents, initialRuntime = 
         <RefreshCw size={13} aria-hidden="true" />{checking ? '正在检测…' : '重新检测'}
       </Button>
     </header>
-    {error && <p className="team-inline-error" role="alert">{error}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     <Accordion type="single" collapsible value={expanded} onValueChange={setExpanded} className="machine-runtime-accordion" aria-label="本机运行时">
       {orderedRuntimeIds.map(id => {
         const entry = localRuntime(snapshot, id)
@@ -241,9 +241,9 @@ export function LocalRuntimeInventoryDialog({ api, snapshot, close, initialRunti
               </form>
             )}
 
-            {teamConnection && daemon.error && <p className="team-inline-error" role="alert">{daemon.error}</p>}
-            {executionError && <p className="team-inline-error" role="alert">{executionError}</p>}
-            {infoError && <p className="team-inline-error" role="alert">{infoError}</p>}
+            {teamConnection && daemon.error && <p className="team-inline-error" role="alert" data-feedback="error">{daemon.error}</p>}
+            {executionError && <p className="team-inline-error" role="alert" data-feedback="error">{executionError}</p>}
+            {infoError && <p className="team-inline-error" role="alert" data-feedback="error">{infoError}</p>}
 
             <section className="machine-drawer-section" aria-label="概览">
               <div className="machine-section-heading"><h3>概览</h3></div>

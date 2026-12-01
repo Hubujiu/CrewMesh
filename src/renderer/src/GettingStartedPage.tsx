@@ -53,7 +53,7 @@ export function GettingStartedPage({ api, snapshot, open }: { api: AssistantApi;
         {rank && label ? <>
           <Badge variant={rank.rank === 1 ? 'warning' : 'secondary'} appearance="outline" shape="circle"><Trophy aria-hidden="true" />{label}</Badge>
           <small>在 {rank.total} 个可访问组织中</small>
-        </> : <small>{!canRank || currentRank && !currentRank.value ? '组织排名暂不可用' : '正在更新组织排名…'}</small>}
+        </> : <span data-feedback="warning">{!canRank || currentRank && !currentRank.value ? '组织排名暂不可用' : '正在更新组织排名…'}</span>}
       </div>}
     </aside>
     <section className="onboarding-guide" aria-label="设置向导">
@@ -72,7 +72,7 @@ export function GettingStartedPage({ api, snapshot, open }: { api: AssistantApi;
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <Accordion type="multiple" value={expanded} onValueChange={setExpanded}>
         {guide.groups.map(group => {
           const Icon = icons[group.id as keyof typeof icons]

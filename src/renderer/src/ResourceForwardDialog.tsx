@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { Button, ButtonArrow } from './ui-kit/Button'
 import { Checkbox } from './ui-kit/Checkbox'
@@ -100,7 +101,7 @@ export function ResourceForwardDialog({ api, snapshot, resource, previewText, au
         <div className="team-inline"><Button type="button" className="secondary-button" disabled={pending} onClick={() => void run(async () => {
           await api.copyText(link)
           setCopied(true)
-        })}>{t('复制链接', 'Copy link')}</Button>{copied && <small role="status">{t('已复制评论链接', 'Comment link copied')}</small>}</div>
+        })}>{t('复制链接', 'Copy link')}</Button>{copied && <FeedbackNotice tone="success" message={t('已复制评论链接', 'Comment link copied')} />}</div>
       </div>}
       {isMessage && messagePreview && <div className="team-form">
         <blockquote className="conversation-reply-preview" aria-label={isPrompt ? t('消息预览', 'Message preview') : t('回复预览', 'Reply preview')}>{messagePreview}</blockquote>
@@ -110,7 +111,7 @@ export function ResourceForwardDialog({ api, snapshot, resource, previewText, au
             setCopiedText(true)
             sent?.()
           })}>{t('复制分享内容', 'Copy share text')}</Button>
-          {copiedText && <small role="status">{t('已复制分享内容', 'Share text copied')}</small>}
+          {copiedText && <FeedbackNotice tone="success" message={t('已复制分享内容', 'Share text copied')} />}
         </div>
       </div>}
       {canCreateSnapshot && sourceChat && sourceTurn && <div className="team-form">
@@ -163,7 +164,7 @@ export function ResourceForwardDialog({ api, snapshot, resource, previewText, au
         <label>{t('留言', 'Message')}<Textarea placeholder={t('可选留言', 'Optional message')} value={note} maxLength={1000} rows={4} disabled={pending} onChange={event => setNote(event.target.value)} /></label>
         <p className="team-muted">{t('收件人可通过收件箱打开，资源访问权限沿用原设置。', 'Recipients can open this from their inbox using their existing access.')}</p>
       </>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" className="secondary-button" disabled={pending} onClick={close}>{showForwardSection ? t('取消', 'Cancel') : t('关闭', 'Close')}</Button>
         {showForwardSection && <Button type="submit" className="team-primary" aria-label={t('发送转发', 'Send to recipients')} aria-keyshortcuts="Control+Enter Meta+Enter" disabled={pending || !recipients.length}>{t('发送', 'Send')} <kbd>Ctrl+Enter</kbd></Button>}

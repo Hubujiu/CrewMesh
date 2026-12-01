@@ -47,7 +47,7 @@ export function IterationEndDateDialog({ iteration, iterations, today, pending, 
       <Calendar mode="single" locale={language === 'en' ? enUS : zhCN} month={month} onMonthChange={setMonth} numberOfMonths={narrow ? 1 : 2} selected={parseDate(selected)} components={{ DayButton: EndDateDay }}
         onSelect={date => { if (date) setSelected(localDate(date)) }} disabled={[{ before: parseDate(minimum) }, ...(upper ? [{ after: parseDate(upper) }] : [])]} autoFocus />
       <p className="iteration-end-bounds">{t(`可用结束日期：${minimum} 至 ${upper ?? '无上限'}。`, `Available end dates: ${minimum} to ${upper ?? 'no limit'}.`)}{compress && first ? t(`「${first.name}」的开始日期将调整为 ${nextDate(selected)}。`, ` ${first.name} will start on ${nextDate(selected)}.`) : ''}</p>
-      {invalid && <p className="team-error" role="alert">{t('请选择可用范围内的日期。', 'Choose a date in the available range.')}</p>}{error && <p className="team-error" role="alert">{error}</p>}
+      {invalid && <p className="team-error" role="alert" data-feedback="error">{t('请选择可用范围内的日期。', 'Choose a date in the available range.')}</p>}{error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions"><Button type="button" variant="ghost" disabled={pending} onClick={() => setMonth(parseDate(today))}>{t('跳到今天', 'Go to today')}</Button><Button type="button" variant="outline" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button><Button type="button" variant="primary" disabled={pending || invalid || selected === iteration.endDate} onClick={() => apply(selected)}>{t('应用', 'Apply')}</Button></div>
     </div>
   </Modal>

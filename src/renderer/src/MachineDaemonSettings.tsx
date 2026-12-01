@@ -111,16 +111,16 @@ export function MachineDaemonSettingsSection({ model, supportsRegistration }: { 
   const { api, daemon, error, busy, logs, logsOpen, setLogsOpen, save, setRunner, showLogs } = model
   return <section className="machine-daemon" aria-label="团队机器连接">
     <div className="machine-section-heading"><h3>团队机器连接</h3></div>
-    {!api?.machineDaemonStatus || daemon?.available === false ? <p className="machine-note">此处的团队连接服务需要 Windows 便携版。</p> : !daemon ? <div className="machine-daemon-card"><div>
+    {!api?.machineDaemonStatus || daemon?.available === false ? <p className="machine-note" data-feedback="warning">此处的团队连接服务需要 Windows 便携版。</p> : !daemon ? <div className="machine-daemon-card"><div>
       {!model.ready && <LoadingSkeleton variant="inline" label="正在读取连接服务状态…" />}<span>连接服务状态</span><Button type="button" variant="outline" onClick={() => void model.refresh()}>重新读取</Button>
     </div></div> : <>
       <div className="machine-daemon-card">
         <div><span>连接服务状态</span><strong role="status">{machineDaemonLabels[daemon.status]}</strong></div>
         <div><span>当前版本</span><span>{daemon.runningVersion ?? (daemonIsRunning(daemon.status) ? '旧版未报告版本' : daemon.version || '—')}</span></div>
-        <div><span>连接服务升级<small role="status">{daemon.upgradeVersion
+        <div><span>连接服务升级<span role="status" data-feedback="info">{daemon.upgradeVersion
           ? `当前任务结束后切换到 ${daemon.upgradeVersion}`
           : daemonIsRunning(daemon.status) && !daemon.runningVersion && daemon.runnerEnabled
-            ? '请在旧版任务完成后重启服务。' : `便携版附带版本 ${daemon.version || '—'}`}</small></span>
+            ? '请在旧版任务完成后重启服务。' : `便携版附带版本 ${daemon.version || '—'}`}</span></span>
           <Button type="button" variant="outline" size="sm" disabled={busy || !daemon.canUpgrade || !!daemon.upgradeVersion}
             onClick={() => model.control('upgrade')}>空闲时升级服务</Button></div>
         <div><span>机器 ID</span><span className="machine-profile-path">{daemon.machineId ?? '—'}</span></div>
@@ -134,9 +134,9 @@ export function MachineDaemonSettingsSection({ model, supportsRegistration }: { 
       {daemon.settings.startup === 'login' && daemon.loginItemActive === false && <div className="machine-storage-actions"><span className="machine-note">登录启动已被 Windows 禁用或便携版路径发生变化。</span><Button className="secondary-button" disabled={busy || !api.setMachineDaemonSettings} onClick={() => save(daemon.settings)}>重新设置登录启动</Button></div>}
 
       {daemon.status === 'unpaired' && <p className="machine-note">{supportsRegistration ? '团队账号登录后会自动登记本机。' : '更新团队服务后即可使用本机登记。'}</p>}
-      {daemon.lastError && <p className="team-inline-error" role="alert">{daemon.lastError}</p>}
+      {daemon.lastError && <p className="team-inline-error" role="alert" data-feedback="error">{daemon.lastError}</p>}
     </>}
-    {error && <p className="team-inline-error" role="alert">{error}</p>}
+    {error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     {logsOpen && <Modal title="连接服务运行日志" onClose={() => setLogsOpen(false)}><p className="machine-note">显示最近的运行日志。</p>{logs === undefined ? <LoadingSkeleton label="正在读取日志…" /> : <pre className="machine-daemon-log">{logs || '暂无日志'}</pre>}<div className="team-actions"><Button className="secondary-button" onClick={() => setLogsOpen(false)}>关闭</Button></div></Modal>}
   </section>
 }

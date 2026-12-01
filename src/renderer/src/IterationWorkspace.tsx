@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
 import { iterationStatusLabel } from './planning-language'
@@ -150,8 +151,8 @@ export function IterationWorkspace({ api, view, setView, iterations, tasks, proj
       {view === 'list' && <Button type="button" variant="outline" size="sm" onClick={() => setView('planning')}>{t('规划迭代', 'Plan iterations')}</Button>}
       {writable && <Button type="button" variant="primary" disabled={pending} onClick={createIteration}><Plus size={15} />{t('新建迭代', 'New iteration')}</Button>}
     </div>
-    {error && <p className="team-error" role="alert">{error}</p>}
-    {notice && <div className="project-iteration-feedback"><span role="status">{notice}</span>
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+    {notice && <div className="project-iteration-feedback"><FeedbackNotice message={notice} />
       {viewUnplanned && <Button type="button" variant="outline" size="sm" onClick={viewUnplanned}>{t('查看待规划任务', 'View unplanned tasks')}</Button>}</div>}
     {view === 'list' ? <IterationIndex iterations={iterations} project={project} space={space} favorites={favorites} openIteration={openIteration} toggleFavorite={toggleFavorite}
       actionIteration={actionIteration} writable={writable} management={management} pending={pending} filter={filter} changeFilter={changeFilter}
@@ -209,7 +210,7 @@ export function IterationWorkspace({ api, view, setView, iterations, tasks, proj
             </Select>
             <Button type="button" variant="primary" disabled={pending || missingSelection || !available.some(item => item.id === target)} onClick={() => assign(selectedIds, selection, target)}>{t('加入迭代', 'Add to iteration')}</Button>
             <Button type="button" variant="outline" disabled={pending} onClick={() => setSelection({})}>{t('清空选择', 'Clear selection')}</Button>
-            {missingSelection && <p className="team-error" role="alert">{t('部分任务已离开待规划列表。请清空后重新选择。', 'Some tasks are no longer available. Clear and select again.')}</p>}
+            {missingSelection && <p className="team-error" role="alert" data-feedback="error">{t('部分任务已离开待规划列表。请清空后重新选择。', 'Some tasks are no longer available. Clear and select again.')}</p>}
             {selectionLimit && <p className="team-muted">{t(`一次可规划 ${taskBulkUpdateLimit} 项任务。`, `Plan up to ${taskBulkUpdateLimit} tasks at once.`)}</p>}
           </div>}
         </section>

@@ -27,6 +27,6 @@ export function TaskAttachments({ files, busy, canAdd, add, remove, download, un
         {remove && <AttachmentAction aria-label={t(`移除附件 ${file.name}`, `Remove attachment ${file.name}`)} disabled={busy} onClick={() => remove(file)}><X size={14} /></AttachmentAction>}</AttachmentActions>}
     </Attachment>)}
     {add && <Button type="button" variant="outline" size="sm" disabled={busy || !canAdd} onClick={add}><Paperclip size={14} />{t('添加附件', 'Add attachment')}</Button>}
-    {busy && <span role="status" className="team-muted">{t('正在处理附件…', 'Processing attachments…')}</span>}
+    {busy && <span role="status" className="team-muted" data-feedback="warning">{t('正在处理附件…', 'Processing attachments…')}</span>}
   </div>
 }

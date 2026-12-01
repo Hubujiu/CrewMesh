@@ -105,7 +105,7 @@ function RepositoryDialog({ api, space, initial, existing, canShare, close, save
             : '当前团队服务需升级后才能共享仓库。'}</small></span>
         </label>}
       </fieldset>
-      {error && <p className="agent-form-error" role="alert">{error}</p>}
+      {error && <p className="agent-form-error" role="alert" data-feedback="error">{error}</p>}
       <footer className="agent-dialog-actions">
         <Button type="button" variant="ghost" onClick={closeWhenIdle} disabled={pending}>取消</Button>
         <Button type="submit" variant="mono" disabled={pending || !url.trim() || branchMode === 'custom' && !branch.trim()}>{pending ? '保存中…' : '保存'}</Button>

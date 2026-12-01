@@ -24,7 +24,7 @@ export function CodexApproval({ api, request, runtimeLabel }: { api: AssistantAp
   }
   return <section className="codex-question codex-approval team-card" aria-label={`${runtimeLabel} 审批请求`}>
     <strong>{isPermissions ? '请求额外权限' : request.kind === 'command' ? '请求运行命令' : request.kind === 'file' ? request.fileOperation === 'read' ? '请求读取文件' : '请求修改文件' : '请求网络访问'}</strong>
-    <p role="status">{runtimeLabel} 正在等待你的决定</p>
+    <p role="status" data-feedback="info">{runtimeLabel} 正在等待你的决定</p>
     {request.reason && <p>{request.reason}</p>}
     {request.command && <div><b>命令</b><pre>{request.command}</pre></div>}
     {request.cwd && <div><b>工作目录</b><pre>{request.cwd}</pre></div>}
@@ -40,7 +40,7 @@ export function CodexApproval({ api, request, runtimeLabel }: { api: AssistantAp
     </fieldset>}
     {!!request.limitations?.length && <div className="codex-limitations"><b>适用限制</b><p>以下限制由运行环境指定，不能在此修改：</p><ul>{request.limitations.map((limitation, index) => <li key={index}><code>{limitation}</code></li>)}</ul></div>}
     {request.choices.includes('acceptForSession') && <p className="codex-approval-scope">“此运行期间”适用于当前原生运行时进程。该进程在本轮结束时退出。</p>}
-    {error && <p role="alert" className="team-inline-error">{error}</p>}
+    {error && <p role="alert" className="team-inline-error" data-feedback="error">{error}</p>}
     <div className="codex-approval-actions">{request.choices.map(choice => <Button key={choice} type="button" className="secondary-button" disabled={busy || !api.answerCodexApproval || (isPermissions && (choice === 'accept' || choice === 'acceptForSession') && !selected.length)} onClick={() => void answer(choice)}>{isPermissions && choice === 'accept' ? '允许本轮' : labels[choice]}</Button>)}</div>
   </section>
 }

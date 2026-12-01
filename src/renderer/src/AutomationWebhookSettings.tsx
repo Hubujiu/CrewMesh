@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import { teamServiceOrigin } from '../../shared/workspace-access'
 import { useRef, useState } from 'react'
@@ -76,12 +77,12 @@ export function AutomationWebhookSettings({ api, ruleId, server, endpoint, edita
         }}>生成接收地址</Button>}
       </div>}
     </>}
-    {!dialog && error && <p className="team-error" role="alert">{error}</p>}
-    {!dialog && notice && <p className="team-muted" role="status">{notice}</p>}
+    {!dialog && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+    {!dialog && notice && <FeedbackNotice message={notice} />}
     {dialog?.type === 'confirm' && <Modal title={dialog.action === 'rotate' ? '轮换签名密钥' : '停用接收地址'} onClose={closeDialog}>
       <div className="team-form">
         <p>{dialog.action === 'rotate' ? '轮换后请用新密钥更新发送端。待处理的 Webhook 事件会清除。' : '停用后，接收地址将拒绝新请求，并清除待处理的 Webhook 事件。'}</p>
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions"><Button type="button" variant="outline" data-initial-focus disabled={pending} onClick={closeDialog}>取消</Button>
           <Button type="button" variant="primary" disabled={pending} onClick={() => configure(dialog.action)}>
             {dialog.action === 'rotate' ? '确认轮换' : '确认停用'}
@@ -103,8 +104,8 @@ export function AutomationWebhookSettings({ api, ruleId, server, endpoint, edita
             <dt>签名</dt><dd><code>x-crewmesh-signature</code></dd></dl>
           <p className="team-muted">使用密钥对 <code>时间戳.投递标识.原始请求体</code> 计算 HMAC-SHA256，签名前缀为 <code>sha256=</code>。</p>
         </div>
-        {error && <p className="team-error" role="alert">{error}</p>}
-        {notice && <p className="team-muted" role="status">{notice}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+        {notice && <FeedbackNotice message={notice} />}
         <div className="team-actions"><Button type="button" variant="primary" disabled={pending} onClick={closeDialog}>完成</Button></div>
       </div>
     </Modal>}

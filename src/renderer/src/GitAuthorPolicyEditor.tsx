@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi } from '../../shared/application-api'
 import { useState } from 'react'
 import type { GitAuthorSettings } from '../../shared/assistant'
@@ -82,9 +83,9 @@ export function GitAuthorPolicyEditor({ api, policy, local, spaceId, editable }:
         description={value.coauthor?.source === 'agent' ? agentCoauthor : t('为托管仓库中的提交添加联署署名。', 'Add a co-author trailer to commits in managed checkouts.')}
         modes={[[ 'off', t('关闭', 'Off') ], [ 'agent', t('开启', 'On') ]]}
         rule={value.coauthor} localValue={local.coauthor} inherit={isSpace} disabled={!editable || pending} limit={300} change={rule => change('coauthor', rule)} />
-      {stale && <p className="team-error" role="alert">{t('设置已在其他位置更新。重新载入后可以继续编辑。', 'Settings changed elsewhere. Reload before continuing.')}</p>}
-      {error && <p className="team-error" role="alert">{error}</p>}
-      {saved && <p className="team-muted" role="status">{t('Git 作者设置已保存。', 'Git author settings saved.')}</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">{t('设置已在其他位置更新。重新载入后可以继续编辑。', 'Settings changed elsewhere. Reload before continuing.')}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+      {saved && <FeedbackNotice tone="success" message={t('Git 作者设置已保存。', 'Git author settings saved.')} />}
       {editable && <div className="team-actions">
         {draft && <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => { setDraft(undefined); clearError() }}>
           {stale ? t('重新载入', 'Reload') : t('取消更改', 'Cancel changes')}

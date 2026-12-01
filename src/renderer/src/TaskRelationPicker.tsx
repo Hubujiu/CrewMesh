@@ -234,7 +234,7 @@ export function TaskRelationPicker({ api, task, project, snapshot, pending, clos
               </span>
             </CommandItem>
           })}
-          {!results.length && <p className="team-muted task-relation-picker-empty" role="status">{needle ? t('没有找到可关联的任务。', 'No matching tasks.') : t('暂无可关联的任务。', 'No tasks available to link.')}</p>}
+          {!results.length && <p className="team-muted task-relation-picker-empty" role="status" data-feedback="info">{needle ? t('没有找到可关联的任务。', 'No matching tasks.') : t('暂无可关联的任务。', 'No tasks available to link.')}</p>}
         </CommandList>
       </Command>
       {results.length > limit && <p className="team-muted task-relation-picker-more">{t(`显示前 ${limit} 项，可搜索定位其他任务。`, `Showing the first ${limit} results. Search to find more tasks.`)}</p>}
@@ -243,11 +243,11 @@ export function TaskRelationPicker({ api, task, project, snapshot, pending, clos
         `This will replace ${oldParent ? `“${oldParent.title}”` : 'the current parent'} as the parent of “${child?.title}”.`,
       )}</p>}
       {needsReview && <div className="task-relation-picker-review">
-        <p className="team-muted" role="alert">{t('任务已更新。刷新后核对父任务，再确认保存。', 'A task has changed. Refresh, review the parent task, and confirm again.')}</p>
+        <p className="team-muted" role="alert" data-feedback="error">{t('任务已更新。刷新后核对父任务，再确认保存。', 'A task has changed. Refresh, review the parent task, and confirm again.')}</p>
         <Button type="button" variant="outline" size="sm" disabled={busy} onClick={refreshSelection}>{t('刷新任务', 'Refresh tasks')}</Button>
       </div>}
-      {!!selection && !selected && <p className="team-muted task-relation-picker-error" role="status">{t('之前的选择已不可用，请重新选择目标任务。', 'The previous selection is no longer available. Choose a task again.')}</p>}
-      {action.error && <p className="team-error task-relation-picker-error" role="alert">{action.error}</p>}
+      {!!selection && !selected && <p className="team-muted task-relation-picker-error" role="status" data-feedback="warning">{t('之前的选择已不可用，请重新选择目标任务。', 'The previous selection is no longer available. Choose a task again.')}</p>}
+      {action.error && <p className="team-error task-relation-picker-error" role="alert" data-feedback="error">{action.error}</p>}
       <div className="team-actions task-relation-picker-footer">
         <span className="task-relation-picker-keyboard" role={selected ? 'status' : undefined}>
           {selected ? <>{t(`${selected.key} 已选择`, `${selected.key} selected`)}{!replacingParent && !needsReview && <>{t('，按 ', ' · Press ')}<kbd>Enter</kbd>{t(' 保存', ' to save')}</>}</>

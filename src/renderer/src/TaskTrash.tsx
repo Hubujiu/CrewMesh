@@ -41,6 +41,6 @@ export function TaskTrash({ api, spaces, tasks, scopeName, close }: {
       </TableRow>)}</TableBody>
     </Table> : <p className="project-empty">没有已删除的任务。</p>}
     {restored && <p role="status" className="team-muted">{restored}</p>}
-    {error && <p role="alert" className="team-error">{error}</p>}
+    {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
   </Modal>
 }

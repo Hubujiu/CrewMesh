@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from 'react'
 import type { Ref } from 'react'
@@ -48,7 +49,7 @@ export function MachineAgentTable({ api, snapshot, agents, openAgent, machine, r
   }
   return <section ref={sectionRef} tabIndex={sectionRef ? -1 : undefined} className="machine-agents" aria-label={remote ? '机器 Agent' : '本机 Agent'}>
     <div className="machine-section-heading"><h3>绑定的 Agent</h3>{eligible.length > 0 && <Button type="button" className="secondary-button" disabled={pending} onClick={() => confirmUnbind(eligible)}><Unlink size={15} />{eligible.length === agents.length ? '解绑全部' : '解绑可管理的 Agent'}</Button>}</div>
-    {message && <p className="machine-note" role="status">{message}</p>}{error && !confirm && <p className="team-inline-error" role="alert">{error}</p>}
+    {message && <FeedbackNotice message={message} />}{error && !confirm && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     {agents.length ? <ul className="machine-agent-list" aria-label={remote ? '机器 Agent 列表' : '本机 Agent 列表'}>{agents.map(agent => {
       const canManage = manageable(agent)
       const owner = snapshot.workspace.members.find(member => member.id === agent.authorization.ownerId)?.name ?? (agent.authorization.ownerId === snapshot.account.current?.id ? snapshot.accountName : '未显示')
@@ -77,6 +78,6 @@ export function MachineAgentTable({ api, snapshot, agents, openAgent, machine, r
         </Popover>}</span>
       </li>
     })}</ul> : <p className="machine-note">{remote ? "暂无绑定的 Agent" : "暂无本机 Agent"}</p>}
-    {confirm && <Modal title={confirm.kind === 'archive' ? '归档 Agent' : remote ? '从机器解绑 Agent' : '从本机解绑 Agent'} onClose={() => { if (!pending) setConfirm(undefined) }}><div className="machine-agent-confirm"><p>{confirm.kind === 'archive' ? `确定归档「${confirm.name}」吗？` : confirm.name ? `确定将「${confirm.name}」移出当前机器吗？` : `确定从${remote ? '当前机器' : '本机'}解绑 ${confirm.bindings.length} 个 Agent 吗？`}</p>{confirm.kind === 'unbind' && <p>解绑会停止相关运行。可在 Agent 设置中重新选择执行机器。</p>}{error && <p className="team-inline-error" role="alert">{error}</p>}<div><Button type="button" className="secondary-button" disabled={pending} onClick={() => setConfirm(undefined)}>取消</Button><Button type="button" variant="destructive" disabled={pending} onClick={() => void execute()}>{pending ? '处理中…' : '确认'}</Button></div></div></Modal>}
+    {confirm && <Modal title={confirm.kind === 'archive' ? '归档 Agent' : remote ? '从机器解绑 Agent' : '从本机解绑 Agent'} onClose={() => { if (!pending) setConfirm(undefined) }}><div className="machine-agent-confirm"><p>{confirm.kind === 'archive' ? `确定归档「${confirm.name}」吗？` : confirm.name ? `确定将「${confirm.name}」移出当前机器吗？` : `确定从${remote ? '当前机器' : '本机'}解绑 ${confirm.bindings.length} 个 Agent 吗？`}</p>{confirm.kind === 'unbind' && <p>解绑会停止相关运行。可在 Agent 设置中重新选择执行机器。</p>}{error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}<div><Button type="button" className="secondary-button" disabled={pending} onClick={() => setConfirm(undefined)}>取消</Button><Button type="button" variant="destructive" disabled={pending} onClick={() => void execute()}>{pending ? '处理中…' : '确认'}</Button></div></div></Modal>}
   </section>
 }

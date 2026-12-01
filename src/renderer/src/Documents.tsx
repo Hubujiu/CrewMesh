@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
@@ -276,7 +277,7 @@ function CsvCells({ initial, change, presentation, changePresentation }: { initi
 
   return <>
     <p className="team-muted">{t('公式以 = 开头，支持单元格引用（如 A1）、四则运算、幂以及 SUM、AVERAGE、MIN、MAX、COUNT 和范围（如 SUM(A1:A3)）。第 1 行为表头。插入、删除或移动行列时会更新引用。', 'Start formulas with =. Use cell references such as A1, arithmetic, powers, SUM, AVERAGE, MIN, MAX, COUNT, and ranges such as SUM(A1:A3). The first row is the header. Inserting, deleting, or moving rows and columns updates cell references.')}</p>
-    {operationError && <p className="team-error" role="alert">{operationError}</p>}
+    {operationError && <p className="team-error" role="alert" data-feedback="error">{operationError}</p>}
     <div className="product-table-wrap"><Table className="product-table product-table-editor">
       <TableBody>{rows.map((row, index) => <TableRow key={index}>
         <TableHead scope="row">{index === 0 ? t('表头', 'Header') : index}</TableHead>
@@ -343,7 +344,7 @@ function DocumentEditor({ value, format, rows, change, presentation, changePrese
           setMode('grid')
         } catch (reason) { setError(formatError(reason)) }
       }}>{label}</Button></div>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       {cells ? <CsvCells initial={cells} change={change} presentation={presentation} changePresentation={changePresentation} /> : <label>{t('CSV 正文', 'CSV content')}
         <Textarea rows={rows} value={value} maxLength={documentLimit} onChange={event => change(event.target.value)} /></label>}
     </>
@@ -828,12 +829,12 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
       }} /> : <p className="team-empty">{query ? t('没有匹配的文档', 'No matching documents') : t('还没有文档', 'No documents yet')}</p>}
     </aside>
     <section ref={documentPanel} tabIndex={-1} className="product-document-main" inert={!!inDocumentTask} aria-label={t('文档内容', 'Document content')}>
-      {!meta && failure && !creating && !folderImport && !linkTask && !collectionEditor && <p className="team-error" role="alert">{failure}</p>}
-      {forwarded && <p className="team-muted" role="status">{t('已转发到对方的收件箱。', 'Forwarded to the recipient’s inbox.')}</p>}
-      {copied && <p className="team-muted" role="status">{t('已复制内部链接。', 'Internal link copied.')}</p>}
-      {documentNotice && <p className="team-muted" role="status">{documentNotice}</p>}
+      {!meta && failure && !creating && !folderImport && !linkTask && !collectionEditor && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
+      {forwarded && <FeedbackNotice tone="success" message={t('已转发到对方的收件箱。', 'Forwarded to the recipient’s inbox.')} />}
+      {copied && <FeedbackNotice tone="success" message={t('已复制内部链接。', 'Internal link copied.')} />}
+      {documentNotice && <FeedbackNotice message={documentNotice} />}
       {importReceipt && records.some(item => item.id === importReceipt.id) && <div className="team-inline document-import-notice">
-        <p className="team-muted" role="status">{t(`已导入「${importReceipt.title}」。`, `Imported “${importReceipt.title}”.`)}</p>
+        <FeedbackNotice tone="success" message={t(`已导入「${importReceipt.title}」。`, `Imported “${importReceipt.title}”.`)} />
         <Button type="button" variant="outline" size="sm" onClick={() => { if (select(importReceipt.id)) setImportReceipt(undefined) }}>{t('打开导入结果', 'Open imported item')}</Button>
       </div>}
       {!meta && <DocumentDirectory title={collection?.name ?? (spaceId ? t('空间文档', 'Space documents') : t('我的文档', 'My documents'))}
@@ -906,7 +907,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
           </div>
         </header>
         <div className="document-update-feedback">
-          <p className={failure ? 'team-error' : 'team-muted'} role={failure ? 'alert' : 'status'}>
+          <p className={failure ? 'team-error' : 'team-muted'} role={failure ? 'alert' : 'status'} data-feedback={failure ? 'error' : 'info'}>
             {failure || (stale ? t('有更新的版本。', 'A newer version is available.') : '')}
             {stale && sheetConflict && t('表格草稿已保留。取消草稿后可重新加载。', ' Your spreadsheet draft is preserved. Discard it to reload.')}</p>
           <Button type="button" className="secondary-button" data-layout-hidden={(!stale && !failure) || !!draft || undefined} disabled={(!stale && !failure) || !!draft || pending}
@@ -928,7 +929,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
               presentation={sheetDraft ? sheetDraft.csvPresentation : selected.csvPresentation}
               disabled={pending || (!!stale && !sheetDraft)} change={meta?.canEdit ? changeSpreadsheet : undefined} />
             {sheetDraft && <div className="csv-inline-actions" role="group" aria-label={t('表格更改', 'Spreadsheet changes')}>
-              <span className={sheetTooLarge ? 'team-error' : 'team-muted'} role="status">{sheetTooLarge ? t('表格超出文档大小限制。', 'The spreadsheet exceeds the document size limit.') : t('表格更改尚未保存', 'Spreadsheet changes are unsaved')}</span>
+              <span className={sheetTooLarge ? 'team-error' : 'team-muted'} role="status" data-feedback="error">{sheetTooLarge ? t('表格超出文档大小限制。', 'The spreadsheet exceeds the document size limit.') : t('表格更改尚未保存', 'Spreadsheet changes are unsaved')}</span>
               <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => { setDraft(undefined); setFailure('') }}>{t('取消', 'Cancel')}</Button>
               <Button type="button" variant="primary" size="sm" disabled={pending || sheetConflict || sheetTooLarge || !meta?.canEdit} onClick={saveDraft}>{pending ? t('正在保存…', 'Saving…') : t('保存表格', 'Save spreadsheet')}</Button>
             </div>}
@@ -964,7 +965,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
       <section className="document-history" aria-label={t('版本历史', 'Version history')}>
           <p className="document-history-description">{t('查看或恢复此文档的历史保存记录。', 'View or restore saved versions of this document.')}</p>
           <div className="document-history-feedback">
-            <p className={failure ? 'team-error' : 'team-muted'} role={failure ? 'alert' : 'status'}>{failure || (stale ? t('有更新的版本。', 'A newer version is available.') : '')}</p>
+            <p className={failure ? 'team-error' : 'team-muted'} role={failure ? 'alert' : 'status'} data-feedback={failure ? 'error' : 'info'}>{failure || (stale ? t('有更新的版本。', 'A newer version is available.') : '')}</p>
             <Button type="button" variant="outline" size="sm" disabled={pending || (!stale && !failure)} data-layout-hidden={!stale && !failure || undefined}
               onClick={() => void run(async () => { await command({ type: 'document.open', id: selected.id }) })}>{t('重新加载文档', 'Reload document')}</Button>
           </div>
@@ -985,7 +986,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
                   }) }}>{t('恢复为新版本', 'Restore as new version')}</Button>
               </div>
               <div className="document-history-load-status">
-                <p className={currentPreview?.error ? 'team-error' : 'team-muted'} role={currentPreview?.error ? 'alert' : 'status'}>
+                <p className={currentPreview?.error ? 'team-error' : 'team-muted'} role={currentPreview?.error ? 'alert' : 'status'} data-feedback={currentPreview?.error ? 'error' : 'info'}>
                   {currentPreview?.error || (!version && previewMetadata ? <LoadingSkeleton label={t('正在加载版本…', 'Loading version…')} /> : '')}
                 </p>
                 <Button type="button" variant="outline" size="sm" disabled={!currentPreview?.error} data-layout-hidden={!currentPreview?.error || undefined}
@@ -1014,7 +1015,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
         <p className="team-muted">{t('支持 UTF-8 Markdown、TXT 和 CSV，空文件夹会跳过。导入出错时不会写入任何文件。', 'Supports UTF-8 Markdown, TXT, and CSV. Empty folders are skipped. If an error occurs, no files are imported.')}</p>
         <ul className="document-import-files" aria-label={t('待导入文件', 'Files to import')}>{folderImport.files.slice(0, 8).map(file => <li key={file.path}>{file.path}</li>)}</ul>
         {folderImport.files.length > 8 && <p className="team-muted">{t(`以及另外 ${folderImport.files.length - 8} 个文件`, `And ${folderImport.files.length - 8} more files`)}</p>}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" data-initial-focus disabled={pending} onClick={closeFolderImport}>{t('取消', 'Cancel')}</Button><Button type="submit" className="team-primary" disabled={pending}>{pending ? t('正在导入…', 'Importing…') : t('导入文件夹', 'Import folder')}</Button></div>
       </form>
     </Modal>}
@@ -1030,12 +1031,12 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
             {writableSpaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </Select>
         </label>}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={closeCollectionEditor}>{t('取消', 'Cancel')}</Button><Button type="submit" className="team-primary" disabled={pending || !canSaveCollection}>{collectionEditor.kind === 'rename' ? t('保存', 'Save') : t('创建', 'Create')}</Button></div>
       </form>
     </Modal>}
     {deleteCollection && collection && <Modal title={t('删除空文档集', 'Delete empty collection')} onClose={() => { if (!pending) setDeleteCollection(false) }}>
-      <div className="team-form"><p>{t(`确定删除空文档集「${collection.name}」？`, `Delete the empty collection “${collection.name}”?`)}</p>{failure && <p className="team-error" role="alert">{failure}</p>}
+      <div className="team-form"><p>{t(`确定删除空文档集「${collection.name}」？`, `Delete the empty collection “${collection.name}”?`)}</p>{failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={() => setDeleteCollection(false)}>{t('取消', 'Cancel')}</Button>
           <Button type="button" className="team-danger" disabled={pending || records.length > 0} onClick={() => void run(async () => {
             await api.workspaceCommand({ type: 'document.collectionDelete', id: collection.id }); setDeleteCollection(false); onSelect(null)
@@ -1059,7 +1060,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
           {Object.entries(formats).map(([key, [chinese, english]]) => <option key={key} value={key}>{t(chinese, english)}</option>)}</Select></label>
         {creating.format !== 'folder' && <DocumentEditor key={creating.format} value={creating.content} format={creating.format} rows={6}
           change={content => setCreating({ ...creating, content })} />}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" variant="outline" disabled={pending} onClick={closeDocumentCreate}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" className="team-primary" disabled={pending}>{pending ? t('正在保存…', 'Saving…') : creating.uploaded ? t('上传', 'Upload') : t('创建', 'Create')}</Button></div>
       </form>
@@ -1093,7 +1094,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
         <p className="team-muted">{t(`新任务将关联到「${taskDraftDocument.title}」。`, `The new task will be linked to “${taskDraftDocument.title}”.`)}</p>
         <label>{t('任务标题', 'Task title')}<Input data-initial-focus required maxLength={200} value={newTask.title} onChange={event => setNewTask({ ...newTask, title: event.target.value })} /></label>
         <label>{t('描述', 'Description')}<Textarea rows={4} maxLength={24000} value={newTask.description} onChange={event => setNewTask({ ...newTask, description: event.target.value })} /></label>
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={() => setNewTask(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" className="team-primary" disabled={pending}>{pending ? t('正在创建…', 'Creating…') : t('创建任务', 'Create task')}</Button></div>
       </form>
@@ -1119,7 +1120,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
             {linkableTasks.map(task => <option key={task.id} value={task.id}>{task.key} {task.title}</option>)}
           </Select>
         </label> : <p className="team-muted">{t('没有可关联的任务。', 'There are no tasks available to link.')}</p>}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions">
           <Button type="button" variant="outline" disabled={pending} onClick={closeLinkTask}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" variant="primary" disabled={pending || !targetTask}>{t('添加', 'Add')}</Button>
@@ -1162,14 +1163,14 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
             <option value="">{t('文档库根目录', 'Library root')}</option>{(snapshot.workspace.supportsDocumentRelocation ? (snapshot.workspace.documents ?? []).filter(folder => (folder.spaceId ?? '') === moveSpace && (folder.collectionId ?? '') === moveCollection && folder.canEdit && (folder.format === 'folder' || folder.format === 'markdown')) : folders).filter(folder => !treeInvalid.has(folder.id) && (folder.title.toLowerCase().includes(treeQuery.toLowerCase().trim()) || folder.id === treeTarget)).map(folder => <option key={folder.id} value={folder.id}>{folder.title}</option>)}
           </Select></label></>}
         {treeAction.kind === 'delete' && <p>{t(`删除「${treeAction.record.title}」及其版本历史？`, `Delete “${treeAction.record.title}” and its version history?`)}</p>}
-        {failure && <p className="team-error" role="alert">{failure}</p>}
+        {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={() => setTreeAction(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" className="team-primary" disabled={pending || (treeAction.kind === 'move' && treeTarget === (treeAction.record.parentId ?? '') && moveSpace === (treeAction.record.spaceId ?? '') && moveCollection === (treeAction.record.collectionId ?? ''))}>{treeAction.kind === 'rename' ? t('保存', 'Save') : treeAction.kind === 'move' ? t('移动', 'Move') : t('删除', 'Delete')}</Button></div>
       </form>
     </Modal>}
     {deleteConfirm && selected && <Modal title={t('删除文档', 'Delete document')} onClose={() => { if (!pending) setDeleteConfirm(false) }}>
       <p>{t(`删除「${selected.title}」及其版本历史？`, `Delete “${selected.title}” and its version history?`)}</p>
-      {failure && <p className="team-error" role="alert">{failure}</p>}
+      {failure && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
       <div className="team-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={() => setDeleteConfirm(false)}>{t('取消', 'Cancel')}</Button>
         <Button type="button" className="team-primary" disabled={pending} onClick={() => void run(async () => {
           await command({ type: 'document.delete', id: selected.id })

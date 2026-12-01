@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { LoadingSkeleton } from './ui-kit/LoadingSkeleton'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
@@ -119,8 +120,8 @@ function InstallSkillDialog({ api, snapshot, spaceId, previewId, skill, remote, 
         </option>)}</optgroup>}
       </Select></label>
       <div className="market-skill-install-feedback">
-        <div className="market-skill-install-state" role={current?.error ? 'alert' : 'status'}>
-          {current?.error ? <span className="team-error">无法读取安装状态。{current.error}</span>
+        <div className="market-skill-install-state" role={current?.error ? 'alert' : 'status'} data-feedback={current?.error ? 'error' : 'info'}>
+          {current?.error ? <span className="team-error" data-feedback="error">无法读取安装状态。{current.error}</span>
             : !current ? <LoadingSkeleton label="正在读取技能信息…" />
             : targetSpaceId && current.value ? <>
               {installedSkill ? <><strong>已安装到空间技能库</strong><span>{installedSkill.fileCount} 个文件 · 版本 {installedSkill.sourceVersion ?? installedSkill.revision.slice(0, 12)}</span>{(installedSkill.revision !== current.value.catalog.revision || installedSkill.sourceVersion !== remote.version) && <span>已安装内容与预览不同，本地内容会保留。</span>}{selectedAgent && <span>{bound ? '此 Agent 已绑定' : '此 Agent 尚未绑定'}</span>}</> : <strong>目标空间尚未安装</strong>}
@@ -131,7 +132,7 @@ function InstallSkillDialog({ api, snapshot, spaceId, previewId, skill, remote, 
           onClick={() => setRefresh(value => value + 1)}>重试</Button>
       </div>
       <p className="ecosystem-note">技能保存在当前设备。选择 Agent 会同时安装到其空间技能库。</p>
-      {error && <p role="alert" className="team-error">{error}</p>}
+      {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       </div><footer className="agent-dialog-actions skill-url-footer">
         {openSkillLibrary && <Button type="button" variant="outline" disabled={pending || !installedSkill || !targetSpaceId}
           data-layout-hidden={!installedSkill || !targetSpaceId || undefined}
@@ -173,7 +174,7 @@ function SkillHubDetail({ api, entry, categoryLabel, refreshDirectory, ...props 
           <div><strong>{entry.publisher ?? entry.slug}</strong><small>SkillHub · v{entry.version}{categoryLabel && ` · ${categoryLabel}`}</small></div>
         </div>
         {entry.description && <p className="market-preview-summary">{entry.description}</p>}
-        {current?.error ? <p role="alert" className="team-error">{current.error}</p> : <LoadingSkeleton label="正在读取 SkillHub 技能包…" />}
+        {current?.error ? <p role="alert" className="team-error" data-feedback="error">{current.error}</p> : <LoadingSkeleton label="正在读取 SkillHub 技能包…" />}
       </div>
       <footer className="agent-dialog-actions skill-url-footer">
         <Button type="button" variant="outline" disabled={!current?.error} data-layout-hidden={!current?.error || undefined} onClick={refreshDirectory}>返回并刷新目录</Button>
@@ -207,7 +208,7 @@ export function MarketPage({ api, snapshot, spaceId, openAgent, openSkillLibrary
         ]}
       />
     </header>
-    {message && <p className="ecosystem-success" role="status">{message}</p>}
+    {message && <FeedbackNotice message={message} />}
     {tab === 'templates' ? <GrokTemplateMarket key={snapshot.workspace.organizationId} api={api} snapshot={snapshot} spaceId={spaceId} openAgent={openAgent} />
       : <SkillHubMarket api={api} refreshKey={directoryRevision} onOpen={(entry, categoryLabel) => { setMessage(''); setRemote({ entry, categoryLabel }) }} />}
     {remote && <SkillHubDetail key={JSON.stringify([remote.entry.slug, remote.entry.version, remote.entry.publisherHandle])} {...remote} api={api} snapshot={snapshot} spaceId={spaceId}
@@ -276,7 +277,7 @@ function EditSkillDialog({ api, spaceId, item, close, saved, initialFile = false
           <span role="status">{fileName ? `已选择：${fileName}` : '尚未选择文件'}</span></div>}
       </fieldset>
       <p className="ecosystem-note">技能正文将提供给绑定此技能的 Agent，文件最大 16 KB。</p>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       </div><footer className="agent-dialog-actions skill-url-footer">
         <Button type="button" className="secondary-button" onClick={close} disabled={working}>取消</Button>
         <Button type="submit" className="agent-primary" disabled={working || !input.name.trim() || !input.body.trim()}>{working ? '处理中…' : '保存技能'}</Button>
@@ -313,7 +314,7 @@ function ImportRuntimeSkillsDialog({ api, snapshot, spaceId, close, imported }: 
   return <Modal title="从本地机器复制" onClose={() => { if (!pending) close() }} className="ecosystem-dialog codex-import-dialog">
     <div className="codex-import-content">
     <p className="ecosystem-note">预览所选技能的正文、脚本和参考资料，再导入当前空间。一次最多选择 20 个技能。</p>
-    <p role={error ? 'alert' : 'status'} className={error ? 'team-error codex-import-status' : 'codex-import-status'}>
+    <p role={error ? 'alert' : 'status'} className={error ? 'team-error codex-import-status' : 'codex-import-status'} data-feedback={error ? 'error' : 'info'}>
       {error || (working ? loading ? `正在查找 ${sourceName} 技能…` : '正在处理…'
         : !preview && skills && !visible?.length ? skills.length ? '没有匹配的技能。' : `${sourceName} 没有发现可导入的技能。` : '')}
     </p>
@@ -574,7 +575,7 @@ function SkillLibraryPage({ api, snapshot, spaceId, canEdit, openMarket, openInt
     </div>
     <p className="ecosystem-note">使用量按当前账号可查看的 Agent 绑定计算。</p>
     <div className="skill-library-feedback">
-      <p className={state?.error ? 'team-error' : 'ecosystem-note'} role={state?.error ? 'alert' : 'status'}>
+      <p className={state?.error ? 'team-error' : 'ecosystem-note'} role={state?.error ? 'alert' : 'status'} data-feedback={state?.error ? 'error' : 'info'}>
         {state?.revision !== revision ? <LoadingSkeleton label="正在读取技能库…" /> : state.error || (visible.length ? '' : skills?.length || shared.length ? '没有找到匹配的技能。' : '技能库为空。创建技能，或从市场添加。')}
       </p>
       <Button type="button" className="secondary-button" disabled={state?.revision !== revision || !state.error}
@@ -582,9 +583,9 @@ function SkillLibraryPage({ api, snapshot, spaceId, canEdit, openMarket, openInt
       {openMarket && canEdit && <Button type="button" className="secondary-button" disabled={!skills || !!skills.length || !!shared.length}
         data-layout-hidden={!skills || !!skills.length || !!shared.length || undefined} onClick={openMarket}>浏览市场</Button>}
     </div>
-    {notice && <p role="alert" className="team-error">{notice}</p>}
-    {!sharedOpened && !sharedEditor && sharedNotice && <p role="status">{sharedNotice}</p>}
-    {!sharedOpened && !sharedEditor && sharedError && <p role="alert" className="team-error">{sharedError}</p>}
+    {notice && <p role="alert" className="team-error" data-feedback="error">{notice}</p>}
+    {!sharedOpened && !sharedEditor && sharedNotice && <FeedbackNotice message={sharedNotice} />}
+    {!sharedOpened && !sharedEditor && sharedError && <p role="alert" className="team-error" data-feedback="error">{sharedError}</p>}
     <div className="ecosystem-list skill-library-results" aria-busy={state?.revision !== revision}>
       {visible.map(row => {
         const { item, users } = row
@@ -623,8 +624,8 @@ function SkillLibraryPage({ api, snapshot, spaceId, canEdit, openMarket, openInt
       ? <Modal title="删除共享技能" onClose={() => { if (!sharedBusy) setSharedDeleting(false) }}>
         <div className="team-form">
           <p>删除「{sharedOpened.name}」将解除所有 Agent 绑定。此操作无法撤销。</p>
-          {sharedError && <p className="team-error" role="alert">{sharedError}</p>}
-          {sharedRevisionChanged && <p role="alert" className="team-error">技能已更新，请重新载入。</p>}
+          {sharedError && <p className="team-error" role="alert" data-feedback="error">{sharedError}</p>}
+          {sharedRevisionChanged && <p role="alert" className="team-error" data-feedback="error">技能已更新，请重新载入。</p>}
           <div className="team-actions">
             <Button type="button" variant="outline" disabled={sharedBusy} onClick={() => setSharedDeleting(false)}>取消</Button>
             {sharedCurrent?.canManage && sharedRevisionChanged && <Button type="button" variant="outline" disabled={sharedBusy} onClick={reloadShared}>重新载入共享技能</Button>}
@@ -639,10 +640,10 @@ function SkillLibraryPage({ api, snapshot, spaceId, canEdit, openMarket, openInt
               {sharedOpened.description && <p>{sharedOpened.description}</p>}
               <SkillBody body={sharedOpened.body} files={sharedOpened.supportFiles} />
               <SkillBindingList users={sharedUsers(sharedOpened.id)} scope={`空间共享 · 由 ${authorName(sharedOpened.addedById)} 添加`} />
-            </> : <p role="status">此共享技能已不可访问，或仍在同步。</p>}
-            {sharedNotice && <p role="status">{sharedNotice}</p>}
-            {sharedError && <p role="alert" className="team-error">{sharedError}</p>}
-            {sharedRevisionChanged && <p role="status" className="team-muted">技能已更新。</p>}
+            </> : <p role="status" data-feedback="warning">此共享技能已不可访问，或仍在同步。</p>}
+            {sharedNotice && <FeedbackNotice message={sharedNotice} />}
+            {sharedError && <p role="alert" className="team-error" data-feedback="error">{sharedError}</p>}
+            {sharedRevisionChanged && <FeedbackNotice tone="success" message="技能已更新。" />}
           </div>
           {sharedCurrent && <footer className="agent-dialog-actions skill-url-footer">
             {sharedRevisionChanged ? <Button type="button" variant="outline" disabled={sharedBusy} onClick={reloadShared}>重新载入共享技能</Button>

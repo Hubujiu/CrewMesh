@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { formatError } from './workspace-ui'
 import { useEffect, useState } from 'react'
@@ -65,11 +66,11 @@ function GitHubAccountForm({ api, connection }: { api: AssistantApi; connection?
         setConfirmRemove(true)
       }}>移除连接</Button>}
     </div>
-    {error && <p className="team-error" role="alert">{error}</p>}
-    {notice && <p className="ecosystem-success" role="status">{notice}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+    {notice && <FeedbackNotice message={notice} />}
     {confirmRemove && <Modal title="移除 GitHub 连接" onClose={() => { if (!pending) setConfirmRemove(false) }}>
       <p>移除本机保存的 GitHub 令牌？如果配置了环境凭据，仍可使用该凭据。</p>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-inline">
         <Button type="button" className="secondary-button" disabled={pending} onClick={() => setConfirmRemove(false)}>取消</Button>
         <Button type="button" className="agent-primary" disabled={pending} onClick={() => void save(null)}>确认移除</Button>

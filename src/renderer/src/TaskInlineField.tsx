@@ -121,10 +121,10 @@ export function TaskInlineField({ field, value, revision, pending, error, member
             if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault()
             if (event.key === 'Escape' && !event.nativeEvent.isComposing) { event.preventDefault(); cancel() }
           }} />
-        {changed && <span className="team-muted" role="status">{pending && submitted ? savingLabel : t('未保存', 'Unsaved')}</span>}
-        {stale && <p className="team-error" role="alert">{t('任务已有更新，草稿已保留。重新载入会丢弃草稿。', 'The task changed. Reloading will discard your draft.')}</p>}
-        {inlineError && <p className="team-error" role="alert">{inlineError}</p>}
-        {submitted && !stale && error && <p className="team-error" role="alert">{error}</p>}
+        {changed && <span className="team-muted" role="status" data-feedback="warning">{pending && submitted ? savingLabel : t('未保存', 'Unsaved')}</span>}
+        {stale && <p className="team-error" role="alert" data-feedback="error">{t('任务已有更新，草稿已保留。重新载入会丢弃草稿。', 'The task changed. Reloading will discard your draft.')}</p>}
+        {inlineError && <p className="team-error" role="alert" data-feedback="error">{inlineError}</p>}
+        {submitted && !stale && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="task-inline-field-footer">{stale && <Button type="button" size="sm" variant="outline" disabled={pending} onClick={resetDraft}>{reloadLabel}</Button>}
           <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={cancel}>{t('取消', 'Cancel')}</Button><Button type="submit" size="sm" variant="primary" disabled={pending || stale || !changed}>{t('保存', 'Save')}</Button></div>
       </form> : <Button ref={textTrigger} type="button" variant="ghost" size="sm" className="task-inline-field-trigger" aria-label={editLabel} disabled={pending} onClick={() => { resetDraft(); setOpen(true) }}>{formatted}</Button>}
@@ -143,8 +143,8 @@ export function TaskInlineField({ field, value, revision, pending, error, member
       <Popover open={open} onOpenChange={changeOpen}><PopoverTrigger asChild><Button type="button" variant="ghost" size="sm" className="task-inline-field-trigger" aria-label={editLabel} disabled={pending}><CalendarDays size={14} aria-hidden="true" />{formatted}</Button></PopoverTrigger>
         <PopoverContent align="start" collisionPadding={8} className="task-inline-field-popover task-inline-date-popover" aria-label={editLabel} onOpenAutoFocus={event => event.preventDefault()}>
           <Calendar mode="single" locale={language === 'zh-CN' ? zhCN : undefined} month={dateMonth} onMonthChange={setDateMonth} selected={selected} autoFocus disabled={pending || stale} onSelect={date => { if (date) submitDate(formatDateInput(date)) }} />
-          {stale && <p className="team-error" role="alert">{staleMessage}</p>}
-          {submitted && !stale && error && <p className="team-error" role="alert">{error}</p>}
+          {stale && <p className="team-error" role="alert" data-feedback="error">{staleMessage}</p>}
+          {submitted && !stale && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
           <div className="task-inline-field-footer">{stale ? <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => { setEdit({ value, revision }); setDateMonth(parseDateInput(value) ?? new Date()); setSubmitted(false) }}>{reloadLabel}</Button> : <Button type="button" size="sm" variant="ghost" disabled={pending || edit.value === undefined} onClick={() => submitDate(undefined)}>{t('清除日期', 'Clear date')}</Button>}</div>
         </PopoverContent>
       </Popover>
@@ -173,8 +173,8 @@ export function TaskInlineField({ field, value, revision, pending, error, member
             }} />{tone && taskTypeSwatch[tone] && <span className="task-inline-field-dot" aria-hidden="true" style={{ backgroundColor: taskTypeSwatch[tone].color }} />}{option}</label>
           })}</div>
           {pending || awaitingSnapshot ? <p role="status" className="team-muted">{savingLabel}</p> : null}
-          {stale && !awaitingSnapshot && <p className="team-error" role="alert">{staleMessage}</p>}
-          {failed && <p className="team-error" role="alert">{error}</p>}
+          {stale && !awaitingSnapshot && <p className="team-error" role="alert" data-feedback="error">{staleMessage}</p>}
+          {failed && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
           {(stale && !awaitingSnapshot || failed) && <Button type="button" size="sm" variant="outline" disabled={pending} onClick={reload}>{reloadLabel}</Button>}
         </PopoverContent>
       </Popover>
@@ -187,8 +187,8 @@ export function TaskInlineField({ field, value, revision, pending, error, member
       <TaskFieldInput field={field} value={value} members={members} agents={agents} crews={crews}
         memberPicker={{ open, onOpenChange: changeOpen, disabled: pending || stale || failed, footer: <>
           {pending && <p role="status" className="team-muted">{savingLabel}</p>}
-          {stale && <p className="team-error" role="alert">{staleMessage}</p>}
-          {failed && !stale && <p className="team-error" role="alert">{error}</p>}
+          {stale && <p className="team-error" role="alert" data-feedback="error">{staleMessage}</p>}
+          {failed && !stale && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
           {(stale || failed) && <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => { setEdit({ value, revision }); setSubmitted(false) }}>{reloadLabel}</Button>}
         </> }} onChange={next => {
           if (pending || stale || failed) return
@@ -210,7 +210,7 @@ export function TaskInlineField({ field, value, revision, pending, error, member
           <DropdownMenuRadioItem disabled={pending || stale} value="false">{noLabel}</DropdownMenuRadioItem>
           <DropdownMenuRadioItem disabled={pending || stale} value="unset">{unsetLabel}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
-        {stale && <p className="team-muted" role="status">{t('任务已更新，请重新打开选项。', 'The task changed. Reopen this menu to continue.')}</p>}
+        {stale && <p role="status" data-feedback="warning">{t('任务已更新，请重新打开选项。', 'The task changed. Reopen this menu to continue.')}</p>}
       </DropdownMenuContent>
     </DropdownMenu>
   </div>
@@ -233,8 +233,8 @@ export function TaskInlineField({ field, value, revision, pending, error, member
           }}>
             <strong>{field.name}</strong>{field.description && <small>{field.description}</small>}
             <TaskFieldInput field={field} value={edit.value} onChange={next => setEdit(previous => ({ ...previous, value: next }))} members={members} agents={agents} crews={crews} />
-            {stale && <p className="team-error" role="alert">{staleMessage}</p>}
-            {submitted && !stale && error && <p className="team-error" role="alert">{error}</p>}
+            {stale && <p className="team-error" role="alert" data-feedback="error">{staleMessage}</p>}
+            {submitted && !stale && error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
             <div className="task-inline-field-footer">
               {stale ? <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => { setEdit({ value, revision }); setSubmitted(false) }}>{reloadLabel}</Button>
                 : <Button type="button" size="sm" variant="ghost" disabled={pending || edit.value === undefined} onClick={() => setEdit(previous => ({ ...previous, value: undefined }))}>{t('清除值', 'Clear value')}</Button>}

@@ -113,7 +113,7 @@ export function DocumentContextPicker({ api, snapshot, close, insert }: PickerPr
       })
     }
     const children = renderTree()
-    return children.length ? children : <p className="team-muted document-context-empty">{t('文档层级不可用。', 'Document hierarchy unavailable.')}</p>
+    return children.length ? children : <p className="team-muted document-context-empty" data-feedback="error">{t('文档层级不可用。', 'Document hierarchy unavailable.')}</p>
   }
   return <Modal title={t('从文档库选择附件', 'Choose documents')} onClose={() => { if (!pending) close() }} className="team-dialog-wide document-context-dialog">
     <form className="team-form" aria-busy={pending} onSubmit={event => {
@@ -136,12 +136,13 @@ export function DocumentContextPicker({ api, snapshot, close, insert }: PickerPr
     }}>
       <p className="team-muted">{t('勾选时的版本会加入消息草稿。发送后，会话成员可以阅读这些内容。', 'The selected versions are added to the message draft. Chat members can read them after sending.')}</p>
       <label className="search-field"><Search size={16} aria-hidden="true" /><Input ref={searchInput} data-initial-focus type="search" aria-label={t('搜索文档或文件夹', 'Search documents or folders')} placeholder={t('搜索文档、文档集或文件夹', 'Search documents, collections or folders')} value={search} disabled={pending} onChange={event => setSearch(event.target.value)} /></label>
-      <p className="team-muted document-context-count" role="status">{t(`已选择 ${selected.length} / ${documentSelectionLimit} 个文档`, `${selected.length} / ${documentSelectionLimit} documents selected`)}{pending ? t(' · 正在读取文档…', ' · Loading documents…') : ''}</p>
+      <p className="team-muted document-context-count" role="status" data-feedback="info">{t(`已选择 ${selected.length} / ${documentSelectionLimit} 个文档`, `${selected.length} / ${documentSelectionLimit} documents selected`)}{pending ? t(' · 正在读取文档…', ' · Loading documents…') : ''}</p>
       {!!selected.length && <ul className="document-context-selected" aria-label={t('已选文档及版本', 'Selected documents and versions')}>
         {selected.map(item => <li key={item.id} data-unavailable={!usable.has(item.id) || undefined}>
           <Button type="button" variant="outline" size="sm" disabled={pending} title={item.location}
             aria-label={t(`移除 ${item.title}`, `Remove ${item.title}`)} onClick={() => { removeSelection(item.id); searchInput.current?.focus() }}>
-            <span>{item.title}</span><small>{usable.has(item.id) ? t(`版本 ${item.revision}`, `Version ${item.revision}`) : t('不可访问', 'Unavailable')}</small><X size={13} aria-hidden="true" />
+            <span>{item.title}</span>{usable.has(item.id) ? <small>{t(`版本 ${item.revision}`, `Version ${item.revision}`)}</small> :
+              <span data-feedback="warning">{t('不可访问', 'Unavailable')}</span>}<X size={13} aria-hidden="true" />
           </Button>
         </li>)}
       </ul>}
@@ -157,8 +158,8 @@ export function DocumentContextPicker({ api, snapshot, close, insert }: PickerPr
           </>, true, library.private)
         })}
       </div>
-      {hasUnavailable && <p className="team-error" role="status">{t('部分选择已不可见，请移除标记的文档后重试。', 'Some selections are no longer visible. Remove the marked documents and retry.')}</p>}
-      {error && <p className="team-error" role="alert">{t('未添加附件，已保留选择。', 'Documents were not added. Your selection was retained.')} {error}</p>}
+      {hasUnavailable && <p className="team-error" role="status" data-feedback="error">{t('部分选择已不可见，请移除标记的文档后重试。', 'Some selections are no longer visible. Remove the marked documents and retry.')}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{t('未添加附件，已保留选择。', 'Documents were not added. Your selection was retained.')} {error}</p>}
       <div className="team-actions"><Button type="button" className="secondary-button" onClick={close} disabled={pending}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" className="team-primary" disabled={!selected.length || hasUnavailable || pending}>{pending ? t('正在读取…', 'Loading…') : t(`添加${selected.length ? `（${selected.length}）` : ''}`, `Add${selected.length ? ` (${selected.length})` : ''}`)}</Button></div>
     </form>
@@ -213,7 +214,7 @@ export function ConversationTaskPicker({ api, snapshot, chat, close, bound }: Pi
           </Button>) : <p className="team-empty">{t('没有找到可关联的任务。', 'No tasks available to link.')}</p>}
       </div>
       {chat.sharing.taskId && <Button type="button" className="secondary-button" disabled={pending} onClick={() => bind(null)}>{t('取消任务关联', 'Unlink task')}</Button>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     </div>
   </Modal>
 }

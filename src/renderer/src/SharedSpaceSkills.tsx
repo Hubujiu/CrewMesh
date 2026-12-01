@@ -38,14 +38,14 @@ export function SharedSkillEditor({ api, spaceId, item, allowed, reload, reloadE
   return <Modal title={item ? '编辑共享技能' : '创建共享技能'} onClose={() => { if (!pending) close() }}>
     <form className="team-form" onSubmit={event => { event.preventDefault(); event.stopPropagation(); save() }}>
       <p className="team-muted">空间成员可以查看技能，Agent 管理者可以将它绑定到 Agent。</p>
-      {!allowed && <p role="alert" className="team-error">权限或技能版本已变更。{reload ? '重新载入会放弃当前草稿。' : '请关闭此窗口。'}</p>}
+      {!allowed && <p role="alert" className="team-error" data-feedback="error">权限或技能版本已变更。{reload ? '重新载入会放弃当前草稿。' : '请关闭此窗口。'}</p>}
       {!allowed && reload && <Button type="button" variant="outline" disabled={pending} onClick={reload}>重新载入共享技能</Button>}
       <label>名称<Input aria-label="共享技能名称" data-initial-focus required maxLength={80} value={name} disabled={pending} onChange={event => setName(event.target.value)} /></label>
       <label>简介<Textarea aria-label="共享技能简介" maxLength={500} value={description} disabled={pending} onChange={event => setDescription(event.target.value)} /></label>
       <label>SKILL.md 正文<Textarea aria-label="共享技能正文" rows={9} required value={body} disabled={pending} onChange={event => setBody(event.target.value)} /></label>
-      {tooLong && <p className="team-error" role="alert">{item?.fileCount ? 'SKILL.md 须在 16 KB 以内。' : '正文须在 16 KB 以内。'}</p>}
-      {packageTooLarge && <p className="team-error" role="alert">正文和辅助文件合计须在 4 MB 以内。</p>}
-      {(error || reloadError) && <p className="team-error" role="alert">{error || reloadError}</p>}
+      {tooLong && <p className="team-error" role="alert" data-feedback="error">{item?.fileCount ? 'SKILL.md 须在 16 KB 以内。' : '正文须在 16 KB 以内。'}</p>}
+      {packageTooLarge && <p className="team-error" role="alert" data-feedback="error">正文和辅助文件合计须在 4 MB 以内。</p>}
+      {(error || reloadError) && <p className="team-error" role="alert" data-feedback="error">{error || reloadError}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" disabled={pending} onClick={close}>取消</Button>
         <Button type="submit" variant="primary" disabled={pending || !canSave}>保存共享技能</Button>
@@ -100,9 +100,9 @@ export function SharedSkillBindings({ api, snapshot, agentId, spaceId, binding, 
     {canCreate && !choices.length && <Button type="button" variant="outline" onClick={() => setCreating(true)}>创建空间共享技能</Button>}
     {!!available.length && !visible.length && <p className="team-muted">没有匹配的共享技能。</p>}
     {writable && ids.length >= maxAgentSkills && <p className="team-muted">此 Agent 已达到 {maxAgentSkills} 项共享技能的绑定上限。</p>}
-    {unavailable && <p role="alert" className="team-error">部分已选技能已不可访问。</p>}
-    {stale && <p role="alert" className="team-error">共享技能绑定已更改，请重新载入。</p>}
-    {error && <p role="alert" className="team-error">{error}</p>}
+    {unavailable && <p role="alert" className="team-error" data-feedback="error">部分已选技能已不可访问。</p>}
+    {stale && <p role="alert" className="team-error" data-feedback="error">共享技能绑定已更改，请重新载入。</p>}
+    {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
     {stale ? <Button type="button" variant="outline" onClick={() => { setDraft(undefined); clearError() }}>重新载入共享绑定</Button>
       : writable && choices.length > 0 && <Button type="button" variant="outline" disabled={pending || !draft || unavailable} onClick={save}>保存共享技能绑定</Button>}
     {creating && <SharedSkillEditor api={api} spaceId={spaceId} allowed={canCreate} close={() => setCreating(false)} saved={() => { setCreating(false); setQuery('') }} />}

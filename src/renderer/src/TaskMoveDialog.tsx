@@ -57,7 +57,7 @@ export function TaskMoveDialog({ api, snapshot, selected, close, moved }: {
         )}</p>}
         {task?.parentId && <p className="team-muted">{t('这项任务将从原父任务分离。', 'The move detaches this task from its current parent.')}</p>}
       </>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" className="secondary-button" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" className="team-primary" disabled={!task || !destination || pending}>{pending ? t('正在移动…', 'Moving…') : t('移动任务', 'Move task')}</Button>

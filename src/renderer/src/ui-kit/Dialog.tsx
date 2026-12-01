@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Dialog as Primitive } from 'radix-ui'
+import { FeedbackProvider } from '../Feedback'
 import { animateDialogExit, animateDialogOpen, animateDialogResize, observeDialogContentSize } from '../popup-motion'
 
 // Adapted from ReUI Dialog's Radix Root / Portal / Content / Title / Close composition:
@@ -71,7 +72,7 @@ export function Dialog({ title, onClose, children, className, sharedId }: {
           (event.target as HTMLElement).closest('[role="menu"], [role="listbox"], [data-slot="popover-content"]')) return
         event.preventDefault(); event.stopPropagation(); onClose()
       }} onCancel={event => { event.preventDefault(); event.stopPropagation(); onClose() }}>
-        {children}
+        <FeedbackProvider>{children}</FeedbackProvider>
       </dialog>
     </Primitive.Content></Primitive.Portal>
   </Primitive.Root>

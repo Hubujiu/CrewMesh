@@ -10,6 +10,7 @@ export interface MachineRecord extends MachineAccessSettings {
   deviceDigest?: string; timeZone?: string
   conversationCatalogs?: PairedRuntimeCatalogs
   conversationModelTuning?: true
+  runtimeProbing?: true
 }
 export interface MachinePairTicket { codeDigest: string; organizationId: string; ownerId: string; machineId?: string; expiresAt: number }
 export interface MachineRegistryState { machines?: MachineRecord[]; tickets?: MachinePairTicket[] }
@@ -94,7 +95,7 @@ export function registerMachine(registry: MachineRegistryState, organizationId: 
   if (legacy) machine.allowedOrganizationId = legacy.organizationId
   Object.assign(machine, { deviceDigest, timeZone: timeZone ?? machine.timeZone, platform: values.platform!, architecture: values.architecture! })
   if (!reuseToken) Object.assign(machine, { tokenDigest: machineTokenDigest(token), disconnectedAt: undefined,
-    offline: true, acceptsRuns: false, runtimes: undefined, conversationRuns: undefined, conversationCatalogs: undefined, conversationModelTuning: undefined })
+    offline: true, acceptsRuns: false, runtimes: undefined, runtimeProbing: undefined, conversationRuns: undefined, conversationCatalogs: undefined, conversationModelTuning: undefined })
   if (!existing) machines.push(machine)
   return { machineId: machine.id, token, heartbeatMs: HEARTBEAT_MS }
 }
@@ -134,7 +135,7 @@ export function heartbeatMachine(registry: MachineRegistryState, token: string, 
   const probing = body.acceptsRuns === true && body.conversationRuns === true && !body.offline && body.runtimes === undefined
   const runtimes = probing ? machine.runtimes ?? [] : body.runtimes?.slice()
   Object.assign(machine, values, { offline: body.offline === true, acceptsRuns: body.offline === true ? false : body.acceptsRuns === true,
-    lastSeenAt: Date.now(), runtimes, conversationRuns: body.conversationRuns === true ? true : undefined, conversationCatalogs,
+    lastSeenAt: Date.now(), runtimes, runtimeProbing: probing ? true : undefined, conversationRuns: body.conversationRuns === true ? true : undefined, conversationCatalogs,
     conversationModelTuning: conversationCatalogs && body.conversationModelTuning === true ? true : undefined })
   return { heartbeatMs: HEARTBEAT_MS }
 }
@@ -155,6 +156,7 @@ export function machineViews(registry: MachineRegistryState, orgId: string, acto
     return [{ id: machine.id, name: machine.name, ownerId: machine.ownerId, visibility: machine.visibility,
       platform: machine.platform, architecture: machine.architecture, timeZone: machine.timeZone, codexVersion: machine.codexVersion,
       runtimes: machine.runtimes?.slice(), conversationRuns: machine.conversationRuns, registeredAt: machine.registeredAt, lastSeenAt: machine.lastSeenAt,
+      ...(allowed && online && machine.runtimeProbing ? { runtimeProbing: true as const } : {}),
       ...(canManage && allowed && online && machine.acceptsRuns && machine.conversationCatalogs
         ? { conversationCatalogs: machine.conversationCatalogs, conversationModelTuning: machine.conversationModelTuning } : {}),
       status: disconnected ? 'disconnected' : online ? 'online' : 'offline', acceptsRuns: allowed && online && machine.acceptsRuns === true, canManage,

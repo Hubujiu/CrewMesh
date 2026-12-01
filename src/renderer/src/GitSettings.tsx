@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { Select } from './ui-kit/Select'
 import { Input } from './ui-kit/Input'
@@ -114,12 +115,12 @@ function GitSettingsContent({ api, snapshot, storageKey, spaceId, openSpace, use
   const title = t('Git 仓库与设置', 'Git repositories and settings')
   const backButton = back && <Button type="button" variant="ghost" onClick={back}>{t('返回空间设置', 'Back to space settings')}</Button>
   if (spaceId && !selectedSpace) return <section className="git-settings" aria-label={title}>
-    {backButton}<h1>{title}</h1><p role="status">{t('空间不可用，或你已失去访问权限。', 'This space is unavailable or you no longer have access.')}</p>
+    {backButton}<h1>{title}</h1><p role="status" data-feedback="warning">{t('空间不可用，或你已失去访问权限。', 'This space is unavailable or you no longer have access.')}</p>
   </section>
   return <section className="git-settings" aria-label={title}>
     {backButton}<h1>{title}</h1>
     {!spaceId && (!sharedAuthors || !openSpace) && <label>{t('设置范围', 'Settings scope')}<Select aria-label={t('设置范围', 'Settings scope')} value={scope} disabled={choosing || savingDefault || removePending} onChange={event => selectScope(event.target.value)}><option value="">{t('全局', 'Global')}</option>{spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}</Select></label>}
-    {error && <p className="team-error" role="alert">{error}</p>}{notice && <p className="team-muted" role="status">{notice}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}{notice && <FeedbackNotice message={notice} />}
     {!scope && authorEditor}
     <section className="git-settings-card"><div className="git-settings-heading"><h2>{selectedSpace ? t(`${selectedSpace.name}的目录`, `Folders in ${selectedSpace.name}`) : t('全局目录', 'Global folders')}</h2><Button type="button" className="secondary-button" onClick={() => { setDraft({ id: crypto.randomUUID(), label: '', path: '', spaceId: scope }); setError(''); setNotice('') }}><Plus size={15} />{t('登记目录', 'Register folder')}</Button></div>
       {scope && <><p className="team-muted">{t('空间默认仓库仅用于此设备上没有独立仓库配置的新 Agent 会话。', 'New Agent conversations use this repository on this device when the Agent has no repository of its own.')}</p>

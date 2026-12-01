@@ -49,7 +49,7 @@ export function WebhookIntakeSettings({ api, snapshot, spaceId, triageEnabled, w
           await api.copyText(issuedSecret)
           setCopied('secret')
         })}><Copy size={15} />{copied === 'secret' ? '已复制密钥' : '复制签名密钥'}</Button>
-        <p className="team-muted">离开此页后将无法查看这次签发的密钥。</p>
+        <p className="team-muted" data-feedback="warning">离开此页后将无法查看这次签发的密钥。</p>
       </div>}
       <div className="team-inline">
         <Button type="button" className="team-primary" disabled={!triageEnabled || pending} onClick={() => {
@@ -59,11 +59,11 @@ export function WebhookIntakeSettings({ api, snapshot, spaceId, triageEnabled, w
       </div>
       {!triageEnabled && <p className="team-muted">启用分拣台后可接收请求。</p>}
     </>}
-    {error && !confirmation && <p className="team-error" role="alert">{error}</p>}
+    {error && !confirmation && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     {confirmation && <Modal title={confirmation === 'disable' ? '停用 Webhook' : '轮换签名密钥'} onClose={() => { if (!pending) setConfirmation(undefined) }}>
       <div className="team-form">
         <p>当前签名密钥将立即失效。已接收的任务会保留。</p>
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">
           <Button type="button" className="secondary-button" disabled={pending} onClick={() => setConfirmation(undefined)}>取消</Button>
           <Button type="button" className="team-primary" disabled={pending} onClick={() => update(confirmation)}>确认</Button>
@@ -118,11 +118,11 @@ function SlackIntakeSettings({ api, snapshot, server, spaceId, triageEnabled }: 
         {slack?.enabled && <Button type="button" className="secondary-button" disabled={pending} onClick={() => setDisable(true)}>停用 Slack</Button>}
       </div>
     </form>
-    {error && !disable && <p className="team-error" role="alert">{error}</p>}
+    {error && !disable && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     {disable && <Modal title="停用 Slack 消息分拣" onClose={() => { if (!pending) setDisable(false) }}>
       <div className="team-form">
         <p>接收端将立即停用。已生成的待分拣任务会保留。</p>
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">
           <Button type="button" className="secondary-button" disabled={pending} onClick={() => setDisable(false)}>取消</Button>
           <Button type="button" className="team-primary" disabled={pending} onClick={() => void run(async () => {

@@ -31,7 +31,7 @@ export function CodexQuestion({ api, request, runtimeLabel, confirmFullAccess = 
   }
   return <form className="codex-question team-card" onSubmit={event => void submit(event)}>
     <strong className="codex-question-heading"><MessageCircleMore size={16} aria-hidden="true" />{t(`${runtimeLabel} 向你提问`, `${runtimeLabel} asked a question`)}</strong>
-    <p role="status">{request.delivery === 'async' ? t('可以在运行时回答，也可以稍后回答。', 'Answer while it runs or come back later.') : t('正在等待你的回答。可以跳过任意问题。', 'Waiting for your reply. You can skip any question.')}</p>
+    <p role="status" data-feedback="info">{request.delivery === 'async' ? t('可以在运行时回答，也可以稍后回答。', 'Answer while it runs or come back later.') : t('正在等待你的回答。可以跳过任意问题。', 'Waiting for your reply. You can skip any question.')}</p>
     {request.questions.map((question, index) => {
       const answer = Object.hasOwn(answers, question.id) ? answers[question.id] : {}
       return <fieldset key={question.id} disabled={busy}>
@@ -54,10 +54,10 @@ export function CodexQuestion({ api, request, runtimeLabel, confirmFullAccess = 
         {(answer.option || answer.note) && <Button type="button" variant="ghost" size="sm" onClick={() => update(question.id, {})}>{t('清除回答', 'Clear answer')}</Button>}
       </fieldset>
     })}
-    {error && <p role="alert" className="team-inline-error">{error}</p>}
+    {error && <p role="alert" className="team-inline-error" data-feedback="error">{error}</p>}
     {confirmFullAccess && <label className="codex-question-option"><Checkbox checked={confirmed} disabled={busy} onCheckedChange={value => setConfirmed(value === true)} />
       <span>{t('允许下一回合以完全访问权限运行', 'Allow full access for the next turn')}</span></label>}
     <Button type="submit" className="secondary-button" disabled={busy || !api.answerCodexUserInput || (confirmFullAccess && !confirmed)}>{busy ? t('提交中…', 'Submitting…') : t('提交回答', 'Submit answers')}</Button>
-    {!api.answerCodexUserInput && <p role="alert">{t('当前版本无法提交回答。', 'This version cannot submit answers.')}</p>}
+    {!api.answerCodexUserInput && <p role="alert" data-feedback="error">{t('当前版本无法提交回答。', 'This version cannot submit answers.')}</p>}
   </form>
 }

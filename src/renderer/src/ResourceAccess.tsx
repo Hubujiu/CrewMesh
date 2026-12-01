@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import type { Visibility } from '../../shared/workspace-access'
 import { useUiLanguage } from './ui-language'
@@ -501,7 +502,7 @@ export function ConversationAccess({ api, snapshot, chat, close }: ResourceProps
         })}><Archive size={15} />{archived ? t('恢复会话', 'Restore chat') : t('归档会话', 'Archive chat')}</Button>
       </div>}
       <TeamError error={error} />
-      {status && <p className="team-muted" role="status">{status}</p>}
+      {status && <FeedbackNotice message={status} />}
     </div>
   </Modal>
 }

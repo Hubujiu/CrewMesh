@@ -184,6 +184,22 @@
   color: var(--muted);
 }
 
+.execution-machine-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+}
+
+.execution-machine-indicator svg { flex: none; }
+.execution-machine-indicator[data-state='connecting'] { color: var(--accent); }
+.execution-machine-indicator[data-state='unavailable'] { color: var(--error); }
+.reui-button[data-execution-state='connecting'] {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.reui-button[data-execution-state='unavailable'] { background: var(--error-surface); }
+.runtime-machine-group > .execution-machine-indicator { padding: 8px; }
+
 .runtime-signal-online {
   color: #16a34a;
   flex: none;

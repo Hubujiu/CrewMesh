@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from 'react'
 import { defaultProjectConfig, emptyProject } from '../../shared/project'
@@ -55,11 +56,11 @@ export function OrganizationTaskDefaults({ api, snapshot, category, openType, ex
     pending={action.pending} error={action.error} mutate={mutate} supportsGroups={snapshot.workspace.supportsTaskLabelGroups === true} allowOrganizationSharing={supportsCatalogSharing}
     scopeControl={<TaskLabelScope spaces={snapshot.workspace.spaces} selected={null} choose={chooseLabelScope} disabled={action.pending} />} />
   if (category === 'fields') return <>
-    {attachNotice && <p role="status">{attachNotice}</p>}
+    {attachNotice && <FeedbackNotice message={attachNotice} />}
     <OrganizationTaskFields config={config} project={organizationProject} snapshot={snapshot} writable={writable} pending={action.pending}
       add={() => openField()} edit={field => openField(field.id)} openTypes={openType} expandedFieldId={attachedFieldId ?? expandedFieldId}
       attach={snapshot.workspace.supportsOrganizationFieldAttach ? field => setAttachField({ id: field.id, created: false }) : undefined} />
-    {action.error && !fieldDialog && <p className="team-error" role="alert">{action.error}</p>}
+    {action.error && !fieldDialog && <p className="team-error" role="alert" data-feedback="error">{action.error}</p>}
     {fieldDialog && <TaskFieldSettingsDialog field={config.fields.find(field => field.id === fieldDialog.fieldId)} space={space} snapshot={snapshot}
       sharedDefaults defaultShared enhanced={snapshot.workspace.supportsTaskTypeManagement === true} pending={action.pending} error={action.error} mutate={mutate}
       close={() => { action.clearError(); setFieldDialog(undefined) }}
@@ -75,7 +76,7 @@ export function OrganizationTaskDefaults({ api, snapshot, category, openType, ex
     mutate={mutate} supportsManagement={snapshot.workspace.supportsTaskRelationManagement === true} allowOrganizationSharing={supportsCatalogSharing} />
   const project = { ...organizationProject, configs: [...organizationProject.configs.filter(item => item.spaceId !== config.spaceId), config] }
   return <div className="organization-status-settings"><p className="team-muted">新空间使用组织的默认任务配置。在此新增的状态可按空间和任务类型启用。</p>
-    {attachNotice && <p role="status">{attachNotice}</p>}<ProjectSettings key={category} context={{ project, snapshot, pending: action.pending, error: action.error, mutate }} space={space} initialCategory={category} fixedCategory organizationDefaults openStatusUsage={setUsageStatusId} deleteStatus={writable && snapshot.workspace.supportsOrganizationStatusDelete ? id => setDeleteStatus(config.statuses.find(status => status.id === id)) : undefined} attachStatus={writable && snapshot.workspace.supportsOrganizationStatusAttach ? (id, created, mode) => setAttachStatus({id,created,mode}) : undefined} />
+    {attachNotice && <FeedbackNotice message={attachNotice} />}<ProjectSettings key={category} context={{ project, snapshot, pending: action.pending, error: action.error, mutate }} space={space} initialCategory={category} fixedCategory organizationDefaults openStatusUsage={setUsageStatusId} deleteStatus={writable && snapshot.workspace.supportsOrganizationStatusDelete ? id => setDeleteStatus(config.statuses.find(status => status.id === id)) : undefined} attachStatus={writable && snapshot.workspace.supportsOrganizationStatusAttach ? (id, created, mode) => setAttachStatus({id,created,mode}) : undefined} />
     {usageStatusId && config.statuses.find(status => status.id === usageStatusId) && <OrganizationStatusUsageDialog
       statusName={config.statuses.find(status => status.id === usageStatusId)!.name}
       groups={organizationStatusUsage(organizationProject, snapshot.workspace.spaces, usageStatusId)} openType={openType} close={() => setUsageStatusId(undefined)} />}

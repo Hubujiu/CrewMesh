@@ -182,14 +182,14 @@ export function SkillBatchImportDialog({ api, snapshot, spaceId, canEdit, canSha
           multiple disabled={working || contextChanged || !destinationReady} onChange={choose} />
         <small>每批最多 64 个技能，解包后共 16 MB。</small>
       </div>
-      {!destinationReady && <p role="status">当前无法保存到所选技能库。</p>}
-      {contextChanged && <p className="team-error" role="alert">账号、组织、空间或权限已变更，请关闭后重新选择。</p>}
-      {!api.saveSpaceSkillBatchItem && <p className="team-error" role="alert">当前客户端不支持批量上传，请使用单个文件导入。</p>}
-      {message && <p className="team-error" role="alert">{message}</p>}
-      {!!items.length && <p role="status">本批：已上传 {items.filter(item => item.state === 'saved').length} 项 · 失败 {items.filter(item => item.state === 'error').length} 项 · 待处理 {items.filter(item => item.state === 'ready').length} 项</p>}
+      {!destinationReady && <p role="status" data-feedback="warning">当前无法保存到所选技能库。</p>}
+      {contextChanged && <p className="team-error" role="alert" data-feedback="error">账号、组织、空间或权限已变更，请关闭后重新选择。</p>}
+      {!api.saveSpaceSkillBatchItem && <p className="team-error" role="alert" data-feedback="error">当前客户端不支持批量上传，请使用单个文件导入。</p>}
+      {message && <p className="team-error" role="alert" data-feedback="error">{message}</p>}
+      {!!items.length && <p role="status" data-feedback="warning">本批：已上传 {items.filter(item => item.state === 'saved').length} 项 · 失败 {items.filter(item => item.state === 'error').length} 项 · 待处理 {items.filter(item => item.state === 'ready').length} 项</p>}
       {!!items.length && <div className="skill-batch-list" aria-label="选中的技能">{items.map(item => <section key={item.id} className="skill-batch-item">
         <div className="skill-batch-row"><Checkbox aria-label={`选择 ${item.input?.name ?? item.name}`} checked={item.selected} disabled={working || contextChanged || !item.input || item.state === 'saved'} onCheckedChange={checked => setItems(previous => previous.map(value => value.id === item.id ? { ...value, selected: checked === true } : value))} />
-          <span><strong>{item.input?.name ?? item.name}</strong><small>{item.name} · {formatStorageBytes(item.bytes)} · {item.state === 'saved' ? '已上传' : item.state === 'error' ? '失败' : '待上传'}</small></span>
+          <span><strong>{item.input?.name ?? item.name}</strong><small>{item.name} · {formatStorageBytes(item.bytes)}</small><span data-feedback={item.state === 'saved' ? 'success' : item.state === 'error' ? 'error' : 'info'}>{item.state === 'saved' ? '已上传' : item.state === 'error' ? '失败' : '待上传'}</span></span>
           {item.state === 'saved' && item.libraryId && <Button type="button" size="sm" variant="outline" disabled={working || contextChanged} onClick={event => void openDetails(item.libraryId!, event.currentTarget)}>查看技能</Button>}
           {!item.input && item.file && <Button type="button" size="sm" variant="outline" disabled={working || contextChanged} onClick={() => void retryParse(item)}>重新解析</Button>}
           {item.state !== 'saved' && <Button type="button" size="sm" mode="icon" variant="ghost" aria-label={`移出 ${item.input?.name ?? item.name}`} title="移出上传列表"
@@ -198,8 +198,8 @@ export function SkillBatchImportDialog({ api, snapshot, spaceId, canEdit, canSha
               setMessage('')
             }}><Trash2 size={14} aria-hidden="true" /></Button>}
         </div>
-        {item.selected && conflict(item) && <p className="team-error" role="alert">名称与已选项目或技能库重复，请取消选择或更换文件。</p>}
-        {item.error && <p className="team-error" role="alert">{item.error}{item.input && '；可再次上传重试。'}</p>}
+        {item.selected && conflict(item) && <p className="team-error" role="alert" data-feedback="error">名称与已选项目或技能库重复，请取消选择或更换文件。</p>}
+        {item.error && <p className="team-error" role="alert" data-feedback="error">{item.error}{item.input && '；可再次上传重试。'}</p>}
         {item.input && <Accordion type="single" collapsible><AccordionItem value="preview"><AccordionTrigger aria-label={`预览 ${item.input.name}`}>预览内容</AccordionTrigger>
           <AccordionContent>{item.input.description && <p>{item.input.description}</p>}<SkillFilePreview body={item.input.body} files={item.input.supportFiles} /></AccordionContent></AccordionItem></Accordion>}
       </section>)}</div>}

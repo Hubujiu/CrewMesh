@@ -65,7 +65,7 @@ export function MarkdownEditor(props: MarkdownEditorProps) {
       <Button type="button" className="project-text-button" onClick={() => { setUnsupported(false); setSource(!source) }}>
         {source ? t('可视化编辑', 'Visual editor') : t('Markdown 源码', 'Markdown source')}
       </Button>
-      {unsupported && <span role="status" className="team-muted">{t('已保留需要通过源码编辑的 Markdown 内容。', 'Markdown requiring source editing has been preserved.')}</span>}
+      {unsupported && <span role="status" className="team-muted" data-feedback="warning">{t('已保留需要通过源码编辑的 Markdown 内容。', 'Markdown requiring source editing has been preserved.')}</span>}
     </div>
   </div>
 }
@@ -139,7 +139,7 @@ function MarkdownSourceEditor({ value, onChange, label, rows = 4, maxLength, pla
     {link && <div className="markdown-editor-link" role="group" aria-label={t('编辑链接', 'Edit link')}>
       <label>{t('文字', 'Text')}<Input value={link.text} maxLength={500} onChange={event => setLink({ ...link, text: event.target.value })} onKeyDown={linkKeyDown} /></label>
       <label>{t('地址', 'URL')}<Input type="url" value={link.url} maxLength={2048} autoFocus onChange={event => setLink({ ...link, url: event.target.value })} onKeyDown={linkKeyDown} /></label>
-      {linkError && <span role="alert" className="team-error">{linkError}</span>}
+      {linkError && <span role="alert" className="team-error" data-feedback="error">{linkError}</span>}
       <Button type="button" variant="outline" onClick={applyLink}>{t('应用链接', 'Apply link')}</Button><Button type="button" variant="ghost" onClick={cancelLink}>{t('取消', 'Cancel')}</Button>
     </div>}
     {preview ? <div className="markdown markdown-editor-preview" aria-label={t(`${label}预览`, `Preview ${label}`)}><MarkdownPreview value={value} /></div> :

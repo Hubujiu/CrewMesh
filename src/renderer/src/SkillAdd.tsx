@@ -59,7 +59,7 @@ export function SkillUrlImportDialog({ api, spaceId, close, saved, agentDraft = 
         <label className="agent-field">名称<Input required maxLength={80} value={preview.name} disabled={working} onChange={event => setPreview({ ...preview, name: event.target.value })} /></label>
         {preview.descriptionTruncated && <p className="skill-add-note">简介已缩短至 240 字符，可参照来源核对。</p>}<label className="agent-field">简介<Input maxLength={240} value={preview.description} disabled={working} onChange={event => setPreview({ ...preview, description: event.target.value })} /></label>
         <SkillFilePreview body={preview.body} files={preview.supportFiles} disabled={working} onBodyChange={body => setPreview({ ...preview, body })} /></>}
-      {error && <p role="alert" className="team-error">{error}</p>}
+      {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       </div>
       <footer className="agent-dialog-actions skill-url-footer"><Button type="button" className="secondary-button" disabled={working} onClick={close}>取消</Button>
         <Button type="button" className="agent-primary" disabled={working || !preview?.name.trim() || !preview.body.trim()} onClick={() => void save()}>{working && preview ? '正在保存…' : '保存技能'}</Button></footer>
@@ -82,7 +82,7 @@ export function SkillManualCreateDialog({ api, spaceId, close, saved }: { api: A
       <label className="agent-field">简介<Input maxLength={240} value={input.description} onChange={event => setInput({ ...input, description: event.target.value })} /></label>
       <label className="agent-field">SKILL.md 正文<Textarea rows={9} required value={input.body} onChange={event => setInput({ ...input, body: event.target.value })} /></label>
       <p className="skill-add-note">保存到此电脑的空间技能库后，还需保存 Agent 配置。</p>
-      {error && <p role="alert" className="team-error">{error}</p>}
+      {error && <p role="alert" className="team-error" data-feedback="error">{error}</p>}
       <footer className="agent-dialog-actions"><Button type="button" className="secondary-button" disabled={pending} onClick={close}>取消</Button>
         <Button type="submit" className="agent-primary" disabled={pending || !input.name.trim() || !input.body.trim()}>保存并添加</Button></footer>
     </form>

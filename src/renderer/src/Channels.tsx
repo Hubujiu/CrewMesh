@@ -100,8 +100,8 @@ export function ChannelEditor({ channel, members, actorId, api, close, saved }: 
           {!visible.length && <li className="team-muted">{query ? t('没有匹配的成员。', 'No matching members.') : t('暂无其他可邀请的组织成员。', 'No other organization members to invite.')}</li>}
         </ul>
       </fieldset>
-      {stale && <p className="team-error" role="alert">{t('频道已更新，请关闭后重新打开编辑。', 'The channel changed. Close and reopen the editor.')}</p>}
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {stale && <p className="team-error" role="alert" data-feedback="error">{t('频道已更新，请关闭后重新打开编辑。', 'The channel changed. Close and reopen the editor.')}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="submit" variant="primary" disabled={blocked}>{channel ? t('保存频道', 'Save channel') : t('创建频道', 'Create channel')}</Button>
@@ -165,7 +165,7 @@ export function ChannelControls({ channel, members, actorId, api, left }: {
         {!owner && <DropdownMenuItem onSelect={() => showDialog('leave')}><LogOut size={15} aria-hidden="true" />{t('退出频道', 'Leave channel')}</DropdownMenuItem>}
       </DropdownMenuContent>
     </DropdownMenu>
-    {!dialog && error && <p className="team-inline-error channel-control-error" role="alert">{error}</p>}
+    {!dialog && error && <p className="team-inline-error channel-control-error" role="alert" data-feedback="error">{error}</p>}
     {dialog === 'people' && <Modal title={t('频道成员', 'Channel members')} className="channel-dialog" onClose={close}>
       <ul className="channel-member-list channel-member-roster">{channel.memberIds.map(id =>
         <li key={id}><span>{names.get(id) ?? t('组织成员', 'Organization member')}</span>{id === channel.ownerId && <small className="team-muted">{t('创建者', 'Creator')}</small>}</li>)}</ul>
@@ -176,7 +176,7 @@ export function ChannelControls({ channel, members, actorId, api, left }: {
       <p>{dialog === 'archive'
         ? t(`归档「${channel.name}」后，成员可以查看历史消息。恢复频道后可继续发送。`, `Members can read the history of ${channel.name} after archiving. Restore it to send messages again.`)
         : t(`退出「${channel.name}」后，你将无法访问频道及其消息。`, `After leaving ${channel.name}, you will no longer have access to the channel or its messages.`)}</p>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       <div className="team-actions">
         <Button type="button" variant="outline" data-initial-focus disabled={pending} onClick={close}>{t('取消', 'Cancel')}</Button>
         <Button type="button" variant="primary" disabled={pending} onClick={() => change(dialog)}>{dialog === 'archive' ? t('归档频道', 'Archive channel') : t('退出频道', 'Leave channel')}</Button>

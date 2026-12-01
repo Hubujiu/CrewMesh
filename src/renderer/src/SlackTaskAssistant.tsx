@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useState } from 'react'
 import { slackTaskCommandExamples } from '../../shared/slack-task-commands'
@@ -54,10 +55,10 @@ export function SlackTaskAssistant({ api, snapshot, openSlackIntake, openSlackDr
           <div className="slack-composer-guidance" aria-label="Slack 链接卡片说明">
             <p>在任务的“更多操作”中选择“复制 Slack 任务链接”，粘贴到 Slack 输入框后会显示通用任务卡，不展示任务标题或状态。发送后，已连接 Slack 身份的发布者可在其当前任务权限范围内看到仅本人可见的标题和状态。</p>
             {!previews ? <p role="status">团队服务尚未提供任务链接预览。</p>
-              : !snapshot.workspace.slackWorkspace?.workspace ? <p role="status">请先绑定 Slack 工作区。</p>
+              : !snapshot.workspace.slackWorkspace?.workspace ? <p role="status" data-feedback="warning">请先绑定 Slack 工作区。</p>
               : previews.composerReady === undefined ? <p role="status">当前服务未提供输入时卡片的授权状态。</p>
               : !previews.composerReady ? <p role="status">输入时卡片尚需组织管理员更新 Slack 工作区授权。</p>
-              : !snapshot.workspace.slackIdentity?.identity ? <p role="status">请先绑定个人 Slack 账号以使用输入时卡片。</p>
+              : !snapshot.workspace.slackIdentity?.identity ? <p role="status" data-feedback="warning">请先绑定个人 Slack 账号以使用输入时卡片。</p>
               : <p role="status">输入时的通用任务卡已可用。</p>}
 
           </div>
@@ -68,6 +69,6 @@ export function SlackTaskAssistant({ api, snapshot, openSlackIntake, openSlackDr
         </AccordionContent>
       </AccordionItem>
     </Accordion>
-    {error && <p className="team-error" role="alert">{error}</p>}{feedback && <p role="status">{feedback}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}{feedback && <FeedbackNotice message={feedback} />}
   </section>
 }

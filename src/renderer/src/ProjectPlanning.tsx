@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import './iteration-settings.css'
 import './estimate-settings.css'
@@ -522,7 +523,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
       {!sidebarIterations.length && <p className="team-muted" role="status">{t('没有符合筛选条件的迭代。', 'No iterations match these filters.')}</p>}
     </div>}
     <div className="project-planning-detail">
-      {error && !dialog && !addSpaceOpen && <p className="team-error" role="alert">{error}</p>}
+      {error && !dialog && !addSpaceOpen && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       {isIteration && iterationFeedback && <div className="project-iteration-feedback"><span role="status"><CircleCheck size={15} aria-hidden="true" />{iterationFeedback}</span>
         {iterationNotice?.showBacklog && !showBacklog && <Button type="button" variant="outline" size="sm" onClick={() => switchIterationWorkspace('backlog')}>{t('查看待规划任务', 'View unplanned tasks')}</Button>}</div>}
       {showBacklog ? <section className="iteration-backlog" aria-label={t('待规划任务列表', 'Unplanned task list')}>
@@ -584,10 +585,10 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
             </DropdownMenu>}
           </div>
         </div>
-        {epic?.id === copiedEpic && <p className="team-muted" role="status">{t('已复制专项链接', 'Epic link copied')}</p>}
-        {epic && copy.error && <p className="team-error" role="alert">{copy.error}</p>}
-        {iteration?.id === copiedIteration && <p className="team-muted" role="status">{t('已复制迭代链接', 'Iteration link copied')}</p>}
-        {iteration && copy.error && <p className="team-error" role="alert">{copy.error}</p>}
+        {epic?.id === copiedEpic && <FeedbackNotice tone="success" message={t('已复制专项链接', 'Epic link copied')} />}
+        {epic && copy.error && <p className="team-error" role="alert" data-feedback="error">{copy.error}</p>}
+        {iteration?.id === copiedIteration && <FeedbackNotice tone="success" message={t('已复制迭代链接', 'Iteration link copied')} />}
+        {iteration && copy.error && <p className="team-error" role="alert" data-feedback="error">{copy.error}</p>}
         <EpicSurface {...(epic ? { className: 'epic-view-toolbar' } : {})}>
           <SegmentedToggle
             size="sm"
@@ -607,9 +608,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
             <Button type="button" variant="outline" onClick={createEpicTask}><Plus size={14} aria-hidden="true" />{t('新建任务', 'New task')}</Button>
           </div>}
         </EpicSurface>
-        {epic && linkNotice?.epicId === epic.id && <p className="epic-link-feedback" role="status">
-          <CircleCheck size={16} aria-hidden="true" />{t(`已关联 ${linkNotice.count} 项任务`, `Linked ${taskCount(linkNotice.count)}`)}
-        </p>}
+        {epic && linkNotice?.epicId === epic.id && <FeedbackNotice tone="success" message={t(`已关联 ${linkNotice.count} 项任务`, `Linked ${taskCount(linkNotice.count)}`)} />}
         {tab === 'summary' ? <EpicSurface {...(epic ? { className: 'epic-overview-body' } : {})}>
           {epic && <div className="epic-metadata-controls">
             <label>{t('状态', 'Status')}<Select aria-label={t('专项状态', 'Epic status')} value={epic.status} disabled={!epicWritable || !snapshot.workspace.supportsEpicInlineStatus || pending}
@@ -648,7 +647,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
               onOpenChange={setAddSpaceOpen} closeOnSelect={false} optionsDisabled={pending}
               groups={[{ options: epicSpaceOptions.map(candidate => ({ value: candidate.id, label: candidate.name, description: candidate.key })) }]}
               onValueChange={spaceId => mutate({ type: 'epic.addSpace', id: epic.id, spaceId }, () => setAddSpaceOpen(false))}
-              footer={error ? () => <p className="team-error epic-add-space-error" role="alert">{error}</p> : undefined} />}
+              footer={error ? () => <p className="team-error epic-add-space-error" role="alert" data-feedback="error">{error}</p> : undefined} />}
           </div>}
           {iteration && <div className="project-metrics">
             <div><span>{t('任务范围', 'Scope')}</span><strong>{tasks.length}{!!scopeDelta && <small> · {t('启动后', 'Since start')} {scopeDelta > 0 ? '+' : ''}{scopeDelta}{t(' 项', '')}</small>}</strong></div>
@@ -770,7 +769,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
               })}</TableBody>
             </Table> : <p className="project-empty">{t('没有符合状态筛选的专项。', 'No epics match this status.')}</p>}
             </>}
-            {copiedEpic && <p role="status">{t('已复制专项链接', 'Epic link copied')}</p>}{copy.error && <p className="team-error" role="alert">{copy.error}</p>}
+            {copiedEpic && <FeedbackNotice tone="success" message={t('已复制专项链接', 'Epic link copied')} />}{copy.error && <p className="team-error" role="alert" data-feedback="error">{copy.error}</p>}
           </section>}
     </div>
     </>}
@@ -866,7 +865,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
             </Popover>}
           </div>}
         </>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions"><Button type="button" className="secondary-button" onClick={dismiss}>{t('取消', 'Cancel')}</Button>
           <Button type="submit" variant={dialog === 'delete' || dialog === 'cancel' ? 'destructive' : 'primary'} disabled={pending || actionUnavailable}>
             {dialog === 'cancel' ? t('确认取消', 'Confirm cancellation') : dialog === 'finish' || dialog === 'delete' ? dialogHeading : t('保存', 'Save')}</Button></div>
@@ -904,7 +903,7 @@ export function IterationSettings({ context, space }: { context: PlanningContext
     automation: changes ? { ...iterationAutomationOptions(config), enabled: !!auto, ...changes } : undefined,
   }, saved)
   return <div className="project-pad project-configuration iteration-settings-panel">
-    {error && !enableMode && !confirmMode && <p className="project-error" role="alert">{error}</p>}
+    {error && !enableMode && !confirmMode && <p className="project-error" role="alert" data-feedback="error">{error}</p>}
     <div className="team-card team-row"><div><strong>{enableLabel}</strong><small>{t('为此空间按时间分组规划任务。关闭后保留已有迭代。', 'Plan tasks in time periods. Disabling iterations preserves existing iterations.')}</small><Button type="button" variant="ghost" size="sm" className="iteration-settings-help" onClick={() => setShowIterationHelp(true)}><CircleHelp size={14} aria-hidden="true" />{helpTitle}</Button></div>
       <Switch aria-label={enableLabel} checked={enabled} disabled={!writable || pending} onCheckedChange={next => {
         if (next) setEnableMode(auto ? 'automatic' : 'manual')
@@ -969,7 +968,7 @@ export function IterationSettings({ context, space }: { context: PlanningContext
           <label className="team-row team-card iteration-mode-choice"><RadioGroupItem value="automatic" aria-label={automaticMode} {...(enableMode === 'automatic' ? { 'data-initial-focus': true } : {})} />
             <span><strong>{automaticMode}</strong><small>{t('按配置准备后续迭代，并在周期结束时结转未完成任务。', 'Schedule upcoming iterations and carry over unfinished tasks when a cycle ends.')}</small></span></label>
         </RadioGroup>
-        {error && <p className="project-error" role="alert">{error}</p>}
+        {error && <p className="project-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">
           <Button type="button" variant="outline" disabled={pending} onClick={() => setEnableMode(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="button" variant="primary" disabled={!writable || pending} onClick={() =>
@@ -981,7 +980,7 @@ export function IterationSettings({ context, space }: { context: PlanningContext
       <div className="team-form">
         <p>{confirmMode === 'automatic' ? t('启用自动周期后，系统会按配置创建后续迭代，并在周期结束时结转未完成任务。', 'Future iterations will follow the schedule and carry over unfinished tasks.')
           : t('切回手动后，系统会停止维护周期。现有迭代和任务会保留。', 'Space members will manage cycles manually. Existing iterations and tasks are preserved.')}</p>
-        {error && <p className="project-error" role="alert">{error}</p>}
+        {error && <p className="project-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">
           <Button type="button" className="secondary-button" data-initial-focus disabled={pending} onClick={() => setConfirmMode(undefined)}>{t('取消', 'Cancel')}</Button>
           <Button type="button" className="team-primary" disabled={pending || !writable} onClick={() => {
@@ -999,7 +998,7 @@ export function EstimateSettings({ context, space }: { context: PlanningContext;
   const writable = spaceWritable(space) && space.role === 'admin'
   return <div className="project-pad project-configuration">
     <p className="team-muted">{t('更改或关闭刻度后，已有估点仍可查看。', 'Existing estimates stay visible when you change or turn off the scale.')}</p>
-    {error && <p className="project-error" role="alert">{error}</p>}
+    {error && <p className="project-error" role="alert" data-feedback="error">{error}</p>}
     <div className="team-card estimate-settings-card"><div><strong>{t('估点刻度', 'Estimation scale')}</strong><p className="team-muted">{t('为此空间的新估点选择可用数值。', 'Sets the values available for new estimates in this space.')}</p></div>
       <Select aria-label={t('估点刻度', 'Estimation scale')} value={scheme} disabled={!writable || pending} onChange={event => mutate({ type: 'project.estimateSettings', spaceId: space.id, scheme: event.target.value as EstimateScheme })}>
         {(Object.keys(estimateSchemes) as EstimateScheme[]).map(id => <option key={id} value={id}>{estimateSchemeLabel(id, language)}</option>)}</Select></div>
@@ -1093,7 +1092,7 @@ export function ProjectSettings({ context, space, initialCategory, fixedCategory
       />
     )}
     {category === 'fields' && writable && <div className="project-heading-row"><Button type="button" className="team-primary" onClick={() => setFieldDialog({})}><Plus size={15} />新增自定义字段</Button></div>}
-    {category === 'statuses' && !supportsStatusOrdering && <p className="team-muted">升级团队服务后可设置默认状态和调整组内顺序。</p>}
+    {category === 'statuses' && !supportsStatusOrdering && <p className="team-muted" data-feedback="warning">升级团队服务后可设置默认状态和调整组内顺序。</p>}
     {category === 'labels' ? <TaskLabelSettings config={config} project={project} writable={writable} pending={pending} error={error} mutate={mutate}
       supportsGroups={snapshot.workspace.supportsTaskLabelGroups === true} scopeControl={chooseLabelScope && <TaskLabelScope spaces={snapshot.workspace.spaces} selected={space.id} choose={chooseLabelScope} disabled={pending} />} /> : category === 'relationTypes' ? <TaskRelationSettings config={config}
       writable={writable} pending={pending} error={error} mutate={mutate} supportsManagement={snapshot.workspace.supportsTaskRelationManagement === true} />
@@ -1157,12 +1156,12 @@ export function ProjectSettings({ context, space, initialCategory, fixedCategory
           {supportsStatusDetails ? <><Accordion type="single" collapsible className="project-status-languages"><AccordionItem value="languages"><AccordionTrigger><span><strong>多语言名称</strong><small>未设置的语言显示默认名称。</small></span></AccordionTrigger><AccordionContent><div className="project-status-language-fields"><label>English<Input maxLength={80} value={statusEn} onChange={event => setStatusEn(event.target.value)} placeholder="跟随默认名称" /></label><label>简体中文<Input maxLength={80} value={statusZh} onChange={event => setStatusZh(event.target.value)} placeholder="跟随默认名称" /></label></div></AccordionContent></AccordionItem></Accordion>
           <label>描述<Textarea maxLength={1000} rows={3} value={statusDescription} onChange={event => setStatusDescription(event.target.value)} placeholder="可选" /></label>
           <label>状态颜色<div className="project-status-color-field"><span className="project-status-color" data-group={group} style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(statusColor) ? statusColor : 'var(--status-tone, #787d85)' }} aria-hidden="true" /><Input aria-label="状态颜色" maxLength={7} value={statusColor} onChange={event => setStatusColor(event.target.value)} placeholder="#4cb782（可留空）" /></div></label>
-          {statusColor && !/^#[0-9a-fA-F]{6}$/.test(statusColor) && <p className="team-error" role="alert">请输入 # 后跟 6 位十六进制颜色，或留空。</p>}</> : <p className="team-muted">升级团队服务后可设置多语言名称、描述和颜色。</p>}
+          {statusColor && !/^#[0-9a-fA-F]{6}$/.test(statusColor) && <p className="team-error" role="alert" data-feedback="error">请输入 # 后跟 6 位十六进制颜色，或留空。</p>}</> : <p className="team-muted">升级团队服务后可设置多语言名称、描述和颜色。</p>}
           {snapshot.workspace.supportsTaskStatusCollapseDefaults && <label className="team-checkbox"><Switch size="sm" aria-label="列表默认折叠" checked={statusCollapsed} disabled={pending} onCheckedChange={setStatusCollapsed} />列表默认折叠</label>}
           <label>状态组<Select aria-label="状态组" value={group} onChange={event => setGroup(event.target.value as TaskStatusGroup)}>{statusGroups.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</Select></label>
         </div>
-        {statusStale && <p className="team-error" role="alert">状态已更新，当前草稿未保存。重新载入会丢弃草稿。</p>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {statusStale && <p className="team-error" role="alert" data-feedback="error">状态已更新，当前草稿未保存。重新载入会丢弃草稿。</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
         <div className="team-actions">{statusStale && editing && config.statuses.some(status => status.id === editing) && <Button type="button" variant="outline" disabled={pending} onClick={() => open(editing)}>重新载入</Button>}<Button type="button" className="secondary-button" disabled={pending} onClick={closeStatus}>取消</Button>
           <Button className="team-primary" disabled={pending || statusStale || !name.trim() || (supportsStatusDetails && !!statusColor && !/^#[0-9a-fA-F]{6}$/.test(statusColor))}>保存</Button></div>
       </form>

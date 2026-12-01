@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useEffect, useRef, useState } from 'react'
 import type { RuntimeCatalog } from '../../shared/assistant'
@@ -103,10 +104,10 @@ export function CodexMachineSettings({ api, snapshot, copilot = false }: { api: 
         <CollapsibleContent className="copilot-install-options-content"><strong>WinGet</strong><div className="machine-copy"><code>{copilotWingetInstall}</code><Button type="button" size="sm" variant="outline" onClick={() => void run(async () => { await api.copyText(copilotWingetInstall); setNotice('已复制 WinGet 安装命令。') })}>复制 WinGet 命令</Button></div></CollapsibleContent>
       </Collapsible>
       <Button type="button" variant="ghost" mode="link" onClick={() => void run(() => api.openLink(copilotInstallGuide))}>打开官方指南</Button>
-      {notice && <p className="machine-note" role="status">{notice}</p>}{error && !pathOpen && <p className="team-inline-error" role="alert">{error}</p>}
+      {notice && <FeedbackNotice message={notice} />}{error && !pathOpen && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}
     </section>}
     <div className="codex-settings-card">
-      <div className="codex-settings-row"><div><strong>{activeRuntime ? `当前 Runtime · ${activeRuntime.name}` : '信息'}</strong><p className="machine-note">{({ checking: '正在检测', ready: '可用', 'signed-out': '未登录', unavailable: '不可用', unknown: '状态未知' } as const)[status.state]}{status.version ? ` · 版本 ${status.version}` : ''}{status.detail ? ` · ${status.detail}` : ''}</p></div>{testRuntime && <Button className="secondary-button" disabled={busy || !status.executable} onClick={() => void run(async () => { const result = await testRuntime(); if (!result.ok) throw new Error(result.message); setNotice(result.message) })}>测试连接</Button>}</div>
+      <div className="codex-settings-row"><div><strong>{activeRuntime ? `当前 Runtime · ${activeRuntime.name}` : '信息'}</strong><p className="machine-note" data-feedback={status.state === 'ready' ? 'success' : status.state === 'unavailable' ? 'error' : 'info'}>{({ checking: '正在检测', ready: '可用', 'signed-out': '未登录', unavailable: '不可用', unknown: '状态未知' } as const)[status.state]}{status.version ? ` · 版本 ${status.version}` : ''}{status.detail ? ` · ${status.detail}` : ''}</p></div>{testRuntime && <Button className="secondary-button" disabled={busy || !status.executable} onClick={() => void run(async () => { const result = await testRuntime(); if (!result.ok) throw new Error(result.message); setNotice(result.message) })}>测试连接</Button>}</div>
       <div className="codex-settings-row"><div><strong>{activeRuntime ? '内置 Codex CLI 程序路径' : `${label} CLI 程序路径`}</strong><p className="machine-note codex-path">{(activeRuntime ? settings?.executable : status.executable) || settings?.executable || '自动检测'}</p></div><Button className="secondary-button" aria-label={copilot ? '配置 GitHub Copilot CLI 路径' : undefined} disabled={busy} onClick={() => { setExecutable(settings?.executable ?? ''); setError(''); setPathOpen(true) }}>配置</Button></div>
       <div className="codex-settings-row"><div><strong>默认模型</strong><p className="machine-note">{copilot ? '用于未指定模型的新会话。Agent 选择和 COPILOT_MODEL 环境变量优先。' : '应用于未指定模型的新对话。'}</p></div><div className="codex-model"><Combobox label="默认模型" value={model} onValueChange={setModel} placeholder="自动选择" groups={[{ options: [{ value: '', label: '自动选择' }, ...(model && !catalog?.models.some(item => item.id === model) ? [{ value: model, label: model }] : []), ...(catalog?.models ?? []).map(item => ({ value: item.id, label: item.label }))] }]} /><Button className="secondary-button" disabled={busy || !status.executable} onClick={() => void save({ modelId: model || null })}>保存模型</Button></div></div>
       {catalog?.modelError && <p className="machine-note">{catalog.modelError}</p>}
@@ -119,15 +120,15 @@ export function CodexMachineSettings({ api, snapshot, copilot = false }: { api: 
       </div>
       <div className="codex-settings-save"><Button className="team-primary" disabled={busy} onClick={() => void saveLaunch()}>保存启动配置</Button></div>
     </div>
-    {error && !pathOpen && !guideOpen && <p className="team-inline-error" role="alert">{error}</p>}{notice && !pathOpen && !guideOpen && <p className="machine-note" role="status">{notice}</p>}
+    {error && !pathOpen && !guideOpen && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}{notice && !pathOpen && !guideOpen && <FeedbackNotice message={notice} />}
     {!copilot && guideOpen && <Modal title="安装 Codex CLI" onClose={() => { if (!busy) setGuideOpen(false) }}>
       <div className="team-form">
         <p>已安装 Node.js 和 npm 时，可在终端执行下方命令。也可从官方指南选择 Windows 安装方式。</p>
         <div className="machine-copy"><code>{codexInstallCommand}</code><Button type="button" variant="outline" disabled={busy}
           onClick={() => void run(async () => { await api.copyText(codexInstallCommand); setNotice('已复制安装命令。') })}>复制命令</Button></div>
         <p>安装后在终端运行 <code>codex</code> 并按提示登录，再回到这里重新检测。</p>
-        {error && <p className="team-error" role="alert">{error}</p>}
-        {notice && <p className="machine-note" role="status">{notice}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+        {notice && <FeedbackNotice message={notice} />}
         <div className="team-actions">
           <Button type="button" variant="outline" disabled={busy} onClick={() => void run(() => api.openLink(codexCliGuide))}>打开官方指南</Button>
           {api.checkCodex && <Button type="button" variant="primary" disabled={busy} onClick={() => void run(async () => {
@@ -141,7 +142,7 @@ export function CodexMachineSettings({ api, snapshot, copilot = false }: { api: 
     </Modal>}
     {pathOpen && <Modal title={`配置 ${label} CLI 路径`} onClose={() => { if (!busy) setPathOpen(false) }}><p>指定本机 {label} CLI 的完整路径，留空时自动检测。</p><label className="machine-path-label">CLI 路径<Input autoFocus value={executable} placeholder="自动检测" onChange={e => setExecutable(e.target.value)} /></label>
       {copilot && <Button type="button" variant="outline" disabled={busy} onClick={() => void run(async () => { const value = await api.chooseMachineRuntimeExecutable?.(); if (value) setExecutable(value) })}>选择程序</Button>}
-      <p className="machine-note">在 Windows PowerShell 中运行以下命令查找路径。</p>{[`where.exe ${command}`, `(Get-Command ${command}).Source`].map(line => <div className="machine-copy" key={line}><code>{line}</code><Button className="secondary-button" onClick={() => void api.copyText(line)}>复制</Button></div>)}{error && <p className="team-inline-error" role="alert">{error}</p>}<div className="team-actions"><Button className="secondary-button" disabled={busy} onClick={() => void save({ executable: null }).then(ok => { if (ok) { setExecutable(''); setPathOpen(false) } })}>恢复自动检测</Button><Button className="secondary-button" disabled={busy} onClick={() => setPathOpen(false)}>取消</Button><Button className="team-primary" disabled={busy} onClick={() => void save({ executable: executable.trim() || null }).then(ok => { if (ok) setPathOpen(false) })}>保存</Button></div></Modal>}
+      <p className="machine-note">在 Windows PowerShell 中运行以下命令查找路径。</p>{[`where.exe ${command}`, `(Get-Command ${command}).Source`].map(line => <div className="machine-copy" key={line}><code>{line}</code><Button className="secondary-button" onClick={() => void api.copyText(line)}>复制</Button></div>)}{error && <p className="team-inline-error" role="alert" data-feedback="error">{error}</p>}<div className="team-actions"><Button className="secondary-button" disabled={busy} onClick={() => void save({ executable: null }).then(ok => { if (ok) { setExecutable(''); setPathOpen(false) } })}>恢复自动检测</Button><Button className="secondary-button" disabled={busy} onClick={() => setPathOpen(false)}>取消</Button><Button className="team-primary" disabled={busy} onClick={() => void save({ executable: executable.trim() || null }).then(ok => { if (ok) setPathOpen(false) })}>保存</Button></div></Modal>}
   </section>
 }
 

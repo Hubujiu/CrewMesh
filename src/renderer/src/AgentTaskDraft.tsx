@@ -52,7 +52,7 @@ export function AgentTaskDraftOutcome({ session, chat, turn, snapshot, task, rev
     {task && <Button type="button" variant="outline" className="agent-task-draft-task-link" aria-label="打开创建的任务" onClick={openTask}>
       <span>{task.key}</span><strong title={task.title}>{task.title}</strong><ChevronRight size={15} aria-hidden="true" />
     </Button>}
-    {session.createdTaskId && !task && <p className="team-muted">当前账号无法打开已创建的任务。</p>}
+    {session.createdTaskId && !task && <p className="team-muted" data-feedback="warning">当前账号无法打开已创建的任务。</p>}
     <Collapsible className="agent-task-draft-environment">
       <CollapsibleTrigger><Monitor size={15} />运行环境</CollapsibleTrigger><CollapsibleContent>
       <dl>

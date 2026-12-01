@@ -83,18 +83,18 @@ export function GitHubIdentity({ api, snapshot, personalPage = false }: { api: A
   }
   return <section className="github-task-card github-task-form" aria-label="团队个人 GitHub 授权">
     <div className="github-task-card-head"><div><Heading>{personalPage ? 'GitHub' : '个人 GitHub 授权'}</Heading><p>{personalPage ? '将 GitHub 身份关联到当前组织，用于 Issue 指派和评论归属。' : '连接后，可使用个人身份创建 Issue、双向匹配任务负责人与 GitHub 指派人，并按同步规则以评论作者的身份发布评论。公开仓库仍需单独开启公开同步。'}</p></div><span className="ecosystem-tag">{connected ? `已连接 · ${identity.login}` : '未连接'}</span></div>
-    {!identity?.available && !connected && <p>当前团队或账号不支持个人 GitHub 授权。</p>}
+    {!identity?.available && !connected && <p data-feedback="warning">当前团队或账号不支持个人 GitHub 授权。</p>}
     {(identity?.available || connected) && <div className="github-task-actions">
       <Button type="button" className={connected ? 'secondary-button' : 'agent-primary'} disabled={pending || dialog || !identity?.available}
         data-layout-hidden={!identity?.available || undefined} onClick={() => void start()}>{connected ? '重新授权' : '连接 GitHub 账号'}</Button>
       <Button type="button" className="secondary-button" disabled={pending || dialog || !connected}
         data-layout-hidden={!connected || undefined} onClick={() => void command('githubIdentity.disconnect')}>撤销连接</Button>
     </div>}
-    <p className={error ? 'team-error github-identity-feedback' : 'ecosystem-success github-identity-feedback'} data-layout-hidden={dialog || !error && !notice || undefined} role={error && !dialog ? 'alert' : 'status'}>
+    <p className={error ? 'team-error github-identity-feedback' : 'ecosystem-success github-identity-feedback'} data-layout-hidden={dialog || !error && !notice || undefined} role={error && !dialog ? 'alert' : 'status'} data-feedback={error && !dialog ? 'error' : 'info'}>
       {!dialog && (error || notice)}
     </p>
     {dialog && <Modal title="GitHub 授权" onClose={closeAuthorization} className="github-identity-dialog">
-      <p className="github-identity-instruction" role="status">
+      <p className="github-identity-instruction" role="status" data-feedback="warning">
         {activeAuthorization ? `在 GitHub 输入一次性代码，完成账号授权。代码有效期至 ${new Date(activeAuthorization.expiresAt).toLocaleTimeString()}。`
           : state === 'expired' ? '授权代码已过期，请重新连接。'
           : state === 'denied' ? 'GitHub 授权已被拒绝，请重新连接。'
@@ -105,7 +105,7 @@ export function GitHubIdentity({ api, snapshot, personalPage = false }: { api: A
           if (activeAuthorization) void api.copyText(activeAuthorization.userCode).then(() => setNotice('代码已复制。')).catch(reason => setError(formatError(reason)))
         }}><Clipboard size={15} />复制代码</Button>
       </div>
-      <p className={error ? 'team-error github-identity-feedback' : 'github-identity-feedback'} role={error ? 'alert' : 'status'}>
+      <p className={error ? 'team-error github-identity-feedback' : 'github-identity-feedback'} role={error ? 'alert' : 'status'} data-feedback={error ? 'error' : 'info'}>
         {error || notice || (activeAuthorization ? '等待 GitHub 授权…' : '')}
       </p>
       <div className="github-task-actions">

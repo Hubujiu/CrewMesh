@@ -82,7 +82,7 @@ export function TaskQuickCommandsDialog({ commands, save, close }: {
       <label>执行指令<Textarea rows={5} maxLength={8000} value={prompt} onChange={event => setPrompt(event.target.value)} /></label>
       <div className="team-actions"><Button type="button" className="secondary-button" onClick={() => setEditing(null)}>取消</Button><Button type="button" className="team-primary" disabled={!name.trim() || !prompt.trim()} onClick={saveEditor}>保存</Button></div>
     </div>}
-    {failure && <p className="team-error" role="alert">无法保存本机快捷指令。</p>}
+    {failure && <p className="team-error" role="alert" data-feedback="error">无法保存本机快捷指令。</p>}
     <div className="team-actions"><Button type="button" className="secondary-button" disabled={commands.length >= limit} onClick={() => begin()}>新建指令</Button><Button type="button" className="team-primary" onClick={close}>完成</Button></div>
   </Modal>
 }

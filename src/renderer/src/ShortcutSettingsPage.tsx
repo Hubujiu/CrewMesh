@@ -49,7 +49,7 @@ export function ShortcutSettingsPage({ sendKey, bindings, setSendKey, setBinding
         <Button className="secondary-button" type="button" aria-label={t(`录制${names[command]}快捷键`, `Record shortcut for ${names[command]}`)} onClick={() => { setError(''); setRecording(command) }}>{t('录制', 'Record')}</Button>
         <Button className="project-text-button" type="button" aria-label={t(`重置${names[command]}快捷键`, `Reset shortcut for ${names[command]}`)} disabled={sameChord(defaultShortcuts[command], bindings[command])} onClick={() => save(command, defaultShortcuts[command])}>{t('重置', 'Reset')}</Button>
       </div>)}
-      {error && !recording && <p className="team-error" role="alert">{error}</p>}
+      {error && !recording && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     </section>
     {recording && <Modal title={t(`录制${names[recording]}快捷键`, `Record shortcut for ${names[recording]}`)} className="shortcut-record-dialog" onClose={() => { setRecording(undefined); setError('') }}>
       <div className="shortcut-recorder" data-initial-focus tabIndex={0} onKeyDown={event => {
@@ -60,7 +60,7 @@ export function ShortcutSettingsPage({ sendKey, bindings, setSendKey, setBinding
         if (value) save(recording, value)
         else setError(t(`请按 ${apple ? '⌘' : 'Ctrl'} 和字母或数字，可组合 Shift 或 Alt。请选择应用可用的快捷键。`, `Press ${apple ? '⌘' : 'Ctrl'} and a letter or number, optionally with Shift or Alt. Choose an available shortcut.`))
       }}><Keyboard aria-hidden="true" size={20} /><strong>{t('按下新组合键', 'Press a new shortcut')}</strong><small>{t(`当前 ${chordLabel(bindings[recording], apple)} · Esc 取消`, `Current: ${chordLabel(bindings[recording], apple)} · Esc to cancel`)}</small></div>
-      {error && <p className="team-error" role="alert">{error}</p>}
+      {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
     </Modal>}
   </>
 }

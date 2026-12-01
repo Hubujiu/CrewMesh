@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import { activeLocalKind, canQueueLocalRun } from '../../shared/application-api'
 import type { AssistantApi, SendInput, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
@@ -247,7 +248,7 @@ export function AutomationEditor({ api, snapshot, spaceId: scoped, assistantOnly
           </Select></label>
           <p className="team-muted">{triggerer && ownerModeValid ? '符合权限的成员可查看运行指令并授权。只有已授权的成员操作会以自己的身份运行。'
             : '本机的任务状态或评论触发器可用共享 Agent，以触发者作为负责人。'}</p>
-          {!ownerModeValid && <p className="team-error" role="alert">选择触发者时，请使用本机执行、共享 Agent 和至少一种任务事件触发器。</p>}
+          {!ownerModeValid && <p className="team-error" role="alert" data-feedback="error">选择触发者时，请使用本机执行、共享 Agent 和至少一种任务事件触发器。</p>}
         </section>}
         <section className="ops-editor-notifications" aria-label={t('运行结果通知', 'Run result notifications')}>
           <h3>{t('运行结果通知', 'Run result notifications')}</h3>
@@ -402,7 +403,7 @@ export function AutomationPage(props: Props) {
             <p role="status">{visibleNotice.message}</p>
             <Button type="button" variant="ghost" size="sm" onClick={() => openConversation(manualRunId)}>{t('查看本次运行', 'View this run')}</Button>
           </div>}
-          {editable && !runnable && <p className="team-muted">{rule.builtInAssistant ? '小助手仅用于交互式使用指导。' : ruleAgent?.authorization.entryControls?.workflow === false ? '此 Agent 已关闭自动化调用，可以编辑规则更换 Agent。' : '执行 Agent 已不可用，可以编辑规则更换。'}</p>}
+          {editable && !runnable && <p className="team-muted" data-feedback="warning">{rule.builtInAssistant ? '小助手仅用于交互式使用指导。' : ruleAgent?.authorization.entryControls?.workflow === false ? '此 Agent 已关闭自动化调用，可以编辑规则更换 Agent。' : '执行 Agent 已不可用，可以编辑规则更换。'}</p>}
         </div>
         <section className="ops-trigger-list" aria-label={t('触发器', 'Triggers')}>
           <h3>触发器</h3>
@@ -415,7 +416,7 @@ export function AutomationPage(props: Props) {
               {trigger.type === 'manual' ? <span className="team-muted">按需运行</span> : state ? <div className="ops-trigger-toggle"><Switch size="sm" aria-label={`${t(runSources[trigger.type], sourceLabels[trigger.type])}触发器 ${index + 1}：${description}`} checked={state.enabled} disabled={pending || !editable} onCheckedChange={checked => setTriggerEnabled(rule, state.id, checked)} /><span>{state.enabled ? '已启用' : '已暂停'}</span></div> : <span className="team-muted">{snapshot.workspace.supportsAutomationTriggerPause ? '状态不可用' : '旧服务不支持单独暂停'}</span>}
             </div>
           })}
-          {snapshot.workspace.supportsAutomationQueueStatus && rule.queuedTriggerCount !== undefined && <p role="status" className="ops-trigger-queue">{rule.queuedTriggerCount ? `${rule.queuedTriggerCount} 个触发等待调度` : '没有等待调度的触发'}</p>}
+          {snapshot.workspace.supportsAutomationQueueStatus && rule.queuedTriggerCount !== undefined && <p role="status" className="ops-trigger-queue" data-feedback="info">{rule.queuedTriggerCount ? `${rule.queuedTriggerCount} 个触发等待调度` : '没有等待调度的触发'}</p>}
           {editable && snapshot.workspace.supportsAutomationTriggerPause && <p className="team-muted ops-trigger-note">暂停触发器会移除仅由它产生的待处理事件。</p>}
         </section>
         {snapshot.workspace.supportsAutomationWebhooks && webhookIndex >= 0 &&
@@ -444,7 +445,7 @@ export function AutomationPage(props: Props) {
               {canEdit && <><DropdownMenuItem disabled={pending} onSelect={() => { menuTransfersFocus.current = true; setActionRuleId(item.id); setEditor('edit') }}>{t('编辑', 'Edit')}</DropdownMenuItem><DropdownMenuItem disabled={pending} onSelect={() => { menuTransfersFocus.current = true; setActionRuleId(item.id); setConfirmDelete(true) }}>{t('删除', 'Delete')}</DropdownMenuItem></>}
             </DropdownMenuContent></DropdownMenu></TableCell></TableRow>
         })}</TableBody></Table> : <p className="team-empty">{t('没有符合条件的自动化。', 'No automations match the filters.')}</p>}</> : !hasTriggererRules && <div className="ops-automation-empty"><Zap size={28} aria-hidden="true" /><h2>{t('自动化', 'Automation')}</h2><p>{t('暂无自动化规则。创建规则后可以手动运行，或设定触发条件。', 'No automation rules yet. Create one to run manually or respond to triggers.')}</p>{spaces.length > 0 && <Button type="button" variant="primary" onClick={() => setEditor('new')}><Plus size={16} />{t('创建自动化', 'Create automation')}</Button>}</div>}
-      {visibleNotice && !manualRunId && <p role="status" className="ops-automation-notice">{visibleNotice.message}</p>}
+      {visibleNotice && !manualRunId && <FeedbackNotice message={visibleNotice.message} />}
       <TeamError error={error} />
       {!rule && !assistantOnly && snapshot.workspace.supportsAutomationOwnership && <AutomationConsentList api={api} snapshot={snapshot} spaceId={spaceId} />}
     </div>
@@ -671,8 +672,8 @@ export function CrewsPage(props: Props & { detailId?: string }) {
       const value = event.target.value; setInstructionNotice(undefined)
       setInstructionDrafts(current => ({...current, [instructionKey]: {base:current[instructionKey]?.submitted === crew.instructions ? crew.instructions : current[instructionKey]?.base ?? crew.instructions,value}}))
     }} /></label><InstructionUsage value={instructionValue} limit={8000} tokens={instructionTokens} />
-    {instructionStale && <p role="alert" className="team-error">指令已在其他位置修改，本地草稿仍保留。<Button type="button" disabled={pending} onClick={() => { setInstructionDrafts(current => {const next={...current}; delete next[instructionKey]; return next}); requestAnimationFrame(() => instructionInput.current?.focus()) }}>重新加载指令</Button></p>}
-    {instructionWaiting && <p role="status" className="team-muted">已保存，正在同步…</p>}{instructionNotice?.key === instructionKey && <p role="status">{instructionNotice.message}</p>}
+    {instructionStale && <p role="alert" className="team-error" data-feedback="error">指令已在其他位置修改，本地草稿仍保留。<Button type="button" disabled={pending} onClick={() => { setInstructionDrafts(current => {const next={...current}; delete next[instructionKey]; return next}); requestAnimationFrame(() => instructionInput.current?.focus()) }}>重新加载指令</Button></p>}
+    {instructionWaiting && <FeedbackNotice message="已保存，正在同步…" />}{instructionNotice?.key === instructionKey && <FeedbackNotice message={instructionNotice.message} />}
     <Button type="button" className="team-primary" disabled={pending || instructionStale || instructionWaiting || instructionValue.trim() === crew.instructions} onClick={saveInstructions}>保存指令</Button>
   </div>
 

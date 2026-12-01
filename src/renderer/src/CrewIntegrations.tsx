@@ -67,7 +67,7 @@ function ConnectionEditor({ api, vault, connection, close }: {
         <label>OAuth Client Secret<Input name="clientSecret" type="password" autoComplete="new-password" /></label>
         <label>OAuth Scope<Input name="scope" /></label>
       </>}
-      {removing && <p role="alert">撤销连接会终止使用它的小队运行。相关小队授权也会移除。</p>}
+      {removing && <p role="alert" data-feedback="error">撤销连接会终止使用它的小队运行。相关小队授权也会移除。</p>}
       <TeamError error={error} />
       <div className="ops-actions">
         <Button type="submit" disabled={pending || removing}>{auth === 'oauth' ? '前往授权' : '保存连接'}</Button>

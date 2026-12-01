@@ -98,7 +98,7 @@ export function TaskTypeIconPicker({ icon = 'box', color = 'blue', emoji, image,
         }} />
         <Button type="button" size="sm" variant="outline" onClick={() => file.current?.click()} disabled={loading}><Upload size={14} />{image ? '更换 PNG 图标' : '选择 PNG 图标'}</Button>
         {image && <Button type="button" size="sm" variant="ghost" onClick={() => select({ image: null })}>移除图片</Button>}
-        {error && <p className="team-error" role="alert">{error}</p>}
+        {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
       </div> : <>
         <Input type="search" variant="sm" aria-label={mode === 'emoji' ? '搜索表情' : '搜索图标'} placeholder={mode === 'emoji' ? '搜索表情' : '搜索图标'} value={query} onChange={event => setQuery(event.target.value)} />
         <div className="task-type-icon-grid" role="group" aria-label={mode === 'emoji' ? '可用表情' : '可用图标'}>

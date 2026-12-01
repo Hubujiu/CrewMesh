@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { teamServiceOrigin } from '../../shared/workspace-access'
 import { useMemo, useState } from 'react'
@@ -49,7 +50,7 @@ export function OrganizationBrandSettings({ api, snapshot, organization, disable
     <div className="organization-brand-footer">
       <div className="organization-brand-meta">
         <p className="organization-brand-link" aria-label={t('已保存的组织链接', 'Saved organization link')}>{t('当前链接：', 'Current link: ')}{persistedLink ? <code>{persistedLink}</code> : t('当前服务地址不支持组织链接。', 'The current service address does not support organization links.')}</p>
-        {(invalid || stale || action.error || notice) && <span className="organization-brand-status">{invalid && <span role="alert" className="team-error">{t('请输入有效且非保留的组织短名称。', 'Enter a valid, non-reserved organization short name.')}</span>}{stale && <span role="alert" className="team-error">{t('组织设置已更新，请重新载入后修改。', 'Organization settings changed. Reload before editing.')}</span>}{action.error && <span role="alert" className="team-error">{action.error}</span>}{notice && <span role="status">{notice}</span>}</span>}
+        {(invalid || stale || action.error || notice) && <span className="organization-brand-status">{invalid && <span role="alert" className="team-error" data-feedback="error">{t('请输入有效且非保留的组织短名称。', 'Enter a valid, non-reserved organization short name.')}</span>}{stale && <span role="alert" className="team-error" data-feedback="error">{t('组织设置已更新，请重新载入后修改。', 'Organization settings changed. Reload before editing.')}</span>}{action.error && <span role="alert" className="team-error" data-feedback="error">{action.error}</span>}{notice && <FeedbackNotice message={notice} />}</span>}
       </div>
       <div className="organization-brand-actions">
         {stale && <Button type="button" variant="outline" size="sm" onClick={reload}>{t('重新载入', 'Reload')}</Button>}

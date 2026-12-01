@@ -41,7 +41,7 @@ export function SlackAssistantConnection({ api, snapshot, spaceId, manage, openC
       {manage && <MessageSquare size={16} aria-hidden="true" />}
       <h2 id={id}>Slack 私信</h2>
     </div>
-    {!connection ? <p>{snapshot.account.server ? '当前账号或团队服务暂未启用 Slack 私信。' : '连接团队服务后可配置 Slack 私信。'}</p>
+    {!connection ? <p data-feedback="warning">{snapshot.account.server ? '当前账号或团队服务暂未启用 Slack 私信。' : '连接团队服务后可配置 Slack 私信。'}</p>
       : connection.setup !== 'ready' ? <p>{setupLabels[connection.setup]}</p>
         : <>
           <p>绑定个人账号后，在 Slack 给应用发消息。本机小助手使用所选空间以只读权限运行，并在原线程回复。</p>
@@ -71,10 +71,10 @@ export function SlackAssistantConnection({ api, snapshot, spaceId, manage, openC
     {messages.length > 0 && <ul className="slack-assistant-history" aria-label="近期 Slack 私信处理状态">
       {messages.map(message => <li key={message.id}>
         <div><strong>{messageLabels[message.state]}</strong><time dateTime={new Date(message.receivedAt).toISOString()}>{shortDateTime.format(message.receivedAt)}</time></div>
-        {message.error && <small>{message.error}</small>}
+        {message.error && <span data-feedback="warning">{message.error}</span>}
         {message.conversationId && openChat && <Button type="button" size="sm" variant="ghost" onClick={() => openChat(message.conversationId!)}>打开私信会话</Button>}
       </li>)}
     </ul>}
-    {error && <p className="team-error" role="alert">{error}</p>}
+    {error && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
   </section>
 }

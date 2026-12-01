@@ -62,6 +62,6 @@ export function BulkTaskLabels({ config, tasks, pending, error, canRemove, canRe
       })}
     </fieldset>)}</div> : <p className="team-muted bulk-task-label-count">{needle ? t('没有匹配的标签。', 'No matching labels.') : t('此空间还没有标签。', 'This space has no labels yet.')}</p>}
     {exceedsLimit && <p role="status" className="team-muted bulk-task-label-count">{t(`每次最多更新 ${taskBulkUpdateLimit} 个任务。`, `Select up to ${taskBulkUpdateLimit} tasks per update.`)}</p>}
-    {error && <p role="alert" className="team-error bulk-task-label-count">{error}</p>}
+    {error && <p role="alert" className="team-error bulk-task-label-count" data-feedback="error">{error}</p>}
   </div>
 }

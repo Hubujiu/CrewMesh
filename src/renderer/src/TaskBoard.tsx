@@ -1,3 +1,4 @@
+import { FeedbackNotice } from './Feedback'
 import type { Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
 import { useTaskStatusLanguage } from './task-status-language'
@@ -121,7 +122,7 @@ export function TaskBoard(props: CommonProps & {
 
   if (!columns.length || !lanes.length) return <p className="project-empty">{emptyMessage}</p>
   return <div className="task-board" aria-label={t('任务看板', 'Task board')}>
-    {dragNotice && <p role="status" className="team-muted">{dragNotice}</p>}
+    {dragNotice && <FeedbackNotice message={dragNotice} />}
     {lanes.map(lane => {
       const itemsByColumn = new Map<string, ProjectTask[]>()
       for (const task of lane.tasks) {
