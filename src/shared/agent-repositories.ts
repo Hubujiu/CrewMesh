@@ -1,4 +1,4 @@
-import type { GitRepositorySource } from './assistant.js'
+export type GitRepositorySource = { kind: 'url'; url: string } | { kind: 'local'; path: string } | { kind: 'github'; repository: string }
 
 export interface AgentRepository {
   url: string

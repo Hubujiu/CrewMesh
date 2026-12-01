@@ -1,3 +1,4 @@
+import type { AgentRepository } from '../shared/agent-repositories.js'
 import type { Account, OrganizationRole, SpaceRole, Visibility } from '../shared/workspace-access.js'
 import type { OrganizationBrand, OrganizationIcon } from '../shared/organization-brand.js'
 import type { ManagedCrewData } from './crew-managed.js'
@@ -82,7 +83,7 @@ export interface GitHubTaskConfiguration
 }
 
 export interface SpaceRecord {
-  gitRepositories?: import('../shared/agent-repositories.js').AgentRepository[]
+  gitRepositories?: AgentRepository[]
   createdAt?: number
   icon?: OrganizationIcon
   previousKeys?: string[]

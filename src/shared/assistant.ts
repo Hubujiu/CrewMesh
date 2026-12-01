@@ -1,5 +1,11 @@
+import type { AgentIdentity } from './agent-identity.js'
 import type { TaskDraftSession } from './task-draft.js'
 import type { AgentLocalRuntimeField, AgentLocalRuntimeSettings } from './agent-local-runtime.js'
+import type { AgentRepository, GitRepositorySource } from './agent-repositories.js'
+
+export { agentAvatars } from './agent-identity.js'
+export type { AgentAvatar, AgentIdentity } from './agent-identity.js'
+export type { GitRepositorySource } from './agent-repositories.js'
 
 export interface RepositoryTranscriptMessage {
   id: string
@@ -78,11 +84,10 @@ export type CodexCollaborationMode = 'default' | 'plan'
 export type WorkspaceScope = 'conversation' | 'runtime' | 'assistant' | 'git'
 export type WorkspaceSource = 'runtime' | 'temporary' | 'manual'
 
-export type GitRepositorySource = { kind: 'url'; url: string } | { kind: 'local'; path: string } | { kind: 'github'; repository: string }
 export interface GitHubConnection { source: 'saved' | 'environment' | 'none'; login?: string; revision?: number }
 export type AgentWork = { mode: 'none' } | { mode: 'space' } | { mode: 'manual' }
   | { mode: 'repository'; repository: GitRepositorySource; repositories?: never }
-  | { mode: 'repository'; repositories: import('./agent-repositories.js').AgentRepository[]; repository?: never }
+  | { mode: 'repository'; repositories: AgentRepository[]; repository?: never }
 export type VariantLocalField = 'mcp' | 'work' | 'skills'
 export type LocalInheritance = 'parent' | 'unavailable' | 'local'
 export interface GitAuthorSettings { name: string; email: string; coauthor: string }
@@ -144,20 +149,10 @@ export const builtInAssistantRuntime: RuntimeOptions = { runtimeId: 'codex', acc
 export const defaultTurnTimeoutMinutes = 15
 export const maxTurnTimeoutMinutes = 180
 
-export const agentAvatars = ['bot', 'code', 'compass', 'sparkles', 'book', 'flask'] as const
 export const agentNameLimit = 48
 export const maxAgentSkills = 8
 export const maxAssistantKnowledgeDocuments = 8
 export const assistantKnowledgeExcerptLimit = 4_000
-export type AgentAvatar = typeof agentAvatars[number]
-
-export interface AgentIdentity {
-  id: string
-  name: string
-  avatar: AgentAvatar
-  avatarImage?: string
-}
-
 export type AgentIdentityChange = { name: string } | { avatarImage: string }
 export type BuiltInAssistantIdentity = Pick<AgentIdentity, 'name' | 'avatar' | 'avatarImage'>
 export const defaultBuiltInAssistant: BuiltInAssistantIdentity = { name: '小助手', avatar: 'bot' }

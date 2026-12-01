@@ -1,3 +1,4 @@
+import type { AgentIdentity } from './agent-identity.js'
 import type { UiLanguage } from './ui-language.js'
 
 export type TaskStatusGroup = 'triage' | 'backlog' | 'todo' | 'doing' | 'done' | 'canceled' | 'duplicate'
@@ -296,7 +297,7 @@ export interface TaskEvent {
 }
 export interface TaskTriage { snoozedUntil?: number; outcome?: 'accepted' | 'rejected' | 'duplicate'; reason?: string; reasonCommentId?: string; duplicateId?: string }
 
-export type TaskAgentSnapshot = import('./assistant.js').AgentIdentity & {
+export type TaskAgentSnapshot = AgentIdentity & {
   description: string
   roleTitle?: string
 }
