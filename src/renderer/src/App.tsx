@@ -33,6 +33,7 @@ import {
   ArrowDown, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, BookOpen, Bot, Sparkles, ChevronDown, Check, CircleAlert, CircleCheck, CircleDashed, CircleX, ClipboardList, Copy,
   Download, Ellipsis, FilePlus2, FolderInput, Forward, GitFork, Grip, HardDrive, Hash, House, Image, Inbox, KeyRound, Link2, ListTodo, Lock, LogOut, MessageCircle, MessageSquarePlus, MessagesSquare, Monitor,
   Pencil, Plug, Plus, Quote, RefreshCw, Search, Settings, Share2, SlidersHorizontal, Square, SquareTerminal, Star, Store, Upload, UserPlus, UserRound, UsersRound, Wrench, X, Zap,
+  Maximize2, Minimize2,
 } from './ui-kit/icons'
 import { CrewMeshLogo } from './BrandLogo'
 import { FeedbackNotice } from './Feedback'
@@ -80,7 +81,8 @@ import { useLocalMachineAlias } from './local-runtimes'
 import { hasTeamMachineConnection, MachineDaemonContext, useMachineDaemon, useMachineDaemonState } from './MachineDaemonSettings'
 import { MachineSettingsDataContext, useMachineSettingsData } from './machine-settings-data'
 import { Modal } from './Modal'
-import { WorkspaceDrawer } from './WorkspaceDrawer'
+import { WorkspaceDrawer, WorkspaceDrawerHost } from './WorkspaceDrawer'
+import type { ProjectMutation } from './project-ui'
 import { localRuntime } from './local-runtimes'
 import type { LocalRuntimeId } from './local-runtimes'
 import { NetworkProxyDialog } from './NetworkProxyDialog'
@@ -130,6 +132,7 @@ const TaskMoveDialog = lazy(() => import('./TaskMoveDialog').then(module => ({ d
 const AutomationEditor = lazy(() => import('./Operations').then(module => ({ default: module.AutomationEditor })))
 const CreateCrewDialog = lazy(() => import('./Operations').then(module => ({ default: module.CreateCrewDialog })))
 const CrewRunDialog = lazy(() => import('./Operations').then(module => ({ default: module.CrewRunDialog })))
+const TaskDetailDrawer = lazy(() => import('./TaskDetails').then(module => ({ default: module.TaskDetailDrawer })))
 const TaskForm = lazy(() => import('./TaskDetails').then(module => ({ default: module.TaskForm })))
 const IterationSettings = lazy(() => import('./ProjectPlanning').then(module => ({ default: module.IterationSettings })))
 const EstimateSettings = lazy(() => import('./ProjectPlanning').then(module => ({ default: module.EstimateSettings })))
@@ -764,6 +767,12 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
     : { area: 'home', page: 'assistant', entityId: snapshot.activeId ?? undefined })
   const { route } = navigation
   const { now: taskTime, counts: triageCounts } = useTriageOverview(snapshot.workspace, route.area === 'home' && route.page === 'tasks')
+  const [drawerHost, setDrawerHost] = useState<HTMLElement | null>(null)
+  const [taskPreview, setTaskPreview] = useState<{ id: string; commentId?: string }>()
+  const previewAction = useWorkspaceAction()
+  useLayoutEffect(() => {
+    setTaskPreview(undefined)
+  }, [route, snapshot.account.current?.id, snapshot.workspace.organizationId])
   const currentRoute = useRef<Route | undefined>(route)
   const chatSettingsReturn = useRef<{ route: Route; accountId?: string; organizationId: string | null }>(undefined)
   useLayoutEffect(() => {
@@ -1171,6 +1180,11 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
   const globalSearchIndex = useMemo(() => modal === 'search' ? buildGlobalSearchEntries(snapshot, language, preferences.taskStatusLanguage) : [],
     [snapshot, modal, language, preferences.taskStatusLanguage])
   const allTasks = snapshot.workspace.project?.tasks ?? []
+  const previewTask = taskPreview && allTasks.find(task => task.id === taskPreview.id && task.deletedAt === undefined)
+  const mutatePreviewTask: ProjectMutation = (command, onSuccess) => {
+    void previewAction.run(async () => onSuccess?.(await api.workspaceCommand(command)))
+  }
+
   const workspaceLinkRefresh = useRef<{ link: WorkspaceDeepLink; snapshot: Promise<Snapshot> } | undefined>(undefined)
   useEffect(() => {
     if (workspaceLinkError) setFailure(workspaceLinkError)
@@ -2007,13 +2021,18 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
     navigate({ area: 'home', page: 'tasks', spaceId, entityId: id, commentId })
   }
 
+  function previewTaskDetails(id: string, _spaceId?: string, commentId?: string) {
+    previewAction.clearError()
+    setTaskPreview({ id, commentId })
+  }
+
   function openLinkedTask(href: string) {
     const destination = parseWorkspaceDeepLink(href)
     if (destination) { openWorkspaceLink(destination); return }
     const link = parseTaskDeepLink(href)
     const task = link && link.organizationId === snapshot.workspace.organizationId
       ? allTasks.find(item => item.id === link.taskId && !item.archived) : undefined
-    if (task) openTask(task.id, task.spaceId, link?.commentId)
+    if (task) previewTaskDetails(task.id, task.spaceId, link?.commentId)
     else setFailure('任务不可用，或您无权访问该任务。')
   }
 
@@ -2455,6 +2474,216 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
     }
   }
 
+  const conversationDrawer = splitTask || splitAutomation
+  function closeConversationDrawer() {
+    resetComposer()
+    if (splitTask) {
+      navigate({ ...splitTask, conversationId: undefined, newTaskChat: undefined, agentId: undefined, taskRemoteTargetId: undefined })
+    } else if (splitAutomation) {
+      navigate({ ...splitAutomation, conversationId: undefined })
+    }
+  }
+
+  function renderConversationHeader(close?: () => void, expanded?: boolean, toggleExpanded?: () => void) {
+    return <header className={ordinaryChatHeader ? 'workspace-header conversation-session-header' : 'workspace-header'}>
+            <div className="workspace-identity">
+              {assistantDraft && <Button type="button" className="icon-button" aria-label={t('关闭小助手草稿', 'Close assistant draft')} title={t('关闭小助手草稿', 'Close assistant draft')} disabled={sending} onClick={() => {
+                resetComposer()
+                if (navigation.previous) moveHistory(-1)
+                else openPage('inbox')
+              }}><X size={16} aria-hidden="true" /></Button>}
+              {close && <Button type="button" className="icon-button" aria-label={t('关闭会话面板', 'Close conversation pane')}
+                disabled={sending} onClick={close}><X size={16} aria-hidden="true" /></Button>}
+              {toggleExpanded && <Button type="button" className="icon-button" aria-pressed={expanded}
+                aria-label={expanded ? t('恢复默认宽度', 'Restore default width') : t('扩大面板', 'Expand panel')} onClick={toggleExpanded}>
+                {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </Button>}
+              {ordinaryChatHeader ? <AgentIcon agent={agent} size={15} /> : <PageIcon size={19} />}{showAssistant ? <>
+                <strong title={agentDisplayName}>{agentDisplayName}</strong><span className="path-divider">/</span>
+                {ordinaryChatHeader ? <>
+                  <DropdownMenu modal={false}>
+                    <DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="sm" className="conversation-switch-trigger" disabled={sending}
+                      aria-label={t('切换会话', 'Switch conversations')} title={chat?.title ?? t('开始新会话', 'Start conversation')}>
+                      <span>{chat?.title ?? t('开始新会话', 'Start conversation')}</span><ChevronDown size={13} aria-hidden="true" />
+                    </Button></DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" aria-label={agent.id ? t('同一 Agent 的会话', 'Conversations with this agent') : t('小助手会话', 'Assistant conversations')}
+                      className="product-chat-menu" onCloseAutoFocus={event => { if (input.current === document.activeElement) event.preventDefault() }}>
+                      <DropdownMenuItem disabled={!canStartRelatedChat} onSelect={startRelatedChat}><MessageSquarePlus size={15} aria-hidden="true" />{t('新建会话', 'New conversation')}</DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuLabel>{switchableRecentChats.length ? t('最近会话', 'Recent conversations') : t('暂无历史会话', 'No conversation history')}</DropdownMenuLabel>
+                      {switchableRecentChats.map(item => <DropdownMenuItem key={item.id} aria-current={item.id === chat?.id ? 'page' : undefined}
+                        onSelect={() => { if (item.id === chat?.id) input.current?.focus(); else selectChat(item.id, '', chatDestination) }} title={item.title}>
+                        <span className="assistant-chat-menu-title">{item.title}</span>{item.id === chat?.id && <Check size={14} aria-hidden="true" />}
+                      </DropdownMenuItem>)}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <Button type="button" className="icon-button" aria-label={agent.id ? t('新建同一 Agent 会话', 'New conversation with this agent') : t('新建小助手会话', 'New assistant conversation')}
+                    title={t('新建会话', 'New conversation')} disabled={sending || !canStartRelatedChat} onClick={startRelatedChat}><MessageSquarePlus size={16} aria-hidden="true" /></Button>
+                </> : <span className="workspace-title" title={chat?.title ?? taskChatContext?.title}>{chat?.title ?? (taskChatContext ? t(`新会话 · ${taskChatContext.key}`, `New conversation · ${taskChatContext.key}`) : t('开始新会话', 'Start conversation'))}</span>}
+              </> : <h1 className="workspace-page-title">{t(activePage.label[0], activePage.label[1])}</h1>}
+            </div>
+            <div className="team-inline conversation-header-actions">
+              {chat && (chat.sharing.canManage && !chat.sharing.archived
+                ? <DropdownMenu modal={false}>
+                    <DropdownMenuTrigger asChild>
+                      <Button type="button" variant="dim" size="xs" mode={workStatus ? undefined : 'icon'}
+                        className={workStatus ? 'conversation-work-status' : undefined} data-status={workStatus}
+                        aria-label={workStatusLabel} title={workStatusLabel} disabled={sending || activeHere || runningElsewhere}>
+                        <WorkStatusIcon size={15} aria-hidden="true" />
+                        {currentWorkStatus && <>{currentWorkStatus.label}<ChevronDown size={12} data-slot="button-arrow" aria-hidden="true" /></>}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" aria-label={t('会话工作状态', 'Chat work status')}>
+                      <DropdownMenuRadioGroup value={workStatus ?? ''}>
+                        {(['completed', 'unfinished', 'discarded'] as const).map(status => {
+                          const { icon: StatusIcon, label } = workStatuses[status]
+                          return <DropdownMenuRadioItem key={status} value={status}
+                            onSelect={() => { if (status !== workStatus) action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: status })) }}>
+                            <StatusIcon size={15} aria-hidden="true" />{label}
+                          </DropdownMenuRadioItem>
+                        })}
+                      </DropdownMenuRadioGroup>
+                      {chat.sharing.workStatus && <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem disabled={sending}
+                          onSelect={() => action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: null }))}>
+                          {t('移除状态标记', 'Remove status')}
+                        </DropdownMenuItem>
+                      </>}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                : currentWorkStatus && <span className="conversation-work-status" data-status={workStatus}><WorkStatusIcon size={15} aria-hidden="true" />{currentWorkStatus.label}</span>)}
+              {linkedTask && !splitTask && chat && <Button type="button" variant="dim" size="xs" onClick={() => previewTaskDetails(linkedTask.id)}><ListTodo size={16} /><span>{linkedTask.key}</span></Button>}
+              {canHandOff && <Button type="button" variant="dim" size="xs" title="交接给下一位 Agent" aria-label="交接给下一位 Agent"
+                disabled={busy || sending} onClick={() => setModal('crew-handoff')}><GitFork size={16} /><span>交接</span></Button>}
+              {canBindConversationTask && <Button type="button" variant="dim" size="xs" mode="icon" title="关联任务" aria-label="关联任务"
+                disabled={sending || runningHere || runningElsewhere} onClick={() => setModal('bind-task')}><ClipboardList size={16} /></Button>}
+              {(ordinaryChatHeader || chat) && <DropdownMenu key={chat?.id ?? 'draft'} modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    ref={chat ? conversationMenu : undefined}
+                    variant="dim" size="xs" mode="icon"
+                    type="button"
+                    aria-label={chat ? t('更多会话操作', 'More conversation actions') : agent.id ? t('更多会话草稿操作', 'More draft actions') : t('更多小助手操作', 'More assistant actions')}
+                    disabled={!chat && (sending || readOnly)}
+                  >
+                    <Ellipsis size={17} aria-hidden="true" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  className="product-chat-menu"
+                  aria-label={chat ? t('会话操作', 'Conversation actions') : t('会话草稿操作', 'Conversation draft actions')}
+                  align="end"
+                  onCloseAutoFocus={event => {
+                    if (document.querySelector('dialog:modal') || input.current === document.activeElement) event.preventDefault()
+                  }}
+                >
+                  <DropdownMenuItem
+                    disabled={sending || (chat ? (ordinaryChatHeader && !canStartRelatedChat) : false)}
+                    onSelect={() => {
+                      if (ordinaryChatHeader) startRelatedChat()
+                      else selectChat(null, chatAgents.some(item => item.id === agent.id) ? agent.id : '')
+                    }}
+                  >
+                    <MessageSquarePlus size={15} aria-hidden="true" />{t('创建新对话', 'New conversation')}
+                  </DropdownMenuItem>
+                  {chat && automationRule && (automationRule.builtInAssistant || remoteAutomation) && (
+                    <DropdownMenuItem onSelect={() => navigate({ area: 'home', page: 'automation', spaceId: automationRule.spaceId, entityId: automationRule.id, assistantAutomationOnly: automationRule.builtInAssistant })}>
+                      <Zap size={15} aria-hidden="true" />{t('查看自动化规则', 'View automation rule')}
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem disabled={!chat || !chat.sharing.canInvite} onSelect={() => { if (chat) setModal('conversation-invite') }}>
+                    <UserPlus size={15} aria-hidden="true" />{t('邀请其他成员加入对话', 'Invite members to conversation')}
+                  </DropdownMenuItem>
+                  {chat?.sharing.canInvite && !!conversationCrew?.memberIds?.length && (
+                    <DropdownMenuItem onSelect={() => setModal('crew-conversation-invite')}>
+                      <UsersRound size={15} aria-hidden="true" />{t('邀请小队成员', 'Invite crew members')}
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem
+                    disabled={!chat || !canBindConversationTask || !!builtInSpaceId || sending || runningHere || runningElsewhere}
+                    onSelect={() => { if (chat) setModal('conversation-transfer') }}
+                  >
+                    <ArrowLeftRight size={15} aria-hidden="true" />{t('转让该对话给其他成员', 'Transfer conversation')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!chat || !chat.sharing.canManage || !!builtInSpaceId}
+                    onSelect={() => { if (chat) setModal('access') }}
+                  >
+                    <UsersRound size={15} aria-hidden="true" />{t('授权管理', 'Access management')}
+                  </DropdownMenuItem>
+                  {chat && !chat.sharing.archived && !channelMentionSource && (
+                    <DropdownMenuItem onSelect={() => setModal('forward-conversation')}>
+                      <Forward size={15} aria-hidden="true" />{t('转发至会话', 'Forward to conversation')}
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!chat || !taskFromChatSpaces.length || sending}
+                    onSelect={() => {
+                      if (!chat || !taskFromChatSpaces.length) return
+                      setFailure('')
+                      setTaskReview({ spaceId: taskFromChatSpaces[0].id, title: chat.title, description: '', conversationId: chat.id })
+                    }}
+                  >
+                    <FilePlus2 size={15} aria-hidden="true" />{t('将该对话转为任务', 'Convert to task')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!chat || !canBindConversationTask || sending || runningHere || runningElsewhere}
+                    onSelect={() => { if (chat) setModal('bind-task') }}
+                  >
+                    <FolderInput size={15} aria-hidden="true" />{chat?.sharing.taskId ? t('管理关联任务', 'Manage linked task') : t('将该对话绑定到已有任务', 'Link to existing task')}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!chat || !organization}
+                    onSelect={() => { if (chat && organization) action(api.copyText(formatConversationDeepLink({ conversationId: chat.id, organizationId: organization.id }))) }}
+                  >
+                    <Link2 size={15} aria-hidden="true" />{t('复制链接', 'Copy link')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!chat || !chat.sharing.canManage || !!builtInSpaceId}
+                    onSelect={() => { if (chat) setModal('access') }}
+                  >
+                    <Pencil size={15} aria-hidden="true" />{t('重命名', 'Rename')}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!chat?.cwd}
+                    onSelect={() => { if (chat?.cwd) action(api.copyText(chat.cwd)) }}
+                  >
+                    <Copy size={15} aria-hidden="true" />{t('复制工作目录路径', 'Copy working directory path')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!chat?.cwd}
+                    onSelect={() => { if (chat?.cwd) setModal('conversation-workspace') }}
+                  >
+                    <HardDrive size={15} aria-hidden="true" />{t('工作目录存储管理…', 'Manage working directory storage…')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!chat || !chat.turns.length}
+                    onSelect={() => { if (chat) exportConversation(chat) }}
+                  >
+                    <Download size={15} aria-hidden="true" />{t('导出 ACP session', 'Export ACP session')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>}
+              {ordinaryChatHeader && currentAgentProfile && <Button type="button" variant={currentAgentFavorite ? 'ghost' : 'dim'} size="xs" mode="icon"
+                aria-label={currentAgentFavorite ? t('取消收藏当前 Agent', 'Remove current agent from favorites') : t('收藏当前 Agent', 'Favorite current agent')}
+                title={currentAgentFavorite ? t('取消收藏', 'Remove from favorites') : t('收藏 Agent', 'Favorite agent')} aria-pressed={currentAgentFavorite}
+                onClick={() => toggleChatAgentFavorite(currentAgentProfile.id)}><Star size={16} fill={currentAgentFavorite ? 'currentColor' : 'none'} aria-hidden="true" /></Button>}
+              {currentAgentProfile ? <Button type="button" variant="dim" size="xs" onClick={() => setModal('agent-profile')}>
+                <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>
+                : !remoteComposer && !channelMentionSource && <Button type="button" variant="dim" size="xs"
+                  aria-label={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
+                  title={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
+                  onClick={() => agent.id ? openLocalMachineSettings() : setModal('assistant-profile')}>
+                  <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>}
+            </div>
+          </header>
+  }
+
   const pendingDialog = (close: () => void) => <Modal title={t('正在打开…', 'Opening…')} onClose={close}><LoadingSkeleton variant="editor" /></Modal>
   const closeModal = () => setModal(null)
   return (
@@ -2630,7 +2859,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
             />
           </div>}
       >
-        <main className="workspace" data-task-conversation={!!splitTask || undefined} data-automation-conversation={!!splitAutomation || undefined} aria-label={snapshot.workspace.spaces.find(space => space.id === pageSpace && route.area === 'home')?.name ?? t(activePage.label[0], activePage.label[1])}>
+        <main ref={setDrawerHost} className="workspace" aria-label={snapshot.workspace.spaces.find(space => space.id === pageSpace && route.area === 'home')?.name ?? t(activePage.label[0], activePage.label[1])}>
           {createdSpace && createdSpace.organizationId === organization?.id && <div className="space-created-notice">
             <span role="status"><CircleCheck size={16} aria-hidden="true" />{t(`已创建空间「${createdSpace.name}」`, `Created space “${createdSpace.name}”`)}</span>
             <Button type="button" variant="outline" onClick={() => showSettings('spaces', createdSpace.id)}>{t('打开空间设置', 'Open space settings')}</Button>
@@ -2642,6 +2871,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               : t(`已创建副本「${duplicatedAgent.name}」`, `Created copy “${duplicatedAgent.name}”`)}</span>
             <Button type="button" variant="ghost" size="sm" mode="icon" aria-label={t('关闭 Agent 创建提示', 'Dismiss agent creation notice')} onClick={() => setDuplicatedAgent(undefined)}><X size={16} /></Button>
           </div>}
+          <WorkspaceDrawerHost.Provider value={drawerHost}>
           <Suspense fallback={<LoadingSkeleton variant="page" />}>
           <FeedbackNotice tone="error" message={(!taskReview && failure) || (showAssistant ? snapshot.storageError || (chat && snapshot.followUpErrors?.[chat.id]) : snapshot.account.syncError)} />
           {organization && directPeerId && (supportsDirect && directPeer && snapshot.account.current ? <MessagePane
@@ -2677,223 +2907,20 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               closeDetail: () => openAgents(pageSpace),
               renderDetail: id => <Suspense fallback={<LoadingSkeleton variant="page" />}>
                 <CrewsPage api={api} snapshot={snapshot} spaceId={pageSpace} sendManual={sendManual} detailId={id}
-                  openConversation={openCrewConversation} openTask={openTask} runTask={runTask} />
+                  openConversation={openCrewConversation} openTask={previewTaskDetails} runTask={runTask} />
               </Suspense>,
               renderCreate: (close, created) => <Suspense fallback={pendingDialog(close)}>
                 <CreateCrewDialog api={api} snapshot={snapshot} spaceId={pageSpace} close={close} created={created} />
               </Suspense>,
             } : undefined}
             api={api} snapshot={snapshot} disabled={sending} startChat={id => selectChat(null, id, 'chat')} openConversation={selectChat}
-            openTask={openTask} openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })}
+            openTask={previewTaskDetails} openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })}
             createAutomation={(agentId, spaceId) => { setAutomationSeed({ agentId, spaceId }); setModal('new-agent-automation') }}
             openConnections={spaceId => showSettings('integrations', spaceId)}
             mine={mineAgents}
             memberDirectory={route.area === 'members' ? { createRequested: modal === 'new-member-agent' && canCreateMemberResource, dismissCreate: () => setModal(current => current === 'new-member-agent' ? null : current) } : undefined}
             spaceId={pageSpace} selectSpace={id => { if (route.area !== 'chat') navigate({ ...route, spaceId: id ?? undefined, entityId: undefined }) }}
-            openSpaces={() => showSettings('spaces', pageSpace)} /> : showAssistant ? <header className={ordinaryChatHeader ? 'workspace-header conversation-session-header' : 'workspace-header'}>
-            <div className="workspace-identity">
-              {assistantDraft && <Button type="button" className="icon-button" aria-label={t('关闭小助手草稿', 'Close assistant draft')} title={t('关闭小助手草稿', 'Close assistant draft')} disabled={sending} onClick={() => {
-                resetComposer()
-                if (navigation.previous) moveHistory(-1)
-                else openPage('inbox')
-              }}><X size={16} aria-hidden="true" /></Button>}
-              {splitAutomation && <Button type="button" className="icon-button" aria-label={t('关闭会话面板', 'Close conversation pane')} title={t('关闭会话面板', 'Close conversation pane')} onClick={() => {
-                resetComposer()
-                navigate({ ...splitAutomation, conversationId: undefined })
-                requestAnimationFrame(() => {
-                  const run = document.querySelector<HTMLButtonElement>(`.automation-conversation-source [data-run-conversation="${CSS.escape(splitAutomation.conversationId ?? '')}"]`)
-                  const target = run ?? document.querySelector<HTMLButtonElement>('.ops-rule-header-actions button')
-                  target?.focus()
-                })
-              }}><X size={16} /></Button>}
-              {splitTask && <Button type="button" className="icon-button" aria-label={t('关闭会话面板', 'Close conversation pane')} title={t('关闭会话面板', 'Close conversation pane')} disabled={sending} onClick={() => {
-                resetComposer()
-                navigate({ ...splitTask, conversationId: undefined, newTaskChat: undefined, agentId: undefined, taskRemoteTargetId: undefined })
-              }}><X size={16} /></Button>}
-              {ordinaryChatHeader ? <AgentIcon agent={agent} size={15} /> : <PageIcon size={19} />}{showAssistant ? <>
-                <strong title={agentDisplayName}>{agentDisplayName}</strong><span className="path-divider">/</span>
-                {ordinaryChatHeader ? <>
-                  <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="sm" className="conversation-switch-trigger" disabled={sending}
-                      aria-label={t('切换会话', 'Switch conversations')} title={chat?.title ?? t('开始新会话', 'Start conversation')}>
-                      <span>{chat?.title ?? t('开始新会话', 'Start conversation')}</span><ChevronDown size={13} aria-hidden="true" />
-                    </Button></DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" aria-label={agent.id ? t('同一 Agent 的会话', 'Conversations with this agent') : t('小助手会话', 'Assistant conversations')}
-                      className="product-chat-menu" onCloseAutoFocus={event => { if (input.current === document.activeElement) event.preventDefault() }}>
-                      <DropdownMenuItem disabled={!canStartRelatedChat} onSelect={startRelatedChat}><MessageSquarePlus size={15} aria-hidden="true" />{t('新建会话', 'New conversation')}</DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuLabel>{switchableRecentChats.length ? t('最近会话', 'Recent conversations') : t('暂无历史会话', 'No conversation history')}</DropdownMenuLabel>
-                      {switchableRecentChats.map(item => <DropdownMenuItem key={item.id} aria-current={item.id === chat?.id ? 'page' : undefined}
-                        onSelect={() => { if (item.id === chat?.id) input.current?.focus(); else selectChat(item.id, '', chatDestination) }} title={item.title}>
-                        <span className="assistant-chat-menu-title">{item.title}</span>{item.id === chat?.id && <Check size={14} aria-hidden="true" />}
-                      </DropdownMenuItem>)}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                  <Button type="button" className="icon-button" aria-label={agent.id ? t('新建同一 Agent 会话', 'New conversation with this agent') : t('新建小助手会话', 'New assistant conversation')}
-                    title={t('新建会话', 'New conversation')} disabled={sending || !canStartRelatedChat} onClick={startRelatedChat}><MessageSquarePlus size={16} aria-hidden="true" /></Button>
-                </> : <span className="workspace-title" title={chat?.title ?? taskChatContext?.title}>{chat?.title ?? (taskChatContext ? t(`新会话 · ${taskChatContext.key}`, `New conversation · ${taskChatContext.key}`) : t('开始新会话', 'Start conversation'))}</span>}
-              </> : <h1 className="workspace-page-title">{t(activePage.label[0], activePage.label[1])}</h1>}
-            </div>
-            <div className="team-inline conversation-header-actions">
-              {chat && (chat.sharing.canManage && !chat.sharing.archived
-                ? <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger asChild>
-                      <Button type="button" variant="dim" size="xs" mode={workStatus ? undefined : 'icon'}
-                        className={workStatus ? 'conversation-work-status' : undefined} data-status={workStatus}
-                        aria-label={workStatusLabel} title={workStatusLabel} disabled={sending || activeHere || runningElsewhere}>
-                        <WorkStatusIcon size={15} aria-hidden="true" />
-                        {currentWorkStatus && <>{currentWorkStatus.label}<ChevronDown size={12} data-slot="button-arrow" aria-hidden="true" /></>}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" aria-label={t('会话工作状态', 'Chat work status')}>
-                      <DropdownMenuRadioGroup value={workStatus ?? ''}>
-                        {(['completed', 'unfinished', 'discarded'] as const).map(status => {
-                          const { icon: StatusIcon, label } = workStatuses[status]
-                          return <DropdownMenuRadioItem key={status} value={status}
-                            onSelect={() => { if (status !== workStatus) action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: status })) }}>
-                            <StatusIcon size={15} aria-hidden="true" />{label}
-                          </DropdownMenuRadioItem>
-                        })}
-                      </DropdownMenuRadioGroup>
-                      {chat.sharing.workStatus && <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem disabled={sending}
-                          onSelect={() => action(api.workspaceCommand({ type: 'chat.update', id: chat.id, workStatus: null }))}>
-                          {t('移除状态标记', 'Remove status')}
-                        </DropdownMenuItem>
-                      </>}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                : currentWorkStatus && <span className="conversation-work-status" data-status={workStatus}><WorkStatusIcon size={15} aria-hidden="true" />{currentWorkStatus.label}</span>)}
-              {linkedTask && !splitTask && chat && <Button type="button" variant="dim" size="xs" onClick={() => openTaskConversation(chat.id, linkedTask)}><ListTodo size={16} /><span>{linkedTask.key}</span></Button>}
-              {canHandOff && <Button type="button" variant="dim" size="xs" title="交接给下一位 Agent" aria-label="交接给下一位 Agent"
-                disabled={busy || sending} onClick={() => setModal('crew-handoff')}><GitFork size={16} /><span>交接</span></Button>}
-              {canBindConversationTask && <Button type="button" variant="dim" size="xs" mode="icon" title="关联任务" aria-label="关联任务"
-                disabled={sending || runningHere || runningElsewhere} onClick={() => setModal('bind-task')}><ClipboardList size={16} /></Button>}
-              {(ordinaryChatHeader || chat) && <DropdownMenu key={chat?.id ?? 'draft'} modal={false}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    ref={chat ? conversationMenu : undefined}
-                    variant="dim" size="xs" mode="icon"
-                    type="button"
-                    aria-label={chat ? t('更多会话操作', 'More conversation actions') : agent.id ? t('更多会话草稿操作', 'More draft actions') : t('更多小助手操作', 'More assistant actions')}
-                    disabled={!chat && (sending || readOnly)}
-                  >
-                    <Ellipsis size={17} aria-hidden="true" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  className="product-chat-menu"
-                  aria-label={chat ? t('会话操作', 'Conversation actions') : t('会话草稿操作', 'Conversation draft actions')}
-                  align="end"
-                  onCloseAutoFocus={event => {
-                    if (document.querySelector('dialog:modal') || input.current === document.activeElement) event.preventDefault()
-                  }}
-                >
-                  <DropdownMenuItem
-                    disabled={sending || (chat ? (ordinaryChatHeader && !canStartRelatedChat) : false)}
-                    onSelect={() => {
-                      if (ordinaryChatHeader) startRelatedChat()
-                      else selectChat(null, chatAgents.some(item => item.id === agent.id) ? agent.id : '')
-                    }}
-                  >
-                    <MessageSquarePlus size={15} aria-hidden="true" />{t('创建新对话', 'New conversation')}
-                  </DropdownMenuItem>
-                  {chat && automationRule && (automationRule.builtInAssistant || remoteAutomation) && (
-                    <DropdownMenuItem onSelect={() => navigate({ area: 'home', page: 'automation', spaceId: automationRule.spaceId, entityId: automationRule.id, assistantAutomationOnly: automationRule.builtInAssistant })}>
-                      <Zap size={15} aria-hidden="true" />{t('查看自动化规则', 'View automation rule')}
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem disabled={!chat || !chat.sharing.canInvite} onSelect={() => { if (chat) setModal('conversation-invite') }}>
-                    <UserPlus size={15} aria-hidden="true" />{t('邀请其他成员加入对话', 'Invite members to conversation')}
-                  </DropdownMenuItem>
-                  {chat?.sharing.canInvite && !!conversationCrew?.memberIds?.length && (
-                    <DropdownMenuItem onSelect={() => setModal('crew-conversation-invite')}>
-                      <UsersRound size={15} aria-hidden="true" />{t('邀请小队成员', 'Invite crew members')}
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuItem
-                    disabled={!chat || !canBindConversationTask || !!builtInSpaceId || sending || runningHere || runningElsewhere}
-                    onSelect={() => { if (chat) setModal('conversation-transfer') }}
-                  >
-                    <ArrowLeftRight size={15} aria-hidden="true" />{t('转让该对话给其他成员', 'Transfer conversation')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!chat || !chat.sharing.canManage || !!builtInSpaceId}
-                    onSelect={() => { if (chat) setModal('access') }}
-                  >
-                    <UsersRound size={15} aria-hidden="true" />{t('授权管理', 'Access management')}
-                  </DropdownMenuItem>
-                  {chat && !chat.sharing.archived && !channelMentionSource && (
-                    <DropdownMenuItem onSelect={() => setModal('forward-conversation')}>
-                      <Forward size={15} aria-hidden="true" />{t('转发至会话', 'Forward to conversation')}
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={!chat || !taskFromChatSpaces.length || sending}
-                    onSelect={() => {
-                      if (!chat || !taskFromChatSpaces.length) return
-                      setFailure('')
-                      setTaskReview({ spaceId: taskFromChatSpaces[0].id, title: chat.title, description: '', conversationId: chat.id })
-                    }}
-                  >
-                    <FilePlus2 size={15} aria-hidden="true" />{t('将该对话转为任务', 'Convert to task')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!chat || !canBindConversationTask || sending || runningHere || runningElsewhere}
-                    onSelect={() => { if (chat) setModal('bind-task') }}
-                  >
-                    <FolderInput size={15} aria-hidden="true" />{chat?.sharing.taskId ? t('管理关联任务', 'Manage linked task') : t('将该对话绑定到已有任务', 'Link to existing task')}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={!chat || !organization}
-                    onSelect={() => { if (chat && organization) action(api.copyText(formatConversationDeepLink({ conversationId: chat.id, organizationId: organization.id }))) }}
-                  >
-                    <Link2 size={15} aria-hidden="true" />{t('复制链接', 'Copy link')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!chat || !chat.sharing.canManage || !!builtInSpaceId}
-                    onSelect={() => { if (chat) setModal('access') }}
-                  >
-                    <Pencil size={15} aria-hidden="true" />{t('重命名', 'Rename')}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={!chat?.cwd}
-                    onSelect={() => { if (chat?.cwd) action(api.copyText(chat.cwd)) }}
-                  >
-                    <Copy size={15} aria-hidden="true" />{t('复制工作目录路径', 'Copy working directory path')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!chat?.cwd}
-                    onSelect={() => { if (chat?.cwd) setModal('conversation-workspace') }}
-                  >
-                    <HardDrive size={15} aria-hidden="true" />{t('工作目录存储管理…', 'Manage working directory storage…')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!chat || !chat.turns.length}
-                    onSelect={() => { if (chat) exportConversation(chat) }}
-                  >
-                    <Download size={15} aria-hidden="true" />{t('导出 ACP session', 'Export ACP session')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>}
-              {ordinaryChatHeader && currentAgentProfile && <Button type="button" variant={currentAgentFavorite ? 'ghost' : 'dim'} size="xs" mode="icon"
-                aria-label={currentAgentFavorite ? t('取消收藏当前 Agent', 'Remove current agent from favorites') : t('收藏当前 Agent', 'Favorite current agent')}
-                title={currentAgentFavorite ? t('取消收藏', 'Remove from favorites') : t('收藏 Agent', 'Favorite agent')} aria-pressed={currentAgentFavorite}
-                onClick={() => toggleChatAgentFavorite(currentAgentProfile.id)}><Star size={16} fill={currentAgentFavorite ? 'currentColor' : 'none'} aria-hidden="true" /></Button>}
-              {currentAgentProfile ? <Button type="button" variant="dim" size="xs" onClick={() => setModal('agent-profile')}>
-                <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>
-                : !remoteComposer && !channelMentionSource && <Button type="button" variant="dim" size="xs"
-                  aria-label={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
-                  title={agent.id ? t('设置', 'Settings') : t('小助手设置', 'Assistant settings')}
-                  onClick={() => agent.id ? openLocalMachineSettings() : setModal('assistant-profile')}>
-                  <SlidersHorizontal size={16} aria-hidden="true" />{t('设置', 'Settings')}</Button>}
-            </div>
-          </header> : null}
+            openSpaces={() => showSettings('spaces', pageSpace)} /> : showAssistant && !conversationDrawer ? renderConversationHeader() : null}
 
           {area.id === 'settings' && settingsPage === 'organization' && <OrganizationSettings api={api} snapshot={snapshot} />}
           {area.id === 'settings' && settingsPage === 'profile' && <ProfileSettings key={snapshot.account.current?.id} api={api} snapshot={snapshot} />}
@@ -2970,7 +2997,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               </header>
               <LocalMachineOverview key={`${snapshot.account.current?.id ?? ''}:${snapshot.workspace.organizationId ?? ''}`} api={api} snapshot={snapshot}
                 onAgentDuplicated={openDuplicatedAgent}
-                openConversation={selectChat} openTask={openTask} openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })} />
+                openConversation={selectChat} openTask={previewTaskDetails} openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })} />
             </> : <MachinesPage api={api} snapshot={snapshot} selected={route.entityId} select={id => navigate({ ...route, entityId: id })} openAgent={openAgents} />}
           </section>}
           {settingsPage === 'git' && organization && <GitSettings api={api} snapshot={snapshot} spaceId={pageSpace ?? undefined}
@@ -2981,7 +3008,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
             openSlack={!pageSpace ? () => showSettings('integrations', null, undefined, 'slack') : undefined}
             buglyDetail={!pageSpace && route.entityId === 'bugly'}
             openBugly={!pageSpace ? () => showSettings('integrations', null, undefined, 'bugly') : undefined}
-            openBuglyTask={openTask}
+            openBuglyTask={previewTaskDetails}
             tapdDetail={!pageSpace && route.entityId === 'tapd'}
             openTapd={!pageSpace ? () => showSettings('integrations', null, undefined, 'tapd') : undefined}
             openTapdExcel={!pageSpace ? () => showSettings('transfer', null, undefined, 'tapd') : undefined}
@@ -2994,7 +3021,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
             openJira={!pageSpace ? () => showSettings('integrations', null, undefined, 'jira') : undefined}
             openSlackNotifications={!pageSpace ? () => showSettings('notifications', null, undefined, 'slack') : undefined}
             openSlackIntake={!pageSpace && snapshot.account.server && snapshot.workspace.taskWebhooks ? spaceId => showSettings('spaces', spaceId, 'triage', 'slack') : undefined}
-            openSlackAgentTask={openTask} openSlackAgentConversation={openTaskConversation}
+            openSlackAgentTask={previewTaskDetails} openSlackAgentConversation={openTaskConversation}
             initialDirectoryPreferences={directoryPreferences.current.get(integrationDirectoryKey)}
             onDirectoryPreferencesChange={value => { directoryPreferences.current.set(integrationDirectoryKey, value) }} />}
           {defaultCategory && organization && <section className="destination-defaults">
@@ -3022,8 +3049,8 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               openIntegrations: () => showSettings('integrations'),
               openPersonalBindings: () => showSettings('account-bindings'),
             } : undefined} />}
-          {organization && activePage.id === 'inbox' && <InboxPage api={api} snapshot={snapshot} all={inboxItems} openTask={openTask}
-            openTaskComment={(id, commentId) => openTask(id, undefined, commentId)} openDocument={openDocument} openConversation={selectChat} openConversationReply={openConversationReply} />}
+          {organization && activePage.id === 'inbox' && <InboxPage api={api} snapshot={snapshot} all={inboxItems} openTask={previewTaskDetails}
+            openTaskComment={(id, commentId) => previewTaskDetails(id, undefined, commentId)} openDocument={openDocument} openConversation={selectChat} openConversationReply={openConversationReply} />}
           {organization && route.area === 'home' && route.page === 'tasks' && <TasksPage key={pageSpace ?? 'personal'} api={api} snapshot={snapshot}
             currentTime={taskTime} triageCount={pageSpace ? triageCounts.get(pageSpace) : undefined}
             chooseLabelScope={chooseLabelScope}
@@ -3067,9 +3094,9 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
             openDocument={openDocument} openTaskChat={openTaskConversation} newTaskChat={openNewTaskChat} runTask={runTask} openTaskLink={openLinkedTask} openMoveTask={showMoveTask}
             draftTaskWithAgent={draftTaskWithAgent} sendKey={preferences.sendKey} branchShortcut={preferences.shortcuts.copyTaskBranch}
             openLibrary={(id, target) => navigate({ area: 'home', page: 'documents', spaceId: id ?? undefined,
-              entityId: target?.documentId, documentCollectionId: target?.collectionId })} openTask={openTask}
+              entityId: target?.documentId, documentCollectionId: target?.collectionId })} openTask={previewTaskDetails}
             useInChat={document => { try { addDraftReferences([documentContextText(document, language)], true) } catch (error) { setFailure(formatError(error)) } }} />}
-          {organization && route.area === 'home' && route.page === 'automation' && <div className="automation-conversation-source"><AutomationPage key={`${snapshot.account.current?.id}:${organization.id}:${pageSpace ?? 'all'}:${route.assistantAutomationOnly ?? false}`} api={api} snapshot={snapshot} sendManual={sendManual} spaceId={pageSpace} assistantOnly={route.assistantAutomationOnly} openConversation={id => {
+          {organization && route.area === 'home' && route.page === 'automation' && <AutomationPage key={`${snapshot.account.current?.id}:${organization.id}:${pageSpace ?? 'all'}:${route.assistantAutomationOnly ?? false}`} api={api} snapshot={snapshot} sendManual={sendManual} spaceId={pageSpace} assistantOnly={route.assistantAutomationOnly} openConversation={id => {
             const origin = route, actorId = snapshot.account.current?.id, orgId = snapshot.workspace.organizationId
             void api.snapshot().then(latest => {
               if (currentRoute.current !== origin || latest.account.current?.id !== actorId || latest.workspace.organizationId !== orgId || !origin.entityId ||
@@ -3079,10 +3106,10 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               resetComposer()
               navigate({ ...origin, conversationId: id })
             }).catch(error => setFailure(formatError(error)))
-          }} selectedId={route.entityId ?? null} selectAutomation={id => navigate({ ...route, entityId: id ?? undefined, conversationId: undefined })} /></div>}
+          }} selectedId={route.entityId ?? null} selectAutomation={id => navigate({ ...route, entityId: id ?? undefined, conversationId: undefined })} />}
           {showCrews && <CrewsPage key={route.area === 'members' ? route.page : 'settings'} api={api} snapshot={snapshot} sendManual={sendManual}
             spaceId={pageSpace} mine={route.area === 'members' && route.page === 'my-crews'} openConversation={openCrewConversation}
-            openTask={openTask} runTask={runTask} selectedId={route.entityId ?? null} selectCrew={id => navigate({ ...route, entityId: id ?? undefined })} />}
+            openTask={previewTaskDetails} runTask={runTask} selectedId={route.entityId ?? null} selectCrew={id => navigate({ ...route, entityId: id ?? undefined })} />}
           {!organization && (area.id === 'home' || area.id === 'chat') && <div className="team-page">
             <header className="team-page-heading"><h1>组织</h1></header>
             <div className="team-inline"><Button className="team-primary" disabled={busy} onClick={() => setModal('organization')}>创建组织</Button>
@@ -3110,7 +3137,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               if (turn.state === 'completed' && replyText) items.push({ key: shareEntryKey(turn.id, 'reply'), turnId: turn.id, part: 'reply', turn, authorName: agent.name, text: replyText })
               return items
             }) : []
-            return <div className={chat ? 'workspace-body has-chat' : 'workspace-body empty-chat'}>
+            const body = <div className={chat ? 'workspace-body has-chat' : 'workspace-body empty-chat'}>
             {chat ? <>
               {conversationCrew && (previousCrewRun || nextCrewRun) && <nav className="product-crew-stages" aria-label="小队交接记录">
                 {previousCrewRun && <Button className="secondary-button" type="button" onClick={() => openCrewConversation(previousCrewRun.conversationId, previousCrewRun.taskId)}><ArrowLeft size={14} />上一环节</Button>}
@@ -3210,7 +3237,7 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
                     {draft && <AgentTaskDraftOutcome session={draft} chat={chat} turn={turn} snapshot={snapshot} task={created}
                       review={canReview ? () => setAgentReview({ chatId: chat.id, turnId: turn.id }) : undefined}
                       retry={canRetry ? () => retryTaskDraft(chat, turn) : undefined}
-                      openTask={() => { if (created) openTaskConversation(chat.id, created) }}
+                      openTask={() => { if (created) previewTaskDetails(created.id) }}
                       returnsToTriage={returnsToTriage} openBoard={() => navigate({ area: 'home', page: 'tasks', spaceId: draft.spaceId, projectPage: returnsToTriage ? 'triage' : undefined })} />}
                   </div>
                 })}
@@ -3470,14 +3497,21 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
               </div>)}
               </>}
             </div>
-          </div>})()}
+          </div>
+            return conversationDrawer
+              ? <WorkspaceDrawer title={chat?.title ?? t('任务会话', 'Task conversation')} onClose={closeConversationDrawer}
+                  disabled={sending} frameless panelClassName="conversation-drawer-panel">
+                  {({ close, expanded, toggleExpanded }) => <>{renderConversationHeader(close, expanded, toggleExpanded)}{body}</>}
+                </WorkspaceDrawer>
+              : body
+          })()}
           </Suspense>
           <Suspense fallback={pendingDialog(closeModal)}>
           {modal === 'assistant-profile' && showAssistant && !agent.id && <BuiltInAssistantPanel
             key={`${snapshot.account.current?.id ?? ''}:${snapshot.workspace.organizationId ?? ''}`} api={api} snapshot={snapshot} close={() => setModal(null)}
             chatDisabled={sending} startChat={() => { setModal(null); selectChat(null, agent.id, chatDestination, builtInSpaceId) }}
             openConversation={id => selectChat(id, '', chatDestination, builtInSpaceId)}
-            openTask={(id, spaceId) => openTask(id, spaceId)}
+            openTask={previewTaskDetails}
             openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })}
             openConnections={spaceId => showSettings('integrations', spaceId)} />}
           {modal === 'agent-profile' && showAssistant && currentAgentProfile && <WorkspaceAgentDrawer
@@ -3485,15 +3519,25 @@ function WorkspaceApp({ api, snapshot, machineStartup, workspaceLink, workspaceL
             close={() => setModal(null)}
             onAgentDuplicated={receipt => { setModal(null); openAgents(receipt.spaceId, receipt.id) }}
             openConversation={id => selectChat(id, currentAgentProfile.id, chatDestination)}
-            openTask={(id, spaceId) => openTask(id, spaceId)}
+            openTask={previewTaskDetails}
             openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })}
             openConnections={spaceId => showSettings('integrations', spaceId)} />}
           {modal === 'runtime-directory' && <WorkspaceDrawer title={t('机器设置', 'Machine settings')} panelClassName="machine-drawer-panel" onClose={() => setModal(null)}>
             <LocalMachineOverview api={api} snapshot={snapshot} initialRuntime={runtimeDirectoryEntry}
-              onAgentDuplicated={openDuplicatedAgent} openConversation={selectChat} openTask={openTask}
+              onAgentDuplicated={openDuplicatedAgent} openConversation={selectChat} openTask={previewTaskDetails}
               openAutomation={(id, spaceId) => navigate({ area: 'home', page: 'automation', spaceId, entityId: id })} />
           </WorkspaceDrawer>}
           </Suspense>
+          {previewTask && snapshot.workspace.project && <Suspense fallback={<LoadingSkeleton variant="page" />}>
+            <TaskDetailDrawer api={api} task={previewTask}
+              context={{ snapshot, project: snapshot.workspace.project, pending: previewAction.pending, error: previewAction.error, mutate: mutatePreviewTask }}
+              close={() => setTaskPreview(undefined)} onDeleted={() => setTaskPreview(undefined)}
+              openTask={previewTaskDetails} initialCommentId={taskPreview?.commentId}
+              openChat={id => openTaskConversation(id, previewTask)} newTaskChat={openNewTaskChat} runTask={runTask}
+              openDocument={openDocument} openTaskLink={openLinkedTask} sendKey={preferences.sendKey}
+              branchShortcut={preferences.shortcuts.copyTaskBranch} openMove={showMoveTask} />
+          </Suspense>}
+          </WorkspaceDrawerHost.Provider>
         </main>
       </DesktopLayout>
 

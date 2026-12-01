@@ -22,7 +22,4 @@
 .machine-agent-confirm p { margin: 0; }
 .machine-agent-confirm > div { display: flex; justify-content: flex-end; gap: 8px; }
 .machine-agent-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.modal.machine-agent-detail { inset: 0; margin: auto 12px auto auto; width: min(570px, calc(100vw - 24px)); height: calc(100dvh - 30px); max-height: none; padding: 0; overflow: hidden; }
-.machine-agent-detail > .modal-heading { display: none; }
-.machine-agent-detail .agent-editor { height: 100%; border: 0; }
 

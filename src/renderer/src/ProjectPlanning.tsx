@@ -20,9 +20,9 @@ import { DateField } from './ui-kit/DateField'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui-kit/DropdownMenu'
 import { Popover, PopoverContent, PopoverTrigger } from './ui-kit/Popover'
 import { Sortable, SortableItem, SortableItemHandle } from './ui-kit/Sortable'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Box, Boxes, ArrowDown, ArrowUp, CalendarCheck, CalendarRange, Circle, CircleCheck, CircleDashed, CircleDot, CircleHelp, CircleX, Globe2, Link2, Lock, Maximize2, Minimize2, MoreHorizontal, Pencil, Plus, Star, Trash2 } from './ui-kit/icons'
+import { Box, Boxes, ArrowDown, ArrowUp, CalendarCheck, Circle, CircleCheck, CircleDashed, CircleDot, CircleHelp, CircleX, Globe2, Link2, Lock, Maximize2, Minimize2, MoreHorizontal, Pencil, Plus, Star, Trash2 } from './ui-kit/icons'
 import { defaultTaskStatus, defaultTaskStatuses, enabledTaskTypes, estimateSchemeLabel, estimateSchemes, isIterationEnabled, isOpenIteration, iterationAutomationOptions, iterationScheduleFrom, isClosedTaskStatusGroup, taskFieldKinds, taskPriorityOptions, taskStatusDefinitionKey, taskStatusGroups, taskStatusLabel, taskStatusesForType, taskAssignees, taskAssigneeKey } from '../../shared/project'
 import type { EstimateScheme, Epic, Iteration, ProjectCommand, ProjectTask, ProjectView, TaskInput, TaskPriority, TaskStatusGroup } from '../../shared/project'
 import { LabelColor, TaskLabelScope, TaskLabelSettings } from './TaskLabelSettings'
@@ -38,9 +38,10 @@ import { IterationEndDateDialog } from './IterationEndDateDialog'
 import { IterationStartDialog } from './IterationStartDialog'
 import { IterationTaskControls } from './IterationTaskControls'
 import { IterationWorkspace } from './IterationWorkspace'
-import { defaultIterationFilter, IterationFilter, matchIteration } from './IterationFilter'
+import { defaultIterationFilter } from './IterationFilter'
+import { WorkspaceDrawer } from './WorkspaceDrawer'
 import { EpicTaskLinkDialog } from './EpicTaskLinkDialog'
-import { IterationScheduleMenu, iterationTaskCounts } from './IterationIndex'
+import { IterationScheduleMenu } from './IterationIndex'
 import type { IterationAction } from './IterationIndex'
 import { EpicTasks } from './EpicTasks'
 import { useFavorites } from './favorites'
@@ -95,7 +96,6 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
   const isIteration = mode === 'iterations'
   const isWritable = spaceWritable(space)
   const iterations = project.iterations.filter(item => item.spaceId === space.id)
-  const iterationCounts = useMemo(() => isIteration ? iterationTaskCounts(project, space.id) : undefined, [isIteration, project, space.id])
   const epics = project.epics.filter(item => item.spaceId === space.id || item.additionalSpaceIds.includes(space.id))
   const items = isIteration ? iterations : epics
   const [focused, setFocused] = useState('')
@@ -112,7 +112,6 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
   }
   const [phase, setPhase] = useState('')
   const [directoryFilter, setDirectoryFilter] = useState(() => defaultIterationFilter(iterationStatus))
-  const [sidebarFilter, setSidebarFilter] = useState(() => defaultIterationFilter())
   const [iterationDialogId, setIterationDialogId] = useState<string>()
   const [group, setGroup] = useState<ProgressGroup>('assignee')
   const [filter, setDistributionFilter] = useState<{ id: string; group: ProgressGroup; key: string; name: string }>()
@@ -141,7 +140,6 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
   const [draggedTask, setDraggedTask] = useState('')
   const [favorites, toggleFavorite] = useFavorites(snapshot, 'iterations')
   const [epicFavorites, toggleEpicFavorite] = useFavorites(snapshot, 'epics')
-  const [favoritesOnly, setFavoritesOnly] = useState(false)
   const copy = useWorkspaceAction()
   const [copiedIteration, setCopiedIteration] = useState('')
   const [iterationNotice, setIterationNotice] = useState<{ spaceId: string; name: string; action: 'start' | 'finish' | 'cancel'; showBacklog?: boolean }>()
@@ -173,7 +171,6 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
   const supportsCancellation = snapshot.workspace.supportsIterationCancellation === true
   const supportsHistoryEditing = snapshot.workspace.supportsCompletedIterationMetadata === true
   const supportsPlannedReschedule = snapshot.workspace.supportsPlannedIterationReschedule === true
-  const actorId = snapshot.account.current?.id
   const supportsUnscheduled = snapshot.workspace.supportsUnscheduledIterations === true
   const spaceConfig = configFor(project, space.id)
   const iterationDurationWeeks = spaceConfig.iterationDurationWeeks ?? 2
@@ -226,7 +223,6 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
       requestAnimationFrame(() => menuTrigger.current?.focus())
     }
   }
-  const Icon = isIteration ? CalendarRange : Box
   const newItem = isIteration ? t('新建迭代', 'New iteration') : t('新建专项', 'New epic')
   const startIteration = t('启动迭代', 'Start iteration')
   const completeIteration = t('完成迭代', 'Complete iteration')
@@ -472,61 +468,30 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
     progress.set(entry.key, previous)
   }
   const visibleEpics = epics.filter(value => !phase || value.status === phase)
-  const sidebarIterations = iterations.filter(value => matchIteration(value, sidebarFilter, actorId) && (!favoritesOnly || favorites.includes(value.id)))
   const visibleTasks = distributionFilter ? tasks.filter(task => taskGroups(task, distributionFilter.group).some(entry => entry.key === distributionFilter.key)) : tasks
   const filterName = distributionFilter && (visibleTasks[0] && taskGroups(visibleTasks[0], distributionFilter.group)
     .find(entry => entry.key === distributionFilter.key)?.name || distributionFilter.name)
 
   const currentIterationView = onIterationViewChange ? iterationView ?? 'list' : localIterationView
   const showBacklog = isIteration && !item && currentIterationView === 'backlog'
-  const iterationWorkspace = isIteration && !item && !showBacklog
   const iterationFeedback = iterationNotice?.spaceId === space.id ? (
     iterationNotice.action === 'start'
       ? t(`已启动迭代「${iterationNotice.name}」`, `Started “${iterationNotice.name}”`)
       : iterationNotice.action === 'cancel' ? t(`已取消迭代「${iterationNotice.name}」`, `Canceled “${iterationNotice.name}”`)
         : t(`已完成迭代「${iterationNotice.name}」`, `Completed “${iterationNotice.name}”`)
   ) : ''
-  return <div className={`project-planning${iterationWorkspace ? ' project-planning--workspace' : ''}${isIteration && !iterationWorkspace ? ' project-planning--iteration-detail' : ''}${isIteration ? '' : ' project-planning--epics'}`}>
-    {iterationWorkspace ? <IterationWorkspace key={space.id} api={api} filter={directoryFilter} changeFilter={setDirectoryFilter}
+  return <div className={`project-planning ${isIteration ? 'project-planning--workspace' : 'project-planning--epics'}`}>
+    {isIteration && !showBacklog && <IterationWorkspace key={space.id} api={api} filter={directoryFilter} changeFilter={setDirectoryFilter}
       view={currentIterationView === 'planning' ? 'planning' : 'list'} setView={switchIterationWorkspace}
       iterations={iterations} tasks={planningTasks} project={project} snapshot={snapshot} space={space} favorites={favorites} toggleFavorite={toggleFavorite}
       error={error || copy.error} notice={iterations.some(value => value.id === copiedIteration) ? t('已复制迭代链接', 'Iteration link copied') : iterationFeedback} writable={isWritable} pending={pending} bulkSupported={snapshot.workspace.supportsBulkTaskIteration === true}
       viewUnplanned={iterationNotice?.spaceId === space.id && iterationNotice.showBacklog ? () => switchIterationWorkspace('backlog') : undefined}
       actionIteration={runIterationAction} management={iterationManagement}
-      mutate={mutate} openTask={openTask} openIteration={switchItem} createIteration={() => edit(false)} createTask={id => newTask(id ? { iterationId: id } : {})} /> : <>
-    {isIteration && <div className="project-planning-index">
-      <div className="project-planning-controls">
-        {isWritable && <Button type="button" className="team-primary" onClick={() => edit(false)}><Plus size={15} />{newItem}</Button>}
-        <div className="team-inline iteration-sidebar-actions">
-          <Button type="button" variant="outline" className="icon-button" aria-label={t('只看收藏', 'Show favorites only')} title={t('只看收藏', 'Show favorites only')} aria-pressed={favoritesOnly}
-            onClick={() => setFavoritesOnly(previous => !previous)}><Star size={15} fill={favoritesOnly ? 'currentColor' : 'none'} /></Button>
-          <IterationFilter value={sidebarFilter} change={setSidebarFilter} actorId={actorId} supportsCancellation={supportsCancellation} search />
-        </div>
-      </div>
-      <Button type="button" className="project-plan-item" aria-current={showBacklog ? 'true' : undefined} aria-label={t('待规划任务', 'Unplanned tasks')}
-        onDragOver={event => { if (draggedTask && isWritable) event.preventDefault() }} onDrop={event => { event.preventDefault(); if (draggedTask && isWritable) mutate({ type: 'task.update', id: draggedTask, patch: { iterationId: null } }); setDraggedTask('') }} onClick={() => switchIterationWorkspace('backlog')}>
-        <span><CalendarRange size={16} /><strong>{t('待规划任务', 'Unplanned tasks')}</strong></span><small>{t(`${backlog.length} 项`, taskCount(backlog.length))}</small></Button>
-      {sidebarIterations.map(candidate => {
-        const count = iterationCounts?.get(candidate.id) ?? { done: 0, total: 0 }
-        const responsible = space.members?.find(member => member.id === candidate.ownerId)
-        return <Button type="button" className="project-plan-item iteration-sidebar-item" aria-current={item?.id === candidate.id ? 'true' : undefined}
-          key={candidate.id} onDragOver={event => { if (draggedTask && isWritable && isOpenIteration(candidate)) event.preventDefault() }}
-          onDrop={event => { event.preventDefault(); if (draggedTask && isWritable && isOpenIteration(candidate)) mutate({ type: 'task.update', id: draggedTask, patch: { iterationId: candidate.id } }); setDraggedTask('') }} onClick={() => switchItem(candidate.id, 'tasks')}>
-          <span className="iteration-sidebar-title"><Icon size={15} aria-hidden="true" /><strong>{candidate.name}</strong>{favorites.includes(candidate.id) && <Star size={12} fill="currentColor" aria-label={t('已收藏', 'Favorited')} />}
-            <small>{iterationStatusLabel(candidate.status, language)}</small></span>
-          <span className="iteration-sidebar-metadata"><small>{dateRange(candidate)}</small>{responsible && <small title={responsible.name}>{responsible.name}</small>}</span>
-          <span className="iteration-sidebar-progress" aria-hidden="true"><small>{count.total ? Math.round(count.done / count.total * 100) : 0}%</small>
-            <Progress value={count.done} max={Math.max(count.total, 1)} /><small>{count.done}/{count.total}</small></span>
-          <span className="project-accessible">{t(`已完成 ${count.done} 项，共 ${count.total} 项`, `${count.done} of ${count.total} tasks complete`)}</span>
-        </Button>
-      })}
-      {!sidebarIterations.length && <p className="team-muted" role="status">{t('没有符合筛选条件的迭代。', 'No iterations match these filters.')}</p>}
-    </div>}
-    <div className="project-planning-detail">
-      {error && !dialog && !addSpaceOpen && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
-      {isIteration && iterationFeedback && <div className="project-iteration-feedback"><span role="status"><CircleCheck size={15} aria-hidden="true" />{iterationFeedback}</span>
-        {iterationNotice?.showBacklog && !showBacklog && <Button type="button" variant="outline" size="sm" onClick={() => switchIterationWorkspace('backlog')}>{t('查看待规划任务', 'View unplanned tasks')}</Button>}</div>}
-      {showBacklog ? <section className="iteration-backlog" aria-label={t('待规划任务列表', 'Unplanned task list')}>
+      mutate={mutate} openTask={openTask} openIteration={switchItem} createIteration={() => edit(false)} createTask={id => newTask(id ? { iterationId: id } : {})} />}
+    {showBacklog && <div className="project-planning-detail">
+      {error && !dialog && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+      {iterationFeedback && <p className="project-iteration-feedback" role="status"><span><CircleCheck size={15} aria-hidden="true" />{iterationFeedback}</span></p>}
+      <section className="iteration-backlog" aria-label={t('待规划任务列表', 'Unplanned task list')}>
         <div className="project-heading-row"><div><h2>{t('待规划任务', 'Unplanned tasks')}</h2>
           <p className="team-muted">{t('尚未加入迭代的空间任务。', 'Space tasks without an iteration.')}</p></div>
           <div className="team-inline">
@@ -536,17 +501,25 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
         </div>
         <IterationTaskControls key="backlog" tasks={backlog} contextTasks={backlog} project={project} snapshot={snapshot} spaceId={space.id}
           open={openTask} create={isWritable ? preset => newTask(preset) : undefined} unplanned />
-      </section> : item ? <>
-        <div className="project-heading-row project-planning-heading"><div><h2>{item.name}</h2>
+      </section>
+    </div>}
+    {item && <WorkspaceDrawer title={item.name} panelClassName="planning-drawer-panel" onClose={() => switchItem('')}>
+      <div className="project-planning-detail">
+        {error && !dialog && !addSpaceOpen && <p className="team-error" role="alert" data-feedback="error">{error}</p>}
+        {iteration && draggedTask && <div className="team-inline iteration-detail-drop-targets" role="group" aria-label={t('移至迭代', 'Move to iteration')}>
+          {[{ id: null, name: t('待规划任务', 'Unplanned tasks') }, ...iterations.filter(candidate => candidate.id !== iteration.id && isOpenIteration(candidate))].map(target =>
+            <span key={target.id ?? 'backlog'} onDragOver={event => event.preventDefault()} onDrop={event => {
+              event.preventDefault()
+              mutate({ type: 'task.update', id: draggedTask, patch: { iterationId: target.id } })
+              setDraggedTask('')
+            }}>{target.name}</span>)}
+        </div>}
+        <div className="project-heading-row project-planning-heading">
           {iteration && <p className="team-muted">{iterationStatusLabel(iteration.status, language)} · {dateRange(iteration)}
-            {iterationManagement && ` · ${t('负责人', 'Owner')} ${owner?.name ?? t('未指定', 'Unassigned')}`}</p>}</div>
+            {iterationManagement && ` · ${t('负责人', 'Owner')} ${owner?.name ?? t('未指定', 'Unassigned')}`}</p>}
           <div className="team-inline project-planning-actions">
-            {iteration && <Button type="button" variant="outline" onClick={() => switchIterationWorkspace(currentIterationView)}>
-              {currentIterationView === 'planning' ? t('返回迭代规划', 'Back to iteration planning') : currentIterationView === 'backlog'
-                ? t('返回待规划任务', 'Back to unplanned tasks') : t('全部迭代', 'All iterations')}</Button>}
             {iteration && currentIterationView !== 'planning' && <Button type="button" variant="outline" onClick={() => switchIterationWorkspace('planning')}>
               {t('规划迭代', 'Plan iterations')}</Button>}
-            {epic && <Button type="button" variant="outline" onClick={() => switchItem('')}>{t('全部专项', 'All epics')}</Button>}
             {epicWritable &&
               <Button type="button" className="secondary-button" onClick={() => edit(true)}>{t('编辑', 'Edit')}</Button>}
             {isWritable && iteration?.status === 'planned' && <Button type="button" className="team-primary" onClick={event => {
@@ -707,7 +680,9 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
           </div> : <p className="team-muted">{t('当前没有可加入的任务。', 'No tasks available to add.')}</p>}
           {iteration && <Button type="button" className="secondary-button" onClick={() => newTask({ iterationId: iteration.id })}><Plus size={15} />{t('新建任务', 'New task')}</Button>}
         </div>}
-      </> : <section className="epic-index" aria-label={t('专项列表', 'Epic list')}>
+      </div>
+    </WorkspaceDrawer>}
+    {!isIteration && <section className="epic-index" aria-label={t('专项列表', 'Epic list')}>
             {!epics.length ? <div className="epic-empty-state">
               <div><span className="epic-empty-icon"><Boxes size={26} aria-hidden="true" /></span>
                 <h2 ref={epicListHeading} tabIndex={-1}>{t('暂无专项', 'No epics yet')}</h2>
@@ -770,9 +745,7 @@ export function ProjectPlanning({ api, mode, context, space, openTask, newTask, 
             </Table> : <p className="project-empty">{t('没有符合状态筛选的专项。', 'No epics match this status.')}</p>}
             </>}
             {copiedEpic && <FeedbackNotice tone="success" message={t('已复制专项链接', 'Epic link copied')} />}{copy.error && <p className="team-error" role="alert" data-feedback="error">{copy.error}</p>}
-          </section>}
-    </div>
-    </>}
+    </section>}
     {epic && linkEpicId === epic.id && isWritable && <EpicTaskLinkDialog key={epic.id} api={api} epic={epic} project={project}
       candidates={epicCandidates} spaces={epicTaskSpaces} close={closeEpicLinks} linked={count => {
         setLinkNotice({ epicId: epic.id, count })

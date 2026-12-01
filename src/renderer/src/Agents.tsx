@@ -1159,7 +1159,7 @@ export function WorkspaceAgentDrawer({ api, snapshot, agent, close, onAgentDupli
           cloneAgent={() => setDialog('clone')}
           createVariant={() => setDialog('variant')}
           openConversation={id => { close(); openConversation(id) }}
-          openTask={(id, spaceId) => { close(); openTask(id, spaceId) }}
+          openTask={openTask}
           openAutomation={(id, spaceId) => { close(); openAutomation(id, spaceId) }}
           openConnections={openConnections ? spaceId => { close(); openConnections(spaceId) } : undefined}
           favorite={favorites.includes(agent.id)}
@@ -1187,11 +1187,11 @@ export function MachineAgentEditor({ api, snapshot, agent, close, onAgentDuplica
   const [dialog, setDialog] = useState<'access' | 'variant'>()
   const [favorites, toggleFavorite] = useFavorites(snapshot, 'agents')
   return <>
-    <Modal title={`配置 ${agent.name}`} className="machine-agent-detail" onClose={close}>
-      <AgentEditor api={api} snapshot={snapshot} agent={agent} close={close} openPermissions={() => setDialog('access')}
+    <WorkspaceDrawer title={`配置 ${agent.name}`} onClose={close} frameless>
+      {controls => <AgentEditor api={api} snapshot={snapshot} agent={agent} {...controls} openPermissions={() => setDialog('access')}
         createVariant={() => setDialog('variant')} openConversation={openConversation} openTask={openTask} openAutomation={openAutomation}
-        favorite={favorites.includes(agent.id)} toggleFavorite={() => toggleFavorite(agent.id)} />
-    </Modal>
+        favorite={favorites.includes(agent.id)} toggleFavorite={() => toggleFavorite(agent.id)} />}
+    </WorkspaceDrawer>
     {dialog === 'access' && agent.authorization.policy && <AgentAccessDialog api={api} snapshot={snapshot} agent={agent}
       close={() => setDialog(undefined)} />}
     {dialog === 'variant' && agent.authorization.canCreateVariant && <DuplicateAgentDialog api={api} snapshot={snapshot} agent={agent} variant

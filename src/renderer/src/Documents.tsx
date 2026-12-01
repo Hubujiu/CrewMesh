@@ -27,7 +27,7 @@ import { DocumentSearchDialog } from './DocumentSearchDialog'
 import { DocumentSpreadsheet, editableSheetColumns, editableSheetRows } from './DocumentSpreadsheet'
 import { MarkdownEditor, remarkUnderline } from './MarkdownEditor'
 import { ResourceForwardDialog } from './ResourceForwardDialog'
-import { TaskDetails, TaskForm } from './TaskDetails'
+import { TaskDetailDrawer, TaskForm } from './TaskDetails'
 import type { RunTask } from './TaskAgentActions'
 import type { AgentTaskDraftSubmission } from './AgentTaskDraft'
 import type { ProjectTask } from '../../shared/project'
@@ -419,10 +419,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
   const [newTask, setNewTask] = useState<{ documentId: string; title: string; description: string }>()
   const taskRequestId = useRef('')
   const taskAction = useWorkspaceAction()
-  const taskPanel = useRef<HTMLDivElement>(null)
   const documentPanel = useRef<HTMLElement>(null)
-  const previousTask = useRef<string>(undefined)
-  const [taskExpanded, setTaskExpanded] = useState(false)
   const [link, setLink] = useState('')
   const [pending, setPending] = useState(false)
   const [failure, setFailure] = useState('')
@@ -460,11 +457,6 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
   const taskContext = project && { snapshot, project, pending: taskAction.pending, error: taskAction.error, mutate: mutateTask }
   const fullTaskForm = !!(snapshot.workspace.supportsDocumentTaskCreation && space && taskContext)
   const taskDraftDocument = newTask && selected?.id === newTask.documentId && meta?.canEdit ? selected : undefined
-  useLayoutEffect(() => {
-    if (inDocumentTask) taskPanel.current?.focus({ preventScroll: true })
-    else if (previousTask.current) documentPanel.current?.focus({ preventScroll: true })
-    previousTask.current = inDocumentTask?.id
-  }, [inDocumentTask?.id])
   useLayoutEffect(() => {
     if (collectionId && !documentId) documentPanel.current?.focus({ preventScroll: true })
   }, [collectionId, documentId])
@@ -724,14 +716,14 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
     setFailure('')
   }
 
-  return <section className="product-documents" data-directory-open={directoryOpen || undefined} data-task-expanded={inDocumentTask && taskExpanded ? 'true' : undefined}>
-    <div className="document-compact-toolbar" hidden={!!inDocumentTask}>
+  return <section className="product-documents" data-directory-open={directoryOpen || undefined}>
+    <div className="document-compact-toolbar">
       <Button ref={directoryToggle} type="button" size="sm" variant="ghost" aria-expanded={directoryOpen} aria-controls={directoryId}
         onClick={() => setDirectoryRoute(directoryOpen ? undefined : locationKey)}>
         <Library size={15} />{t('文档目录', 'Document directory')}<ChevronDown size={13} />
       </Button>
     </div>
-    <aside id={directoryId} className="product-document-sidebar" inert={!!inDocumentTask && taskExpanded}>
+    <aside id={directoryId} className="product-document-sidebar">
       <div className="product-document-head">
         <h1><BookOpen size={18} />{space?.name ?? t('我的文档', 'My documents')}</h1>
         {canCreate && <div className="team-inline">
@@ -828,7 +820,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
         beginTreeAction(kind, item)
       }} /> : <p className="team-empty">{query ? t('没有匹配的文档', 'No matching documents') : t('还没有文档', 'No documents yet')}</p>}
     </aside>
-    <section ref={documentPanel} tabIndex={-1} className="product-document-main" inert={!!inDocumentTask} aria-label={t('文档内容', 'Document content')}>
+    <section ref={documentPanel} tabIndex={-1} className="product-document-main" aria-label={t('文档内容', 'Document content')}>
       {!meta && failure && !creating && !folderImport && !linkTask && !collectionEditor && <p className="team-error" role="alert" data-feedback="error">{failure}</p>}
       {forwarded && <FeedbackNotice tone="success" message={t('已转发到对方的收件箱。', 'Forwarded to the recipient’s inbox.')} />}
       {copied && <FeedbackNotice tone="success" message={t('已复制内部链接。', 'Internal link copied.')} />}
@@ -943,7 +935,7 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
               <h3>{t('关联任务', 'Related tasks')}</h3>
               {meta?.canEdit && <Button type="button" className="secondary-button" disabled={pending} onClick={() => createTaskFromDocument(meta)}><Plus size={15} />{t('从文档创建任务', 'Create task from document')}</Button>}
               {tasks.filter(task => meta?.taskIds.includes(task.id)).map(task => <div key={task.id} className="team-inline">
-                <Button type="button" className="secondary-button" onClick={() => { setTaskExpanded(false); openDocumentTask(task.id) }}>{task.key} {task.title}</Button>
+                <Button type="button" className="secondary-button" onClick={() => { openDocumentTask(task.id) }}>{task.key} {task.title}</Button>
                 {meta?.canEdit && <Button type="button" className="secondary-button" disabled={pending}
                   onClick={() => void run(async () => { await command({ type: 'document.link', id: meta.id, taskId: task.id, linked: false }) })}>{t('取消关联', 'Unlink')}</Button>}
               </div>)}
@@ -1065,17 +1057,14 @@ export function DocumentsPage({ api, snapshot, spaceId, documentId, collectionId
           <Button type="submit" className="team-primary" disabled={pending}>{pending ? t('正在保存…', 'Saving…') : creating.uploaded ? t('上传', 'Upload') : t('创建', 'Create')}</Button></div>
       </form>
     </Modal>}
-    {inDocumentTask && taskContext && <div ref={taskPanel} tabIndex={-1} className="document-task-detail">
-      <TaskDetails key={inDocumentTask.id} api={api} task={inDocumentTask} context={taskContext} close={closeDocumentTask}
-        onDeleted={closeDocumentTask} openTask={openTask} openChat={openTaskChat} newTaskChat={newTaskChat} runTask={runTask}
-        sendKey={sendKey} branchShortcut={branchShortcut}
-        openDocument={id => id === documentId ? closeDocumentTask() : openDocument(id)} openTaskLink={openTaskLink} openMove={openMoveTask}
-        expanded={taskExpanded} toggleExpanded={() => setTaskExpanded(value => !value)} />
-    </div>}
+    {inDocumentTask && taskContext && <TaskDetailDrawer api={api} task={inDocumentTask} context={taskContext} close={closeDocumentTask}
+      onDeleted={closeDocumentTask} openTask={openTask} openChat={openTaskChat} newTaskChat={newTaskChat} runTask={runTask}
+      sendKey={sendKey} branchShortcut={branchShortcut}
+      openDocument={id => id === documentId ? closeDocumentTask() : openDocument(id)} openTaskLink={openTaskLink} openMove={openMoveTask} />}
     {newTask && taskDraftDocument && (fullTaskForm && space && taskContext ? <TaskForm key={taskDraftDocument.id}
       dialogTitle={t('从文档创建任务', 'Create task from document')} sourceDocumentTitle={meta?.title ?? taskDraftDocument.title}
       api={api} space={space} context={taskContext} allowAttachmentDraft allowCreateAnother close={() => setNewTask(undefined)}
-      saved={id => { setTaskExpanded(false); openDocumentTask(id) }}
+      saved={id => { openDocumentTask(id) }}
       onAgentDraft={async request => { await draftTaskWithAgent(space.id, request, taskDraftDocument); setNewTask(undefined) }}
       onSubmitTask={async (input, attachmentDraft) => {
         const result = await api.workspaceCommand({ type: 'document.createTask', id: taskDraftDocument.id, spaceId: space.id, input, requestId: taskRequestId.current, attachmentDraft })

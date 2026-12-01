@@ -1,6 +1,7 @@
 import { FeedbackNotice } from './Feedback'
 import type { AssistantApi, Snapshot } from '../../shared/application-api'
 import { useUiLanguage } from './ui-language'
+import { WorkspaceDrawer } from './WorkspaceDrawer'
 import { useTaskStatusLanguage } from './task-status-language'
 import { activeTaskFields, defaultTaskStatus, defaultTaskType, enabledTaskTypes, isClosedTaskStatusGroup, isSpaceModuleEnabled, taskStatusesForType, taskAssignees, taskAssigneeKey, taskRelationLabels } from '../../shared/project'
 import { Select } from './ui-kit/Select'
@@ -562,7 +563,14 @@ export function TaskForm({ context, space, task, preset, close, saved, api, init
 
 type TaskDialog = 'edit' | 'child' | 'relation' | 'create-related' | 'assignee' | 'link' | 'archive' | 'delete' | 'accept' | 'reject' | 'duplicate' | 'statuses'
 
-export function TaskDetails({ api, task, context, close, onDeleted, openTask, openChat, newTaskChat, runTask, openDocument, sendKey = 'enter', branchShortcut, openMove, initialCommentId, openTaskLink, expanded, toggleExpanded }: {
+export function TaskDetailDrawer(props: Omit<Parameters<typeof TaskDetails>[0], 'expanded' | 'toggleExpanded'>) {
+  const { t } = useUiLanguage()
+  return <WorkspaceDrawer title={t(`任务 ${props.task.key}`, `Task ${props.task.key}`)} onClose={props.close} frameless>
+    {controls => <TaskDetails key={props.task.id} {...props} {...controls} />}
+  </WorkspaceDrawer>
+}
+
+function TaskDetails({ api, task, context, close, onDeleted, openTask, openChat, newTaskChat, runTask, openDocument, sendKey = 'enter', branchShortcut, openMove, initialCommentId, openTaskLink, expanded, toggleExpanded }: {
   api: AssistantApi; task: ProjectTask; context: TaskContext; close: () => void; openTask: (id: string) => void;
   onDeleted: (key: string) => void
   expanded?: boolean; toggleExpanded?: () => void

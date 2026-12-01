@@ -26,7 +26,7 @@ import type { Space } from '../../shared/workspace'
 import type { Chord, SendKey } from '../../shared/shortcuts'
 import { Modal } from './Modal'
 import { MultipleAssigneePicker, taskAgentAssignees } from './AssigneePicker'
-import { TaskDetails, TaskForm } from './TaskDetails'
+import { TaskDetailDrawer, TaskForm } from './TaskDetails'
 import { TaskCardMenu } from './TaskMoreMenu'
 import { TaskStatusMark } from './TaskStatusPicker'
 import { TaskTypeIconMark } from './TaskTypeIconPicker'
@@ -160,7 +160,6 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
   const [collapsed, setCollapsed] = useState<string[]>()
   const [otherCollapsed, setOtherCollapsed] = useState<Partial<Record<TaskGroupBy, string[]>>>({})
   const [selected, setSelected] = useState<string[]>([])
-  const [detailExpanded, setDetailExpanded] = useState(false)
   const [internalTask, setInternalTask] = useState<string | null>(null)
   const [triageNotice, setTriageNotice] = useState<{ text: string; until?: number }>()
   const triageSelection = useRef<string | undefined>(undefined)
@@ -897,7 +896,7 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
       <Button type="button" size="sm" variant="ghost" className="project-stats-toggle" aria-pressed={showStatistics} onClick={() => { setShowStatistics(!showStatistics); if (chosen) selectTask(null) }}><ChartNoAxesColumn size={15} />{t('统计', 'Statistics')}</Button>
     </div>}
     {action.error && !creating && <p className="project-error" role="alert" data-feedback="error">{action.error}</p>}
-    <div className={`project-work-area${chosen ? ` project-with-detail${detailExpanded ? ' project-detail-expanded' : ''}` : page === 'triage' && triageEnabled ? ' project-triage-with-empty' : ''}`}>
+    <div className="project-work-area">
       <div className="project-browser-frame">
       <div className="project-browser">
         {space && page === 'triage' && !triageEnabled ? <div className="project-triage-empty">
@@ -1075,7 +1074,14 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
                 <Button ref={firstTaskHelp} type="button" variant="outline" onClick={() => setShowTaskHelp(true)}>{t('任务帮助', 'Task help')}</Button>
               </div>
             </div>
-          </section> : <TaskPresentation tasks={tasks} groups={toolbarLayout === 'board' ? [] : displayGroups()}
+          </section> : page === 'triage' && !tasks.length ?
+          <div className="project-triage-empty-detail"><h2>{t('暂无待分拣任务', 'No tasks to triage')}</h2>
+            <p>{unfilteredTasks.length ? t('调整筛选条件以查看待分拣任务。', 'Adjust the filters to see tasks awaiting triage.')
+              : writable && !triagePreset ? t('没有启用的任务类型支持待分拣状态。', 'No enabled task type supports triage.')
+              : t('在这里审核任务、设置优先级，再决定接受、拒绝或稍后处理。', 'Review tasks, set their priority, and decide whether to accept, reject, or snooze them.')}</p>
+            {canCreateTriage && <Button type="button" className="team-primary" aria-keyshortcuts="C" disabled={action.pending}
+              onClick={() => newTask(triagePreset)}>{t('创建待分拣任务', 'Create task for triage')}<kbd aria-hidden="true">C</kbd></Button>}
+          </div> : <TaskPresentation tasks={tasks} groups={toolbarLayout === 'board' ? [] : displayGroups()}
             project={project} snapshot={snapshot} layout={toolbarLayout} display={activeDisplay} openTask={selectTask}
             selected={validSelection} choose={writable && !archived ? id => setSelected(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]) : undefined}
             chooseGroup={writable && !archived ? ids => setSelected(previous => ids.every(id => previous.includes(id))
@@ -1134,19 +1140,11 @@ export function TasksPage({ api, snapshot, currentTime, triageCount = 0, spaceId
       {bulkError && !bulkLabelsOpen && <p className="project-bulk-message team-error" role="alert" data-feedback="error">{bulkError}</p>}
       {bulkNotice && <div className="project-bulk-notice" role="status"><CheckCircle2 size={16} aria-hidden="true" /><span>{bulkNotice}</span><Button type="button" variant="ghost" size="sm" mode="icon" aria-label={t('关闭批量操作提示', 'Dismiss bulk action notice')} onClick={() => setBulkNotice('')}><X size={14} /></Button></div>}
       </div>
-      {page === 'triage' && triageEnabled && !chosen && <div className="project-triage-empty-detail"><h2>{tasks.length ? t('选择待分拣任务', 'Select a task to triage') : t('暂无待分拣任务', 'No tasks to triage')}</h2>
-        <p>{tasks.length ? t('选择一项查看详情。', 'Select an item to view details.')
-          : unfilteredTasks.length ? t('调整筛选条件以查看待分拣任务。', 'Adjust the filters to see tasks awaiting triage.')
-          : writable && !triagePreset ? t('没有启用的任务类型支持待分拣状态。', 'No enabled task type supports triage.')
-          : t('在这里审核任务、设置优先级，再决定接受、拒绝或稍后处理。', 'Review tasks, set their priority, and decide whether to accept, reject, or snooze them.')}</p>
-        {canCreateTriage && <Button type="button" className="team-primary" aria-keyshortcuts="C" disabled={action.pending}
-          onClick={() => newTask(triagePreset)}>{t('创建待分拣任务', 'Create task for triage')}<kbd aria-hidden="true">C</kbd></Button>}
-      </div>}
-      {chosen && <TaskDetails key={chosen.id} api={api} task={chosen} context={context} close={() => { setDetailExpanded(false); selectTask(null) }} openTask={selectTask} expanded={detailExpanded} toggleExpanded={() => setDetailExpanded(previous => !previous)}
-        onDeleted={key => { setDeletedTaskKey(key); selectTask(null) }}
-        openChat={openChat} newTaskChat={newTaskChat} runTask={runTask} openDocument={openDocument} sendKey={sendKey} openMove={openMove}
-        initialCommentId={commentId} openTaskLink={openTaskLink} branchShortcut={branchShortcut} />}
     </div>
+    {chosen && <TaskDetailDrawer api={api} task={chosen} context={context} close={() => selectTask(null)} openTask={selectTask}
+      onDeleted={key => { setDeletedTaskKey(key); selectTask(null) }}
+      openChat={openChat} newTaskChat={newTaskChat} runTask={runTask} openDocument={openDocument} sendKey={sendKey} openMove={openMove}
+      initialCommentId={commentId} openTaskLink={openTaskLink} branchShortcut={branchShortcut} />}
     {showViewHelp && viewDirectory && <Modal title={t('空间视图帮助', 'Space views help')} className="project-modal" onClose={() => {
       setShowViewHelp(false)
       requestAnimationFrame(() => viewHelpTrigger.current?.focus())

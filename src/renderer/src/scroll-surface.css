@@ -315,7 +315,7 @@
 }
 
 /* 2b. Modal dialogs: .modal-heading pins to top on scrolling modals and elevates on both self-scroll & child-scroll */
-dialog.modal:has(> .modal-heading):not(.machine-agent-detail) {
+dialog.modal:has(> .modal-heading) {
   padding-top: 0;
 }
 
@@ -347,12 +347,6 @@ dialog.modal:has(> .modal-heading):not(.machine-agent-detail) {
 .modal.machine-run-detail > .modal-heading {
   margin: 0 -18px 14px;
   padding: 16px 18px 13px;
-}
-
-.modal.machine-agent-detail > .modal-heading {
-  margin: 0;
-  padding: 0;
-  border-bottom: 0;
 }
 
 .modal > .modal-heading:is([data-sticky-elevated='true'], [data-sticky-stuck='true']),

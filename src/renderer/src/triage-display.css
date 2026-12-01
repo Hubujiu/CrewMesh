@@ -7,9 +7,7 @@
 .task-list-group .project-list li:has(.task-triage-snoozed) > .task-display-property-values { flex:0 0 100%; max-width:none; }
 .task-display-property-values .task-triage-snoozed { white-space:normal; overflow-wrap:anywhere; }
 .task-triage-entry-time { white-space:nowrap; }
-.project-work-area.project-triage-with-empty { grid-template-columns:minmax(240px,1fr) minmax(385px,1.28fr); }
-.project-triage-empty-detail { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:10px; padding:32px; border-inline-start:1px solid var(--line); }
+.project-triage-empty-detail { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:16px 24px; }
 .project-triage-empty-detail h2 { font-size:18px; }
 .project-triage-empty-detail p { color:var(--muted); }
 .project-triage-empty-detail kbd { color:inherit; padding:1px 4px; border:1px solid currentColor; border-radius:4px; font-size:10px; }
-@container project (max-width:680px) { .project-work-area.project-triage-with-empty { grid-template-columns:minmax(0,1fr); } .project-triage-empty-detail { border:0; padding:16px; } }

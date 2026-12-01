@@ -500,7 +500,7 @@ export function BuiltInAssistantPanel({
         expanded={expanded}
         toggleExpanded={toggleExpanded}
         openConversation={openConversation ? id => { close(); openConversation(id) } : undefined}
-        openTask={openTask ? (id, spaceId) => { close(); openTask(id, spaceId) } : undefined}
+        openTask={openTask}
         openAutomation={openAutomation ? (id, spaceId) => { close(); openAutomation(id, spaceId) } : undefined}
         createAutomation={createAutomation ? spaceId => { close(); createAutomation(spaceId) } : undefined}
         openConnections={openConnections ? spaceId => { close(); openConnections(spaceId) } : undefined}
